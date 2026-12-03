@@ -35,9 +35,9 @@ class TestJitActivationExtendRequest(unittest.TestCase):
         model = JitActivationExtendRequest()
         if include_optional:
             return JitActivationExtendRequest(
-                connection_id = '757fb803-9024-5861-e510-83a56e4c5bd3',
+                connection_id = '8c190e6787aa4ed9a90bd9d5344523fb',
                 activation_period_extension_mins = 120,
-                request_origin = 'slack',
+                request_origin = 'api',
                 meta_data = sailpoint.jit_activations.models.jit_activation_caller_metadata.JIT Activation Caller Metadata(
                     type = 'slack', 
                     slack_user_id = 'U123', 
@@ -49,7 +49,7 @@ class TestJitActivationExtendRequest(unittest.TestCase):
             )
         else:
             return JitActivationExtendRequest(
-                connection_id = '757fb803-9024-5861-e510-83a56e4c5bd3',
+                connection_id = '8c190e6787aa4ed9a90bd9d5344523fb',
                 activation_period_extension_mins = 120,
         )
         """

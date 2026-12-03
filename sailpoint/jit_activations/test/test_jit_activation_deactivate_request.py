@@ -35,8 +35,8 @@ class TestJitActivationDeactivateRequest(unittest.TestCase):
         model = JitActivationDeactivateRequest()
         if include_optional:
             return JitActivationDeactivateRequest(
-                connection_id = '757fb803-9024-5861-e510-83a56e4c5bd3',
-                request_origin = 'slack',
+                connection_id = '8c190e6787aa4ed9a90bd9d5344523fb',
+                request_origin = 'api',
                 meta_data = sailpoint.jit_activations.models.jit_activation_caller_metadata.JIT Activation Caller Metadata(
                     type = 'slack', 
                     slack_user_id = 'U123', 
@@ -48,7 +48,7 @@ class TestJitActivationDeactivateRequest(unittest.TestCase):
             )
         else:
             return JitActivationDeactivateRequest(
-                connection_id = '757fb803-9024-5861-e510-83a56e4c5bd3',
+                connection_id = '8c190e6787aa4ed9a90bd9d5344523fb',
         )
         """
 

@@ -451,7 +451,7 @@ with ApiClient(configuration) as api_client:
           },
           "activationPeriodMins" : 120,
           "requestOrigin" : "slack",
-          "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+          "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
         }''' # JitActivationActivateRequest | 
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
@@ -543,7 +543,7 @@ with ApiClient(configuration) as api_client:
             "workspaceId" : "T789"
           },
           "requestOrigin" : "slack",
-          "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+          "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
         }''' # JitActivationDeactivateRequest | 
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
@@ -637,7 +637,7 @@ with ApiClient(configuration) as api_client:
           },
           "activationPeriodExtensionMins" : 120,
           "requestOrigin" : "slack",
-          "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+          "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
         }''' # JitActivationExtendRequest | 
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 

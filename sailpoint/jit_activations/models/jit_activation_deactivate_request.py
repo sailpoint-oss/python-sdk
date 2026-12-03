@@ -29,7 +29,7 @@ class JitActivationDeactivateRequest(BaseModel):
     JitActivationDeactivateRequest
     """ # noqa: E501
     connection_id: StrictStr = Field(description="Entitlement connection identifier for the activation to deactivate.", alias="connectionId")
-    request_origin: Optional[StrictStr] = Field(default=None, description="Origin of the request.", alias="requestOrigin")
+    request_origin: Optional[StrictStr] = Field(default='api', description="Origin of the request.", alias="requestOrigin")
     meta_data: Optional[JitActivationCallerMetadata] = Field(default=None, alias="metaData")
     __properties: ClassVar[List[str]] = ["connectionId", "requestOrigin", "metaData"]
 
@@ -88,7 +88,7 @@ class JitActivationDeactivateRequest(BaseModel):
 
         _obj = cls.model_validate({
             "connectionId": obj.get("connectionId"),
-            "requestOrigin": obj.get("requestOrigin"),
+            "requestOrigin": obj.get("requestOrigin") if obj.get("requestOrigin") is not None else 'api',
             "metaData": JitActivationCallerMetadata.from_dict(obj["metaData"]) if obj.get("metaData") is not None else None
         })
         return _obj

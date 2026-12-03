@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **connection_id** | **str** | Entitlement connection identifier for the activation. | [required]
 **activation_period_mins** | **int** | Requested activation duration in minutes. | [required]
-**request_origin** | **str** | Origin of the request. | [optional] 
+**request_origin** | **str** | Origin of the request. | [optional] [default to 'api']
 **meta_data** | [**JitActivationCallerMetadata**](jit-activation-caller-metadata) |  | [optional] 
 }
 
@@ -28,9 +28,9 @@ Name | Type | Description | Notes
 from sailpoint.jit_activations.models.jit_activation_activate_request import JitActivationActivateRequest
 
 jit_activation_activate_request = JitActivationActivateRequest(
-connection_id='757fb803-9024-5861-e510-83a56e4c5bd3',
+connection_id='8c190e6787aa4ed9a90bd9d5344523fb',
 activation_period_mins=120,
-request_origin='slack',
+request_origin='api',
 meta_data=sailpoint.jit_activations.models.jit_activation_caller_metadata.JIT Activation Caller Metadata(
                     type = 'slack', 
                     slack_user_id = 'U123', 

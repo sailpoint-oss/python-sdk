@@ -31,7 +31,7 @@ class JitActivationActivateRequest(BaseModel):
     """ # noqa: E501
     connection_id: StrictStr = Field(description="Entitlement connection identifier for the activation.", alias="connectionId")
     activation_period_mins: Annotated[int, Field(strict=True, ge=1)] = Field(description="Requested activation duration in minutes.", alias="activationPeriodMins")
-    request_origin: Optional[StrictStr] = Field(default=None, description="Origin of the request.", alias="requestOrigin")
+    request_origin: Optional[StrictStr] = Field(default='api', description="Origin of the request.", alias="requestOrigin")
     meta_data: Optional[JitActivationCallerMetadata] = Field(default=None, alias="metaData")
     __properties: ClassVar[List[str]] = ["connectionId", "activationPeriodMins", "requestOrigin", "metaData"]
 
@@ -91,7 +91,7 @@ class JitActivationActivateRequest(BaseModel):
         _obj = cls.model_validate({
             "connectionId": obj.get("connectionId"),
             "activationPeriodMins": obj.get("activationPeriodMins"),
-            "requestOrigin": obj.get("requestOrigin"),
+            "requestOrigin": obj.get("requestOrigin") if obj.get("requestOrigin") is not None else 'api',
             "metaData": JitActivationCallerMetadata.from_dict(obj["metaData"]) if obj.get("metaData") is not None else None
         })
         return _obj
