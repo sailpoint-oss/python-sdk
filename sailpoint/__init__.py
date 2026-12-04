@@ -40,6 +40,7 @@ _API_EXPORTS: Dict[str, Tuple[Tuple[str, str], ...]] = {
     "AccountActivitiesApi": (("sailpoint.account_activities.api.account_activities_api", "AccountActivitiesApi"),),
     "AccountAggregationsApi": (("sailpoint.account_aggregations.api.account_aggregations_api", "AccountAggregationsApi"),),
     "AccountDeletionRequestsApi": (("sailpoint.account_deletion_requests.api.account_deletion_requests_api", "AccountDeletionRequestsApi"),),
+    "AccountRequestConfigApi": (("sailpoint.account_request_config.api.account_request_config_api", "AccountRequestConfigApi"),),
     "AccountUsagesApi": (("sailpoint.account_usages.api.account_usages_api", "AccountUsagesApi"),),
     "AccountsApi": (("sailpoint.accounts.api.accounts_api", "AccountsApi"),),
     "ApiUsageApi": (("sailpoint.api_usage.api.api_usage_api", "ApiUsageApi"),),
@@ -210,6 +211,7 @@ __all__ = [
     "AccountActivitiesApi",
     "AccountAggregationsApi",
     "AccountDeletionRequestsApi",
+    "AccountRequestConfigApi",
     "AccountUsagesApi",
     "AccountsApi",
     "ApiUsageApi",
@@ -408,6 +410,7 @@ if TYPE_CHECKING:
     from sailpoint.account_activities.api.account_activities_api import AccountActivitiesApi as _account_activities__AccountActivitiesApi
     from sailpoint.account_aggregations.api.account_aggregations_api import AccountAggregationsApi as _account_aggregations__AccountAggregationsApi
     from sailpoint.account_deletion_requests.api.account_deletion_requests_api import AccountDeletionRequestsApi as _account_deletion_requests__AccountDeletionRequestsApi
+    from sailpoint.account_request_config.api.account_request_config_api import AccountRequestConfigApi as _account_request_config__AccountRequestConfigApi
     from sailpoint.account_usages.api.account_usages_api import AccountUsagesApi as _account_usages__AccountUsagesApi
     from sailpoint.accounts.api.accounts_api import AccountsApi as _accounts__AccountsApi
     from sailpoint.api_usage.api.api_usage_api import ApiUsageApi as _api_usage__ApiUsageApi
@@ -578,6 +581,7 @@ if TYPE_CHECKING:
     AccountActivitiesApi = _account_activities__AccountActivitiesApi
     AccountAggregationsApi = _account_aggregations__AccountAggregationsApi
     AccountDeletionRequestsApi = _account_deletion_requests__AccountDeletionRequestsApi
+    AccountRequestConfigApi = _account_request_config__AccountRequestConfigApi
     AccountUsagesApi = _account_usages__AccountUsagesApi
     AccountsApi = _accounts__AccountsApi
     ApiUsageApi = _api_usage__ApiUsageApi
@@ -743,6 +747,7 @@ if TYPE_CHECKING:
         AccountActivitiesApi = _account_activities__AccountActivitiesApi
         AccountAggregationsApi = _account_aggregations__AccountAggregationsApi
         AccountDeletionRequestsApi = _account_deletion_requests__AccountDeletionRequestsApi
+        AccountRequestConfigApi = _account_request_config__AccountRequestConfigApi
         AccountUsagesApi = _account_usages__AccountUsagesApi
         AccountsApi = _accounts__AccountsApi
         ApiUsageApi = _api_usage__ApiUsageApi

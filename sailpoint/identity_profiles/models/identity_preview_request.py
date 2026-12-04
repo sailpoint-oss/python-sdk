@@ -28,7 +28,7 @@ class IdentityPreviewRequest(BaseModel):
     """
     IdentityPreviewRequest
     """ # noqa: E501
-    identity_id: Optional[StrictStr] = Field(default=None, description="The Identity id", alias="identityId")
+    identity_id: StrictStr = Field(description="The Identity id", alias="identityId")
     identity_attribute_config: Optional[IdentityAttributeConfig] = Field(default=None, alias="identityAttributeConfig")
     __properties: ClassVar[List[str]] = ["identityId", "identityAttributeConfig"]
 

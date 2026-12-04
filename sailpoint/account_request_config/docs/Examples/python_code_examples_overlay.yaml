@@ -1,0 +1,55 @@
+- path: /accounts/v2/account-request-config
+  method: GET
+  xCodeSample:
+    - lang: Python
+      label: SDK_tools/sdk/python/account-request-config/methods/account-request-config#get-account-request-config-v2
+      source: |
+        from sailpoint.account_request_config.api.account_request_config_api import AccountRequestConfigApi
+        from sailpoint.account_request_config.api_client import ApiClient
+        from sailpoint.account_request_config.models.account_request_config import AccountRequestConfig
+        from sailpoint.configuration import Configuration
+        configuration = Configuration()
+
+        configuration.experimental = True
+
+        with ApiClient(configuration) as api_client:
+          x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
+          try:
+              # Get account request config
+              
+              results = AccountRequestConfigApi(api_client).get_account_request_config_v2()
+              # Below is a request that includes all optional parameters
+              # results = AccountRequestConfigApi(api_client).get_account_request_config_v2(x_sail_point_experimental)
+              print("The response of AccountRequestConfigApi->get_account_request_config_v2:\n")
+              print(results.model_dump_json(by_alias=True, indent=4))
+          except Exception as e:
+              print("Exception when calling AccountRequestConfigApi->get_account_request_config_v2: %s\n" % e)
+- path: /accounts/v2/account-request-config
+  method: PATCH
+  xCodeSample:
+    - lang: Python
+      label: SDK_tools/sdk/python/account-request-config/methods/account-request-config#update-account-request-config-v2
+      source: |
+        from sailpoint.account_request_config.api.account_request_config_api import AccountRequestConfigApi
+        from sailpoint.account_request_config.api_client import ApiClient
+        from sailpoint.account_request_config.models.account_request_config import AccountRequestConfig
+        from sailpoint.account_request_config.models.json_patch_operation import JsonPatchOperation
+        from sailpoint.configuration import Configuration
+        configuration = Configuration()
+
+        configuration.experimental = True
+
+        with ApiClient(configuration) as api_client:
+          json_patch_operation = '''[{"op":"replace","path":"/allowRequestForSelf","value":true}]''' # List[JsonPatchOperation] | JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).
+          x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
+          try:
+              # Update account request config
+              new_json_patch_operation = JsonPatchOperation.from_json(json_patch_operation)
+              results = AccountRequestConfigApi(api_client).update_account_request_config_v2(json_patch_operation=new_json_patch_operation)
+              # Below is a request that includes all optional parameters
+              # results = AccountRequestConfigApi(api_client).update_account_request_config_v2(new_json_patch_operation, x_sail_point_experimental)
+              print("The response of AccountRequestConfigApi->update_account_request_config_v2:\n")
+              print(results.model_dump_json(by_alias=True, indent=4))
+          except Exception as e:
+              print("Exception when calling AccountRequestConfigApi->update_account_request_config_v2: %s\n" % e)
+

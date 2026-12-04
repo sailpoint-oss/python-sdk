@@ -27,8 +27,8 @@ class IdentityExceptionReportReference(BaseModel):
     """
     IdentityExceptionReportReference
     """ # noqa: E501
-    task_result_id: Optional[StrictStr] = Field(default=None, description="Task result ID.", alias="taskResultId")
-    report_name: Optional[StrictStr] = Field(default=None, description="Report name.", alias="reportName")
+    task_result_id: Optional[StrictStr] = Field(default='', description="Task result ID.", alias="taskResultId")
+    report_name: Optional[StrictStr] = Field(default='', description="Report name.", alias="reportName")
     __properties: ClassVar[List[str]] = ["taskResultId", "reportName"]
 
     model_config = ConfigDict(
@@ -82,8 +82,8 @@ class IdentityExceptionReportReference(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "taskResultId": obj.get("taskResultId"),
-            "reportName": obj.get("reportName")
+            "taskResultId": obj.get("taskResultId") if obj.get("taskResultId") is not None else '',
+            "reportName": obj.get("reportName") if obj.get("reportName") is not None else ''
         })
         return _obj
 

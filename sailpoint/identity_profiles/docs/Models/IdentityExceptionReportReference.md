@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'IdentityExceptionReportReference', 'I
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**task_result_id** | **str** | Task result ID. | [optional] 
-**report_name** | **str** | Report name. | [optional] 
+**task_result_id** | **str** | Task result ID. | [optional] [default to '']
+**report_name** | **str** | Report name. | [optional] [default to '']
 }
 
 ## Example
@@ -26,8 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.identity_profiles.models.identity_exception_report_reference import IdentityExceptionReportReference
 
 identity_exception_report_reference = IdentityExceptionReportReference(
-task_result_id='2b838de9-db9b-abcf-e646-d4f274ad4238',
-report_name='My annual report'
+task_result_id='',
+report_name=''
 )
 
 ```

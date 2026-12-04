@@ -63,8 +63,8 @@ identity_attribute_config=sailpoint.identity_profiles.models.identity_attribute_
                                 attributes = {"attributeName":"e-mail","sourceName":"MySource","sourceId":"2c9180877a826e68017a8c0b03da1a53"}, ), )
                         ], ),
 identity_exception_report_reference=sailpoint.identity_profiles.models.identity_exception_report_reference.Identity Exception Report Reference(
-                    task_result_id = '2b838de9-db9b-abcf-e646-d4f274ad4238', 
-                    report_name = 'My annual report', ),
+                    task_result_id = '', 
+                    report_name = '', ),
 has_time_based_attr=True
 )
 

@@ -28,10 +28,15 @@ class Index(str, Enum):
     """
     ACCESSPROFILES = 'accessprofiles'
     ACCOUNTACTIVITIES = 'accountactivities'
+    ACTIVATIONHISTORIES = 'activationhistories'
+    CONNECTIONS = 'connections'
     ENTITLEMENTS = 'entitlements'
     EVENTS = 'events'
     IDENTITIES = 'identities'
+    MACHINEIDENTITIES = 'machineidentities'
+    RESOURCES = 'resources'
     ROLES = 'roles'
+    WORKFLOWEXECUTIONS = 'workflowexecutions'
     WORKFLOWSUMMARIES = 'workflowsummaries'
     STAR = '*'
 

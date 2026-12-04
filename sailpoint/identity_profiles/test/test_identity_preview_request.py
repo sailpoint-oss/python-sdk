@@ -35,7 +35,7 @@ class TestIdentityPreviewRequest(unittest.TestCase):
         model = IdentityPreviewRequest()
         if include_optional:
             return IdentityPreviewRequest(
-                identity_id = '',
+                identity_id = '2c9180857893f12901789445619b0366',
                 identity_attribute_config = sailpoint.identity_profiles.models.identity_attribute_config.Identity Attribute Config(
                     enabled = True, 
                     attribute_transforms = [
@@ -48,6 +48,7 @@ class TestIdentityPreviewRequest(unittest.TestCase):
             )
         else:
             return IdentityPreviewRequest(
+                identity_id = '2c9180857893f12901789445619b0366',
         )
         """
 

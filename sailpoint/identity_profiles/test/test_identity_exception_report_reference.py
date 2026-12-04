@@ -35,8 +35,8 @@ class TestIdentityExceptionReportReference(unittest.TestCase):
         model = IdentityExceptionReportReference()
         if include_optional:
             return IdentityExceptionReportReference(
-                task_result_id = '2b838de9-db9b-abcf-e646-d4f274ad4238',
-                report_name = 'My annual report'
+                task_result_id = '',
+                report_name = ''
             )
         else:
             return IdentityExceptionReportReference(
