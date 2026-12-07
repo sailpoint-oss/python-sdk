@@ -26,6 +26,13 @@ class TestJITActivationsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_cancel_jit_activation_v1(self) -> None:
+        """Test case for cancel_jit_activation_v1
+
+        Cancel JIT activation before provisioning
+        """
+        pass
+
     def test_get_jit_activation_frictions_v1(self) -> None:
         """Test case for get_jit_activation_frictions_v1
 

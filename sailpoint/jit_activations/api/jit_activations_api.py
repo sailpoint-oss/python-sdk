@@ -19,6 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
+from sailpoint.jit_activations.models.jit_activation_cancel_response import JITActivationCancelResponse
 from sailpoint.jit_activations.models.jit_activation_friction_patch_request import JITActivationFrictionPatchRequest
 from sailpoint.jit_activations.models.jit_activation_frictions_response import JITActivationFrictionsResponse
 from sailpoint.jit_activations.models.jit_activation_activate_request import JitActivationActivateRequest
@@ -48,6 +49,312 @@ class JITActivationsApi:
 
 
     @validate_call
+    def cancel_jit_activation_v1(
+        self,
+        jit_activation_deactivate_request: JitActivationDeactivateRequest,
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> JITActivationCancelResponse:
+        """Cancel JIT activation before provisioning
+
+        Cancels a JIT Privileged (JIT P) activation before provisioning starts.  Either **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage** is sufficient. The request body uses the same fields as deactivate. Cancel reads **connectionId** only.  **connectionId** must be present and non-blank.  Cancel is accepted only while the workflow status is **CREATING**, **ACTIVATING**, or **AWAITING_FRICTIONS**. Any other current status, including a missing status, returns **400**. A missing workflow returns **404**. A workflow that has already completed returns **400**.  The response is HTTP 202 Accepted after the cancel signal is accepted. **status** is **CANCELLED**. 
+
+        :param jit_activation_deactivate_request: (required)
+        :type jit_activation_deactivate_request: JitActivationDeactivateRequest
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cancel_jit_activation_v1_serialize(
+            jit_activation_deactivate_request=jit_activation_deactivate_request,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '202': "JITActivationCancelResponse",
+            '400': "ErrorResponseDto",
+            '401': "StartActivateWorkflowV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "StartActivateWorkflowV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def cancel_jit_activation_v1_with_http_info(
+        self,
+        jit_activation_deactivate_request: JitActivationDeactivateRequest,
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[JITActivationCancelResponse]:
+        """Cancel JIT activation before provisioning
+
+        Cancels a JIT Privileged (JIT P) activation before provisioning starts.  Either **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage** is sufficient. The request body uses the same fields as deactivate. Cancel reads **connectionId** only.  **connectionId** must be present and non-blank.  Cancel is accepted only while the workflow status is **CREATING**, **ACTIVATING**, or **AWAITING_FRICTIONS**. Any other current status, including a missing status, returns **400**. A missing workflow returns **404**. A workflow that has already completed returns **400**.  The response is HTTP 202 Accepted after the cancel signal is accepted. **status** is **CANCELLED**. 
+
+        :param jit_activation_deactivate_request: (required)
+        :type jit_activation_deactivate_request: JitActivationDeactivateRequest
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cancel_jit_activation_v1_serialize(
+            jit_activation_deactivate_request=jit_activation_deactivate_request,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '202': "JITActivationCancelResponse",
+            '400': "ErrorResponseDto",
+            '401': "StartActivateWorkflowV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "StartActivateWorkflowV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def cancel_jit_activation_v1_without_preload_content(
+        self,
+        jit_activation_deactivate_request: JitActivationDeactivateRequest,
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Cancel JIT activation before provisioning
+
+        Cancels a JIT Privileged (JIT P) activation before provisioning starts.  Either **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage** is sufficient. The request body uses the same fields as deactivate. Cancel reads **connectionId** only.  **connectionId** must be present and non-blank.  Cancel is accepted only while the workflow status is **CREATING**, **ACTIVATING**, or **AWAITING_FRICTIONS**. Any other current status, including a missing status, returns **400**. A missing workflow returns **404**. A workflow that has already completed returns **400**.  The response is HTTP 202 Accepted after the cancel signal is accepted. **status** is **CANCELLED**. 
+
+        :param jit_activation_deactivate_request: (required)
+        :type jit_activation_deactivate_request: JitActivationDeactivateRequest
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._cancel_jit_activation_v1_serialize(
+            jit_activation_deactivate_request=jit_activation_deactivate_request,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '202': "JITActivationCancelResponse",
+            '400': "ErrorResponseDto",
+            '401': "StartActivateWorkflowV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "StartActivateWorkflowV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _cancel_jit_activation_v1_serialize(
+        self,
+        jit_activation_deactivate_request,
+        x_sail_point_experimental,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_sail_point_experimental is not None:
+            _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
+        # process the form parameters
+        # process the body parameter
+        if jit_activation_deactivate_request is not None:
+            _body_params = jit_activation_deactivate_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept( _query_params,
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/jit-activations/v1/cancel',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_jit_activation_frictions_v1(
         self,
         activation_id: Annotated[StrictStr, Field(description="Identifier of the activation.")],
@@ -67,7 +374,7 @@ class JITActivationsApi:
     ) -> JITActivationFrictionsResponse:
         """Get JIT activation frictions
 
-        Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Returns HTTP 404 when the activation does not exist. 
+        Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 404 when the activation does not exist. 
 
         :param activation_id: Identifier of the activation. (required)
         :type activation_id: str
@@ -144,7 +451,7 @@ class JITActivationsApi:
     ) -> ApiResponse[JITActivationFrictionsResponse]:
         """Get JIT activation frictions
 
-        Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Returns HTTP 404 when the activation does not exist. 
+        Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 404 when the activation does not exist. 
 
         :param activation_id: Identifier of the activation. (required)
         :type activation_id: str
@@ -221,7 +528,7 @@ class JITActivationsApi:
     ) -> RESTResponseType:
         """Get JIT activation frictions
 
-        Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Returns HTTP 404 when the activation does not exist. 
+        Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 404 when the activation does not exist. 
 
         :param activation_id: Identifier of the activation. (required)
         :type activation_id: str
@@ -365,7 +672,7 @@ class JITActivationsApi:
     ) -> List[Jitactivationhistorydocument]:
         """List JIT activation history (self)
 
-        Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires `idn:jit-activation-history-self:read`.  Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled. 
+        Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires `idn:jit-activation-history-self:read`. 
 
         :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -461,7 +768,7 @@ class JITActivationsApi:
     ) -> ApiResponse[List[Jitactivationhistorydocument]]:
         """List JIT activation history (self)
 
-        Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires `idn:jit-activation-history-self:read`.  Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled. 
+        Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires `idn:jit-activation-history-self:read`. 
 
         :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -557,7 +864,7 @@ class JITActivationsApi:
     ) -> RESTResponseType:
         """List JIT activation history (self)
 
-        Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires `idn:jit-activation-history-self:read`.  Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled. 
+        Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires `idn:jit-activation-history-self:read`. 
 
         :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -742,7 +1049,7 @@ class JITActivationsApi:
     ) -> List[Jitactivationhistorydocument]:
         """List JIT activation history (admin)
 
-        Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires `idn:jit-activation-history:read`.  Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled. 
+        Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires `idn:jit-activation-history:read`. 
 
         :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -838,7 +1145,7 @@ class JITActivationsApi:
     ) -> ApiResponse[List[Jitactivationhistorydocument]]:
         """List JIT activation history (admin)
 
-        Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires `idn:jit-activation-history:read`.  Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled. 
+        Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires `idn:jit-activation-history:read`. 
 
         :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -934,7 +1241,7 @@ class JITActivationsApi:
     ) -> RESTResponseType:
         """List JIT activation history (admin)
 
-        Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires `idn:jit-activation-history:read`.  Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled. 
+        Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires `idn:jit-activation-history:read`. 
 
         :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -1115,7 +1422,7 @@ class JITActivationsApi:
     ) -> JITActivationFrictionsResponse:
         """Submit JIT activation friction
 
-        Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Request bodies larger than 16 KB return HTTP 413. 
+        Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Request bodies larger than 16 KB return HTTP 413. 
 
         :param activation_id: Identifier of the activation. (required)
         :type activation_id: str
@@ -1197,7 +1504,7 @@ class JITActivationsApi:
     ) -> ApiResponse[JITActivationFrictionsResponse]:
         """Submit JIT activation friction
 
-        Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Request bodies larger than 16 KB return HTTP 413. 
+        Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Request bodies larger than 16 KB return HTTP 413. 
 
         :param activation_id: Identifier of the activation. (required)
         :type activation_id: str
@@ -1279,7 +1586,7 @@ class JITActivationsApi:
     ) -> RESTResponseType:
         """Submit JIT activation friction
 
-        Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Request bodies larger than 16 KB return HTTP 413. 
+        Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Request bodies larger than 16 KB return HTTP 413. 
 
         :param activation_id: Identifier of the activation. (required)
         :type activation_id: str

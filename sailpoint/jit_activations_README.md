@@ -47,16 +47,16 @@ configuration = sailpoint.jit_activations.Configuration(
 with sailpoint.jit_activations.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.jit_activations.JITActivationsApi(api_client)
-    activation_id = '857fb802-1034-786a-151e-d3a56e4c5bd9' # str | Identifier of the activation.
+    jit_activation_deactivate_request = sailpoint.jit_activations.JitActivationDeactivateRequest() # JitActivationDeactivateRequest | 
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:
-        # Get JIT activation frictions
-        api_response = api_instance.get_jit_activation_frictions_v1(activation_id, x_sail_point_experimental=x_sail_point_experimental)
-        print("The response of JITActivationsApi->get_jit_activation_frictions_v1:\n")
+        # Cancel JIT activation before provisioning
+        api_response = api_instance.cancel_jit_activation_v1(jit_activation_deactivate_request, x_sail_point_experimental=x_sail_point_experimental)
+        print("The response of JITActivationsApi->cancel_jit_activation_v1:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling JITActivationsApi->get_jit_activation_frictions_v1: %s\n" % e)
+        print("Exception when calling JITActivationsApi->cancel_jit_activation_v1: %s\n" % e)
 
 ```
 
@@ -66,6 +66,7 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*JITActivationsApi* | [**cancel_jit_activation_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#cancel_jit_activation_v1) | **POST** /jit-activations/v1/cancel | Cancel JIT activation before provisioning
 *JITActivationsApi* | [**get_jit_activation_frictions_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#get_jit_activation_frictions_v1) | **GET** /jit-activations/v1/{activationId}/frictions | Get JIT activation frictions
 *JITActivationsApi* | [**list_jit_activation_history_for_current_identity_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#list_jit_activation_history_for_current_identity_v1) | **GET** /jit-activation-history/v1/current-identity | List JIT activation history (self)
 *JITActivationsApi* | [**list_jit_activation_history_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#list_jit_activation_history_v1) | **GET** /jit-activation-history/v1 | List JIT activation history (admin)
@@ -81,6 +82,7 @@ Class | Method | HTTP request | Description
  - [ErrorMessageDto](sailpoint/jit_activations/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/jit_activations/docs/ErrorResponseDto.md)
  - [FrictionSubmittedData](sailpoint/jit_activations/docs/FrictionSubmittedData.md)
+ - [JITActivationCancelResponse](sailpoint/jit_activations/docs/JITActivationCancelResponse.md)
  - [JITActivationFrictionPatchRequest](sailpoint/jit_activations/docs/JITActivationFrictionPatchRequest.md)
  - [JITActivationFrictionResponse](sailpoint/jit_activations/docs/JITActivationFrictionResponse.md)
  - [JITActivationFrictionState](sailpoint/jit_activations/docs/JITActivationFrictionState.md)

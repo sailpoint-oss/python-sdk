@@ -26,15 +26,15 @@ class TestAccountRequestConfigApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_get_account_request_config_v2(self) -> None:
-        """Test case for get_account_request_config_v2
+    def test_get_account_request_config_v1(self) -> None:
+        """Test case for get_account_request_config_v1
 
         Get account request config
         """
         pass
 
-    def test_update_account_request_config_v2(self) -> None:
-        """Test case for update_account_request_config_v2
+    def test_update_account_request_config_v1(self) -> None:
+        """Test case for update_account_request_config_v1
 
         Update account request config
         """

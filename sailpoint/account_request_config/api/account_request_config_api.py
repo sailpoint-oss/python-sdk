@@ -41,7 +41,7 @@ class AccountRequestConfigApi:
 
 
     @validate_call
-    def get_account_request_config_v2(
+    def get_account_request_config_v1(
         self,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
@@ -85,7 +85,7 @@ class AccountRequestConfigApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_account_request_config_v2_serialize(
+        _param = self._get_account_request_config_v1_serialize(
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -96,10 +96,10 @@ class AccountRequestConfigApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AccountRequestConfig",
             '400': "ErrorResponseDto",
-            '401': "GetAccountRequestConfigV2401Response",
+            '401': "GetAccountRequestConfigV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
-            '429': "GetAccountRequestConfigV2429Response",
+            '429': "GetAccountRequestConfigV1429Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -114,7 +114,7 @@ class AccountRequestConfigApi:
 
 
     @validate_call
-    def get_account_request_config_v2_with_http_info(
+    def get_account_request_config_v1_with_http_info(
         self,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
@@ -158,7 +158,7 @@ class AccountRequestConfigApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_account_request_config_v2_serialize(
+        _param = self._get_account_request_config_v1_serialize(
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -169,10 +169,10 @@ class AccountRequestConfigApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AccountRequestConfig",
             '400': "ErrorResponseDto",
-            '401': "GetAccountRequestConfigV2401Response",
+            '401': "GetAccountRequestConfigV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
-            '429': "GetAccountRequestConfigV2429Response",
+            '429': "GetAccountRequestConfigV1429Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -187,7 +187,7 @@ class AccountRequestConfigApi:
 
 
     @validate_call
-    def get_account_request_config_v2_without_preload_content(
+    def get_account_request_config_v1_without_preload_content(
         self,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
@@ -231,7 +231,7 @@ class AccountRequestConfigApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_account_request_config_v2_serialize(
+        _param = self._get_account_request_config_v1_serialize(
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -242,10 +242,10 @@ class AccountRequestConfigApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AccountRequestConfig",
             '400': "ErrorResponseDto",
-            '401': "GetAccountRequestConfigV2401Response",
+            '401': "GetAccountRequestConfigV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
-            '429': "GetAccountRequestConfigV2429Response",
+            '429': "GetAccountRequestConfigV1429Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -255,7 +255,7 @@ class AccountRequestConfigApi:
         return response_data.response
 
 
-    def _get_account_request_config_v2_serialize(
+    def _get_account_request_config_v1_serialize(
         self,
         x_sail_point_experimental,
         _request_auth,
@@ -302,7 +302,7 @@ class AccountRequestConfigApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/accounts/v2/account-request-config',
+            resource_path='/accounts/v1/account-request-config',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -319,7 +319,7 @@ class AccountRequestConfigApi:
 
 
     @validate_call
-    def update_account_request_config_v2(
+    def update_account_request_config_v1(
         self,
         json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
@@ -366,7 +366,7 @@ class AccountRequestConfigApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._update_account_request_config_v2_serialize(
+        _param = self._update_account_request_config_v1_serialize(
             json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
@@ -378,10 +378,10 @@ class AccountRequestConfigApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AccountRequestConfig",
             '400': "ErrorResponseDto",
-            '401': "GetAccountRequestConfigV2401Response",
+            '401': "GetAccountRequestConfigV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
-            '429': "GetAccountRequestConfigV2429Response",
+            '429': "GetAccountRequestConfigV1429Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -396,7 +396,7 @@ class AccountRequestConfigApi:
 
 
     @validate_call
-    def update_account_request_config_v2_with_http_info(
+    def update_account_request_config_v1_with_http_info(
         self,
         json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
@@ -443,7 +443,7 @@ class AccountRequestConfigApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._update_account_request_config_v2_serialize(
+        _param = self._update_account_request_config_v1_serialize(
             json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
@@ -455,10 +455,10 @@ class AccountRequestConfigApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AccountRequestConfig",
             '400': "ErrorResponseDto",
-            '401': "GetAccountRequestConfigV2401Response",
+            '401': "GetAccountRequestConfigV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
-            '429': "GetAccountRequestConfigV2429Response",
+            '429': "GetAccountRequestConfigV1429Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -473,7 +473,7 @@ class AccountRequestConfigApi:
 
 
     @validate_call
-    def update_account_request_config_v2_without_preload_content(
+    def update_account_request_config_v1_without_preload_content(
         self,
         json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
@@ -520,7 +520,7 @@ class AccountRequestConfigApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._update_account_request_config_v2_serialize(
+        _param = self._update_account_request_config_v1_serialize(
             json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
@@ -532,10 +532,10 @@ class AccountRequestConfigApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AccountRequestConfig",
             '400': "ErrorResponseDto",
-            '401': "GetAccountRequestConfigV2401Response",
+            '401': "GetAccountRequestConfigV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
-            '429': "GetAccountRequestConfigV2429Response",
+            '429': "GetAccountRequestConfigV1429Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -545,7 +545,7 @@ class AccountRequestConfigApi:
         return response_data.response
 
 
-    def _update_account_request_config_v2_serialize(
+    def _update_account_request_config_v1_serialize(
         self,
         json_patch_operation,
         x_sail_point_experimental,
@@ -596,7 +596,7 @@ class AccountRequestConfigApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json-patch+json'
+                        'application/json'
                     ]
                 )
             )
@@ -609,7 +609,7 @@ class AccountRequestConfigApi:
 
         return self.api_client.param_serialize(
             method='PATCH',
-            resource_path='/accounts/v2/account-request-config',
+            resource_path='/accounts/v1/account-request-config',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

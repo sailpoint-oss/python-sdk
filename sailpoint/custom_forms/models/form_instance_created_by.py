@@ -28,7 +28,7 @@ class FormInstanceCreatedBy(BaseModel):
     FormInstanceCreatedBy
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="ID is a unique identifier")
-    type: Optional[StrictStr] = Field(default=None, description="Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource")
+    type: Optional[StrictStr] = Field(default=None, description="Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource ACCESS_REQUEST FormInstanceCreatedByTypeAccessRequest CREATE_MACHINE_ACCOUNT FormInstanceCreatedByTypeMachineAccount")
     __properties: ClassVar[List[str]] = ["id", "type"]
 
     @field_validator('type')
@@ -37,8 +37,8 @@ class FormInstanceCreatedBy(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['WORKFLOW_EXECUTION', 'SOURCE']):
-            warnings.warn(f"must be one of enum values ('WORKFLOW_EXECUTION', 'SOURCE') unknown value: {value}")
+        if value not in set(['WORKFLOW_EXECUTION', 'SOURCE', 'ACCESS_REQUEST', 'CREATE_MACHINE_ACCOUNT']):
+            warnings.warn(f"must be one of enum values ('WORKFLOW_EXECUTION', 'SOURCE', 'ACCESS_REQUEST', 'CREATE_MACHINE_ACCOUNT') unknown value: {value}")
         return value
 
     model_config = ConfigDict(

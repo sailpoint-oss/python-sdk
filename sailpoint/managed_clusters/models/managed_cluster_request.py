@@ -20,6 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from sailpoint.managed_clusters.models.managed_cluster_request_configuration_value import ManagedClusterRequestConfigurationValue
 from sailpoint.managed_clusters.models.managed_cluster_types import ManagedClusterTypes
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +31,7 @@ class ManagedClusterRequest(BaseModel):
     """ # noqa: E501
     name: StrictStr = Field(description="ManagedCluster name")
     type: Optional[Union[ManagedClusterTypes, str]] = None
-    configuration: Optional[Dict[str, StrictStr]] = Field(default=None, description="ManagedProcess configuration map")
+    configuration: Optional[Dict[str, ManagedClusterRequestConfigurationValue]] = Field(default=None, description="ManagedProcess configuration map")
     description: Optional[StrictStr] = Field(default=None, description="ManagedCluster description")
     __properties: ClassVar[List[str]] = ["name", "type", "configuration", "description"]
 
@@ -73,6 +74,13 @@ class ManagedClusterRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each value in configuration (dict)
+        _field_dict = {}
+        if self.configuration:
+            for _key_configuration in self.configuration:
+                if self.configuration[_key_configuration]:
+                    _field_dict[_key_configuration] = self.configuration[_key_configuration].to_dict()
+            _dict['configuration'] = _field_dict
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -92,7 +100,12 @@ class ManagedClusterRequest(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "type": obj.get("type"),
-            "configuration": obj.get("configuration"),
+            "configuration": dict(
+                (_k, ManagedClusterRequestConfigurationValue.from_dict(_v))
+                for _k, _v in obj["configuration"].items()
+            )
+            if obj.get("configuration") is not None
+            else None,
             "description": obj.get("description")
         })
         return _obj

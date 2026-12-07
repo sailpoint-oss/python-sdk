@@ -51,11 +51,11 @@ with sailpoint.account_request_config.ApiClient(configuration) as api_client:
 
     try:
         # Get account request config
-        api_response = api_instance.get_account_request_config_v2(x_sail_point_experimental=x_sail_point_experimental)
-        print("The response of AccountRequestConfigApi->get_account_request_config_v2:\n")
+        api_response = api_instance.get_account_request_config_v1(x_sail_point_experimental=x_sail_point_experimental)
+        print("The response of AccountRequestConfigApi->get_account_request_config_v1:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AccountRequestConfigApi->get_account_request_config_v2: %s\n" % e)
+        print("Exception when calling AccountRequestConfigApi->get_account_request_config_v1: %s\n" % e)
 
 ```
 
@@ -65,8 +65,8 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AccountRequestConfigApi* | [**get_account_request_config_v2**](sailpoint/account_request_config/docs/AccountRequestConfigApi.md#get_account_request_config_v2) | **GET** /accounts/v2/account-request-config | Get account request config
-*AccountRequestConfigApi* | [**update_account_request_config_v2**](sailpoint/account_request_config/docs/AccountRequestConfigApi.md#update_account_request_config_v2) | **PATCH** /accounts/v2/account-request-config | Update account request config
+*AccountRequestConfigApi* | [**get_account_request_config_v1**](sailpoint/account_request_config/docs/AccountRequestConfigApi.md#get_account_request_config_v1) | **GET** /accounts/v1/account-request-config | Get account request config
+*AccountRequestConfigApi* | [**update_account_request_config_v1**](sailpoint/account_request_config/docs/AccountRequestConfigApi.md#update_account_request_config_v1) | **PATCH** /accounts/v1/account-request-config | Update account request config
 
 
 ## Documentation For Models
@@ -76,8 +76,8 @@ Class | Method | HTTP request | Description
  - [ArrayInner](sailpoint/account_request_config/docs/ArrayInner.md)
  - [ErrorMessageDto](sailpoint/account_request_config/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/account_request_config/docs/ErrorResponseDto.md)
- - [GetAccountRequestConfigV2401Response](sailpoint/account_request_config/docs/GetAccountRequestConfigV2401Response.md)
- - [GetAccountRequestConfigV2429Response](sailpoint/account_request_config/docs/GetAccountRequestConfigV2429Response.md)
+ - [GetAccountRequestConfigV1401Response](sailpoint/account_request_config/docs/GetAccountRequestConfigV1401Response.md)
+ - [GetAccountRequestConfigV1429Response](sailpoint/account_request_config/docs/GetAccountRequestConfigV1429Response.md)
  - [JsonPatchOperation](sailpoint/account_request_config/docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](sailpoint/account_request_config/docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](sailpoint/account_request_config/docs/LocaleOrigin.md)

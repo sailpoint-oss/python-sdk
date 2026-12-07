@@ -37,7 +37,7 @@ class TestManagedClusterRequest(unittest.TestCase):
             return ManagedClusterRequest(
                 name = 'Managed Cluster Name',
                 type = 'idn',
-                configuration = {"clusterExternalId":"externalId","ccgVersion":"77.0.0"},
+                configuration = {"clusterExternalId":"externalId","ccgVersion":"77.0.0","debug":false},
                 description = 'A short description of the managed cluster.'
             )
         else:

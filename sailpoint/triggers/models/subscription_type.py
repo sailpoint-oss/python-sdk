@@ -29,7 +29,6 @@ class SubscriptionType(str, Enum):
     HTTP = 'HTTP'
     EVENTBRIDGE = 'EVENTBRIDGE'
     INLINE = 'INLINE'
-    SCRIPT = 'SCRIPT'
     WORKFLOW = 'WORKFLOW'
 
     @classmethod

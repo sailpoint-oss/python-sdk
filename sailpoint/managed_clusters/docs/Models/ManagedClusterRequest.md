@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | ManagedCluster name | [required]
 **type** | **ManagedClusterTypes** |  | [optional] 
-**configuration** | **map[string]str** | ManagedProcess configuration map | [optional] 
+**configuration** | [**map[string]ManagedClusterRequestConfigurationValue**](managed-cluster-request-configuration-value) | ManagedProcess configuration map | [optional] 
 **description** | **str** | ManagedCluster description | [optional] 
 }
 
@@ -31,7 +31,7 @@ from sailpoint.managed_clusters.models.managed_cluster_request import ManagedClu
 managed_cluster_request = ManagedClusterRequest(
 name='Managed Cluster Name',
 type='idn',
-configuration={"clusterExternalId":"externalId","ccgVersion":"77.0.0"},
+configuration={"clusterExternalId":"externalId","ccgVersion":"77.0.0","debug":false},
 description='A short description of the managed cluster.'
 )
 

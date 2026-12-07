@@ -26,6 +26,34 @@ class TestJITAccessApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_create_jit_notification_activation_config_v1(self) -> None:
+        """Test case for create_jit_notification_activation_config_v1
+
+        Create JIT notification configuration
+        """
+        pass
+
+    def test_create_jit_ticket_activation_config_v1(self) -> None:
+        """Test case for create_jit_ticket_activation_config_v1
+
+        Create JIT ticket configuration
+        """
+        pass
+
+    def test_delete_jit_notification_activation_config_v1(self) -> None:
+        """Test case for delete_jit_notification_activation_config_v1
+
+        Delete a JIT notification configuration
+        """
+        pass
+
+    def test_delete_jit_ticket_activation_config_v1(self) -> None:
+        """Test case for delete_jit_ticket_activation_config_v1
+
+        Delete a JIT ticket configuration
+        """
+        pass
+
     def test_get_jit_activation_config_v1(self) -> None:
         """Test case for get_jit_activation_config_v1
 
@@ -33,10 +61,73 @@ class TestJITAccessApi(unittest.TestCase):
         """
         pass
 
+    def test_get_jit_activation_configs_v1(self) -> None:
+        """Test case for get_jit_activation_configs_v1
+
+        Get JIT activation configurations
+        """
+        pass
+
+    def test_get_jit_notification_activation_config_by_id_v1(self) -> None:
+        """Test case for get_jit_notification_activation_config_by_id_v1
+
+        Get a JIT notification configuration
+        """
+        pass
+
+    def test_get_jit_notification_activation_config_v1(self) -> None:
+        """Test case for get_jit_notification_activation_config_v1
+
+        List JIT notification configurations
+        """
+        pass
+
+    def test_get_jit_ticket_activation_config_by_id_v1(self) -> None:
+        """Test case for get_jit_ticket_activation_config_by_id_v1
+
+        Get a JIT ticket configuration
+        """
+        pass
+
+    def test_get_jit_ticket_activation_config_v1(self) -> None:
+        """Test case for get_jit_ticket_activation_config_v1
+
+        List JIT ticket configurations
+        """
+        pass
+
     def test_patch_jit_activation_config_v1(self) -> None:
         """Test case for patch_jit_activation_config_v1
 
         Update JIT activation policy configuration
+        """
+        pass
+
+    def test_patch_jit_notification_activation_config_v1(self) -> None:
+        """Test case for patch_jit_notification_activation_config_v1
+
+        Update a JIT notification configuration
+        """
+        pass
+
+    def test_patch_jit_ticket_activation_config_v1(self) -> None:
+        """Test case for patch_jit_ticket_activation_config_v1
+
+        Update a JIT ticket configuration
+        """
+        pass
+
+    def test_test_jit_ticket_connection_v1(self) -> None:
+        """Test case for test_jit_ticket_connection_v1
+
+        Test JIT ticket connection
+        """
+        pass
+
+    def test_test_jit_ticket_reference_v1(self) -> None:
+        """Test case for test_jit_ticket_reference_v1
+
+        Test JIT ticket reference
         """
         pass
 

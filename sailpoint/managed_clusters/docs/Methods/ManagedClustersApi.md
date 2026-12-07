@@ -72,7 +72,8 @@ with ApiClient(configuration) as api_client:
     managed_cluster_request = '''{
           "configuration" : {
             "clusterExternalId" : "externalId",
-            "ccgVersion" : "77.0.0"
+            "ccgVersion" : "77.0.0",
+            "debug" : false
           },
           "name" : "Managed Cluster Name",
           "description" : "A short description of the managed cluster.",

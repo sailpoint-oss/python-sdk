@@ -104,6 +104,7 @@ Class | Method | HTTP request | Description
  - [ManagedClusterQueue](sailpoint/managed_clusters/docs/ManagedClusterQueue.md)
  - [ManagedClusterRedis](sailpoint/managed_clusters/docs/ManagedClusterRedis.md)
  - [ManagedClusterRequest](sailpoint/managed_clusters/docs/ManagedClusterRequest.md)
+ - [ManagedClusterRequestConfigurationValue](sailpoint/managed_clusters/docs/ManagedClusterRequestConfigurationValue.md)
  - [ManagedClusterTypes](sailpoint/managed_clusters/docs/ManagedClusterTypes.md)
  - [ManagedClusterUpdatePreferences](sailpoint/managed_clusters/docs/ManagedClusterUpdatePreferences.md)
  - [PutClientLogConfigurationV1Request](sailpoint/managed_clusters/docs/PutClientLogConfigurationV1Request.md)

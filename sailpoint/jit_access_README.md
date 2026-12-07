@@ -47,16 +47,16 @@ configuration = sailpoint.jit_access.Configuration(
 with sailpoint.jit_access.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.jit_access.JITAccessApi(api_client)
-    config_type = 'policy' # str | Configuration kind to read. Only **policy** (JIT activation policy) is supported today. 
+    jit_notification_config_create_request = sailpoint.jit_access.JITNotificationConfigCreateRequest() # JITNotificationConfigCreateRequest | 
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:
-        # Get JIT activation policy configuration
-        api_response = api_instance.get_jit_activation_config_v1(config_type, x_sail_point_experimental=x_sail_point_experimental)
-        print("The response of JITAccessApi->get_jit_activation_config_v1:\n")
+        # Create JIT notification configuration
+        api_response = api_instance.create_jit_notification_activation_config_v1(jit_notification_config_create_request, x_sail_point_experimental=x_sail_point_experimental)
+        print("The response of JITAccessApi->create_jit_notification_activation_config_v1:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling JITAccessApi->get_jit_activation_config_v1: %s\n" % e)
+        print("Exception when calling JITAccessApi->create_jit_notification_activation_config_v1: %s\n" % e)
 
 ```
 
@@ -66,17 +66,43 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*JITAccessApi* | [**get_jit_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#get_jit_activation_config_v1) | **GET** /jit-activation-config/v1/{configType} | Get JIT activation policy configuration
-*JITAccessApi* | [**patch_jit_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#patch_jit_activation_config_v1) | **PATCH** /jit-activation-config/v1/{configType} | Update JIT activation policy configuration
+*JITAccessApi* | [**create_jit_notification_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#create_jit_notification_activation_config_v1) | **POST** /jit-activation-config/v1/notification | Create JIT notification configuration
+*JITAccessApi* | [**create_jit_ticket_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#create_jit_ticket_activation_config_v1) | **POST** /jit-activation-config/v1/ticket | Create JIT ticket configuration
+*JITAccessApi* | [**delete_jit_notification_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#delete_jit_notification_activation_config_v1) | **DELETE** /jit-activation-config/v1/notification/{configId} | Delete a JIT notification configuration
+*JITAccessApi* | [**delete_jit_ticket_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#delete_jit_ticket_activation_config_v1) | **DELETE** /jit-activation-config/v1/ticket/{configId} | Delete a JIT ticket configuration
+*JITAccessApi* | [**get_jit_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#get_jit_activation_config_v1) | **GET** /jit-activation-config/v1/policy | Get JIT activation policy configuration
+*JITAccessApi* | [**get_jit_activation_configs_v1**](sailpoint/jit_access/docs/JITAccessApi.md#get_jit_activation_configs_v1) | **GET** /jit-activation-config/v1 | Get JIT activation configurations
+*JITAccessApi* | [**get_jit_notification_activation_config_by_id_v1**](sailpoint/jit_access/docs/JITAccessApi.md#get_jit_notification_activation_config_by_id_v1) | **GET** /jit-activation-config/v1/notification/{configId} | Get a JIT notification configuration
+*JITAccessApi* | [**get_jit_notification_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#get_jit_notification_activation_config_v1) | **GET** /jit-activation-config/v1/notification | List JIT notification configurations
+*JITAccessApi* | [**get_jit_ticket_activation_config_by_id_v1**](sailpoint/jit_access/docs/JITAccessApi.md#get_jit_ticket_activation_config_by_id_v1) | **GET** /jit-activation-config/v1/ticket/{configId} | Get a JIT ticket configuration
+*JITAccessApi* | [**get_jit_ticket_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#get_jit_ticket_activation_config_v1) | **GET** /jit-activation-config/v1/ticket | List JIT ticket configurations
+*JITAccessApi* | [**patch_jit_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#patch_jit_activation_config_v1) | **PATCH** /jit-activation-config/v1/policy | Update JIT activation policy configuration
+*JITAccessApi* | [**patch_jit_notification_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#patch_jit_notification_activation_config_v1) | **PATCH** /jit-activation-config/v1/notification/{configId} | Update a JIT notification configuration
+*JITAccessApi* | [**patch_jit_ticket_activation_config_v1**](sailpoint/jit_access/docs/JITAccessApi.md#patch_jit_ticket_activation_config_v1) | **PATCH** /jit-activation-config/v1/ticket/{configId} | Update a JIT ticket configuration
+*JITAccessApi* | [**test_jit_ticket_connection_v1**](sailpoint/jit_access/docs/JITAccessApi.md#test_jit_ticket_connection_v1) | **POST** /jit-activation-config/v1/ticket/{configId}/test-connection | Test JIT ticket connection
+*JITAccessApi* | [**test_jit_ticket_reference_v1**](sailpoint/jit_access/docs/JITAccessApi.md#test_jit_ticket_reference_v1) | **POST** /jit-activation-config/v1/ticket/validate-reference | Test JIT ticket reference
 
 
 ## Documentation For Models
 
  - [ErrorMessageDto](sailpoint/jit_access/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/jit_access/docs/ErrorResponseDto.md)
- - [GetJitActivationConfigV1401Response](sailpoint/jit_access/docs/GetJitActivationConfigV1401Response.md)
- - [GetJitActivationConfigV1429Response](sailpoint/jit_access/docs/GetJitActivationConfigV1429Response.md)
+ - [GetJitActivationConfigsV1401Response](sailpoint/jit_access/docs/GetJitActivationConfigsV1401Response.md)
+ - [GetJitActivationConfigsV1429Response](sailpoint/jit_access/docs/GetJitActivationConfigsV1429Response.md)
+ - [JITActivationConfigListInner](sailpoint/jit_access/docs/JITActivationConfigListInner.md)
+ - [JITActivationConfigNotificationItem](sailpoint/jit_access/docs/JITActivationConfigNotificationItem.md)
+ - [JITActivationConfigPolicyItem](sailpoint/jit_access/docs/JITActivationConfigPolicyItem.md)
+ - [JITActivationConfigResourcePatchOperation](sailpoint/jit_access/docs/JITActivationConfigResourcePatchOperation.md)
+ - [JITActivationConfigResourcePatchOperationValue](sailpoint/jit_access/docs/JITActivationConfigResourcePatchOperationValue.md)
  - [JITActivationConfigResponse](sailpoint/jit_access/docs/JITActivationConfigResponse.md)
+ - [JITActivationConfigTicketItem](sailpoint/jit_access/docs/JITActivationConfigTicketItem.md)
+ - [JITNotificationConfig](sailpoint/jit_access/docs/JITNotificationConfig.md)
+ - [JITNotificationConfigCreateRequest](sailpoint/jit_access/docs/JITNotificationConfigCreateRequest.md)
+ - [JITTicketConfig](sailpoint/jit_access/docs/JITTicketConfig.md)
+ - [JITTicketConfigCreateRequest](sailpoint/jit_access/docs/JITTicketConfigCreateRequest.md)
+ - [JITTicketConnectionTestResponse](sailpoint/jit_access/docs/JITTicketConnectionTestResponse.md)
+ - [JITTicketValidateReferenceRequest](sailpoint/jit_access/docs/JITTicketValidateReferenceRequest.md)
+ - [JITTicketValidateReferenceResponse](sailpoint/jit_access/docs/JITTicketValidateReferenceResponse.md)
  - [JitAccessOperationRequest](sailpoint/jit_access/docs/JitAccessOperationRequest.md)
  - [JitAccessOperationRequestValue](sailpoint/jit_access/docs/JitAccessOperationRequestValue.md)
  - [LocaleOrigin](sailpoint/jit_access/docs/LocaleOrigin.md)

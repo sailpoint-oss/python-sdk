@@ -21,8 +21,6 @@ Subscription type. **NOTE** If type is EVENTBRIDGE, then eventBridgeConfig is re
 
 * `INLINE` (value: `'INLINE'`)
 
-* `SCRIPT` (value: `'SCRIPT'`)
-
 * `WORKFLOW` (value: `'WORKFLOW'`)
 
 [[Back to top]](#) 

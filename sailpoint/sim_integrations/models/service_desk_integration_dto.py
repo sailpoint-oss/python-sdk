@@ -40,8 +40,8 @@ class ServiceDeskIntegrationDto(BaseModel):
     type: StrictStr = Field(description="Service Desk integration types:  - ServiceNowSDIM - ServiceNow ")
     owner_ref: Optional[OwnerDto] = Field(default=None, alias="ownerRef")
     cluster_ref: Optional[SourceClusterDto] = Field(default=None, alias="clusterRef")
-    cluster: Optional[StrictStr] = Field(default=None, description="Cluster ID for the Service Desk integration (replaced by clusterRef, retained for backward compatibility).")
-    managed_sources: Optional[List[StrictStr]] = Field(default=None, description="Source IDs for the Service Desk integration (replaced by provisioningConfig.managedSResourceRefs, but retained here for backward compatibility).", alias="managedSources")
+    cluster: Optional[StrictStr] = Field(default=None, description="Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration.")
+    managed_sources: Optional[List[StrictStr]] = Field(default=None, description="Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration.", alias="managedSources")
     provisioning_config: Optional[ProvisioningConfig] = Field(default=None, alias="provisioningConfig")
     attributes: Dict[str, Any] = Field(description="Service Desk integration's attributes. Validation constraints enforced by the implementation.")
     before_provisioning_rule: Optional[BeforeProvisioningRuleDto] = Field(default=None, alias="beforeProvisioningRule")
@@ -98,6 +98,11 @@ class ServiceDeskIntegrationDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of before_provisioning_rule
         if self.before_provisioning_rule:
             _dict['beforeProvisioningRule'] = self.before_provisioning_rule.to_dict()
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
         # set to None if cluster (nullable) is None
         # and model_fields_set contains the field
         if self.cluster is None and "cluster" in self.model_fields_set:
