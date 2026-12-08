@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.1.100"
+__version__ = "2.1.101"
 
 # import apis into sdk package
 from sailpoint.nerm.v2025.api.delegations_api import DelegationsApi

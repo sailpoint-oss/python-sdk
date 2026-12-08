@@ -21,9 +21,9 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.multi_host_integration.models.multi_host_integrations_cluster import MultiHostIntegrationsCluster
-from sailpoint.multi_host_integration.models.multi_host_integrations_management_workgroup import MultiHostIntegrationsManagementWorkgroup
-from sailpoint.multi_host_integration.models.multi_host_integrations_owner import MultiHostIntegrationsOwner
+from sailpoint.multi_host_integration.models.multi_host_integrations_create_cluster import MultiHostIntegrationsCreateCluster
+from sailpoint.multi_host_integration.models.multi_host_integrations_create_management_workgroup import MultiHostIntegrationsCreateManagementWorkgroup
+from sailpoint.multi_host_integration.models.multi_host_integrations_create_owner import MultiHostIntegrationsCreateOwner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -33,11 +33,11 @@ class MultiHostIntegrationsCreate(BaseModel):
     """ # noqa: E501
     name: StrictStr = Field(description="Multi-Host Integration's human-readable name.")
     description: StrictStr = Field(description="Multi-Host Integration's human-readable description.")
-    owner: MultiHostIntegrationsOwner
-    cluster: Optional[MultiHostIntegrationsCluster] = None
+    owner: MultiHostIntegrationsCreateOwner
+    cluster: Optional[MultiHostIntegrationsCreateCluster] = None
     connector: StrictStr = Field(description="Connector script name.")
     connector_attributes: Optional[Dict[str, Any]] = Field(default=None, description="Multi-Host Integration specific configuration. User can add any number of additional attributes. e.g. maxSourcesPerAggGroup, maxAllowedSources etc.", alias="connectorAttributes")
-    management_workgroup: Optional[MultiHostIntegrationsManagementWorkgroup] = Field(default=None, alias="managementWorkgroup")
+    management_workgroup: Optional[MultiHostIntegrationsCreateManagementWorkgroup] = Field(default=None, alias="managementWorkgroup")
     created: Optional[datetime] = Field(default=None, description="Date-time when the source was created")
     modified: Optional[datetime] = Field(default=None, description="Date-time when the source was last modified.")
     __properties: ClassVar[List[str]] = ["name", "description", "owner", "cluster", "connector", "connectorAttributes", "managementWorkgroup", "created", "modified"]
@@ -114,11 +114,11 @@ class MultiHostIntegrationsCreate(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "description": obj.get("description"),
-            "owner": MultiHostIntegrationsOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
-            "cluster": MultiHostIntegrationsCluster.from_dict(obj["cluster"]) if obj.get("cluster") is not None else None,
+            "owner": MultiHostIntegrationsCreateOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
+            "cluster": MultiHostIntegrationsCreateCluster.from_dict(obj["cluster"]) if obj.get("cluster") is not None else None,
             "connector": obj.get("connector"),
             "connectorAttributes": obj.get("connectorAttributes"),
-            "managementWorkgroup": MultiHostIntegrationsManagementWorkgroup.from_dict(obj["managementWorkgroup"]) if obj.get("managementWorkgroup") is not None else None,
+            "managementWorkgroup": MultiHostIntegrationsCreateManagementWorkgroup.from_dict(obj["managementWorkgroup"]) if obj.get("managementWorkgroup") is not None else None,
             "created": obj.get("created"),
             "modified": obj.get("modified")
         })

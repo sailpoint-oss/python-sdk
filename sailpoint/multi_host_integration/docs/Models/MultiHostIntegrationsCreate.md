@@ -18,11 +18,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Multi-Host Integration's human-readable name. | [required]
 **description** | **str** | Multi-Host Integration's human-readable description. | [required]
-**owner** | [**MultiHostIntegrationsOwner**](multi-host-integrations-owner) |  | [required]
-**cluster** | [**MultiHostIntegrationsCluster**](multi-host-integrations-cluster) |  | [optional] 
+**owner** | [**MultiHostIntegrationsCreateOwner**](multi-host-integrations-create-owner) |  | [required]
+**cluster** | [**MultiHostIntegrationsCreateCluster**](multi-host-integrations-create-cluster) |  | [optional] 
 **connector** | **str** | Connector script name. | [required]
 **connector_attributes** | **map[string]object** | Multi-Host Integration specific configuration. User can add any number of additional attributes. e.g. maxSourcesPerAggGroup, maxAllowedSources etc. | [optional] 
-**management_workgroup** | [**MultiHostIntegrationsManagementWorkgroup**](multi-host-integrations-management-workgroup) |  | [optional] 
+**management_workgroup** | [**MultiHostIntegrationsCreateManagementWorkgroup**](multi-host-integrations-create-management-workgroup) |  | [optional] 
 **created** | **datetime** | Date-time when the source was created | [optional] 
 **modified** | **datetime** | Date-time when the source was last modified. | [optional] 
 }
@@ -35,17 +35,17 @@ from sailpoint.multi_host_integration.models.multi_host_integrations_create impo
 multi_host_integrations_create = MultiHostIntegrationsCreate(
 name='My Multi-Host Integration',
 description='This is the Multi-Host Integration.',
-owner=sailpoint.multi_host_integration.models.multi_host_integrations_owner.MultiHostIntegrations_owner(
+owner=sailpoint.multi_host_integration.models.multi_host_integrations_create_owner.MultiHostIntegrationsCreate_owner(
                     type = 'IDENTITY', 
                     id = '2c91808568c529c60168cca6f90c1313', 
                     name = 'MyName', ),
-cluster=sailpoint.multi_host_integration.models.multi_host_integrations_cluster.MultiHostIntegrations_cluster(
+cluster=sailpoint.multi_host_integration.models.multi_host_integrations_create_cluster.MultiHostIntegrationsCreate_cluster(
                     type = 'CLUSTER', 
                     id = '2c9180866166b5b0016167c32ef31a66', 
                     name = 'Corporate Cluster', ),
 connector='multihost-microsoft-sql-server',
 connector_attributes={"maxSourcesPerAggGroup":10,"maxAllowedSources":300},
-management_workgroup=sailpoint.multi_host_integration.models.multi_host_integrations_management_workgroup.MultiHostIntegrations_managementWorkgroup(
+management_workgroup=sailpoint.multi_host_integration.models.multi_host_integrations_create_management_workgroup.MultiHostIntegrationsCreate_managementWorkgroup(
                     type = 'GOVERNANCE_GROUP', 
                     id = '2c91808568c529c60168cca6f90c2222', 
                     name = 'My Management Workgroup', ),

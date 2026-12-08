@@ -108,6 +108,11 @@ class MachineIdentityResponse(BaseModel):
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
 
+        # set to None if owners (nullable) is None
+        # and model_fields_set contains the field
+        if self.owners is None and "owners" in self.model_fields_set:
+            _dict['owners'] = None
+
         return _dict
 
     @classmethod

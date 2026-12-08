@@ -17,7 +17,7 @@ Reference to an access item that may contribute to an SOD violation.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** |  **Enum** [  'ENTITLEMENT',    'ACCESS_PROFILE',    'ROLE' ] | Access item DTO type. | [optional] 
+**type** |  **Enum** [  'ENTITLEMENT',    'ACCESS_PROFILE',    'ROLE',    'DIMENSION' ] | Access item DTO type. | [optional] 
 **id** | **str** | Access item ID. | [optional] 
 }
 

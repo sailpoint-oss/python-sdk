@@ -63,7 +63,13 @@ class TestSodPolicy(unittest.TestCase):
                         name = 'Support', ), ),
                 scheduled = True,
                 type = 'GENERAL',
-                conflicting_access_criteria = None
+                conflicting_access_criteria = sailpoint.sod_policies.models.conflicting_access_criteria.Conflicting Access Criteria(
+                    left_criteria = sailpoint.sod_policies.models.access_criteria.Access Criteria(
+                        name = 'money-in', 
+                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), 
+                    right_criteria = sailpoint.sod_policies.models.access_criteria.Access Criteria(
+                        name = 'money-in', 
+                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), )
             )
         else:
             return SodPolicy(

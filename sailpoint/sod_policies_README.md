@@ -108,7 +108,6 @@ Class | Method | HTTP request | Description
  - [SelectorType](sailpoint/sod_policies/docs/SelectorType.md)
  - [SodPolicy](sailpoint/sod_policies/docs/SodPolicy.md)
  - [SodPolicyAllowedControlsInner](sailpoint/sod_policies/docs/SodPolicyAllowedControlsInner.md)
- - [SodPolicyConflictingAccessCriteria](sailpoint/sod_policies/docs/SodPolicyConflictingAccessCriteria.md)
  - [SodPolicyOwnerRef](sailpoint/sod_policies/docs/SodPolicyOwnerRef.md)
  - [SodPolicySchedule](sailpoint/sod_policies/docs/SodPolicySchedule.md)
  - [SodPolicySecondaryOwnerRefsInner](sailpoint/sod_policies/docs/SodPolicySecondaryOwnerRefsInner.md)

@@ -44,10 +44,12 @@ description='',
 attributes={"Region":"EU"},
 subtype='Application',
 owners=sailpoint.machine_identities.models.machine_identity_dto_owners.MachineIdentityDto_owners(
-                    primary_identity = sailpoint.machine_identities.models.machine_identity_dto_owners_primary_identity.MachineIdentityDto_owners_primaryIdentity(), 
+                    primary_identity = sailpoint.machine_identities.models.machine_identity_dto_owners_primary_identity.MachineIdentityDto_owners_primaryIdentity(
+                        type = 'IDENTITY', 
+                        id = '2c91808568c529c60168cca6f90c1313', 
+                        name = 'William Wilson', ), 
                     secondary_identities = [
                         sailpoint.machine_identities.models.base_reference_dto.Base Reference Dto(
-                            type = 'IDENTITY', 
                             id = '2c91808568c529c60168cca6f90c1313', 
                             name = 'William Wilson', )
                         ], ),

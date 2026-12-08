@@ -145,6 +145,7 @@ Class | Method | HTTP request | Description
  - [MachineIdentityDailyCountsDay](sailpoint/machine_identities/docs/MachineIdentityDailyCountsDay.md)
  - [MachineIdentityDiscoveredCounts](sailpoint/machine_identities/docs/MachineIdentityDiscoveredCounts.md)
  - [MachineIdentityDtoOwners](sailpoint/machine_identities/docs/MachineIdentityDtoOwners.md)
+ - [MachineIdentityDtoOwnersPrimaryIdentity](sailpoint/machine_identities/docs/MachineIdentityDtoOwnersPrimaryIdentity.md)
  - [MachineIdentityEntitlementSource](sailpoint/machine_identities/docs/MachineIdentityEntitlementSource.md)
  - [MachineIdentityOwnersV2](sailpoint/machine_identities/docs/MachineIdentityOwnersV2.md)
  - [MachineIdentityOwnersV2Primary](sailpoint/machine_identities/docs/MachineIdentityOwnersV2Primary.md)

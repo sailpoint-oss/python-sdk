@@ -37,8 +37,8 @@ class IdentityWithNewAccessAccessRefsInner(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['ENTITLEMENT', 'ACCESS_PROFILE', 'ROLE']):
-            warnings.warn(f"must be one of enum values ('ENTITLEMENT', 'ACCESS_PROFILE', 'ROLE') unknown value: {value}")
+        if value not in set(['ENTITLEMENT', 'ACCESS_PROFILE', 'ROLE', 'DIMENSION']):
+            warnings.warn(f"must be one of enum values ('ENTITLEMENT', 'ACCESS_PROFILE', 'ROLE', 'DIMENSION') unknown value: {value}")
         return value
 
     model_config = ConfigDict(

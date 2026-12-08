@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-    SailPoint Identity Security API - SOD Policies
+    SailPoint Identity Security API - Multi-Host Integration
 
     Use these APIs to interact with the SailPoint Identity Security platform to achieve repeatable, automated processes with greater scalability. We encourage you to join the SailPoint Developer Community forum at https://developer.sailpoint.com/discuss to connect with other developers using our APIs.
 
@@ -18,19 +18,29 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.sod_policies.models.access_criteria import AccessCriteria
 from typing import Optional, Set
 from typing_extensions import Self
 
-class SodPolicyConflictingAccessCriteria(BaseModel):
+class MultiHostIntegrationsCreateManagementWorkgroup(BaseModel):
     """
-    SodPolicyConflictingAccessCriteria
+    Reference to management workgroup for the source.
     """ # noqa: E501
-    left_criteria: Optional[AccessCriteria] = Field(default=None, alias="leftCriteria")
-    right_criteria: Optional[AccessCriteria] = Field(default=None, alias="rightCriteria")
-    __properties: ClassVar[List[str]] = ["leftCriteria", "rightCriteria"]
+    type: Optional[StrictStr] = Field(default=None, description="Type of object being referenced.")
+    id: Optional[StrictStr] = Field(default=None, description="Management workgroup ID.")
+    name: Optional[StrictStr] = Field(default=None, description="Management workgroup's human-readable display name.")
+    __properties: ClassVar[List[str]] = ["type", "id", "name"]
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['GOVERNANCE_GROUP']):
+            warnings.warn(f"must be one of enum values ('GOVERNANCE_GROUP') unknown value: {value}")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -50,7 +60,7 @@ class SodPolicyConflictingAccessCriteria(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of SodPolicyConflictingAccessCriteria from a JSON string"""
+        """Create an instance of MultiHostIntegrationsCreateManagementWorkgroup from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -71,17 +81,11 @@ class SodPolicyConflictingAccessCriteria(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of left_criteria
-        if self.left_criteria:
-            _dict['leftCriteria'] = self.left_criteria.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of right_criteria
-        if self.right_criteria:
-            _dict['rightCriteria'] = self.right_criteria.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of SodPolicyConflictingAccessCriteria from a dict"""
+        """Create an instance of MultiHostIntegrationsCreateManagementWorkgroup from a dict"""
         if obj is None:
             return None
 
@@ -89,8 +93,9 @@ class SodPolicyConflictingAccessCriteria(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "leftCriteria": AccessCriteria.from_dict(obj["leftCriteria"]) if obj.get("leftCriteria") is not None else None,
-            "rightCriteria": AccessCriteria.from_dict(obj["rightCriteria"]) if obj.get("rightCriteria") is not None else None
+            "type": obj.get("type"),
+            "id": obj.get("id"),
+            "name": obj.get("name")
         })
         return _obj
 

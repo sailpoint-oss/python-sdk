@@ -19,8 +19,9 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.machine_identities.models.base_reference_dto import BaseReferenceDto
+from sailpoint.machine_identities.models.machine_identity_dto_owners_primary_identity import MachineIdentityDtoOwnersPrimaryIdentity
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,8 +29,8 @@ class MachineIdentityDtoOwners(BaseModel):
     """
     The owner configuration associated to the machine identity
     """ # noqa: E501
-    primary_identity: Dict[str, Any] = Field(description="Defines the identity which is selected as the primary owner", alias="primaryIdentity")
-    secondary_identities: List[BaseReferenceDto] = Field(description="Defines the identities which are selected as secondary owners", alias="secondaryIdentities")
+    primary_identity: Optional[MachineIdentityDtoOwnersPrimaryIdentity] = Field(default=None, alias="primaryIdentity")
+    secondary_identities: Optional[List[BaseReferenceDto]] = Field(default=None, description="Defines the identities which are selected as secondary owners", alias="secondaryIdentities")
     __properties: ClassVar[List[str]] = ["primaryIdentity", "secondaryIdentities"]
 
     model_config = ConfigDict(
@@ -71,6 +72,9 @@ class MachineIdentityDtoOwners(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of primary_identity
+        if self.primary_identity:
+            _dict['primaryIdentity'] = self.primary_identity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in secondary_identities (list)
         _items = []
         if self.secondary_identities:
@@ -78,6 +82,16 @@ class MachineIdentityDtoOwners(BaseModel):
                 if _item_secondary_identities:
                     _items.append(_item_secondary_identities.to_dict())
             _dict['secondaryIdentities'] = _items
+        # set to None if primary_identity (nullable) is None
+        # and model_fields_set contains the field
+        if self.primary_identity is None and "primary_identity" in self.model_fields_set:
+            _dict['primaryIdentity'] = None
+
+        # set to None if secondary_identities (nullable) is None
+        # and model_fields_set contains the field
+        if self.secondary_identities is None and "secondary_identities" in self.model_fields_set:
+            _dict['secondaryIdentities'] = None
+
         return _dict
 
     @classmethod
@@ -90,7 +104,7 @@ class MachineIdentityDtoOwners(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "primaryIdentity": obj.get("primaryIdentity"),
+            "primaryIdentity": MachineIdentityDtoOwnersPrimaryIdentity.from_dict(obj["primaryIdentity"]) if obj.get("primaryIdentity") is not None else None,
             "secondaryIdentities": [BaseReferenceDto.from_dict(_item) for _item in obj["secondaryIdentities"]] if obj.get("secondaryIdentities") is not None else None
         })
         return _obj

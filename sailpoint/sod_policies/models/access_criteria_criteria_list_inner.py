@@ -38,8 +38,8 @@ class AccessCriteriaCriteriaListInner(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['ENTITLEMENT']):
-            warnings.warn(f"must be one of enum values ('ENTITLEMENT') unknown value: {value}")
+        if value not in set(['ENTITLEMENT', 'ROLE', 'ACCESS_PROFILE']):
+            warnings.warn(f"must be one of enum values ('ENTITLEMENT', 'ROLE', 'ACCESS_PROFILE') unknown value: {value}")
         return value
 
     model_config = ConfigDict(

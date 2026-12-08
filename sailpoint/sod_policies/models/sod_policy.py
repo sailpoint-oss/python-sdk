@@ -21,8 +21,8 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.sod_policies.models.conflicting_access_criteria import ConflictingAccessCriteria
 from sailpoint.sod_policies.models.sod_policy_allowed_controls_inner import SodPolicyAllowedControlsInner
-from sailpoint.sod_policies.models.sod_policy_conflicting_access_criteria import SodPolicyConflictingAccessCriteria
 from sailpoint.sod_policies.models.sod_policy_owner_ref import SodPolicyOwnerRef
 from sailpoint.sod_policies.models.sod_policy_secondary_owner_refs_inner import SodPolicySecondaryOwnerRefsInner
 from sailpoint.sod_policies.models.violation_owner_assignment_config import ViolationOwnerAssignmentConfig
@@ -53,7 +53,7 @@ class SodPolicy(BaseModel):
     violation_owner_assignment_config: Optional[ViolationOwnerAssignmentConfig] = Field(default=None, alias="violationOwnerAssignmentConfig")
     scheduled: Optional[StrictBool] = Field(default=False, description="defines whether a policy has been scheduled or not")
     type: Optional[StrictStr] = Field(default='GENERAL', description="whether a policy is query based or conflicting access based")
-    conflicting_access_criteria: Optional[SodPolicyConflictingAccessCriteria] = Field(default=None, alias="conflictingAccessCriteria")
+    conflicting_access_criteria: Optional[ConflictingAccessCriteria] = Field(default=None, alias="conflictingAccessCriteria")
     __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "ownerRef", "secondaryOwnerRefs", "allowedControls", "level", "externalPolicyReference", "policyQuery", "compensatingControls", "correctionAdvice", "state", "tags", "creatorId", "modifierId", "violationOwnerAssignmentConfig", "scheduled", "type", "conflictingAccessCriteria"]
 
     @field_validator('level')
@@ -188,6 +188,16 @@ class SodPolicy(BaseModel):
         if self.modifier_id is None and "modifier_id" in self.model_fields_set:
             _dict['modifierId'] = None
 
+        # set to None if violation_owner_assignment_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.violation_owner_assignment_config is None and "violation_owner_assignment_config" in self.model_fields_set:
+            _dict['violationOwnerAssignmentConfig'] = None
+
+        # set to None if conflicting_access_criteria (nullable) is None
+        # and model_fields_set contains the field
+        if self.conflicting_access_criteria is None and "conflicting_access_criteria" in self.model_fields_set:
+            _dict['conflictingAccessCriteria'] = None
+
         return _dict
 
     @classmethod
@@ -220,7 +230,7 @@ class SodPolicy(BaseModel):
             "violationOwnerAssignmentConfig": ViolationOwnerAssignmentConfig.from_dict(obj["violationOwnerAssignmentConfig"]) if obj.get("violationOwnerAssignmentConfig") is not None else None,
             "scheduled": obj.get("scheduled") if obj.get("scheduled") is not None else False,
             "type": obj.get("type") if obj.get("type") is not None else 'GENERAL',
-            "conflictingAccessCriteria": SodPolicyConflictingAccessCriteria.from_dict(obj["conflictingAccessCriteria"]) if obj.get("conflictingAccessCriteria") is not None else None
+            "conflictingAccessCriteria": ConflictingAccessCriteria.from_dict(obj["conflictingAccessCriteria"]) if obj.get("conflictingAccessCriteria") is not None else None
         })
         return _obj
 

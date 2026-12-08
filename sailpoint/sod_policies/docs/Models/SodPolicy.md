@@ -36,7 +36,7 @@ Name | Type | Description | Notes
 **violation_owner_assignment_config** | [**ViolationOwnerAssignmentConfig**](violation-owner-assignment-config) |  | [optional] 
 **scheduled** | **bool** | defines whether a policy has been scheduled or not | [optional] [default to False]
 **type** |  **Enum** [  'GENERAL',    'CONFLICTING_ACCESS_BASED' ] | whether a policy is query based or conflicting access based | [optional] [default to 'GENERAL']
-**conflicting_access_criteria** | [**SodPolicyConflictingAccessCriteria**](sod-policy-conflicting-access-criteria) |  | [optional] 
+**conflicting_access_criteria** | [**ConflictingAccessCriteria**](conflicting-access-criteria) |  | [optional] 
 }
 
 ## Example
@@ -73,7 +73,13 @@ violation_owner_assignment_config=sailpoint.sod_policies.models.violation_owner_
                         name = 'Support', ), ),
 scheduled=True,
 type='GENERAL',
-conflicting_access_criteria=
+conflicting_access_criteria=sailpoint.sod_policies.models.conflicting_access_criteria.Conflicting Access Criteria(
+                    left_criteria = sailpoint.sod_policies.models.access_criteria.Access Criteria(
+                        name = 'money-in', 
+                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), 
+                    right_criteria = sailpoint.sod_policies.models.access_criteria.Access Criteria(
+                        name = 'money-in', 
+                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), )
 )
 
 ```
