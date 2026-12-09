@@ -33,6 +33,13 @@ class TestJITActivationsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_jit_activation_effective_duration_for_connection_v1(self) -> None:
+        """Test case for get_jit_activation_effective_duration_for_connection_v1
+
+        Get effective activation durations
+        """
+        pass
+
     def test_get_jit_activation_frictions_v1(self) -> None:
         """Test case for get_jit_activation_frictions_v1
 

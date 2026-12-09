@@ -578,7 +578,7 @@ with ApiClient(configuration) as api_client:
 
     try:
         # Submit access request
-        new_access_request = AccessRequest.from_json(access_request)
+        
         results = AccessRequestsApi(api_client).create_access_request_v1(access_request=new_access_request)
         # Below is a request that includes all optional parameters
         # results = AccessRequestsApi(api_client).create_access_request_v1(new_access_request)

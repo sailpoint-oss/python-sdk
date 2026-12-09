@@ -67,6 +67,7 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *JITActivationsApi* | [**cancel_jit_activation_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#cancel_jit_activation_v1) | **POST** /jit-activations/v1/cancel | Cancel JIT activation before provisioning
+*JITActivationsApi* | [**get_jit_activation_effective_duration_for_connection_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#get_jit_activation_effective_duration_for_connection_v1) | **GET** /jit-activations/v1/effective-duration/connection/{connectionId} | Get effective activation durations
 *JITActivationsApi* | [**get_jit_activation_frictions_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#get_jit_activation_frictions_v1) | **GET** /jit-activations/v1/{activationId}/frictions | Get JIT activation frictions
 *JITActivationsApi* | [**list_jit_activation_history_for_current_identity_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#list_jit_activation_history_for_current_identity_v1) | **GET** /jit-activation-history/v1/current-identity | List JIT activation history (self)
 *JITActivationsApi* | [**list_jit_activation_history_v1**](sailpoint/jit_activations/docs/JITActivationsApi.md#list_jit_activation_history_v1) | **GET** /jit-activation-history/v1 | List JIT activation history (admin)
@@ -83,6 +84,7 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](sailpoint/jit_activations/docs/ErrorResponseDto.md)
  - [FrictionSubmittedData](sailpoint/jit_activations/docs/FrictionSubmittedData.md)
  - [JITActivationCancelResponse](sailpoint/jit_activations/docs/JITActivationCancelResponse.md)
+ - [JITActivationEffectiveDurationResponse](sailpoint/jit_activations/docs/JITActivationEffectiveDurationResponse.md)
  - [JITActivationFrictionPatchRequest](sailpoint/jit_activations/docs/JITActivationFrictionPatchRequest.md)
  - [JITActivationFrictionResponse](sailpoint/jit_activations/docs/JITActivationFrictionResponse.md)
  - [JITActivationFrictionState](sailpoint/jit_activations/docs/JITActivationFrictionState.md)

@@ -1215,7 +1215,7 @@ class AccessRequestsApi:
     @validate_call
     def create_access_request_v1(
         self,
-        access_request: AccessRequest,
+        access_request: Optional[AccessRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1287,7 +1287,7 @@ class AccessRequestsApi:
     @validate_call
     def create_access_request_v1_with_http_info(
         self,
-        access_request: AccessRequest,
+        access_request: Optional[AccessRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1359,7 +1359,7 @@ class AccessRequestsApi:
     @validate_call
     def create_access_request_v1_without_preload_content(
         self,
-        access_request: AccessRequest,
+        access_request: Optional[AccessRequest],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

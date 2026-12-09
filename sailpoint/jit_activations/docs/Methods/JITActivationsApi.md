@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'JIT_Activations', 'JIT_Activations']
 
 # sailpoint.jit_activations.JITActivationsApi
   Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,
-to read and submit activation frictions, and to search activation history.
+to read effective activation durations, to read and submit activation frictions, and to search activation history.
 
 OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
 Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
@@ -22,6 +22,7 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cancel-jit-activation-v1**](#cancel-jit-activation-v1) | **POST** `/jit-activations/v1/cancel` | Cancel JIT activation before provisioning
+[**get-jit-activation-effective-duration-for-connection-v1**](#get-jit-activation-effective-duration-for-connection-v1) | **GET** `/jit-activations/v1/effective-duration/connection/{connectionId}` | Get effective activation durations
 [**get-jit-activation-frictions-v1**](#get-jit-activation-frictions-v1) | **GET** `/jit-activations/v1/{activationId}/frictions` | Get JIT activation frictions
 [**list-jit-activation-history-for-current-identity-v1**](#list-jit-activation-history-for-current-identity-v1) | **GET** `/jit-activation-history/v1/current-identity` | List JIT activation history (self)
 [**list-jit-activation-history-v1**](#list-jit-activation-history-v1) | **GET** `/jit-activation-history/v1` | List JIT activation history (admin)
@@ -123,6 +124,93 @@ with ApiClient(configuration) as api_client:
         print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
         print("Exception when calling JITActivationsApi->cancel_jit_activation_v1: %s\n" % e)
+```
+
+
+
+[[Back to top]](#) 
+
+## get-jit-activation-effective-duration-for-connection-v1
+:::warning experimental 
+This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
+:::
+:::tip setting x-sailpoint-experimental header
+ on the configuration object you can set the `x-sailpoint-experimental` header to `true' to enable all experimantl endpoints within the SDK.
+ Example:
+ ```python
+   configuration = Configuration()
+   configuration.experimental = True
+ ```
+:::
+Get effective activation durations
+Returns the effective activation and extension duration limits for a JIT entitlement connection.
+Use these values to show the allowed durations before you start or extend an activation.
+
+Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies
+are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant
+global JIT duration settings are returned.
+
+You can only read durations for connections you are allowed to activate.
+
+Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.
+
+Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not
+authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT
+activation policy configuration has not been stored.
+
+
+[API Spec](https://developer.sailpoint.com/docs/api/get-jit-activation-effective-duration-for-connection-v-1)
+
+### Parameters 
+
+Param Type | Name | Data Type | Required  | Description
+------------- | ------------- | ------------- | ------------- | ------------- 
+Path   | connection_id | **str** | True  | Identifier of the JIT entitlement connection.
+   | x_sail_point_experimental | **str** |   (optional) (default to 'true') | Use this header to enable this experimental API.
+
+### Return type
+[**JITActivationEffectiveDurationResponse**](../models/jit-activation-effective-duration-response)
+
+### Responses
+Code | Description  | Data Type | Response headers |
+------------- | ------------- | ------------- |------------------|
+200 | Effective activation and extension duration values for the connection. | JITActivationEffectiveDurationResponse |  -  |
+400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | StartActivateWorkflowV1401Response |  -  |
+403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
+429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | StartActivateWorkflowV1429Response |  -  |
+500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
+
+### HTTP request headers
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### Example
+
+```python
+from sailpoint.jit_activations.api.jit_activations_api import JITActivationsApi
+from sailpoint.jit_activations.api_client import ApiClient
+from sailpoint.jit_activations.models.jit_activation_effective_duration_response import JITActivationEffectiveDurationResponse
+from sailpoint.configuration import Configuration
+configuration = Configuration()
+
+configuration.experimental = True
+
+with ApiClient(configuration) as api_client:
+    connection_id = '8c190e6787aa4ed9a90bd9d5344523fb' # str | Identifier of the JIT entitlement connection. # str | Identifier of the JIT entitlement connection.
+    x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
+
+    try:
+        # Get effective activation durations
+        
+        results = JITActivationsApi(api_client).get_jit_activation_effective_duration_for_connection_v1(connection_id=connection_id)
+        # Below is a request that includes all optional parameters
+        # results = JITActivationsApi(api_client).get_jit_activation_effective_duration_for_connection_v1(connection_id, x_sail_point_experimental)
+        print("The response of JITActivationsApi->get_jit_activation_effective_duration_for_connection_v1:\n")
+        print(results.model_dump_json(by_alias=True, indent=4))
+    except Exception as e:
+        print("Exception when calling JITActivationsApi->get_jit_activation_effective_duration_for_connection_v1: %s\n" % e)
 ```
 
 

@@ -20,6 +20,7 @@ from pydantic import Field, StrictBool, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.jit_activations.models.jit_activation_cancel_response import JITActivationCancelResponse
+from sailpoint.jit_activations.models.jit_activation_effective_duration_response import JITActivationEffectiveDurationResponse
 from sailpoint.jit_activations.models.jit_activation_friction_patch_request import JITActivationFrictionPatchRequest
 from sailpoint.jit_activations.models.jit_activation_frictions_response import JITActivationFrictionsResponse
 from sailpoint.jit_activations.models.jit_activation_activate_request import JitActivationActivateRequest
@@ -339,6 +340,299 @@ class JITActivationsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/jit-activations/v1/cancel',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_jit_activation_effective_duration_for_connection_v1(
+        self,
+        connection_id: Annotated[StrictStr, Field(description="Identifier of the JIT entitlement connection.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> JITActivationEffectiveDurationResponse:
+        """Get effective activation durations
+
+        Returns the effective activation and extension duration limits for a JIT entitlement connection. Use these values to show the allowed durations before you start or extend an activation.  Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant global JIT duration settings are returned.  You can only read durations for connections you are allowed to activate.  Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.  Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT activation policy configuration has not been stored. 
+
+        :param connection_id: Identifier of the JIT entitlement connection. (required)
+        :type connection_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_jit_activation_effective_duration_for_connection_v1_serialize(
+            connection_id=connection_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "JITActivationEffectiveDurationResponse",
+            '400': "ErrorResponseDto",
+            '401': "StartActivateWorkflowV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "StartActivateWorkflowV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_jit_activation_effective_duration_for_connection_v1_with_http_info(
+        self,
+        connection_id: Annotated[StrictStr, Field(description="Identifier of the JIT entitlement connection.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[JITActivationEffectiveDurationResponse]:
+        """Get effective activation durations
+
+        Returns the effective activation and extension duration limits for a JIT entitlement connection. Use these values to show the allowed durations before you start or extend an activation.  Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant global JIT duration settings are returned.  You can only read durations for connections you are allowed to activate.  Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.  Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT activation policy configuration has not been stored. 
+
+        :param connection_id: Identifier of the JIT entitlement connection. (required)
+        :type connection_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_jit_activation_effective_duration_for_connection_v1_serialize(
+            connection_id=connection_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "JITActivationEffectiveDurationResponse",
+            '400': "ErrorResponseDto",
+            '401': "StartActivateWorkflowV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "StartActivateWorkflowV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_jit_activation_effective_duration_for_connection_v1_without_preload_content(
+        self,
+        connection_id: Annotated[StrictStr, Field(description="Identifier of the JIT entitlement connection.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get effective activation durations
+
+        Returns the effective activation and extension duration limits for a JIT entitlement connection. Use these values to show the allowed durations before you start or extend an activation.  Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant global JIT duration settings are returned.  You can only read durations for connections you are allowed to activate.  Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.  Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT activation policy configuration has not been stored. 
+
+        :param connection_id: Identifier of the JIT entitlement connection. (required)
+        :type connection_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_jit_activation_effective_duration_for_connection_v1_serialize(
+            connection_id=connection_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "JITActivationEffectiveDurationResponse",
+            '400': "ErrorResponseDto",
+            '401': "StartActivateWorkflowV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "StartActivateWorkflowV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_jit_activation_effective_duration_for_connection_v1_serialize(
+        self,
+        connection_id,
+        x_sail_point_experimental,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if connection_id is not None:
+            _path_params['connectionId'] = connection_id
+        # process the query parameters
+        # process the header parameters
+        if x_sail_point_experimental is not None:
+            _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept( _query_params,
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/jit-activations/v1/effective-duration/connection/{connectionId}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

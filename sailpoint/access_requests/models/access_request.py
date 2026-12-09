@@ -36,7 +36,7 @@ class AccessRequest(BaseModel):
     requested_items: Optional[Annotated[List[AccessRequestItem], Field(min_length=1)]] = Field(default=None, description="* Used for human identity requests with the 'requestedFor' field. * Must be omitted (do not send an empty array) when using `requestedForWithRequestedItems`.", alias="requestedItems")
     client_metadata: Optional[Dict[str, StrictStr]] = Field(default=None, description="Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on associated APIs such as /account-activities.", alias="clientMetadata")
     requested_for_with_requested_items: Optional[List[RequestedForDtoRef]] = Field(default=None, description="Additional submit data structure with requestedFor containing requestedItems allowing distinction for each request item and Identity. * Can only be used when 'requestedFor' and 'requestedItems' are not separately provided * Adds ability to specify which account the user wants the access on, in case they have multiple accounts on a source. * Allows the ability to request items with different start dates and remove dates. * Also allows different combinations of request items and identities in the same request. * For human identities, primarily used with GRANT_ACCESS (and related multi-account flows). Human REVOKE_ACCESS continues to use the flat `requestedFor` / `requestedItems` shape. * Required for machine identity access requests. Set `identityType: MACHINE` on each entry. Machine requests support GRANT_ACCESS, MODIFY_ACCESS, and REVOKE_ACCESS with the constraints documented on the create endpoint and item schemas (entitlement-only; grant/modify account selection; revoke nativeIdentity). ", alias="requestedForWithRequestedItems")
-    __properties: ClassVar[List[str]] = ["requestedFor", "requestType", "requestedItems", "clientMetadata", "requestedForWithRequestedItems"]
+    __properties: ClassVar[List[str]] = []
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,30 +77,6 @@ class AccessRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in requested_items (list)
-        _items = []
-        if self.requested_items:
-            for _item_requested_items in self.requested_items:
-                if _item_requested_items:
-                    _items.append(_item_requested_items.to_dict())
-            _dict['requestedItems'] = _items
-        # override the default output from pydantic by calling `to_dict()` of each item in requested_for_with_requested_items (list)
-        _items = []
-        if self.requested_for_with_requested_items:
-            for _item_requested_for_with_requested_items in self.requested_for_with_requested_items:
-                if _item_requested_for_with_requested_items:
-                    _items.append(_item_requested_for_with_requested_items.to_dict())
-            _dict['requestedForWithRequestedItems'] = _items
-        # set to None if request_type (nullable) is None
-        # and model_fields_set contains the field
-        if self.request_type is None and "request_type" in self.model_fields_set:
-            _dict['requestType'] = None
-
-        # set to None if requested_for_with_requested_items (nullable) is None
-        # and model_fields_set contains the field
-        if self.requested_for_with_requested_items is None and "requested_for_with_requested_items" in self.model_fields_set:
-            _dict['requestedForWithRequestedItems'] = None
-
         return _dict
 
     @classmethod
@@ -113,11 +89,6 @@ class AccessRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "requestedFor": obj.get("requestedFor"),
-            "requestType": obj.get("requestType"),
-            "requestedItems": [AccessRequestItem.from_dict(_item) for _item in obj["requestedItems"]] if obj.get("requestedItems") is not None else None,
-            "clientMetadata": obj.get("clientMetadata"),
-            "requestedForWithRequestedItems": [RequestedForDtoRef.from_dict(_item) for _item in obj["requestedForWithRequestedItems"]] if obj.get("requestedForWithRequestedItems") is not None else None
         })
         return _obj
 
