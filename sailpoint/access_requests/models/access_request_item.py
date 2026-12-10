@@ -19,7 +19,7 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -37,7 +37,8 @@ class AccessRequestItem(BaseModel):
     assignment_id: Optional[StrictStr] = Field(default=None, description="The assignmentId for a specific role assignment on the identity. This id is used to revoke that specific roleAssignment on that identity. * For use with REVOKE_ACCESS requests for roles for identities with multiple accounts on a single source. ", alias="assignmentId")
     native_identity: Optional[StrictStr] = Field(default=None, description="The unique identifier for an account on the identity, designated as the account ID attribute in the source's account schema. This is used to revoke a specific attributeAssignment on the identity. * For use with REVOKE_ACCESS requests for entitlements for identities with multiple accounts on a single source. ", alias="nativeIdentity")
     form_instance_id: Optional[StrictStr] = Field(default=None, description="Optional ID of a completed form instance for this line item. For human GRANT_ACCESS requests, include when the requested role, access profile, or entitlement has an associated `formDefinitionId` in its request configuration. An empty `formInstanceId` on a GRANT_ACCESS item is rejected with HTTP 400. Not used for REVOKE_ACCESS.", alias="formInstanceId")
-    __properties: ClassVar[List[str]] = ["type", "id", "comment", "clientMetadata", "startDate", "removeDate", "assignmentId", "nativeIdentity", "formInstanceId"]
+    is_sod_violated: Optional[StrictBool] = Field(default=None, description="True when the Microsoft Teams integration has already evaluated this item for separation-of-duties violations. Identity Security Cloud ignores the field. It is accepted so Cloudflare API Shield does not reject the Teams request body.", alias="isSODViolated")
+    __properties: ClassVar[List[str]] = ["type", "id", "comment", "clientMetadata", "startDate", "removeDate", "assignmentId", "nativeIdentity", "formInstanceId", "isSODViolated"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -85,6 +86,11 @@ class AccessRequestItem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if comment (nullable) is None
+        # and model_fields_set contains the field
+        if self.comment is None and "comment" in self.model_fields_set:
+            _dict['comment'] = None
+
         # set to None if remove_date (nullable) is None
         # and model_fields_set contains the field
         if self.remove_date is None and "remove_date" in self.model_fields_set:
@@ -125,7 +131,8 @@ class AccessRequestItem(BaseModel):
             "removeDate": obj.get("removeDate"),
             "assignmentId": obj.get("assignmentId"),
             "nativeIdentity": obj.get("nativeIdentity"),
-            "formInstanceId": obj.get("formInstanceId")
+            "formInstanceId": obj.get("formInstanceId"),
+            "isSODViolated": obj.get("isSODViolated")
         })
         return _obj
 

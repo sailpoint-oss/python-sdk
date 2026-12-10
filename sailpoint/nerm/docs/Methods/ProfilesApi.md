@@ -681,7 +681,7 @@ Path   | attribute_id | **str** | True  | The id of the attachment attribute
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | Expected response to a valid request | Url |  -  |
+201 | Expected response to a valid request | Url |  -  |
 400 | Bad Request - unable to complete. | GetAttributes400Response |  -  |
 500 | Internal Server Error - returned on unhandled exceptions. | GetAttributes500Response |  -  |
 

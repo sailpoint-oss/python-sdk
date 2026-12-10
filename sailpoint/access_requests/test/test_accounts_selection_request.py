@@ -47,7 +47,8 @@ class TestAccountsSelectionRequest(unittest.TestCase):
                         remove_date = '2020-07-11T21:23:15Z', 
                         assignment_id = 'ee48a191c00d49bf9264eb0a4fc3a9fc', 
                         native_identity = 'CN=User db3377de14bf,OU=YOURCONTAINER, DC=YOURDOMAIN', 
-                        form_instance_id = '9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e', )
+                        form_instance_id = '9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e', 
+                        is_sod_violated = False, )
                     ],
                 client_metadata = {"requestedAppId":"2c91808f7892918f0178b78da4a305a1","requestedAppName":"test-app"},
                 requested_for_with_requested_items = [

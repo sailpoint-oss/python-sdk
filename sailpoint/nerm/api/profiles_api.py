@@ -3343,7 +3343,7 @@ class ProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Url",
+            '201': "Url",
             '400': "GetAttributes400Response",
             '500': "GetAttributes500Response",
         }
@@ -3420,7 +3420,7 @@ class ProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Url",
+            '201': "Url",
             '400': "GetAttributes400Response",
             '500': "GetAttributes500Response",
         }
@@ -3497,7 +3497,7 @@ class ProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Url",
+            '201': "Url",
             '400': "GetAttributes400Response",
             '500': "GetAttributes500Response",
         }
