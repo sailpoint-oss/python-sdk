@@ -17,7 +17,7 @@ Counts for one entity type and subtype on a single day.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**entity_type** |  **Enum** [  'machine_identity',    'machine_account',    'capability',    'credential' ] | Entity type the counts apply to. | [optional] 
+**entity_type** |  **Enum** [  'machine_identity',    'machine_account',    'capability',    'credential',    'browser_profile' ] | Entity type the counts apply to. | [optional] 
 **sub_type** | **str** | Subtype the counts apply to. `UNKNOWN` is used for entities that have no subtype. | [optional] 
 **total_count** | **int** | Number of entities of this type and subtype that existed on the day. | [optional] 
 **created_count** | **int** | Number of entities of this type and subtype created on the day. | [optional] 

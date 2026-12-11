@@ -17,7 +17,7 @@ Details about report result or current state.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**report_type** |  **Enum** [  'ACCOUNTS',    'IDENTITIES_DETAILS',    'IDENTITIES',    'IDENTITY_PROFILE_IDENTITY_ERROR',    'ORPHAN_IDENTITIES',    'SEARCH_EXPORT',    'UNCORRELATED_ACCOUNTS' ] | Use this property to define what report should be processed in the RDE service. | [optional] 
+**report_type** |  **Enum** [  'ACCOUNTS',    'IDENTITIES_DETAILS',    'IDENTITIES',    'IDENTITY_PROFILE_IDENTITY_ERROR',    'IDENTITIES_WITHOUT_MANAGERS',    'ORPHAN_IDENTITIES',    'OVERPERMISSIONED_IDENTITIES_REPORT',    'SEARCH_EXPORT',    'UNCORRELATED_ACCOUNTS',    'UNCORRELATED_ACCOUNTS_REPORT',    'WORK_ITEMS' ] | Use this property to define what report should be processed in the RDE service. | [optional] 
 **task_def_name** | **str** | Name of the task definition which is started to process requesting report. Usually the same as report name | [optional] 
 **id** | **str** | Unique task definition identifier. | [optional] 
 **created** | **datetime** | Report processing start date | [optional] 

@@ -40,6 +40,7 @@ class TestReportDetails(unittest.TestCase):
             )
         else:
             return ReportDetails(
+                report_type = 'ACCOUNTS',
         )
         """
 

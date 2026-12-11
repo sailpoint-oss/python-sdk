@@ -40,8 +40,8 @@ class MachineIdentityDailyCountMetric(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['machine_identity', 'machine_account', 'capability', 'credential']):
-            warnings.warn(f"must be one of enum values ('machine_identity', 'machine_account', 'capability', 'credential') unknown value: {value}")
+        if value not in set(['machine_identity', 'machine_account', 'capability', 'credential', 'browser_profile']):
+            warnings.warn(f"must be one of enum values ('machine_identity', 'machine_account', 'capability', 'credential', 'browser_profile') unknown value: {value}")
         return value
 
     model_config = ConfigDict(

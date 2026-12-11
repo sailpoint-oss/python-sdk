@@ -13562,7 +13562,7 @@ class SourcesApi:
     ) -> Source:
         """Upload connector file to source
 
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
 
         :param source_id: The Source id. (required)
         :type source_id: str
@@ -13638,7 +13638,7 @@ class SourcesApi:
     ) -> ApiResponse[Source]:
         """Upload connector file to source
 
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
 
         :param source_id: The Source id. (required)
         :type source_id: str
@@ -13714,7 +13714,7 @@ class SourcesApi:
     ) -> RESTResponseType:
         """Upload connector file to source
 
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
 
         :param source_id: The Source id. (required)
         :type source_id: str

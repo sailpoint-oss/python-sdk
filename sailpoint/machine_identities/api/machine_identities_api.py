@@ -3901,7 +3901,7 @@ class MachineIdentitiesApi:
     ) -> MachineIdentityDailyCounts:
         """Get daily non-human entity counts
 
-        This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
+        This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
 
         :param days: Number of days in the window. Values outside 1 to 90 return `400`.
         :type days: int
@@ -3986,7 +3986,7 @@ class MachineIdentitiesApi:
     ) -> ApiResponse[MachineIdentityDailyCounts]:
         """Get daily non-human entity counts
 
-        This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
+        This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
 
         :param days: Number of days in the window. Values outside 1 to 90 return `400`.
         :type days: int
@@ -4071,7 +4071,7 @@ class MachineIdentitiesApi:
     ) -> RESTResponseType:
         """Get daily non-human entity counts
 
-        This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
+        This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
 
         :param days: Number of days in the window. Values outside 1 to 90 return `400`.
         :type days: int

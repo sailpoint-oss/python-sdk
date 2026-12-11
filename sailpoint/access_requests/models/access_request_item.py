@@ -91,6 +91,16 @@ class AccessRequestItem(BaseModel):
         if self.comment is None and "comment" in self.model_fields_set:
             _dict['comment'] = None
 
+        # set to None if client_metadata (nullable) is None
+        # and model_fields_set contains the field
+        if self.client_metadata is None and "client_metadata" in self.model_fields_set:
+            _dict['clientMetadata'] = None
+
+        # set to None if start_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.start_date is None and "start_date" in self.model_fields_set:
+            _dict['startDate'] = None
+
         # set to None if remove_date (nullable) is None
         # and model_fields_set contains the field
         if self.remove_date is None and "remove_date" in self.model_fields_set:

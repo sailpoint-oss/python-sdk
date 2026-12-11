@@ -1173,7 +1173,8 @@ This API is currently in an experimental state. The API is subject to change bas
  ```
 :::
 Get daily non-human entity counts
-This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant.
+This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles
+for the tenant.
 The window ends on the day before the current UTC date and covers the number of days set by `days`. The response
 contains one entry per day. Days with no recorded counts have an empty `metrics` array.
 

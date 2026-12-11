@@ -62,7 +62,7 @@ class ConnectorRuleManagementApi:
     ) -> ConnectorRuleResponse:
         """Create connector rule
 
-        Create a connector rule from the available types.
+        Create a connector rule from the available types.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
         :param connector_rule_create_request: Connector rule to create. (required)
         :type connector_rule_create_request: ConnectorRuleCreateRequest
@@ -134,7 +134,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[ConnectorRuleResponse]:
         """Create connector rule
 
-        Create a connector rule from the available types.
+        Create a connector rule from the available types.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
         :param connector_rule_create_request: Connector rule to create. (required)
         :type connector_rule_create_request: ConnectorRuleCreateRequest
@@ -206,7 +206,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """Create connector rule
 
-        Create a connector rule from the available types.
+        Create a connector rule from the available types.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
         :param connector_rule_create_request: Connector rule to create. (required)
         :type connector_rule_create_request: ConnectorRuleCreateRequest
@@ -350,7 +350,7 @@ class ConnectorRuleManagementApi:
     ) -> None:
         """Delete connector rule
 
-        Delete the connector rule for the given ID.
+        Delete the connector rule for the given ID.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
         :param id: ID of the connector rule to delete. (required)
         :type id: str
@@ -423,7 +423,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[None]:
         """Delete connector rule
 
-        Delete the connector rule for the given ID.
+        Delete the connector rule for the given ID.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
         :param id: ID of the connector rule to delete. (required)
         :type id: str
@@ -496,7 +496,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """Delete connector rule
 
-        Delete the connector rule for the given ID.
+        Delete the connector rule for the given ID.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
         :param id: ID of the connector rule to delete. (required)
         :type id: str
@@ -1218,7 +1218,7 @@ class ConnectorRuleManagementApi:
     ) -> ConnectorRuleResponse:
         """Update connector rule
 
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`  **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
         :param id: ID of the connector rule to update. (required)
         :type id: str
@@ -1295,7 +1295,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[ConnectorRuleResponse]:
         """Update connector rule
 
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`  **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
         :param id: ID of the connector rule to update. (required)
         :type id: str
@@ -1372,7 +1372,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """Update connector rule
 
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`  **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
         :param id: ID of the connector rule to update. (required)
         :type id: str

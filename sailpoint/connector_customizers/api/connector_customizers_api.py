@@ -351,7 +351,7 @@ class ConnectorCustomizersApi:
     ) -> ConnectorCustomizerVersionCreateResponse:
         """Creates a connector customizer version
 
-        Creates a new version for the customizer.
+        Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
 
         :param id: The id of the connector customizer. (required)
         :type id: str
@@ -424,7 +424,7 @@ class ConnectorCustomizersApi:
     ) -> ApiResponse[ConnectorCustomizerVersionCreateResponse]:
         """Creates a connector customizer version
 
-        Creates a new version for the customizer.
+        Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
 
         :param id: The id of the connector customizer. (required)
         :type id: str
@@ -497,7 +497,7 @@ class ConnectorCustomizersApi:
     ) -> RESTResponseType:
         """Creates a connector customizer version
 
-        Creates a new version for the customizer.
+        Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
 
         :param id: The id of the connector customizer. (required)
         :type id: str

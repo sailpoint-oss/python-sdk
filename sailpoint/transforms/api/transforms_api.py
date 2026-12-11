@@ -59,7 +59,7 @@ class TransformsApi:
     ) -> TransformRead:
         """Create transform
 
-        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
+        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
 
         :param transform: The transform to be created. (required)
         :type transform: Transform
@@ -132,7 +132,7 @@ class TransformsApi:
     ) -> ApiResponse[TransformRead]:
         """Create transform
 
-        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
+        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
 
         :param transform: The transform to be created. (required)
         :type transform: Transform
@@ -205,7 +205,7 @@ class TransformsApi:
     ) -> RESTResponseType:
         """Create transform
 
-        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
+        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
 
         :param transform: The transform to be created. (required)
         :type transform: Transform
@@ -1255,7 +1255,7 @@ class TransformsApi:
     ) -> TransformRead:
         """Update a transform
 
-        Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.
+        Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
 
         :param id: ID of the transform to update (required)
         :type id: str
@@ -1332,7 +1332,7 @@ class TransformsApi:
     ) -> ApiResponse[TransformRead]:
         """Update a transform
 
-        Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.
+        Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
 
         :param id: ID of the transform to update (required)
         :type id: str
@@ -1409,7 +1409,7 @@ class TransformsApi:
     ) -> RESTResponseType:
         """Update a transform
 
-        Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.
+        Replaces the transform specified by the given ID with the transform provided in the request body. Only the \"attributes\" field is mutable. Attempting to change other properties (ex. \"name\" and \"type\") will result in an error.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
 
         :param id: ID of the transform to update (required)
         :type id: str
