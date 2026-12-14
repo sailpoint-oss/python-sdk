@@ -28,6 +28,14 @@ class PaginationParams:
 class Paginator:
 
     @staticmethod
+    def _search_after(result, sort):
+        """Build search_after with one value per sort field, in sort order."""
+        values = [result[field.lstrip('+-')] for field in sort]
+        if any(value is None for value in values):
+            raise Exception('Search unexpectedly did not return a result we can search after!')
+        return values
+
+    @staticmethod
     def paginate(T, result_limit, **kwargs) -> T:
         
         # If the total result limit is not provided, set a default of 1000 records to fetch.
@@ -176,8 +184,8 @@ class Paginator:
         max_limit = limit if limit else 0
         yielded = 0
 
-        if search.sort is None or len(search.sort) != 1:
-            raise Exception('search query must include exactly one sort parameter to paginate properly')
+        if not search.sort:
+            raise Exception('search query must include at least one sort parameter to paginate properly')
 
         while True:
             logger.debug('Paginating call')
@@ -195,11 +203,7 @@ class Paginator:
                 return
 
             result = results[len(results) - 1]
-            if result[search.sort[0].strip('+-')] is not None:
-                next_search_after = result[str(search.sort[0]).strip('+-')]
-                search.search_after = [next_search_after]
-            else:
-                raise Exception('Search unexpectedly did not return a result we can search after!')
+            search.search_after = Paginator._search_after(result, search.sort)
 
     @staticmethod
     def paginate_stream_search_with_http_info(
@@ -214,8 +218,8 @@ class Paginator:
         max_limit = limit if limit else 0
         yielded = 0
 
-        if search.sort is None or len(search.sort) != 1:
-            raise Exception('search query must include exactly one sort parameter to paginate properly')
+        if not search.sort:
+            raise Exception('search query must include at least one sort parameter to paginate properly')
 
         while True:
             logger.debug('Paginating call')
@@ -234,11 +238,7 @@ class Paginator:
                 return
 
             last = batch[len(batch) - 1]
-            if last[search.sort[0].strip('+-')] is not None:
-                next_search_after = last[str(search.sort[0]).strip('+-')]
-                search.search_after = [next_search_after]
-            else:
-                raise Exception('Search unexpectedly did not return a result we can search after!')
+            search.search_after = Paginator._search_after(last, search.sort)
 
     @staticmethod
     def paginate_search(search_api: SearchApi, search: Search, increment: int, limit: int):
@@ -248,8 +248,8 @@ class Paginator:
 
         modified = []
 
-        if search.sort is None or len(search.sort) != 1:
-            raise Exception('search query must include exactly one sort parameter to paginate properly')
+        if not search.sort:
+            raise Exception('search query must include at least one sort parameter to paginate properly')
         
         while True:
             logger.debug(f'Paginating call, offset = {offset}')
@@ -263,11 +263,7 @@ class Paginator:
                 return results
             else:
                 result = results[len(results) - 1]
-                if result[search.sort[0].strip('+-')] is not None:
-                    next_search_after = result[str(search.sort[0]).strip('+-')]
-                    search.search_after = [next_search_after]
-                else:
-                    raise Exception('Search unexpectedly did not return a result we can search after!')
+                search.search_after = Paginator._search_after(result, search.sort)
 
             offset += increment
 
@@ -279,8 +275,8 @@ class Paginator:
 
         modified = []
 
-        if search.sort is None or len(search.sort) != 1:
-            raise Exception('search query must include exactly one sort parameter to paginate properly')
+        if not search.sort:
+            raise Exception('search query must include at least one sort parameter to paginate properly')
         
         while True:
             logger.debug(f'Paginating call, offset = {offset}')
@@ -294,10 +290,6 @@ class Paginator:
                 return results
             else:
                 result = results.data[len(results.data) - 1]
-                if result[search.sort[0].strip('+-')] is not None:
-                    next_search_after = result[str(search.sort[0]).strip('+-')]
-                    search.search_after = [next_search_after]
-                else:
-                    raise Exception('Search unexpectedly did not return a result we can search after!')
+                search.search_after = Paginator._search_after(result, search.sort)
 
             offset += increment
