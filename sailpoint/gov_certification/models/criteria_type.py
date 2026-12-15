@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class CriteriaType(str, Enum):
     """
-    Type of the criteria in the filter.
+    Type of the criteria in the filter. For the Access Model Metadata types (`ENTITLEMENT_METADATA`, `ACCESS_PROFILE_METADATA`, `ROLE_METADATA`, `ACCESS_METADATA`), `criteriaProperty` is the attribute display name and `criteriaValue` is the value display name.
     """
 
     """
@@ -38,6 +38,10 @@ class CriteriaType(str, Enum):
     IDENTITY_PROFILE = 'IDENTITY_PROFILE'
     APP = 'APP'
     ACCESS = 'ACCESS'
+    ENTITLEMENT_METADATA = 'ENTITLEMENT_METADATA'
+    ACCESS_PROFILE_METADATA = 'ACCESS_PROFILE_METADATA'
+    ROLE_METADATA = 'ROLE_METADATA'
+    ACCESS_METADATA = 'ACCESS_METADATA'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

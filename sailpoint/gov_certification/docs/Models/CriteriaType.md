@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'CriteriaType', 'CriteriaType']
 
 # CriteriaType
 
-Type of the criteria in the filter.
+Type of the criteria in the filter. For the Access Model Metadata types (`ENTITLEMENT_METADATA`, `ACCESS_PROFILE_METADATA`, `ROLE_METADATA`, `ACCESS_METADATA`), `criteriaProperty` is the attribute display name and `criteriaValue` is the value display name.
 
 ## Enum
 
@@ -38,6 +38,14 @@ Type of the criteria in the filter.
 * `APP` (value: `'APP'`)
 
 * `ACCESS` (value: `'ACCESS'`)
+
+* `ENTITLEMENT_METADATA` (value: `'ENTITLEMENT_METADATA'`)
+
+* `ACCESS_PROFILE_METADATA` (value: `'ACCESS_PROFILE_METADATA'`)
+
+* `ROLE_METADATA` (value: `'ROLE_METADATA'`)
+
+* `ACCESS_METADATA` (value: `'ACCESS_METADATA'`)
 
 [[Back to top]](#) 
 
