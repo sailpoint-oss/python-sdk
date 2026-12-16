@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ExportFormDefinitionsByTenantV1200Res
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **object** | [**FormDefinitionResponse**](form-definition-response) |  | [optional] 
-**var_self** | [**ExportFormDefinitionsByTenantV1200ResponseInnerSelf**](export-form-definitions-by-tenant-v1200-response-inner-self) |  | [optional] 
+**var_self** | [**FormDefinitionSelfImportExportDto**](form-definition-self-import-export-dto) |  | [optional] 
 **version** | **int** |  | [optional] 
 }
 
@@ -34,7 +34,8 @@ object=sailpoint.custom_forms.models.form_definition_response.FormDefinitionResp
                     owner = sailpoint.custom_forms.models.form_owner.FormOwner(
                         type = 'IDENTITY', 
                         id = '2c9180867624cbd7017642d8c8c81f67', 
-                        name = 'Grant Smith', ), 
+                        name = 'Grant Smith', 
+                        full_name = 'Grant Smith', ), 
                     used_by = [
                         sailpoint.custom_forms.models.form_used_by.FormUsedBy(
                             type = 'WORKFLOW', 
@@ -80,11 +81,10 @@ object=sailpoint.custom_forms.models.form_definition_response.FormDefinitionResp
                         ], 
                     created = '2023-07-12T20:14:57.744860Z', 
                     modified = '2023-07-12T20:14:57.744860Z', ),
-var_self=sailpoint.custom_forms.models.export_form_definitions_by_tenant_v1_200_response_inner_self.exportFormDefinitionsByTenantV1_200_response_inner_self(
-                    object = sailpoint.custom_forms.models.form_definition_self_import_export_dto.FormDefinitionSelfImportExportDto(
-                        type = 'FORM_DEFINITION', 
-                        id = '2c9180835d191a86015d28455b4b232a', 
-                        name = 'Temporary User Level Permissions - Requester', ), ),
+var_self=sailpoint.custom_forms.models.form_definition_self_import_export_dto.FormDefinitionSelfImportExportDto(
+                    type = 'FORM_DEFINITION', 
+                    id = '2c9180835d191a86015d28455b4b232a', 
+                    name = 'Temporary User Level Permissions - Requester', ),
 version=56
 )
 

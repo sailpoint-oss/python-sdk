@@ -19,7 +19,8 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.workflows.models.test_workflow_v1_request_options import TestWorkflowV1RequestOptions
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,8 +28,9 @@ class TestWorkflowV1Request(BaseModel):
     """
     TestWorkflowV1Request
     """ # noqa: E501
-    input: Dict[str, Any] = Field(description="The test input for the workflow.")
-    __properties: ClassVar[List[str]] = ["input"]
+    input: Optional[Dict[str, Any]] = Field(default=None, description="The test input for the workflow. It should resemble the payload that the trigger sends. It is optional; without it, the workflow runs with no trigger input.")
+    options: Optional[TestWorkflowV1RequestOptions] = None
+    __properties: ClassVar[List[str]] = ["input", "options"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -69,6 +71,9 @@ class TestWorkflowV1Request(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of options
+        if self.options:
+            _dict['options'] = self.options.to_dict()
         return _dict
 
     @classmethod
@@ -81,7 +86,8 @@ class TestWorkflowV1Request(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "input": obj.get("input")
+            "input": obj.get("input"),
+            "options": TestWorkflowV1RequestOptions.from_dict(obj["options"]) if obj.get("options") is not None else None
         })
         return _obj
 

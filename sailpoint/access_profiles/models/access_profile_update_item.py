@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,7 @@ class AccessProfileUpdateItem(BaseModel):
     """ # noqa: E501
     id: StrictStr = Field(description="Identifier of Access Profile in bulk update request.")
     requestable: StrictBool = Field(description="Access Profile requestable or not.")
-    status: StrictStr = Field(description=" The HTTP response status code returned for an individual Access Profile that is requested for update during a bulk update operation.  > 201   - Access profile is updated successfully.  > 404   - Access profile not found. ")
+    status: StrictInt = Field(description=" The HTTP response status code returned for an individual Access Profile that is requested for update during a bulk update operation.  > 201   - Access profile is updated successfully.  > 404   - Access profile not found. ")
     description: Optional[StrictStr] = Field(default=None, description="Human readable status description and containing additional context information about success or failures etc. ")
     __properties: ClassVar[List[str]] = ["id", "requestable", "status", "description"]
 

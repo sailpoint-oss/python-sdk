@@ -32,6 +32,7 @@ from sailpoint.work_items.exceptions import ApiException
 
 # import models into sdk package
 from sailpoint.work_items.models.approval_item_details import ApprovalItemDetails
+from sailpoint.work_items.models.approval_items_payload import ApprovalItemsPayload
 from sailpoint.work_items.models.error_message_dto import ErrorMessageDto
 from sailpoint.work_items.models.error_response_dto import ErrorResponseDto
 from sailpoint.work_items.models.form_details import FormDetails
@@ -47,5 +48,4 @@ from sailpoint.work_items.models.work_item_state_manual_work_items import WorkIt
 from sailpoint.work_items.models.work_item_type_manual_work_items import WorkItemTypeManualWorkItems
 from sailpoint.work_items.models.work_items import WorkItems
 from sailpoint.work_items.models.work_items_count import WorkItemsCount
-from sailpoint.work_items.models.work_items_form import WorkItemsForm
 from sailpoint.work_items.models.work_items_summary import WorkItemsSummary

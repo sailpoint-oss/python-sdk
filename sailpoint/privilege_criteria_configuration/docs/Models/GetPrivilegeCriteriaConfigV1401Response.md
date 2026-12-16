@@ -17,6 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'GetPrivilegeCriteriaConfigV1401Respon
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **object** | A message describing the error | [optional] 
+**error_description** | **str** | A longer description of the error, returned by some services. | [optional] 
 }
 
 ## Example
@@ -25,7 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.privilege_criteria_configuration.models.get_privilege_criteria_config_v1401_response import GetPrivilegeCriteriaConfigV1401Response
 
 get_privilege_criteria_config_v1401_response = GetPrivilegeCriteriaConfigV1401Response(
-error=JWT validation failed: JWT is expired
+error=JWT validation failed: JWT is expired,
+error_description='Full authentication is required to access this resource'
 )
 
 ```

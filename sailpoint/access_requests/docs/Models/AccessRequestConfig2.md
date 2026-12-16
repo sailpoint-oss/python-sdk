@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **entitlement_request_config** | [**EntitlementRequestConfig2**](entitlement-request-config2) |  | [optional] 
 **gov_group_visibility_enabled** | **bool** | If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed. | [optional] [default to False]
 **machine_identity_access_request_enabled** | **bool** | If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, \"Machine identity access request is disabled in access request configuration.\"). Defaults to true. Exposed on access-request-config v2 only.  | [optional] [default to True]
+**fallback_access_duration_in_days** | **int** | Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set. | [optional] 
+**sod_config** | [**AccessRequestConfig2SodConfig**](access-request-config2-sod-config) |  | [optional] 
 }
 
 ## Example
@@ -38,23 +40,18 @@ request_on_behalf_of_config=sailpoint.access_requests.models.request_on_behalf_o
                     allow_request_on_behalf_of_for_machine_identity = True, 
                     allow_request_for_machine_by_owner = False, ),
 entitlement_request_config=sailpoint.access_requests.models.entitlement_request_config.Entitlement Request Config(
-                    access_request_config = sailpoint.access_requests.models.entitlement_access_request_config.Entitlement Access Request Config(
-                        approval_schemes = [
-                            sailpoint.access_requests.models.entitlement_approval_scheme.Entitlement Approval Scheme(
-                                approver_type = 'GOVERNANCE_GROUP', 
-                                approver_id = 'e3eab852-8315-467f-9de7-70eda97f63c8', )
-                            ], 
-                        request_comment_required = True, 
-                        denial_comment_required = False, 
-                        reauthorization_required = False, 
-                        require_end_date = True, 
-                        max_permitted_access_duration = sailpoint.access_requests.models.entitlement_access_request_config_max_permitted_access_duration.EntitlementAccessRequestConfig_maxPermittedAccessDuration(
-                            value = 5, 
-                            time_unit = 'DAYS', ), 
-                        form_definition_id = '78258e80-e9e2-4e1a-a11f-ce0b7c62f25d', ), 
-                    revocation_request_config = sailpoint.access_requests.models.entitlement_revocation_request_config.Entitlement Revocation Request Config(), ),
+                    allow_entitlement_request = True, 
+                    request_comments_required = False, 
+                    denied_comments_required = False, 
+                    grant_request_approval_schemes = 'sourceOwner', 
+                    revoke_request_approval_schemes = 'sourceOwner', ),
 gov_group_visibility_enabled=True,
-machine_identity_access_request_enabled=True
+machine_identity_access_request_enabled=True,
+fallback_access_duration_in_days=30,
+sod_config=sailpoint.access_requests.models.access_request_config_2_sod_config.AccessRequestConfig_2_sodConfig(
+                    block_request_on_isc_violations = False, 
+                    block_request_on_arm_violations = False, 
+                    block_request_on_sapgrc_violations = False, )
 )
 
 ```

@@ -35,18 +35,22 @@ class TestMultiHostIntegrationsConnectorAttributes(unittest.TestCase):
         model = MultiHostIntegrationsConnectorAttributes()
         if include_optional:
             return MultiHostIntegrationsConnectorAttributes(
-                max_allowed_sources = 250,
+                max_allowed_sources = '250',
                 last_source_upload_count = 40,
                 connector_file_upload_history = sailpoint.multi_host_integration.models.multi_host_integrations_connector_attributes_connector_file_upload_history.MultiHostIntegrations_connectorAttributes_connectorFileUploadHistory(
                     connector_file_name_uploaded_date = '2024-08-29T10:20:38.896479Z', ),
                 multihost_status = 'ready',
-                show_account_schema = True,
-                show_entitlement_schema = True,
+                show_account_schema = 'true',
+                show_entitlement_schema = 'true',
                 multi_host_attributes = sailpoint.multi_host_integration.models.multi_host_integrations_connector_attributes_multi_host_attributes.MultiHostIntegrations_connectorAttributes_multiHostAttributes(
                     password = 'Password', 
                     connector_files = 'mssql-jdbc-8.4.1.jre8.jar', 
                     auth_type = 'SQLAuthentication', 
-                    user = 'My Username', )
+                    user = 'My Username', ),
+                multi_valued_attributes = ["additionalConnProperties"],
+                source_list_attributes = ["url","authType"],
+                delete_threshold_percentage = 10,
+                before_provisioning_rule = ''
             )
         else:
             return MultiHostIntegrationsConnectorAttributes(

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.sod_violations.models.violation_context import ViolationContext
 from typing import Optional, Set
@@ -29,7 +29,8 @@ class ViolationPrediction(BaseModel):
     An object containing a listing of the SOD violation reasons detected by this check.
     """ # noqa: E501
     violation_contexts: Optional[List[ViolationContext]] = Field(default=None, description="List of Violation Contexts", alias="violationContexts")
-    __properties: ClassVar[List[str]] = ["violationContexts"]
+    prevent_setting: Optional[StrictStr] = Field(default=None, description="The preventive setting that applies to the predicted violations. It tells the caller how to handle the access request, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. The value is `NONE` when no preventive setting applies, for example when no violation is predicted.", alias="preventSetting")
+    __properties: ClassVar[List[str]] = ["violationContexts", "preventSetting"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,7 +90,8 @@ class ViolationPrediction(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "violationContexts": [ViolationContext.from_dict(_item) for _item in obj["violationContexts"]] if obj.get("violationContexts") is not None else None
+            "violationContexts": [ViolationContext.from_dict(_item) for _item in obj["violationContexts"]] if obj.get("violationContexts") is not None else None,
+            "preventSetting": obj.get("preventSetting")
         })
         return _obj
 

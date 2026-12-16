@@ -420,6 +420,7 @@ class EntitlementsApi:
             '400': "ErrorResponseDto",
             '401': "ListEntitlementsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListEntitlementsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -500,6 +501,7 @@ class EntitlementsApi:
             '400': "ErrorResponseDto",
             '401': "ListEntitlementsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListEntitlementsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -580,6 +582,7 @@ class EntitlementsApi:
             '400': "ErrorResponseDto",
             '401': "ListEntitlementsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListEntitlementsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2359,7 +2362,6 @@ class EntitlementsApi:
             '400': "ErrorResponseDto",
             '401': "ListEntitlementsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListEntitlementsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2452,7 +2454,6 @@ class EntitlementsApi:
             '400': "ErrorResponseDto",
             '401': "ListEntitlementsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListEntitlementsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2545,7 +2546,6 @@ class EntitlementsApi:
             '400': "ErrorResponseDto",
             '401': "ListEntitlementsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListEntitlementsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3964,7 +3964,7 @@ class EntitlementsApi:
     ) -> None:
         """Bulk update an entitlement list
 
-        This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : `**{ \"op\": \"replace\", \"path\": \"/requestable\",\"value\": boolean }**` `**{ \"op\": \"replace\", \"path\": \"/privilegeOverride/level\",\"value\": string }**`  A token with ORG_ADMIN or API authority is required to call this API. 
+        This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   IDs that do not match an entitlement are skipped. The call still returns 204.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : `**{ \"op\": \"replace\", \"path\": \"/requestable\",\"value\": boolean }**` `**{ \"op\": \"replace\", \"path\": \"/privilegeOverride/level\",\"value\": string }**`  A token with ORG_ADMIN or API authority is required to call this API. 
 
         :param entitlement_bulk_update_request: (required)
         :type entitlement_bulk_update_request: EntitlementBulkUpdateRequest
@@ -4037,7 +4037,7 @@ class EntitlementsApi:
     ) -> ApiResponse[None]:
         """Bulk update an entitlement list
 
-        This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : `**{ \"op\": \"replace\", \"path\": \"/requestable\",\"value\": boolean }**` `**{ \"op\": \"replace\", \"path\": \"/privilegeOverride/level\",\"value\": string }**`  A token with ORG_ADMIN or API authority is required to call this API. 
+        This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   IDs that do not match an entitlement are skipped. The call still returns 204.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : `**{ \"op\": \"replace\", \"path\": \"/requestable\",\"value\": boolean }**` `**{ \"op\": \"replace\", \"path\": \"/privilegeOverride/level\",\"value\": string }**`  A token with ORG_ADMIN or API authority is required to call this API. 
 
         :param entitlement_bulk_update_request: (required)
         :type entitlement_bulk_update_request: EntitlementBulkUpdateRequest
@@ -4110,7 +4110,7 @@ class EntitlementsApi:
     ) -> RESTResponseType:
         """Bulk update an entitlement list
 
-        This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : `**{ \"op\": \"replace\", \"path\": \"/requestable\",\"value\": boolean }**` `**{ \"op\": \"replace\", \"path\": \"/privilegeOverride/level\",\"value\": string }**`  A token with ORG_ADMIN or API authority is required to call this API. 
+        This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   IDs that do not match an entitlement are skipped. The call still returns 204.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : `**{ \"op\": \"replace\", \"path\": \"/requestable\",\"value\": boolean }**` `**{ \"op\": \"replace\", \"path\": \"/privilegeOverride/level\",\"value\": string }**`  A token with ORG_ADMIN or API authority is required to call this API. 
 
         :param entitlement_bulk_update_request: (required)
         :type entitlement_bulk_update_request: EntitlementBulkUpdateRequest

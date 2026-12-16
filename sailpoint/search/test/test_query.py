@@ -36,7 +36,7 @@ class TestQuery(unittest.TestCase):
         if include_optional:
             return Query(
                 query = 'name:a*',
-                fields = '["firstName,lastName,email"]',
+                fields = ["firstName","lastName","email"],
                 time_zone = 'America/Chicago',
                 inner_hit = sailpoint.search.models.inner_hit.InnerHit(
                     query = 'source.name:\"Active Directory\"', 

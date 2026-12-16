@@ -36,14 +36,16 @@ class TestManualWorkItemDetails(unittest.TestCase):
         if include_optional:
             return ManualWorkItemDetails(
                 forwarded = True,
-                original_owner = sailpoint.access_requests.models.manual_work_item_details_original_owner.ManualWorkItemDetails_originalOwner(
-                    type = 'IDENTITY', 
-                    id = '2c7180a46faadee4016fb4e018c20642', 
-                    name = 'Michael Michaels', ),
-                current_owner = sailpoint.access_requests.models.manual_work_item_details_current_owner.ManualWorkItemDetails_currentOwner(
+                original_owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
                     type = 'IDENTITY', 
                     id = '2c3780a46faadee4016fb4e018c20652', 
-                    name = 'Allen Albertson', ),
+                    name = 'Allen Albertson', 
+                    email = 'allen.albertson@example.com', ),
+                current_owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
+                    type = 'IDENTITY', 
+                    id = '2c3780a46faadee4016fb4e018c20652', 
+                    name = 'Allen Albertson', 
+                    email = 'allen.albertson@example.com', ),
                 modified = '2019-08-23T18:52:57.398Z',
                 status = 'PENDING',
                 forward_history = [
@@ -54,6 +56,38 @@ class TestManualWorkItemDetails(unittest.TestCase):
                         modified = '2019-08-23T18:52:57.398Z', 
                         forwarder_name = 'William Wilson', 
                         reassignment_type = 'AUTOMATIC_REASSIGNMENT', )
+                    ],
+                current_owners = [
+                    sailpoint.access_requests.models.approval_owner_group_reference.Approval Owner Group Reference(
+                        type = 'GOVERNANCE_GROUP', 
+                        id = '2c9180835d2e5168015d32f890ca1581', 
+                        name = 'Finance Approvers', 
+                        serial_order = 0, 
+                        members = [
+                            sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
+                                type = 'IDENTITY', 
+                                id = '2c3780a46faadee4016fb4e018c20652', 
+                                name = 'Allen Albertson', 
+                                email = 'allen.albertson@example.com', )
+                            ], )
+                    ],
+                reviewed_by = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
+                    type = 'IDENTITY', 
+                    id = '2c3780a46faadee4016fb4e018c20652', 
+                    name = 'Allen Albertson', 
+                    email = 'allen.albertson@example.com', ),
+                reviewed_by_identities = [
+                    sailpoint.access_requests.models.approval_decision_reference.Approval Decision Reference(
+                        type = 'IDENTITY', 
+                        id = '2c3780a46faadee4016fb4e018c20652', 
+                        name = 'Allen Albertson', 
+                        decision = 'PENDING', 
+                        members = [
+                            sailpoint.access_requests.models.approval_decision_reference_members_inner.ApprovalDecisionReference_members_inner(
+                                type = 'IDENTITY', 
+                                id = '2c3780a46faadee4016fb4e018c20652', 
+                                name = 'Allen Albertson', )
+                            ], )
                     ]
             )
         else:

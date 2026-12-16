@@ -80,6 +80,11 @@ class ApprovalConfigEscalationConfig(BaseModel):
                 if _item_escalation_chain:
                     _items.append(_item_escalation_chain.to_dict())
             _dict['escalationChain'] = _items
+        # set to None if escalation_chain (nullable) is None
+        # and model_fields_set contains the field
+        if self.escalation_chain is None and "escalation_chain" in self.model_fields_set:
+            _dict['escalationChain'] = None
+
         return _dict
 
     @classmethod

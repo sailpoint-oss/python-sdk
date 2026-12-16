@@ -78,6 +78,7 @@ Class | Method | HTTP request | Description
  - [FeatureValueDto](sailpoint/iai_recommendations/docs/FeatureValueDto.md)
  - [GetRecommendationsV1401Response](sailpoint/iai_recommendations/docs/GetRecommendationsV1401Response.md)
  - [GetRecommendationsV1429Response](sailpoint/iai_recommendations/docs/GetRecommendationsV1429Response.md)
+ - [IAIErrorResponseDto](sailpoint/iai_recommendations/docs/IAIErrorResponseDto.md)
  - [LocaleOrigin](sailpoint/iai_recommendations/docs/LocaleOrigin.md)
  - [RecommendationConfigDto](sailpoint/iai_recommendations/docs/RecommendationConfigDto.md)
  - [RecommendationRequest](sailpoint/iai_recommendations/docs/RecommendationRequest.md)

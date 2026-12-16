@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **privileged** | **bool** | Indicates if the entitlement is a privileged entitlement | [optional] 
 **owner** | [**IdentityReferenceWithNameAndEmail**](identity-reference-with-name-and-email) |  | [optional] 
 **revocable** | **bool** | Indicates whether the Role can be revoked or requested | [optional] 
+**requestable** | **bool** | Indicates whether the Role is requestable. Only returned when the role has attributes. | [optional] [default to False]
 **end_date** | **datetime** | The date when a user's access expires. | [optional] 
 **access_profiles** | [**[]ReviewableAccessProfile**](reviewable-access-profile) | The list of Access Profiles associated with this Role | [optional] 
 **entitlements** | [**[]ReviewableEntitlement**](reviewable-entitlement) | The list of entitlements associated with this Role | [optional] 
@@ -43,6 +44,7 @@ owner=sailpoint.certification_summaries.models.identity_reference_with_name_and_
                     name = 'Alison Ferguso', 
                     email = 'alison.ferguso@identitysoon.com', ),
 revocable=False,
+requestable=True,
 end_date='2021-12-25T00:00Z',
 access_profiles=[
                     sailpoint.certification_summaries.models.reviewable_access_profile.ReviewableAccessProfile(

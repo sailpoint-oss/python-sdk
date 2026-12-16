@@ -21,6 +21,7 @@ import warnings
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.certifications.models.certification_reference import CertificationReference
+from sailpoint.certifications.models.reassignment_trail_dto import ReassignmentTrailDTO
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,7 +31,8 @@ class Reassignment(BaseModel):
     """ # noqa: E501
     var_from: Optional[CertificationReference] = Field(default=None, alias="from")
     comment: Optional[StrictStr] = Field(default=None, description="The comment entered when the Certification was reassigned")
-    __properties: ClassVar[List[str]] = ["from", "comment"]
+    reassignment_trail_dtos: Optional[List[ReassignmentTrailDTO]] = Field(default=None, description="Reassignment trails that lead to self certification identity", alias="reassignmentTrailDTOs")
+    __properties: ClassVar[List[str]] = ["from", "comment", "reassignmentTrailDTOs"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +76,13 @@ class Reassignment(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of var_from
         if self.var_from:
             _dict['from'] = self.var_from.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in reassignment_trail_dtos (list)
+        _items = []
+        if self.reassignment_trail_dtos:
+            for _item_reassignment_trail_dtos in self.reassignment_trail_dtos:
+                if _item_reassignment_trail_dtos:
+                    _items.append(_item_reassignment_trail_dtos.to_dict())
+            _dict['reassignmentTrailDTOs'] = _items
         return _dict
 
     @classmethod
@@ -87,7 +96,8 @@ class Reassignment(BaseModel):
 
         _obj = cls.model_validate({
             "from": CertificationReference.from_dict(obj["from"]) if obj.get("from") is not None else None,
-            "comment": obj.get("comment")
+            "comment": obj.get("comment"),
+            "reassignmentTrailDTOs": [ReassignmentTrailDTO.from_dict(_item) for _item in obj["reassignmentTrailDTOs"]] if obj.get("reassignmentTrailDTOs") is not None else None
         })
         return _obj
 

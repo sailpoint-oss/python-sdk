@@ -27,11 +27,12 @@ Name | Type | Description | Notes
 **translated_name** | **str** | The translated name of the UserLevel. | [optional] 
 **translated_grant** | **str** | The translated grant message for the UserLevel. | [optional] 
 **translated_remove** | **str** | The translated remove message for the UserLevel. | [optional] 
-**owner** | [**PublicIdentity**](public-identity) |  | [optional] 
+**owner** | [**OwnerReference**](owner-reference) |  | [optional] 
 **status** |  **Enum** [  'ACTIVE',    'DRAFT' ] | The status of the UserLevel. | [optional] 
 **created** | **datetime** | The creation timestamp of the UserLevel. | [optional] 
 **modified** | **datetime** | The last modification timestamp of the UserLevel. | [optional] 
-**associated_identities_count** | **int** | The count of associated identities for the UserLevel. | [optional] 
+**identity_count** | **int** | The number of identities that have the UserLevel. | [optional] 
+**translated_description** | **str** | The translated description of the UserLevel. | [optional] 
 }
 
 ## Example
@@ -54,6 +55,7 @@ right_sets=[
                         right_set_ids = ["idn:ui-right-set-example-update","idn:ui-right-set-example-delete"], 
                         ui_assignable_child_right_set_ids = ["idn:ui-right-set-example-detail","idn:ui-right-set-example-management"], 
                         ui_assignable = True, 
+                        deprecate = False, 
                         translated_name = 'Translated Right Set Name', 
                         translated_description = 'This is a translated description of the RightSet.', 
                         parent_id = 'idn:ui-parent-example', )
@@ -63,27 +65,15 @@ admin_assignable=True,
 translated_name='Translated Custom User Level Name',
 translated_grant='Grant Message',
 translated_remove='Remove Message',
-owner=sailpoint.custom_user_levels.models.public_identity.Public Identity(
-                    id = '2c9180857182305e0171993735622948', 
-                    name = 'Alison Ferguso', 
-                    alias = 'alison.ferguso', 
-                    email = 'alison.ferguso@acme-solar.com', 
-                    status = 'Active', 
-                    identity_state = 'ACTIVE', 
-                    manager = sailpoint.custom_user_levels.models.identity_reference.Identity Reference(
-                        type = 'IDENTITY', 
-                        id = '2c9180a46faadee4016fb4e018c20639', 
-                        name = 'Thomas Edison', ), 
-                    attributes = [
-                        sailpoint.custom_user_levels.models.public_identity_attributes_inner.PublicIdentity_attributes_inner(
-                            key = 'country', 
-                            name = 'Country', 
-                            value = 'US', )
-                        ], ),
+owner=sailpoint.custom_user_levels.models.owner_reference.OwnerReference(
+                    type = 'IDENTITY', 
+                    id = '2c9180a46faadee4016fb4e018c20639', 
+                    name = 'support', ),
 status='Active',
 created='2023-01-01T12:00Z',
 modified='2023-01-02T12:00Z',
-associated_identities_count=10
+identity_count=10,
+translated_description='Translated description of the custom user level.'
 )
 
 ```

@@ -30,7 +30,8 @@ operator='AND',
 criteria_items=[
                     sailpoint.privilege_criteria.models.create_privilege_criteria_request_groups_inner_criteria_items_inner.CreatePrivilegeCriteriaRequest_groups_inner_criteriaItems_inner(
                         target_type = 'group', 
-                        operator = 'displayName', 
+                        operator = 'EQUALS', 
+                        property = 'displayName', 
                         values = ["admin","superuser"], 
                         ignore_case = True, )
                     ]

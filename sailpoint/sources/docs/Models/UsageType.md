@@ -47,5 +47,7 @@ The type of provisioning policy usage.  In IdentityNow, a source can support var
 
 * `CHANGE_PASSWORD` (value: `'CHANGE_PASSWORD'`)
 
+* `CREATE_MACHINE_ACCOUNT` (value: `'CREATE_MACHINE_ACCOUNT'`)
+
 [[Back to top]](#) 
 

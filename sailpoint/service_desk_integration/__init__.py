@@ -32,7 +32,6 @@ from sailpoint.service_desk_integration.exceptions import ApiException
 
 # import models into sdk package
 from sailpoint.service_desk_integration.models.array_inner import ArrayInner
-from sailpoint.service_desk_integration.models.base_common_dto import BaseCommonDto
 from sailpoint.service_desk_integration.models.before_provisioning_rule_dto import BeforeProvisioningRuleDto
 from sailpoint.service_desk_integration.models.error_message_dto import ErrorMessageDto
 from sailpoint.service_desk_integration.models.error_response_dto import ErrorResponseDto

@@ -30,9 +30,9 @@ class ConnectorCustomizerCreateResponse(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="the ID of connector customizer.")
     name: Optional[StrictStr] = Field(default=None, description="name of the connector customizer.")
-    tenant_id: Optional[StrictStr] = Field(default=None, description="Connector customizer tenant id.", alias="tenantID")
+    tenant_id: Optional[StrictStr] = Field(default=None, description="Connector customizer tenant id.", alias="tenantId")
     created: Optional[datetime] = Field(default=None, description="Date-time when the connector customizer was created.")
-    __properties: ClassVar[List[str]] = ["id", "name", "tenantID", "created"]
+    __properties: ClassVar[List[str]] = ["id", "name", "tenantId", "created"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,7 +87,7 @@ class ConnectorCustomizerCreateResponse(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
-            "tenantID": obj.get("tenantID"),
+            "tenantId": obj.get("tenantId"),
             "created": obj.get("created")
         })
         return _obj

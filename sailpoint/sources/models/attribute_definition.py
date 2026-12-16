@@ -33,11 +33,12 @@ class AttributeDefinition(BaseModel):
     native_name: Optional[StrictStr] = Field(default=None, description="Attribute name in the native system.", alias="nativeName")
     type: Optional[Union[AttributeDefinitionType, str]] = None
     var_schema: Optional[AttributeDefinitionSchema] = Field(default=None, alias="schema")
-    description: Optional[StrictStr] = Field(default=None, description="A human-readable description of the attribute.")
+    description: Optional[StrictStr] = Field(default=None, description="A human-readable description of the attribute. This is null when the attribute has no description.")
     is_multi: Optional[StrictBool] = Field(default=False, description="Flag indicating whether or not the attribute is multi-valued.", alias="isMulti")
     is_entitlement: Optional[StrictBool] = Field(default=False, description="Flag indicating whether or not the attribute is an entitlement.", alias="isEntitlement")
     is_group: Optional[StrictBool] = Field(default=False, description="Flag indicating whether or not the attribute represents a group. This can only be `true` if `isEntitlement` is also `true` **and** there is a schema defined for the attribute.. ", alias="isGroup")
-    __properties: ClassVar[List[str]] = ["name", "nativeName", "type", "schema", "description", "isMulti", "isEntitlement", "isGroup"]
+    is_managed: Optional[StrictBool] = Field(default=False, description="Flag indicating whether or not the attribute is a managed attribute (its values are kept as entitlements).", alias="isManaged")
+    __properties: ClassVar[List[str]] = ["name", "nativeName", "type", "schema", "description", "isMulti", "isEntitlement", "isGroup", "isManaged"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,6 +92,11 @@ class AttributeDefinition(BaseModel):
         if self.var_schema is None and "var_schema" in self.model_fields_set:
             _dict['schema'] = None
 
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
         return _dict
 
     @classmethod
@@ -110,7 +116,8 @@ class AttributeDefinition(BaseModel):
             "description": obj.get("description"),
             "isMulti": obj.get("isMulti") if obj.get("isMulti") is not None else False,
             "isEntitlement": obj.get("isEntitlement") if obj.get("isEntitlement") is not None else False,
-            "isGroup": obj.get("isGroup") if obj.get("isGroup") is not None else False
+            "isGroup": obj.get("isGroup") if obj.get("isGroup") is not None else False,
+            "isManaged": obj.get("isManaged") if obj.get("isManaged") is not None else False
         })
         return _obj
 

@@ -17,8 +17,8 @@ BulkRejectRequestDTO is the input struct that represents the request body requir
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**approval_ids** | **[]str** | Array of Approval IDs to be bulk rejected | [optional] 
-**comment** | **str** | Optional comment to include with the bulk reject request | [optional] 
+**approval_ids** | **[]str** | Array of Approval IDs (UUIDs) to be bulk rejected. At least one ID is required (400 otherwise). | [required]
+**comment** | **str** | Comment to include with the bulk reject request. Required; an empty or blank comment is rejected with 400. | [required]
 }
 
 ## Example

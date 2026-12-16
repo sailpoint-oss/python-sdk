@@ -68,6 +68,13 @@ class TestIntelligenceApi(unittest.TestCase):
         """
         pass
 
+    def test_get_intel_identity_change_history_v1(self) -> None:
+        """Test case for get_intel_identity_change_history_v1
+
+        List non-human identity audit events
+        """
+        pass
+
     def test_get_intel_identity_non_human_identity_ownership_v1(self) -> None:
         """Test case for get_intel_identity_non_human_identity_ownership_v1
 

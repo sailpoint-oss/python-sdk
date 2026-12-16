@@ -80,11 +80,11 @@ Class | Method | HTTP request | Description
 
  - [ErrorMessageDto](sailpoint/requestable_objects/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/requestable_objects/docs/ErrorResponseDto.md)
- - [IdentityReferenceWithNameAndEmail](sailpoint/requestable_objects/docs/IdentityReferenceWithNameAndEmail.md)
  - [ListRequestableObjectsV1401Response](sailpoint/requestable_objects/docs/ListRequestableObjectsV1401Response.md)
  - [ListRequestableObjectsV1429Response](sailpoint/requestable_objects/docs/ListRequestableObjectsV1429Response.md)
  - [LocaleOrigin](sailpoint/requestable_objects/docs/LocaleOrigin.md)
  - [RequestableObject](sailpoint/requestable_objects/docs/RequestableObject.md)
+ - [RequestableObjectOwner](sailpoint/requestable_objects/docs/RequestableObjectOwner.md)
  - [RequestableObjectRequestStatus](sailpoint/requestable_objects/docs/RequestableObjectRequestStatus.md)
  - [RequestableObjectType](sailpoint/requestable_objects/docs/RequestableObjectType.md)
 

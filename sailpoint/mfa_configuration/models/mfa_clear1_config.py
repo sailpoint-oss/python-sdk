@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.mfa_configuration.models.mfaclear1establishedidentityflowconfig import Mfaclear1establishedidentityflowconfig
 from sailpoint.mfa_configuration.models.mfaclear1knownuserkeyflowconfig import Mfaclear1knownuserkeyflowconfig
@@ -27,14 +27,14 @@ from typing_extensions import Self
 
 class MfaClear1Config(BaseModel):
     """
-    Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishedIdentityFlowConfig` must be configured.
+    Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishIdentityFlowConfig` must be configured.
     """ # noqa: E501
-    mfa_method: StrictStr = Field(description="Mfa method name", alias="mfaMethod")
+    mfa_method: Optional[StrictStr] = Field(description="Mfa method name. Null when the CLEAR1 method was never configured.", alias="mfaMethod")
     enabled: Optional[StrictBool] = Field(default=False, description="If MFA method is enabled.")
-    api_key: StrictStr = Field(description="The API key for authenticating requests to the CLEAR1 provider. This field is always required, regardless of whether the MFA method is enabled. This value is masked in responses.", alias="apiKey")
+    api_key: Optional[SecretStr] = Field(description="**Secret.** The API key for authenticating requests to the CLEAR1 provider. This field is always required in a PUT request, regardless of whether the MFA method is enabled. Responses mask this value. A GET response contains null when the CLEAR1 method was never configured.", alias="apiKey")
     known_user_key_flow_config: Optional[Mfaclear1knownuserkeyflowconfig] = Field(default=None, alias="knownUserKeyFlowConfig")
-    established_identity_flow_config: Optional[Mfaclear1establishedidentityflowconfig] = Field(default=None, alias="establishedIdentityFlowConfig")
-    __properties: ClassVar[List[str]] = ["mfaMethod", "enabled", "apiKey", "knownUserKeyFlowConfig", "establishedIdentityFlowConfig"]
+    establish_identity_flow_config: Optional[Mfaclear1establishedidentityflowconfig] = Field(default=None, alias="establishIdentityFlowConfig")
+    __properties: ClassVar[List[str]] = ["mfaMethod", "enabled", "apiKey", "knownUserKeyFlowConfig", "establishIdentityFlowConfig"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -78,18 +78,28 @@ class MfaClear1Config(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of known_user_key_flow_config
         if self.known_user_key_flow_config:
             _dict['knownUserKeyFlowConfig'] = self.known_user_key_flow_config.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of established_identity_flow_config
-        if self.established_identity_flow_config:
-            _dict['establishedIdentityFlowConfig'] = self.established_identity_flow_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of establish_identity_flow_config
+        if self.establish_identity_flow_config:
+            _dict['establishIdentityFlowConfig'] = self.establish_identity_flow_config.to_dict()
+        # set to None if mfa_method (nullable) is None
+        # and model_fields_set contains the field
+        if self.mfa_method is None and "mfa_method" in self.model_fields_set:
+            _dict['mfaMethod'] = None
+
+        # set to None if api_key (nullable) is None
+        # and model_fields_set contains the field
+        if self.api_key is None and "api_key" in self.model_fields_set:
+            _dict['apiKey'] = None
+
         # set to None if known_user_key_flow_config (nullable) is None
         # and model_fields_set contains the field
         if self.known_user_key_flow_config is None and "known_user_key_flow_config" in self.model_fields_set:
             _dict['knownUserKeyFlowConfig'] = None
 
-        # set to None if established_identity_flow_config (nullable) is None
+        # set to None if establish_identity_flow_config (nullable) is None
         # and model_fields_set contains the field
-        if self.established_identity_flow_config is None and "established_identity_flow_config" in self.model_fields_set:
-            _dict['establishedIdentityFlowConfig'] = None
+        if self.establish_identity_flow_config is None and "establish_identity_flow_config" in self.model_fields_set:
+            _dict['establishIdentityFlowConfig'] = None
 
         return _dict
 
@@ -107,7 +117,7 @@ class MfaClear1Config(BaseModel):
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
             "apiKey": obj.get("apiKey"),
             "knownUserKeyFlowConfig": Mfaclear1knownuserkeyflowconfig.from_dict(obj["knownUserKeyFlowConfig"]) if obj.get("knownUserKeyFlowConfig") is not None else None,
-            "establishedIdentityFlowConfig": Mfaclear1establishedidentityflowconfig.from_dict(obj["establishedIdentityFlowConfig"]) if obj.get("establishedIdentityFlowConfig") is not None else None
+            "establishIdentityFlowConfig": Mfaclear1establishedidentityflowconfig.from_dict(obj["establishIdentityFlowConfig"]) if obj.get("establishIdentityFlowConfig") is not None else None
         })
         return _obj
 

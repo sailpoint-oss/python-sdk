@@ -16,6 +16,7 @@
 # import models into model package
 from sailpoint.auth_users.models.array_inner import ArrayInner
 from sailpoint.auth_users.models.auth_user import AuthUser
+from sailpoint.auth_users.models.auth_user_capability_details_inner import AuthUserCapabilityDetailsInner
 from sailpoint.auth_users.models.error_message_dto import ErrorMessageDto
 from sailpoint.auth_users.models.error_response_dto import ErrorResponseDto
 from sailpoint.auth_users.models.get_auth_user_v1401_response import GetAuthUserV1401Response

@@ -63,7 +63,8 @@ class TestServiceDeskIntegrationDto(unittest.TestCase):
                 before_provisioning_rule = sailpoint.service_desk_integration.models.before_provisioning_rule_dto.Before Provisioning Rule Dto(
                     type = 'RULE', 
                     id = '048eb3d55c5a4758bd07dccb87741c78', 
-                    name = 'Before Provisioning Airtable Rule', )
+                    name = 'Before Provisioning Airtable Rule', ),
+                credential_provider_enabled = False
             )
         else:
             return ServiceDeskIntegrationDto(

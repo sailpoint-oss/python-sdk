@@ -612,7 +612,7 @@ class ReportsDataExtractionApi:
     def get_report_v1(
         self,
         task_result_id: Annotated[StrictStr, Field(description="Unique identifier of the task result which handled report")],
-        file_format: Annotated[StrictStr, Field(description="Output format of the requested report file")],
+        file_format: Annotated[Optional[StrictStr], Field(description="Output format of the requested report file. The default is `csv`.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="preferred Report file name, by default will be used report name from task result.")] = None,
         auditable: Annotated[Optional[StrictBool], Field(description="Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId.")] = None,
         _request_timeout: Union[
@@ -634,7 +634,7 @@ class ReportsDataExtractionApi:
 
         :param task_result_id: Unique identifier of the task result which handled report (required)
         :type task_result_id: str
-        :param file_format: Output format of the requested report file (required)
+        :param file_format: Output format of the requested report file. The default is `csv`.
         :type file_format: str
         :param name: preferred Report file name, by default will be used report name from task result.
         :type name: str
@@ -697,7 +697,7 @@ class ReportsDataExtractionApi:
     def get_report_v1_with_http_info(
         self,
         task_result_id: Annotated[StrictStr, Field(description="Unique identifier of the task result which handled report")],
-        file_format: Annotated[StrictStr, Field(description="Output format of the requested report file")],
+        file_format: Annotated[Optional[StrictStr], Field(description="Output format of the requested report file. The default is `csv`.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="preferred Report file name, by default will be used report name from task result.")] = None,
         auditable: Annotated[Optional[StrictBool], Field(description="Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId.")] = None,
         _request_timeout: Union[
@@ -719,7 +719,7 @@ class ReportsDataExtractionApi:
 
         :param task_result_id: Unique identifier of the task result which handled report (required)
         :type task_result_id: str
-        :param file_format: Output format of the requested report file (required)
+        :param file_format: Output format of the requested report file. The default is `csv`.
         :type file_format: str
         :param name: preferred Report file name, by default will be used report name from task result.
         :type name: str
@@ -782,7 +782,7 @@ class ReportsDataExtractionApi:
     def get_report_v1_without_preload_content(
         self,
         task_result_id: Annotated[StrictStr, Field(description="Unique identifier of the task result which handled report")],
-        file_format: Annotated[StrictStr, Field(description="Output format of the requested report file")],
+        file_format: Annotated[Optional[StrictStr], Field(description="Output format of the requested report file. The default is `csv`.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="preferred Report file name, by default will be used report name from task result.")] = None,
         auditable: Annotated[Optional[StrictBool], Field(description="Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId.")] = None,
         _request_timeout: Union[
@@ -804,7 +804,7 @@ class ReportsDataExtractionApi:
 
         :param task_result_id: Unique identifier of the task result which handled report (required)
         :type task_result_id: str
-        :param file_format: Output format of the requested report file (required)
+        :param file_format: Output format of the requested report file. The default is `csv`.
         :type file_format: str
         :param name: preferred Report file name, by default will be used report name from task result.
         :type name: str
@@ -912,6 +912,7 @@ class ReportsDataExtractionApi:
                 [
                     'application/csv', 
                     'application/pdf', 
+                    'application/zip', 
                     'application/json'
                 ]
             )
@@ -994,9 +995,10 @@ class ReportsDataExtractionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TaskResultDetails",
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetReportResultV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetReportResultV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1066,9 +1068,10 @@ class ReportsDataExtractionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TaskResultDetails",
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetReportResultV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetReportResultV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1138,9 +1141,10 @@ class ReportsDataExtractionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TaskResultDetails",
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetReportResultV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetReportResultV1429Response",
             '500': "ErrorResponseDto",
         }

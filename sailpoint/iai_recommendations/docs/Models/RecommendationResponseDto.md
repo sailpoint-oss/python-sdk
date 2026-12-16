@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'RecommendationResponseDto', 'Recommen
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**response** | [**[]RecommendationResponse**](recommendation-response) |  | [optional] 
+**responses** | [**[]RecommendationResponse**](recommendation-response) | The recommendations, one for each item of the request. | [optional] 
 }
 
 ## Example
@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 from sailpoint.iai_recommendations.models.recommendation_response_dto import RecommendationResponseDto
 
 recommendation_response_dto = RecommendationResponseDto(
-response=[
+responses=[
                     sailpoint.iai_recommendations.models.recommendation_response.Recommendation Response(
                         request = sailpoint.iai_recommendations.models.recommendation_request.Recommendation Request(
                             identity_id = '2c938083633d259901633d25c68c00fa', 

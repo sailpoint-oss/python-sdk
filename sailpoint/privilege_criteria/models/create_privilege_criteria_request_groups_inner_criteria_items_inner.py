@@ -29,10 +29,11 @@ class CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner(BaseModel):
     CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner
     """ # noqa: E501
     target_type: Optional[StrictStr] = Field(default=None, description="The target type of the criteria item.", alias="targetType")
-    operator: Optional[StrictStr] = None
+    operator: Optional[StrictStr] = Field(default=None, description="The operator to apply to the property and values.")
+    var_property: Optional[StrictStr] = Field(default=None, alias="property")
     values: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=450)]], Field(min_length=1, max_length=50)]] = Field(default=None, description="The values to evaluate the property against.")
     ignore_case: Optional[StrictBool] = Field(default=False, description="Whether to ignore case when evaluating the property against the values.", alias="ignoreCase")
-    __properties: ClassVar[List[str]] = ["targetType", "operator", "values", "ignoreCase"]
+    __properties: ClassVar[List[str]] = ["targetType", "operator", "property", "values", "ignoreCase"]
 
     @field_validator('target_type')
     def target_type_validate_enum(cls, value):
@@ -46,6 +47,16 @@ class CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner(BaseModel):
 
     @field_validator('operator')
     def operator_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['IN', 'EQUALS', 'NOT_EQUALS', 'CONTAINS', 'DOES_NOT_CONTAIN', 'STARTS_WITH', 'ENDS_WITH']):
+            warnings.warn(f"must be one of enum values ('IN', 'EQUALS', 'NOT_EQUALS', 'CONTAINS', 'DOES_NOT_CONTAIN', 'STARTS_WITH', 'ENDS_WITH') unknown value: {value}")
+        return value
+
+    @field_validator('var_property')
+    def var_property_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
@@ -93,10 +104,10 @@ class CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if operator (nullable) is None
+        # set to None if var_property (nullable) is None
         # and model_fields_set contains the field
-        if self.operator is None and "operator" in self.model_fields_set:
-            _dict['operator'] = None
+        if self.var_property is None and "var_property" in self.model_fields_set:
+            _dict['property'] = None
 
         return _dict
 
@@ -112,6 +123,7 @@ class CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner(BaseModel):
         _obj = cls.model_validate({
             "targetType": obj.get("targetType"),
             "operator": obj.get("operator"),
+            "property": obj.get("property"),
             "values": obj.get("values"),
             "ignoreCase": obj.get("ignoreCase") if obj.get("ignoreCase") is not None else False
         })

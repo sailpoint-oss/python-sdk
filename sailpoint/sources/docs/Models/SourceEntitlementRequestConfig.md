@@ -18,7 +18,7 @@ Entitlement Request Configuration
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_request_config** | [**SourceEntitlementAccessRequestConfig**](source-entitlement-access-request-config) |  | [optional] 
-**revocation_request_config** | [**SourceEntitlementRevocationRequestConfig**](source-entitlement-revocation-request-config) |  | [optional] 
+**revocation_request_config** | [**SourceEntitlementRequestConfigRevocationRequestConfig**](source-entitlement-request-config-revocation-request-config) |  | [optional] 
 }
 
 ## Example
@@ -41,12 +41,7 @@ access_request_config=sailpoint.sources.models.source_entitlement_access_request
                         value = 5, 
                         time_unit = 'DAYS', ), 
                     form_definition_id = '78258e80-e9e2-4e1a-a11f-ce0b7c62f25d', ),
-revocation_request_config=sailpoint.sources.models.source_entitlement_revocation_request_config.Source Entitlement Revocation Request Config(
-                    approval_schemes = [
-                        sailpoint.sources.models.source_entitlement_approval_scheme.Source Entitlement Approval Scheme(
-                            approver_type = 'GOVERNANCE_GROUP', 
-                            approver_id = 'e3eab852-8315-467f-9de7-70eda97f63c8', )
-                        ], )
+revocation_request_config=
 )
 
 ```

@@ -50,7 +50,16 @@ class TestIdentity(unittest.TestCase):
                 is_manager = True,
                 last_refresh = '2020-11-22T15:42:31.123Z',
                 attributes = {"uid":"86754","firstname":"Walter","cloudStatus":"UNREGISTERED","displayName":"Walter White","identificationNumber":"86754","lastSyncDate":1470348809380,"email":"walter.white@example.com","lastname":"White"},
-                lifecycle_state = None
+                lifecycle_state = sailpoint.identities.models.lifecycle_state_dto.Lifecycle State Dto(
+                    state_name = 'active', 
+                    manually_updated = True, ),
+                is_protected = False,
+                processing_details = sailpoint.identities.models.processing_details.ProcessingDetails(
+                    date = '2018-06-25T20:22:28.104Z', 
+                    stage = 'In Process', 
+                    retry_count = 0, 
+                    stack_trace = '<stack trace>', 
+                    message = '<message>', )
             )
         else:
             return Identity(

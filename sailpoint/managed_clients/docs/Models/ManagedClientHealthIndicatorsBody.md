@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **local_dev** | **bool** | Indicates if this is a local development instance | [optional] [default to False]
 **stacktrace** | **str** | Stacktrace associated with any error, if available | [optional] 
 **state** | **str** | Optional state value from the client | [optional] 
-**status** |  **Enum** [  'NORMAL',    'UNDEFINED',    'WARNING',    'ERROR',    'FAILED' ] | Status of the client at the time of report | [required]
+**status** |  **Enum** [  'NORMAL',    'UNDEFINED',    'NOT_CONFIGURED',    'NO_CLIENTS',    'CONFIGURING',    'WARNING',    'ERROR',    'FAILED',    'BUSY' ] | Status of the client at the time of report | [required]
 **uuid** | **str** | Optional UUID from the client | [optional] 
 **product** | **str** | Product type (e.g., idn) | [required]
 **va_version** | **str** | VA version installed on the client | [optional] 
@@ -40,10 +40,10 @@ Name | Type | Description | Notes
 **os_version** | **str** | Operating system version | [required]
 **os_type** | **str** | Operating system type | [required]
 **hypervisor** | **str** | Virtualization platform used | [required]
-**consolidated_health_indicators_status** |  **Enum** [  'NORMAL',    'WARNING',    'ERROR' ] | Consolidated health indicator status | [required]
+**consolidated_health_indicators_status** |  **Enum** [  'NORMAL',    'UNDEFINED',    'NOT_CONFIGURED',    'NO_CLIENTS',    'CONFIGURING',    'WARNING',    'ERROR',    'FAILED',    'BUSY' ] | Consolidated health indicator status. Null when the client has reported no health indicators. | [required]
 **last_notified_ccg_version** | **str** | The last CCG version for which notification was sent | [optional] 
-**deployed_processes** | **str** | Information about deployed processes | [optional] 
-**health_indicators** | [**ManagedClientHealthIndicatorsBodyHealthIndicators**](managed-client-health-indicators-body-health-indicators) |  | [required]
+**deployed_processes** | **[]DeployedProcess** | Information about deployed processes. Null when the client has reported none. | [optional] 
+**health_indicators** | **ManagedClientHealthIndicatorsBodyHealthIndicators** |  | [required]
 }
 
 ## Example
@@ -77,9 +77,11 @@ os_type='flatcar',
 hypervisor='vmware',
 consolidated_health_indicators_status='ERROR',
 last_notified_ccg_version='1068',
-deployed_processes='',
-health_indicators=sailpoint.managed_clients.models.managed_client_health_indicators_body_health_indicators.ManagedClientHealthIndicators_body_health_indicators(
-                    container = sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(
+deployed_processes=[
+                    { }
+                    ],
+health_indicators={
+                    'key' : sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(
                         errors = [
                             sailpoint.managed_clients.models.health_event.HealthEvent(
                                 detailed_message = 'CPU utilization is high', 
@@ -99,9 +101,8 @@ health_indicators=sailpoint.managed_clients.models.managed_client_health_indicat
                                 last_notified_time_stamp = '2025-08-06T06:53:22.206956Z', 
                                 cpu_utilization_percentage = 80, 
                                 free_space_percentage = 8, )
-                            ], ), 
-                    memory = sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(), 
-                    cpu = , )
+                            ], )
+                    }
 )
 
 ```

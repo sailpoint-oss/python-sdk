@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | The id for the Role | [optional] 
 **name** | **str** | The name of the Role | [optional] 
-**description** | **str** | Information about the Role | [optional] 
+**description** | **str** | Information about the Role. It is null when the Role has no description. | [optional] 
 **privileged** | **bool** | Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the role contains any access profiles that are privileged. Retained for backward compatibility. | [optional] [default to False]
 **owner** | [**IdentityReference**](identity-reference) |  | [optional] 
 **revocable** | **bool** | Indicates whether the Role can be revoked or requested | [optional] [default to False]
 **assignment_id** | **str** | the ID of the role assignment | [optional] 
-**end_date** | **datetime** | The date when a user's access expires. | [optional] 
+**end_date** | **datetime** | The date when a user's access expires. It is null when the access has no end date. | [optional] 
 **entitlements** | [**[]EntitlementReference**](entitlement-reference) | A list of entitlement references associated to this Role. | [optional] 
 **access_profiles** | [**[]AccessProfileReference**](access-profile-reference) | A list of access profile references associated to this Role. | [optional] 
 }

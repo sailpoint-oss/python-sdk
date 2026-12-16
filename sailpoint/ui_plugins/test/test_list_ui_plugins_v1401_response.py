@@ -35,7 +35,8 @@ class TestListUiPluginsV1401Response(unittest.TestCase):
         model = ListUiPluginsV1401Response()
         if include_optional:
             return ListUiPluginsV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListUiPluginsV1401Response(

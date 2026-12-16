@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **subtype** | **str** | The subtype value associated to the machine identity | [required]
 **owners** | [**MachineIdentityDtoOwners**](machine-identity-dto-owners) |  | [optional] 
 **source_id** | **str** | The source id associated to the machine identity | [optional] 
-**uuid** | **str** | The UUID associated to the machine identity directly aggregated from a source | [optional] 
+**uuid** | **str** | The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually. | [optional] 
 }
 
 ## Example

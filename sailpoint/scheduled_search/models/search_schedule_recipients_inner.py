@@ -19,7 +19,7 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,7 +29,8 @@ class SearchScheduleRecipientsInner(BaseModel):
     """ # noqa: E501
     type: StrictStr = Field(description="The type of object being referenced")
     id: StrictStr = Field(description="The ID of the referenced object")
-    __properties: ClassVar[List[str]] = ["type", "id"]
+    name: Optional[StrictStr] = Field(default=None, description="The name of the identity. The API adds it to responses; it is ignored in requests. It is null when the API cannot find the identity, for example in the response to a create request.")
+    __properties: ClassVar[List[str]] = ["type", "id", "name"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -68,8 +69,10 @@ class SearchScheduleRecipientsInner(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "name",
         ])
 
         _dict = self.model_dump(
@@ -77,6 +80,11 @@ class SearchScheduleRecipientsInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod
@@ -90,7 +98,8 @@ class SearchScheduleRecipientsInner(BaseModel):
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
-            "id": obj.get("id")
+            "id": obj.get("id"),
+            "name": obj.get("name")
         })
         return _obj
 

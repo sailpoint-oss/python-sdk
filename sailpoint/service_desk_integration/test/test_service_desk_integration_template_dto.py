@@ -35,10 +35,10 @@ class TestServiceDeskIntegrationTemplateDto(unittest.TestCase):
         model = ServiceDeskIntegrationTemplateDto()
         if include_optional:
             return ServiceDeskIntegrationTemplateDto(
-                id = 'id12345',
+                id = '',
                 name = 'aName',
-                created = '2015-05-28T14:07:17Z',
-                modified = '2015-05-28T14:07:17Z',
+                created = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                modified = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 type = 'Web Service SDIM',
                 attributes = {"property":"value","key":"value"},
                 provisioning_config = sailpoint.service_desk_integration.models.provisioning_config.Provisioning Config(

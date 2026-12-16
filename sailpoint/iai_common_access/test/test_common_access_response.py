@@ -39,12 +39,12 @@ class TestCommonAccessResponse(unittest.TestCase):
                 access = sailpoint.iai_common_access.models.common_access_item_access.Common Access Item Access(
                     id = '', 
                     type = 'ACCESS_PROFILE', 
+                    common_access_type = 'UNSET', 
                     name = '', 
                     description = '', 
                     owner_name = '', 
                     owner_id = '', ),
                 status = '',
-                common_access_type = 'UNSET',
                 last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 reviewed_by_user = True,
                 last_reviewed = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),

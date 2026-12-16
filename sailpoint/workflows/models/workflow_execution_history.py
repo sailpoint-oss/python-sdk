@@ -18,8 +18,11 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.workflows.models.workflow_definition import WorkflowDefinition
+from sailpoint.workflows.models.workflow_execution_event import WorkflowExecutionEvent
+from sailpoint.workflows.models.workflow_trigger import WorkflowTrigger
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,9 +30,9 @@ class WorkflowExecutionHistory(BaseModel):
     """
     WorkflowExecutionHistory
     """ # noqa: E501
-    definition: Optional[Dict[str, Any]] = None
-    history: Optional[Dict[str, Any]] = None
-    trigger: Optional[Dict[str, Any]] = None
+    definition: Optional[WorkflowDefinition] = None
+    history: Optional[List[WorkflowExecutionEvent]] = Field(default=None, description="List of workflow execution events for the given workflow execution")
+    trigger: Optional[WorkflowTrigger] = None
     __properties: ClassVar[List[str]] = ["definition", "history", "trigger"]
 
     model_config = ConfigDict(
@@ -71,6 +74,29 @@ class WorkflowExecutionHistory(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of definition
+        if self.definition:
+            _dict['definition'] = self.definition.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in history (list)
+        _items = []
+        if self.history:
+            for _item_history in self.history:
+                if _item_history:
+                    _items.append(_item_history.to_dict())
+            _dict['history'] = _items
+        # override the default output from pydantic by calling `to_dict()` of trigger
+        if self.trigger:
+            _dict['trigger'] = self.trigger.to_dict()
+        # set to None if definition (nullable) is None
+        # and model_fields_set contains the field
+        if self.definition is None and "definition" in self.model_fields_set:
+            _dict['definition'] = None
+
+        # set to None if trigger (nullable) is None
+        # and model_fields_set contains the field
+        if self.trigger is None and "trigger" in self.model_fields_set:
+            _dict['trigger'] = None
+
         return _dict
 
     @classmethod
@@ -83,9 +109,9 @@ class WorkflowExecutionHistory(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "definition": obj.get("definition"),
-            "history": obj.get("history"),
-            "trigger": obj.get("trigger")
+            "definition": WorkflowDefinition.from_dict(obj["definition"]) if obj.get("definition") is not None else None,
+            "history": [WorkflowExecutionEvent.from_dict(_item) for _item in obj["history"]] if obj.get("history") is not None else None,
+            "trigger": WorkflowTrigger.from_dict(obj["trigger"]) if obj.get("trigger") is not None else None
         })
         return _obj
 

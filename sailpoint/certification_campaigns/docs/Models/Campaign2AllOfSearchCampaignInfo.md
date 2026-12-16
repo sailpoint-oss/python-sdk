@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** |  **Enum** [  'IDENTITY',    'ACCESS' ] | The type of search campaign represented. | [required]
 **description** | **str** | Describes this search campaign. Intended for storing the query used, and possibly the number of identities selected/available. | [optional] 
+**reviewer_id** | **str** | The ID of the reviewer identity. Deprecated: use `reviewer` instead. Returned for campaigns and templates that were created with this legacy field, otherwise null. | [optional] 
 **reviewer** | [**Campaign2AllOfSearchCampaignInfoReviewer**](campaign2-all-of-search-campaign-info-reviewer) |  | [optional] 
 **query** | **str** | The scope for the campaign. The campaign will cover identities returned by the query and identities that have access items returned by the query. One of `query` or `identityIds` must be set. | [optional] 
 **identity_ids** | **[]str** | A direct list of identities to include in this campaign. One of `identityIds` or `query` must be set. | [optional] 
@@ -33,6 +34,7 @@ from sailpoint.certification_campaigns.models.campaign2_all_of_search_campaign_i
 campaign2_all_of_search_campaign_info = Campaign2AllOfSearchCampaignInfo(
 type='ACCESS',
 description='Search Campaign description',
+reviewer_id='2c91808568c529c60168cca6f90c1313',
 reviewer=sailpoint.certification_campaigns.models.campaign_2_all_of_search_campaign_info_reviewer.Campaign_2_allOf_searchCampaignInfo_reviewer(
                     type = 'IDENTITY', 
                     id = '2c91808568c529c60168cca6f90c1313', 

@@ -301,7 +301,7 @@ class TenantContextApi:
     @validate_call
     def patch_tenant_context_v1(
         self,
-        json_patch_operation: JsonPatchOperation,
+        json_patch_operation: List[JsonPatchOperation],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -320,7 +320,7 @@ class TenantContextApi:
         Allows the user to make incremental updates to tenant context records using [JSON Patch](https://tools.ietf.org/html/rfc6902) syntax.  This endpoint is specifically designed to modify the `/Key/*` field, supporting operations such as `add`, `remove`, or `replace` to manage key-value pairs.   Note that each tenant is limited to a maximum of 100 key-value pairs. 
 
         :param json_patch_operation: (required)
-        :type json_patch_operation: JsonPatchOperation
+        :type json_patch_operation: List[JsonPatchOperation]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -374,7 +374,7 @@ class TenantContextApi:
     @validate_call
     def patch_tenant_context_v1_with_http_info(
         self,
-        json_patch_operation: JsonPatchOperation,
+        json_patch_operation: List[JsonPatchOperation],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -393,7 +393,7 @@ class TenantContextApi:
         Allows the user to make incremental updates to tenant context records using [JSON Patch](https://tools.ietf.org/html/rfc6902) syntax.  This endpoint is specifically designed to modify the `/Key/*` field, supporting operations such as `add`, `remove`, or `replace` to manage key-value pairs.   Note that each tenant is limited to a maximum of 100 key-value pairs. 
 
         :param json_patch_operation: (required)
-        :type json_patch_operation: JsonPatchOperation
+        :type json_patch_operation: List[JsonPatchOperation]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -447,7 +447,7 @@ class TenantContextApi:
     @validate_call
     def patch_tenant_context_v1_without_preload_content(
         self,
-        json_patch_operation: JsonPatchOperation,
+        json_patch_operation: List[JsonPatchOperation],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -466,7 +466,7 @@ class TenantContextApi:
         Allows the user to make incremental updates to tenant context records using [JSON Patch](https://tools.ietf.org/html/rfc6902) syntax.  This endpoint is specifically designed to modify the `/Key/*` field, supporting operations such as `add`, `remove`, or `replace` to manage key-value pairs.   Note that each tenant is limited to a maximum of 100 key-value pairs. 
 
         :param json_patch_operation: (required)
-        :type json_patch_operation: JsonPatchOperation
+        :type json_patch_operation: List[JsonPatchOperation]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -525,6 +525,7 @@ class TenantContextApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'JsonPatchOperation': '',
         }
 
         _path_params: Dict[str, str] = {}

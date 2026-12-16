@@ -47,7 +47,8 @@ class TestCampaignTemplate(unittest.TestCase):
                     name = 'Mister Manager', 
                     email = 'mr.manager@example.com', ),
                 deadline_duration = 'P2W',
-                campaign = sailpoint.certification_campaigns.models.campaign.Campaign()
+                campaign = sailpoint.certification_campaigns.models.campaign.Campaign(),
+                migration_status = 'TO_BE_MIGRATED'
             )
         else:
             return CampaignTemplate(

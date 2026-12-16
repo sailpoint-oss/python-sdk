@@ -35,7 +35,8 @@ class TestGetSIMIntegrationV1401Response(unittest.TestCase):
         model = GetSIMIntegrationV1401Response()
         if include_optional:
             return GetSIMIntegrationV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetSIMIntegrationV1401Response(

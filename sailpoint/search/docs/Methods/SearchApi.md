@@ -99,7 +99,7 @@ with ApiClient(configuration) as api_client:
           "query" : {
             "query" : "name:a*",
             "timeZone" : "America/Chicago",
-            "fields" : "[\"firstName,lastName,email\"]",
+            "fields" : [ "firstName", "lastName", "email" ],
             "innerHit" : {
               "query" : "source.name:\\\"Active Directory\\\"",
               "type" : "access"
@@ -276,7 +276,7 @@ with ApiClient(configuration) as api_client:
           "query" : {
             "query" : "name:a*",
             "timeZone" : "America/Chicago",
-            "fields" : "[\"firstName,lastName,email\"]",
+            "fields" : [ "firstName", "lastName", "email" ],
             "innerHit" : {
               "query" : "source.name:\\\"Active Directory\\\"",
               "type" : "access"
@@ -513,7 +513,7 @@ with ApiClient(configuration) as api_client:
           "query" : {
             "query" : "name:a*",
             "timeZone" : "America/Chicago",
-            "fields" : "[\"firstName,lastName,email\"]",
+            "fields" : [ "firstName", "lastName", "email" ],
             "innerHit" : {
               "query" : "source.name:\\\"Active Directory\\\"",
               "type" : "access"

@@ -58,7 +58,7 @@ class DeclassifySourceApi:
     ) -> None:
         """Declassify source's all accounts
 
-        Use this API to declassify all the accounts from a source. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
+        Use this API to declassify all the accounts from a source. The API returns 404 when the source has no machine account classification configuration. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
         :param source_id: Source ID. (required)
         :type source_id: str
@@ -100,6 +100,7 @@ class DeclassifySourceApi:
             '400': "ErrorResponseDto",
             '401': "SendDeclassifyMachineAccountFromSourceV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SendDeclassifyMachineAccountFromSourceV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -134,7 +135,7 @@ class DeclassifySourceApi:
     ) -> ApiResponse[None]:
         """Declassify source's all accounts
 
-        Use this API to declassify all the accounts from a source. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
+        Use this API to declassify all the accounts from a source. The API returns 404 when the source has no machine account classification configuration. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
         :param source_id: Source ID. (required)
         :type source_id: str
@@ -176,6 +177,7 @@ class DeclassifySourceApi:
             '400': "ErrorResponseDto",
             '401': "SendDeclassifyMachineAccountFromSourceV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SendDeclassifyMachineAccountFromSourceV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -210,7 +212,7 @@ class DeclassifySourceApi:
     ) -> RESTResponseType:
         """Declassify source's all accounts
 
-        Use this API to declassify all the accounts from a source. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
+        Use this API to declassify all the accounts from a source. The API returns 404 when the source has no machine account classification configuration. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
         :param source_id: Source ID. (required)
         :type source_id: str
@@ -252,6 +254,7 @@ class DeclassifySourceApi:
             '400': "ErrorResponseDto",
             '401': "SendDeclassifyMachineAccountFromSourceV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SendDeclassifyMachineAccountFromSourceV1429Response",
             '500': "ErrorResponseDto",
         }

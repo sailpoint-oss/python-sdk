@@ -419,6 +419,7 @@ class AppsApi:
             '400': "ErrorResponseDto",
             '401': "GetSourceAppV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetSourceAppV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -503,6 +504,7 @@ class AppsApi:
             '400': "ErrorResponseDto",
             '401': "GetSourceAppV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetSourceAppV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -587,6 +589,7 @@ class AppsApi:
             '400': "ErrorResponseDto",
             '401': "GetSourceAppV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetSourceAppV1429Response",
             '500': "ErrorResponseDto",
         }

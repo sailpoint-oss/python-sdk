@@ -25,9 +25,9 @@ from typing_extensions import Self
 
 class WorkflowTrigger(BaseModel):
     """
-    The trigger that starts the workflow
+    The trigger that starts the workflow. It is null in list responses for a workflow that has no trigger.
     """ # noqa: E501
-    type: StrictStr = Field(description="The trigger type")
+    type: StrictStr = Field(description="The trigger type. `AccessRequestTrigger` is used by workflows that are attached to access requests.")
     display_name: Optional[StrictStr] = Field(default=None, description="The trigger display name", alias="displayName")
     mode: Optional[StrictStr] = Field(default=None, description="Mode used by the trigger.")
     attributes: Optional[Dict[str, Any]] = Field(description="Workflow Trigger Attributes.")
@@ -36,8 +36,8 @@ class WorkflowTrigger(BaseModel):
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['EVENT', 'EXTERNAL', 'SCHEDULED', '']):
-            warnings.warn(f"must be one of enum values ('EVENT', 'EXTERNAL', 'SCHEDULED', '') unknown value: {value}")
+        if value not in set(['EVENT', 'EXTERNAL', 'SCHEDULED', 'AccessRequestTrigger', '']):
+            warnings.warn(f"must be one of enum values ('EVENT', 'EXTERNAL', 'SCHEDULED', 'AccessRequestTrigger', '') unknown value: {value}")
         return value
 
     @field_validator('mode')

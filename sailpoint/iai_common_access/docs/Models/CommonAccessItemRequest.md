@@ -29,6 +29,7 @@ common_access_item_request = CommonAccessItemRequest(
 access=sailpoint.iai_common_access.models.common_access_item_access.Common Access Item Access(
                     id = '', 
                     type = 'ACCESS_PROFILE', 
+                    common_access_type = 'UNSET', 
                     name = '', 
                     description = '', 
                     owner_name = '', 

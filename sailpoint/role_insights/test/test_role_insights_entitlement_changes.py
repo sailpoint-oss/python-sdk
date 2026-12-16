@@ -40,6 +40,7 @@ class TestRoleInsightsEntitlementChanges(unittest.TestCase):
                 description = 'Full administrative access to IdentityNow',
                 attribute = 'assignedGroups',
                 value = 'ORG_ADMIN',
+                privilege_level = 'HIGH',
                 source = 'IdentityNow',
                 insight = sailpoint.role_insights.models.role_insights_insight.Role Insights Insight(
                     type = 'ADD', 

@@ -21,8 +21,9 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.identities.models.identity_lifecycle_state import IdentityLifecycleState
 from sailpoint.identities.models.identity_manager_ref import IdentityManagerRef
+from sailpoint.identities.models.lifecycle_state_dto import LifecycleStateDto
+from sailpoint.identities.models.processing_details import ProcessingDetails
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -42,8 +43,10 @@ class Identity(BaseModel):
     is_manager: Optional[StrictBool] = Field(default=False, description="Whether this identity is a manager of another identity", alias="isManager")
     last_refresh: Optional[datetime] = Field(default=None, description="The last time the identity was refreshed by the system", alias="lastRefresh")
     attributes: Optional[Dict[str, Any]] = Field(default=None, description="A map with the identity attributes for the identity")
-    lifecycle_state: Optional[IdentityLifecycleState] = Field(default=None, alias="lifecycleState")
-    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "alias", "emailAddress", "processingState", "identityStatus", "managerRef", "isManager", "lastRefresh", "attributes", "lifecycleState"]
+    lifecycle_state: Optional[LifecycleStateDto] = Field(default=None, description="Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state.", alias="lifecycleState")
+    is_protected: Optional[StrictBool] = Field(default=False, description="Whether the identity is protected from accidental deletion or modification.", alias="isProtected")
+    processing_details: Optional[ProcessingDetails] = Field(default=None, description="Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error.", alias="processingDetails")
+    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "alias", "emailAddress", "processingState", "identityStatus", "managerRef", "isManager", "lastRefresh", "attributes", "lifecycleState", "isProtected", "processingDetails"]
 
     @field_validator('processing_state')
     def processing_state_validate_enum(cls, value):
@@ -116,6 +119,9 @@ class Identity(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of lifecycle_state
         if self.lifecycle_state:
             _dict['lifecycleState'] = self.lifecycle_state.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of processing_details
+        if self.processing_details:
+            _dict['processingDetails'] = self.processing_details.to_dict()
         # set to None if email_address (nullable) is None
         # and model_fields_set contains the field
         if self.email_address is None and "email_address" in self.model_fields_set:
@@ -130,6 +136,16 @@ class Identity(BaseModel):
         # and model_fields_set contains the field
         if self.manager_ref is None and "manager_ref" in self.model_fields_set:
             _dict['managerRef'] = None
+
+        # set to None if lifecycle_state (nullable) is None
+        # and model_fields_set contains the field
+        if self.lifecycle_state is None and "lifecycle_state" in self.model_fields_set:
+            _dict['lifecycleState'] = None
+
+        # set to None if processing_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.processing_details is None and "processing_details" in self.model_fields_set:
+            _dict['processingDetails'] = None
 
         return _dict
 
@@ -155,7 +171,9 @@ class Identity(BaseModel):
             "isManager": obj.get("isManager") if obj.get("isManager") is not None else False,
             "lastRefresh": obj.get("lastRefresh"),
             "attributes": obj.get("attributes"),
-            "lifecycleState": IdentityLifecycleState.from_dict(obj["lifecycleState"]) if obj.get("lifecycleState") is not None else None
+            "lifecycleState": LifecycleStateDto.from_dict(obj["lifecycleState"]) if obj.get("lifecycleState") is not None else None,
+            "isProtected": obj.get("isProtected") if obj.get("isProtected") is not None else False,
+            "processingDetails": ProcessingDetails.from_dict(obj["processingDetails"]) if obj.get("processingDetails") is not None else None
         })
         return _obj
 

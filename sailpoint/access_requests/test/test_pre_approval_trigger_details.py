@@ -37,7 +37,8 @@ class TestPreApprovalTriggerDetails(unittest.TestCase):
             return PreApprovalTriggerDetails(
                 comment = 'Access is Approved',
                 reviewer = 'John Doe',
-                decision = 'APPROVED'
+                decision = 'APPROVED',
+                var_date = '2023-04-11T17:42:25.613Z'
             )
         else:
             return PreApprovalTriggerDetails(

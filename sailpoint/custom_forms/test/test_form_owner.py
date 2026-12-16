@@ -37,7 +37,8 @@ class TestFormOwner(unittest.TestCase):
             return FormOwner(
                 type = 'IDENTITY',
                 id = '2c9180867624cbd7017642d8c8c81f67',
-                name = 'Grant Smith'
+                name = 'Grant Smith',
+                full_name = 'Grant Smith'
             )
         else:
             return FormOwner(

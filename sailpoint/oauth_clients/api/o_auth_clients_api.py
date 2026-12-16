@@ -388,7 +388,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -461,7 +461,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -534,7 +534,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -666,7 +666,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -739,7 +739,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -812,7 +812,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1225,7 +1225,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1302,7 +1302,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1379,7 +1379,7 @@ class OAuthClientsApi:
             '400': "ErrorResponseDto",
             '401': "ListOauthClientsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListOauthClientsV1429Response",
             '500': "ErrorResponseDto",
         }

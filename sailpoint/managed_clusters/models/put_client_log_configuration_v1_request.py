@@ -13,34 +13,39 @@
 
 
 from __future__ import annotations
+from inspect import getfullargspec
 import json
 import pprint
+import re  # noqa: F401
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
-from typing import Any, List, Optional
+from typing import Optional
 from sailpoint.managed_clusters.models.client_log_configuration_duration_minutes import ClientLogConfigurationDurationMinutes
 from sailpoint.managed_clusters.models.client_log_configuration_expiration import ClientLogConfigurationExpiration
-from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
+from pydantic import Field
 
-PUTCLIENTLOGCONFIGURATIONV1REQUEST_ONE_OF_SCHEMAS = ["ClientLogConfigurationDurationMinutes", "ClientLogConfigurationExpiration"]
+PUTCLIENTLOGCONFIGURATIONV1REQUEST_ANY_OF_SCHEMAS = ["ClientLogConfigurationDurationMinutes", "ClientLogConfigurationExpiration"]
 
 class PutClientLogConfigurationV1Request(BaseModel):
     """
     PutClientLogConfigurationV1Request
     """
+
     # data type: ClientLogConfigurationDurationMinutes
-    oneof_schema_1_validator: Optional[ClientLogConfigurationDurationMinutes] = None
+    anyof_schema_1_validator: Optional[ClientLogConfigurationDurationMinutes] = None
     # data type: ClientLogConfigurationExpiration
-    oneof_schema_2_validator: Optional[ClientLogConfigurationExpiration] = None
-    actual_instance: Optional[Union[ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration]] = None
-    one_of_schemas: Set[str] = { "ClientLogConfigurationDurationMinutes", "ClientLogConfigurationExpiration" }
+    anyof_schema_2_validator: Optional[ClientLogConfigurationExpiration] = None
+    if TYPE_CHECKING:
+        actual_instance: Optional[Union[ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration]] = None
+    else:
+        actual_instance: Any = None
+    any_of_schemas: Set[str] = { "ClientLogConfigurationDurationMinutes", "ClientLogConfigurationExpiration" }
 
-    model_config = ConfigDict(
-        validate_assignment=True,
-        protected_namespaces=(),
-    )
-
+    model_config = {
+        "validate_assignment": True,
+        "protected_namespaces": (),
+    }
 
     def __init__(self, *args, **kwargs) -> None:
         if args:
@@ -53,31 +58,29 @@ class PutClientLogConfigurationV1Request(BaseModel):
             super().__init__(**kwargs)
 
     @field_validator('actual_instance')
-    def actual_instance_must_validate_oneof(cls, v):
+    def actual_instance_must_validate_anyof(cls, v):
         instance = PutClientLogConfigurationV1Request.model_construct()
         error_messages = []
-        match = 0
         # validate data type: ClientLogConfigurationDurationMinutes
         if not isinstance(v, ClientLogConfigurationDurationMinutes):
             error_messages.append(f"Error! Input type `{type(v)}` is not `ClientLogConfigurationDurationMinutes`")
         else:
-            match += 1
+            return v
+
         # validate data type: ClientLogConfigurationExpiration
         if not isinstance(v, ClientLogConfigurationExpiration):
             error_messages.append(f"Error! Input type `{type(v)}` is not `ClientLogConfigurationExpiration`")
         else:
-            match += 1
-        if match > 1:
-            # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in PutClientLogConfigurationV1Request with oneOf schemas: ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration. Details: " + ", ".join(error_messages))
-        elif match == 0:
+            return v
+
+        if error_messages:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in PutClientLogConfigurationV1Request with oneOf schemas: ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting the actual_instance in PutClientLogConfigurationV1Request with anyOf schemas: ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration. Details: " + ", ".join(error_messages))
         else:
             return v
 
     @classmethod
-    def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+    def from_dict(cls, obj: Dict[str, Any]) -> Self:
         return cls.from_json(json.dumps(obj))
 
     @classmethod
@@ -85,27 +88,22 @@ class PutClientLogConfigurationV1Request(BaseModel):
         """Returns the object represented by the json string"""
         instance = cls.model_construct()
         error_messages = []
-        match = 0
-
-        # deserialize data into ClientLogConfigurationDurationMinutes
+        # anyof_schema_1_validator: Optional[ClientLogConfigurationDurationMinutes] = None
         try:
             instance.actual_instance = ClientLogConfigurationDurationMinutes.from_json(json_str)
-            match += 1
+            return instance
         except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into ClientLogConfigurationExpiration
+             error_messages.append(str(e))
+        # anyof_schema_2_validator: Optional[ClientLogConfigurationExpiration] = None
         try:
             instance.actual_instance = ClientLogConfigurationExpiration.from_json(json_str)
-            match += 1
+            return instance
         except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
+             error_messages.append(str(e))
 
-        if match > 1:
-            # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into PutClientLogConfigurationV1Request with oneOf schemas: ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration. Details: " + ", ".join(error_messages))
-        elif match == 0:
+        if error_messages:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into PutClientLogConfigurationV1Request with oneOf schemas: ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into PutClientLogConfigurationV1Request with anyOf schemas: ClientLogConfigurationDurationMinutes, ClientLogConfigurationExpiration. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -127,7 +125,6 @@ class PutClientLogConfigurationV1Request(BaseModel):
         if hasattr(self.actual_instance, "to_dict") and callable(self.actual_instance.to_dict):
             return self.actual_instance.to_dict()
         else:
-            # primitive type
             return self.actual_instance
 
     def to_str(self) -> str:

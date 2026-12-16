@@ -23,7 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from sailpoint.saved_search.models.column import Column
 from sailpoint.saved_search.models.index import Index
-from sailpoint.saved_search.models.saved_search_detail_filters import SavedSearchDetailFilters
+from sailpoint.saved_search.models.savedsearchfilter import Savedsearchfilter
 from sailpoint.saved_search.models.typed_reference import TypedReference
 from typing import Optional, Set
 from typing_extensions import Self
@@ -42,7 +42,7 @@ class SavedSearch(BaseModel):
     fields: Optional[List[StrictStr]] = Field(default=None, description="The fields to be searched against in a multi-field query. ")
     order_by: Optional[Dict[str, List[StrictStr]]] = Field(default=None, description="Sort by index. This takes precedence over the `sort` property. ", alias="orderBy")
     sort: Optional[List[StrictStr]] = Field(default=None, description="The fields to be used to sort the search results. ")
-    filters: Optional[SavedSearchDetailFilters] = None
+    filters: Optional[Dict[str, Savedsearchfilter]] = Field(default=None, description="The filters to be applied for each filtered field name. The key is the field name.")
     id: Optional[StrictStr] = Field(default=None, description="The saved search ID. ")
     owner: Optional[TypedReference] = None
     owner_id: Optional[StrictStr] = Field(default=None, description="The ID of the identity that owns this saved search.", alias="ownerId")
@@ -97,9 +97,13 @@ class SavedSearch(BaseModel):
                         _item.to_dict() for _item in self.columns[_key_columns]
                     ]
             _dict['columns'] = _field_dict_of_array
-        # override the default output from pydantic by calling `to_dict()` of filters
+        # override the default output from pydantic by calling `to_dict()` of each value in filters (dict)
+        _field_dict = {}
         if self.filters:
-            _dict['filters'] = self.filters.to_dict()
+            for _key_filters in self.filters:
+                if self.filters[_key_filters]:
+                    _field_dict[_key_filters] = self.filters[_key_filters].to_dict()
+            _dict['filters'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of owner
         if self.owner:
             _dict['owner'] = self.owner.to_dict()
@@ -167,7 +171,12 @@ class SavedSearch(BaseModel):
             "fields": obj.get("fields"),
             "orderBy": obj.get("orderBy"),
             "sort": obj.get("sort"),
-            "filters": SavedSearchDetailFilters.from_dict(obj["filters"]) if obj.get("filters") is not None else None,
+            "filters": dict(
+                (_k, Savedsearchfilter.from_dict(_v))
+                for _k, _v in obj["filters"].items()
+            )
+            if obj.get("filters") is not None
+            else None,
             "id": obj.get("id"),
             "owner": TypedReference.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "ownerId": obj.get("ownerId"),

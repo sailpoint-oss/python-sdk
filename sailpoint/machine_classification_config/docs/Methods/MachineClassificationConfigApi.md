@@ -221,6 +221,7 @@ configuration.experimental = True
 with ApiClient(configuration) as api_client:
     source_id = 'ef38f94347e94562b5bb8424a56397d8' # str | Source ID. # str | Source ID.
     machine_classification_config = '''{
+          "sourceId" : "2c9180835d191a86015d28455b4a2329",
           "criteria" : {
             "children" : [ {
               "children" : [ {

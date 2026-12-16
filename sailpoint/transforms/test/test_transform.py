@@ -37,13 +37,13 @@ class TestTransform(unittest.TestCase):
             return Transform(
                 name = 'Timestamp To Date',
                 type = 'dateFormat',
-                attributes = None
+                attributes = { }
             )
         else:
             return Transform(
                 name = 'Timestamp To Date',
                 type = 'dateFormat',
-                attributes = None,
+                attributes = { },
         )
         """
 

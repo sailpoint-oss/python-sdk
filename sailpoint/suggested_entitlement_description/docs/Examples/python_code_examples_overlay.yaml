@@ -7,7 +7,7 @@
         from sailpoint.suggested_entitlement_description.api.suggested_entitlement_description_api import SuggestedEntitlementDescriptionApi
         from sailpoint.suggested_entitlement_description.api_client import ApiClient
         from sailpoint.suggested_entitlement_description.models.bulk_approve_entitlement_recommendation_request import BulkApproveEntitlementRecommendationRequest
-        from sailpoint.suggested_entitlement_description.models.bulk_approve_entitlement_recommendation_result import BulkApproveEntitlementRecommendationResult
+        from sailpoint.suggested_entitlement_description.models.bulk_approve_entitlement_recommendation_response import BulkApproveEntitlementRecommendationResponse
         from sailpoint.configuration import Configuration
         configuration = Configuration()
 
@@ -33,8 +33,7 @@
               # Below is a request that includes all optional parameters
               # results = SuggestedEntitlementDescriptionApi(api_client).approve_bulk_entitlement_recommendations_v1(new_bulk_approve_entitlement_recommendation_request, x_sail_point_experimental)
               print("The response of SuggestedEntitlementDescriptionApi->approve_bulk_entitlement_recommendations_v1:\n")
-              for item in results:
-                  print(item.model_dump_json(by_alias=True, indent=4))
+              print(results.model_dump_json(by_alias=True, indent=4))
           except Exception as e:
               print("Exception when calling SuggestedEntitlementDescriptionApi->approve_bulk_entitlement_recommendations_v1: %s\n" % e)
 - path: /suggested-entitlement-descriptions/v1/auto-write-settings
@@ -266,7 +265,7 @@
               print(results.model_dump_json(by_alias=True, indent=4))
           except Exception as e:
               print("Exception when calling SuggestedEntitlementDescriptionApi->patch_entitlement_recommendation_v1: %s\n" % e)
-- path: /suggested-entitlement-descriptions/v1
+- path: /suggested-entitlement-descriptions/v1/{id}
   method: PATCH
   xCodeSample:
     - lang: Python
@@ -342,7 +341,9 @@
 
 
         with ApiClient(configuration) as api_client:
-          sed_approval = '''[sailpoint.suggested_entitlement_description.SedApproval()]''' # List[SedApproval] | Sed Approval
+          sed_approval = '''{
+          "items" : [ "016629d1-1d25-463f-97f3-c66868466502" ]
+        }''' # SedApproval | Sed Approval
           try:
               # Submit bulk approval request
               new_sed_approval = SedApproval.from_json(sed_approval)

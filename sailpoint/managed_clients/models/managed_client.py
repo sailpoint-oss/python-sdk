@@ -19,8 +19,10 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.managed_clients.models.deployed_process import DeployedProcess
+from sailpoint.managed_clients.models.health_indicator_category import HealthIndicatorCategory
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -41,7 +43,7 @@ class ManagedClient(BaseModel):
     name: Optional[StrictStr] = Field(default='VA-$clientId', description="ManagedClient name")
     since_last_seen: Optional[StrictStr] = Field(default=None, description="Milliseconds since the ManagedClient has polled the server", alias="sinceLastSeen")
     status: Optional[StrictStr] = Field(default=None, description="Status of the ManagedClient")
-    type: StrictStr = Field(description="Type of the ManagedClient (VA, CCG)")
+    type: Optional[StrictStr] = Field(description="Type of the ManagedClient (VA, CCG). Null when the client was created without a type.")
     cluster_type: Optional[StrictStr] = Field(default=None, description="Cluster Type of the ManagedClient", alias="clusterType")
     va_download_url: Optional[StrictStr] = Field(default=None, description="ManagedClient VA download URL", alias="vaDownloadUrl")
     va_version: Optional[StrictStr] = Field(default=None, description="Version that the ManagedClient's VA is running", alias="vaVersion")
@@ -49,7 +51,11 @@ class ManagedClient(BaseModel):
     created_at: Optional[datetime] = Field(default=None, description="The date/time this ManagedClient was created", alias="createdAt")
     updated_at: Optional[datetime] = Field(default=None, description="The date/time this ManagedClient was last updated", alias="updatedAt")
     provision_status: Optional[StrictStr] = Field(default=None, description="The provisioning status of the ManagedClient", alias="provisionStatus")
-    __properties: ClassVar[List[str]] = ["id", "alertKey", "apiGatewayBaseUrl", "cookbook", "ccId", "clientId", "clusterId", "description", "ipAddress", "lastSeen", "name", "sinceLastSeen", "status", "type", "clusterType", "vaDownloadUrl", "vaVersion", "secret", "createdAt", "updatedAt", "provisionStatus"]
+    health_indicators: Optional[Dict[str, HealthIndicatorCategory]] = Field(default=None, description="Health indicators reported by the Managed Client, grouped by category (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators.", alias="healthIndicators")
+    consolidated_health_indicators_status: Optional[StrictStr] = Field(default=None, description="The consolidated status of all health indicators of the Managed Client. Null when there are no health indicators.", alias="consolidatedHealthIndicatorsStatus")
+    cpos: Optional[StrictBool] = Field(default=False, description="Indicates whether the Managed Client runs CPOS (the containerized platform).")
+    deployed_processes: Optional[List[DeployedProcess]] = Field(default=None, description="The processes deployed on the Managed Client. Null when the client has reported none.", alias="deployedProcesses")
+    __properties: ClassVar[List[str]] = ["id", "alertKey", "apiGatewayBaseUrl", "cookbook", "ccId", "clientId", "clusterId", "description", "ipAddress", "lastSeen", "name", "sinceLastSeen", "status", "type", "clusterType", "vaDownloadUrl", "vaVersion", "secret", "createdAt", "updatedAt", "provisionStatus", "healthIndicators", "consolidatedHealthIndicatorsStatus", "cpos", "deployedProcesses"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -79,6 +85,16 @@ class ManagedClient(BaseModel):
 
         if value not in set(['PROVISIONED', 'DRAFT']):
             warnings.warn(f"must be one of enum values ('PROVISIONED', 'DRAFT') unknown value: {value}")
+        return value
+
+    @field_validator('consolidated_health_indicators_status')
+    def consolidated_health_indicators_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY']):
+            warnings.warn(f"must be one of enum values ('NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -121,6 +137,10 @@ class ManagedClient(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -133,6 +153,10 @@ class ManagedClient(BaseModel):
             "va_download_url",
             "va_version",
             "provision_status",
+            "health_indicators",
+            "consolidated_health_indicators_status",
+            "cpos",
+            "deployed_processes",
         ])
 
         _dict = self.model_dump(
@@ -140,6 +164,20 @@ class ManagedClient(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each value in health_indicators (dict)
+        _field_dict = {}
+        if self.health_indicators:
+            for _key_health_indicators in self.health_indicators:
+                if self.health_indicators[_key_health_indicators]:
+                    _field_dict[_key_health_indicators] = self.health_indicators[_key_health_indicators].to_dict()
+            _dict['healthIndicators'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of each item in deployed_processes (list)
+        _items = []
+        if self.deployed_processes:
+            for _item_deployed_processes in self.deployed_processes:
+                if _item_deployed_processes:
+                    _items.append(_item_deployed_processes.to_dict())
+            _dict['deployedProcesses'] = _items
         # set to None if id (nullable) is None
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
@@ -190,6 +228,11 @@ class ManagedClient(BaseModel):
         if self.status is None and "status" in self.model_fields_set:
             _dict['status'] = None
 
+        # set to None if type (nullable) is None
+        # and model_fields_set contains the field
+        if self.type is None and "type" in self.model_fields_set:
+            _dict['type'] = None
+
         # set to None if cluster_type (nullable) is None
         # and model_fields_set contains the field
         if self.cluster_type is None and "cluster_type" in self.model_fields_set:
@@ -225,6 +268,21 @@ class ManagedClient(BaseModel):
         if self.provision_status is None and "provision_status" in self.model_fields_set:
             _dict['provisionStatus'] = None
 
+        # set to None if health_indicators (nullable) is None
+        # and model_fields_set contains the field
+        if self.health_indicators is None and "health_indicators" in self.model_fields_set:
+            _dict['healthIndicators'] = None
+
+        # set to None if consolidated_health_indicators_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.consolidated_health_indicators_status is None and "consolidated_health_indicators_status" in self.model_fields_set:
+            _dict['consolidatedHealthIndicatorsStatus'] = None
+
+        # set to None if deployed_processes (nullable) is None
+        # and model_fields_set contains the field
+        if self.deployed_processes is None and "deployed_processes" in self.model_fields_set:
+            _dict['deployedProcesses'] = None
+
         return _dict
 
     @classmethod
@@ -257,7 +315,16 @@ class ManagedClient(BaseModel):
             "secret": obj.get("secret"),
             "createdAt": obj.get("createdAt"),
             "updatedAt": obj.get("updatedAt"),
-            "provisionStatus": obj.get("provisionStatus")
+            "provisionStatus": obj.get("provisionStatus"),
+            "healthIndicators": dict(
+                (_k, HealthIndicatorCategory.from_dict(_v))
+                for _k, _v in obj["healthIndicators"].items()
+            )
+            if obj.get("healthIndicators") is not None
+            else None,
+            "consolidatedHealthIndicatorsStatus": obj.get("consolidatedHealthIndicatorsStatus"),
+            "cpos": obj.get("cpos") if obj.get("cpos") is not None else False,
+            "deployedProcesses": [DeployedProcess.from_dict(_item) for _item in obj["deployedProcesses"]] if obj.get("deployedProcesses") is not None else None
         })
         return _obj
 

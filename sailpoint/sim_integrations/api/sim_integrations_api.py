@@ -19,7 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
-from sailpoint.sim_integrations.models.json_patch import JsonPatch
+from sailpoint.sim_integrations.models.json_patch_operation import JsonPatchOperation
 from sailpoint.sim_integrations.models.service_desk_integration_dto import ServiceDeskIntegrationDto
 from sailpoint.sim_integrations.models.sim_integration_details import SimIntegrationDetails
 
@@ -1215,7 +1215,7 @@ class SIMIntegrationsApi:
     def patch_before_provisioning_rule_v1(
         self,
         id: Annotated[StrictStr, Field(description="SIM integration id")],
-        json_patch: Annotated[JsonPatch, Field(description="The JsonPatch object that describes the changes of SIM beforeProvisioningRule.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JsonPatch object that describes the changes of SIM beforeProvisioningRule.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1236,8 +1236,8 @@ class SIMIntegrationsApi:
 
         :param id: SIM integration id (required)
         :type id: str
-        :param json_patch: The JsonPatch object that describes the changes of SIM beforeProvisioningRule. (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JsonPatch object that describes the changes of SIM beforeProvisioningRule. (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1264,7 +1264,7 @@ class SIMIntegrationsApi:
 
         _param = self._patch_before_provisioning_rule_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1296,7 +1296,7 @@ class SIMIntegrationsApi:
     def patch_before_provisioning_rule_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="SIM integration id")],
-        json_patch: Annotated[JsonPatch, Field(description="The JsonPatch object that describes the changes of SIM beforeProvisioningRule.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JsonPatch object that describes the changes of SIM beforeProvisioningRule.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1317,8 +1317,8 @@ class SIMIntegrationsApi:
 
         :param id: SIM integration id (required)
         :type id: str
-        :param json_patch: The JsonPatch object that describes the changes of SIM beforeProvisioningRule. (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JsonPatch object that describes the changes of SIM beforeProvisioningRule. (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1345,7 +1345,7 @@ class SIMIntegrationsApi:
 
         _param = self._patch_before_provisioning_rule_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1377,7 +1377,7 @@ class SIMIntegrationsApi:
     def patch_before_provisioning_rule_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="SIM integration id")],
-        json_patch: Annotated[JsonPatch, Field(description="The JsonPatch object that describes the changes of SIM beforeProvisioningRule.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JsonPatch object that describes the changes of SIM beforeProvisioningRule.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1398,8 +1398,8 @@ class SIMIntegrationsApi:
 
         :param id: SIM integration id (required)
         :type id: str
-        :param json_patch: The JsonPatch object that describes the changes of SIM beforeProvisioningRule. (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JsonPatch object that describes the changes of SIM beforeProvisioningRule. (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1426,7 +1426,7 @@ class SIMIntegrationsApi:
 
         _param = self._patch_before_provisioning_rule_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1453,7 +1453,7 @@ class SIMIntegrationsApi:
     def _patch_before_provisioning_rule_v1_serialize(
         self,
         id,
-        json_patch,
+        json_patch_operation,
         x_sail_point_experimental,
         _request_auth,
         _content_type,
@@ -1464,6 +1464,7 @@ class SIMIntegrationsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'JsonPatchOperation': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -1484,8 +1485,8 @@ class SIMIntegrationsApi:
             _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
         # process the form parameters
         # process the body parameter
-        if json_patch is not None:
-            _body_params = json_patch
+        if json_patch_operation is not None:
+            _body_params = json_patch_operation
 
 
         # set the HTTP header `Accept`
@@ -1536,7 +1537,7 @@ class SIMIntegrationsApi:
     def patch_sim_attributes_v1(
         self,
         id: Annotated[StrictStr, Field(description="SIM integration id")],
-        json_patch: Annotated[JsonPatch, Field(description="The JsonPatch object that describes the changes of SIM")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JsonPatch object that describes the changes of SIM")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1557,8 +1558,8 @@ class SIMIntegrationsApi:
 
         :param id: SIM integration id (required)
         :type id: str
-        :param json_patch: The JsonPatch object that describes the changes of SIM (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JsonPatch object that describes the changes of SIM (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1585,7 +1586,7 @@ class SIMIntegrationsApi:
 
         _param = self._patch_sim_attributes_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1617,7 +1618,7 @@ class SIMIntegrationsApi:
     def patch_sim_attributes_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="SIM integration id")],
-        json_patch: Annotated[JsonPatch, Field(description="The JsonPatch object that describes the changes of SIM")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JsonPatch object that describes the changes of SIM")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1638,8 +1639,8 @@ class SIMIntegrationsApi:
 
         :param id: SIM integration id (required)
         :type id: str
-        :param json_patch: The JsonPatch object that describes the changes of SIM (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JsonPatch object that describes the changes of SIM (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1666,7 +1667,7 @@ class SIMIntegrationsApi:
 
         _param = self._patch_sim_attributes_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1698,7 +1699,7 @@ class SIMIntegrationsApi:
     def patch_sim_attributes_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="SIM integration id")],
-        json_patch: Annotated[JsonPatch, Field(description="The JsonPatch object that describes the changes of SIM")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JsonPatch object that describes the changes of SIM")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1719,8 +1720,8 @@ class SIMIntegrationsApi:
 
         :param id: SIM integration id (required)
         :type id: str
-        :param json_patch: The JsonPatch object that describes the changes of SIM (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JsonPatch object that describes the changes of SIM (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1747,7 +1748,7 @@ class SIMIntegrationsApi:
 
         _param = self._patch_sim_attributes_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1774,7 +1775,7 @@ class SIMIntegrationsApi:
     def _patch_sim_attributes_v1_serialize(
         self,
         id,
-        json_patch,
+        json_patch_operation,
         x_sail_point_experimental,
         _request_auth,
         _content_type,
@@ -1785,6 +1786,7 @@ class SIMIntegrationsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'JsonPatchOperation': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -1805,8 +1807,8 @@ class SIMIntegrationsApi:
             _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
         # process the form parameters
         # process the body parameter
-        if json_patch is not None:
-            _body_params = json_patch
+        if json_patch_operation is not None:
+            _body_params = json_patch_operation
 
 
         # set the HTTP header `Accept`

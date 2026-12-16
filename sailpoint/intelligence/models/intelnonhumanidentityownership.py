@@ -19,7 +19,7 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.intelligence.models.intelnonhumanidentityownershipcategory import Intelnonhumanidentityownershipcategory
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,11 @@ class Intelnonhumanidentityownership(BaseModel):
     """ # noqa: E501
     agents: Intelnonhumanidentityownershipcategory = Field(description="Ownership for non-human identities with subtype AI Agent.")
     applications: Intelnonhumanidentityownershipcategory = Field(description="Ownership for non-human identities with subtype Application.")
-    __properties: ClassVar[List[str]] = ["agents", "applications"]
+    mcp_servers: Optional[Intelnonhumanidentityownershipcategory] = Field(default=None, description="Ownership for non-human identities with subtype MCP Server.", alias="mcpServers")
+    credentials: Optional[Intelnonhumanidentityownershipcategory] = Field(default=None, description="Ownership for non-human identities with subtype Credential.")
+    machine_accounts: Optional[Intelnonhumanidentityownershipcategory] = Field(default=None, description="Ownership for non-human identities with subtype Machine Account.", alias="machineAccounts")
+    endpoints: Optional[Intelnonhumanidentityownershipcategory] = Field(default=None, description="Ownership for non-human identities with subtype Endpoint.")
+    __properties: ClassVar[List[str]] = ["agents", "applications", "mcpServers", "credentials", "machineAccounts", "endpoints"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +81,18 @@ class Intelnonhumanidentityownership(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of applications
         if self.applications:
             _dict['applications'] = self.applications.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of mcp_servers
+        if self.mcp_servers:
+            _dict['mcpServers'] = self.mcp_servers.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of credentials
+        if self.credentials:
+            _dict['credentials'] = self.credentials.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of machine_accounts
+        if self.machine_accounts:
+            _dict['machineAccounts'] = self.machine_accounts.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of endpoints
+        if self.endpoints:
+            _dict['endpoints'] = self.endpoints.to_dict()
         return _dict
 
     @classmethod
@@ -90,7 +106,11 @@ class Intelnonhumanidentityownership(BaseModel):
 
         _obj = cls.model_validate({
             "agents": Intelnonhumanidentityownershipcategory.from_dict(obj["agents"]) if obj.get("agents") is not None else None,
-            "applications": Intelnonhumanidentityownershipcategory.from_dict(obj["applications"]) if obj.get("applications") is not None else None
+            "applications": Intelnonhumanidentityownershipcategory.from_dict(obj["applications"]) if obj.get("applications") is not None else None,
+            "mcpServers": Intelnonhumanidentityownershipcategory.from_dict(obj["mcpServers"]) if obj.get("mcpServers") is not None else None,
+            "credentials": Intelnonhumanidentityownershipcategory.from_dict(obj["credentials"]) if obj.get("credentials") is not None else None,
+            "machineAccounts": Intelnonhumanidentityownershipcategory.from_dict(obj["machineAccounts"]) if obj.get("machineAccounts") is not None else None,
+            "endpoints": Intelnonhumanidentityownershipcategory.from_dict(obj["endpoints"]) if obj.get("endpoints") is not None else None
         })
         return _obj
 

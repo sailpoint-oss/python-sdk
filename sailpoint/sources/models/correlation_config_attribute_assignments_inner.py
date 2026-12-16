@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,9 +32,10 @@ class CorrelationConfigAttributeAssignmentsInner(BaseModel):
     operation: Optional[StrictStr] = Field(default=None, description="The operation of the attribute assignment.")
     complex: Optional[StrictBool] = Field(default=False, description="Whether or not the it's a complex attribute assignment.")
     ignore_case: Optional[StrictBool] = Field(default=False, description="Whether or not the attribute assignment should ignore case.", alias="ignoreCase")
-    match_mode: Optional[StrictStr] = Field(default=None, description="The match mode of the attribute assignment.", alias="matchMode")
-    filter_string: Optional[StrictStr] = Field(default=None, description="The filter string of the attribute assignment.", alias="filterString")
-    __properties: ClassVar[List[str]] = ["property", "value", "operation", "complex", "ignoreCase", "matchMode", "filterString"]
+    match_mode: Optional[StrictStr] = Field(default=None, description="The match mode of the attribute assignment. This is null when no match mode is set.", alias="matchMode")
+    filter_string: Optional[StrictStr] = Field(default=None, description="The filter string of the attribute assignment. This is null for a simple (not complex) assignment.", alias="filterString")
+    sequence: Optional[StrictInt] = Field(default=None, description="Position of the attribute assignment in the list, starting at 1.")
+    __properties: ClassVar[List[str]] = ["property", "value", "operation", "complex", "ignoreCase", "matchMode", "filterString", "sequence"]
 
     @field_validator('operation')
     def operation_validate_enum(cls, value):
@@ -86,8 +87,10 @@ class CorrelationConfigAttributeAssignmentsInner(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "sequence",
         ])
 
         _dict = self.model_dump(
@@ -95,6 +98,21 @@ class CorrelationConfigAttributeAssignmentsInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if match_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.match_mode is None and "match_mode" in self.model_fields_set:
+            _dict['matchMode'] = None
+
+        # set to None if filter_string (nullable) is None
+        # and model_fields_set contains the field
+        if self.filter_string is None and "filter_string" in self.model_fields_set:
+            _dict['filterString'] = None
+
+        # set to None if sequence (nullable) is None
+        # and model_fields_set contains the field
+        if self.sequence is None and "sequence" in self.model_fields_set:
+            _dict['sequence'] = None
+
         return _dict
 
     @classmethod
@@ -113,7 +131,8 @@ class CorrelationConfigAttributeAssignmentsInner(BaseModel):
             "complex": obj.get("complex") if obj.get("complex") is not None else False,
             "ignoreCase": obj.get("ignoreCase") if obj.get("ignoreCase") is not None else False,
             "matchMode": obj.get("matchMode"),
-            "filterString": obj.get("filterString")
+            "filterString": obj.get("filterString"),
+            "sequence": obj.get("sequence")
         })
         return _obj
 

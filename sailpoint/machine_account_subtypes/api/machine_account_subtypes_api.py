@@ -769,7 +769,7 @@ class MachineAccountSubtypesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "SourceSubtypeWithSource",
+            '200': "SourceSubtypeWithSource",
             '400': "ErrorResponseDto",
             '401': "LoadBulkSourceSubtypesV1401Response",
             '403': "ErrorResponseDto",
@@ -845,7 +845,7 @@ class MachineAccountSubtypesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "SourceSubtypeWithSource",
+            '200': "SourceSubtypeWithSource",
             '400': "ErrorResponseDto",
             '401': "LoadBulkSourceSubtypesV1401Response",
             '403': "ErrorResponseDto",
@@ -921,7 +921,7 @@ class MachineAccountSubtypesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "SourceSubtypeWithSource",
+            '200': "SourceSubtypeWithSource",
             '400': "ErrorResponseDto",
             '401': "LoadBulkSourceSubtypesV1401Response",
             '403': "ErrorResponseDto",

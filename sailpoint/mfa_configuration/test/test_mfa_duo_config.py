@@ -38,9 +38,10 @@ class TestMfaDuoConfig(unittest.TestCase):
                 mfa_method = 'duo-web',
                 enabled = True,
                 host = 'example.com',
-                access_key = 'qw123Y3QlA5UqocYpdU3rEkzrK2D497y',
+                access_key = 'q******y',
                 identity_attribute = 'email',
-                config_properties = {"skey":"qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x","ikey":"Q123WE45R6TY7890ZXCV"}
+                secret_key = '1******B',
+                integration_key = 'DI1234567890ABCDEFGH'
             )
         else:
             return MfaDuoConfig(

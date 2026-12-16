@@ -32,7 +32,9 @@ class RoleCriteriaLevel3(BaseModel):
     operation: Optional[Union[RoleCriteriaOperation, str]] = None
     key: Optional[RoleCriteriaKey] = None
     string_value: Optional[StrictStr] = Field(default=None, description="String value to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. If this criteria is a leaf node, that is, if the operation is one of EQUALS, NOT_EQUALS, CONTAINS, DOES_NOT_CONTAIN, STARTS_WITH, or ENDS_WITH, this field is required. Otherwise, specifying it is an error.", alias="stringValue")
-    __properties: ClassVar[List[str]] = ["operation", "key", "stringValue"]
+    values: Optional[List[StrictStr]] = Field(default=None, description="List of values to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. Use either this field or stringValue for a leaf node, not both. More than one value is allowed only with the EQUALS operation, and the criteria then matches any of the values. It is null when stringValue is used and for AND and OR nodes.")
+    children: Optional[List[Dict[str, Any]]] = Field(default=None, description="Always null. Criteria at the third level must be leaf nodes, because a maximum of three levels of criteria is supported.")
+    __properties: ClassVar[List[str]] = ["operation", "key", "stringValue", "values", "children"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +88,16 @@ class RoleCriteriaLevel3(BaseModel):
         if self.string_value is None and "string_value" in self.model_fields_set:
             _dict['stringValue'] = None
 
+        # set to None if values (nullable) is None
+        # and model_fields_set contains the field
+        if self.values is None and "values" in self.model_fields_set:
+            _dict['values'] = None
+
+        # set to None if children (nullable) is None
+        # and model_fields_set contains the field
+        if self.children is None and "children" in self.model_fields_set:
+            _dict['children'] = None
+
         return _dict
 
     @classmethod
@@ -100,7 +112,9 @@ class RoleCriteriaLevel3(BaseModel):
         _obj = cls.model_validate({
             "operation": obj.get("operation"),
             "key": RoleCriteriaKey.from_dict(obj["key"]) if obj.get("key") is not None else None,
-            "stringValue": obj.get("stringValue")
+            "stringValue": obj.get("stringValue"),
+            "values": obj.get("values"),
+            "children": obj.get("children")
         })
         return _obj
 

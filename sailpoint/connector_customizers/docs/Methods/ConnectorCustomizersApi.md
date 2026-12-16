@@ -44,7 +44,7 @@ Param Type | Name | Data Type | Required  | Description
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-201 | Created connector customizer. | ConnectorCustomizerCreateResponse |  -  |
+200 | Created connector customizer. | ConnectorCustomizerCreateResponse |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListConnectorCustomizersV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -91,8 +91,6 @@ with ApiClient(configuration) as api_client:
 Creates a connector customizer version
 Creates a new version for the customizer.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-connector-customizer-version-v-1)
 
 ### Parameters 
@@ -100,6 +98,7 @@ Creates a new version for the customizer.
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | id | **str** | True  | The id of the connector customizer.
+ Body  | body | **bytearray** | True  | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
 
 ### Return type
 [**ConnectorCustomizerVersionCreateResponse**](../models/connector-customizer-version-create-response)
@@ -116,7 +115,7 @@ Code | Description  | Data Type | Response headers |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
 ### HTTP request headers
- - **Content-Type**: Not defined
+ - **Content-Type**: application/zip
  - **Accept**: application/json
 
 ### Example
@@ -131,13 +130,14 @@ configuration = Configuration()
 
 with ApiClient(configuration) as api_client:
     id = 'b07dc46a-1498-4de8-bfbb-259a68e70c8a' # str | The id of the connector customizer. # str | The id of the connector customizer.
+    body = None # bytearray | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. # bytearray | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
 
     try:
         # Creates a connector customizer version
-        
-        results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id=id)
+        new_body = Body.from_json(body)
+        results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id=id, body=new_body)
         # Below is a request that includes all optional parameters
-        # results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id)
+        # results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id, new_body)
         print("The response of ConnectorCustomizersApi->create_connector_customizer_version_v1:\n")
         print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:

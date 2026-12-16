@@ -36,7 +36,7 @@ class Certification(BaseModel):
     campaign_ref: CampaignReference = Field(alias="campaignRef")
     phase: CertificationPhase
     review_progress: Optional[Union[CertificationReviewProgress, str]] = Field(default=None, alias="reviewProgress")
-    due_date: datetime = Field(description="The due date of the certification.", alias="dueDate")
+    due_date: Optional[datetime] = Field(description="The due date of the certification.", alias="dueDate")
     date_signed: Optional[datetime] = Field(default=None, description="The date the reviewer signed off on the certification. Omitted until the certification is signed off.", alias="dateSigned")
     date_finished: Optional[datetime] = Field(default=None, description="The date the certification was finished.", alias="dateFinished")
     reviewer: CertificationReviewer
@@ -101,6 +101,21 @@ class Certification(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of reassignment
         if self.reassignment:
             _dict['reassignment'] = self.reassignment.to_dict()
+        # set to None if due_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.due_date is None and "due_date" in self.model_fields_set:
+            _dict['dueDate'] = None
+
+        # set to None if date_signed (nullable) is None
+        # and model_fields_set contains the field
+        if self.date_signed is None and "date_signed" in self.model_fields_set:
+            _dict['dateSigned'] = None
+
+        # set to None if date_finished (nullable) is None
+        # and model_fields_set contains the field
+        if self.date_finished is None and "date_finished" in self.model_fields_set:
+            _dict['dateFinished'] = None
+
         return _dict
 
     @classmethod

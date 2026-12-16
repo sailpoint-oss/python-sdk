@@ -81,12 +81,14 @@ Class | Method | HTTP request | Description
  - [GetLaunchersV1401Response](sailpoint/launchers/docs/GetLaunchersV1401Response.md)
  - [GetLaunchersV1429Response](sailpoint/launchers/docs/GetLaunchersV1429Response.md)
  - [Launcher](sailpoint/launchers/docs/Launcher.md)
+ - [LauncherError](sailpoint/launchers/docs/LauncherError.md)
  - [LauncherOwner](sailpoint/launchers/docs/LauncherOwner.md)
  - [LauncherReference](sailpoint/launchers/docs/LauncherReference.md)
  - [LauncherRequest](sailpoint/launchers/docs/LauncherRequest.md)
  - [LauncherRequestReference](sailpoint/launchers/docs/LauncherRequestReference.md)
  - [LocaleOrigin](sailpoint/launchers/docs/LocaleOrigin.md)
  - [StartLauncherV1200Response](sailpoint/launchers/docs/StartLauncherV1200Response.md)
+ - [StartLauncherV1401Response](sailpoint/launchers/docs/StartLauncherV1401Response.md)
 
 
 <a id="documentation-for-authorization"></a>

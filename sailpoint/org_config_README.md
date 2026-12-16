@@ -81,6 +81,8 @@ Class | Method | HTTP request | Description
  - [JsonPatchOperationValue](sailpoint/org_config/docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](sailpoint/org_config/docs/LocaleOrigin.md)
  - [OrgConfig](sailpoint/org_config/docs/OrgConfig.md)
+ - [OrgConfigRequestableAccessDefaultFilterConfig](sailpoint/org_config/docs/OrgConfigRequestableAccessDefaultFilterConfig.md)
+ - [OrgConfigSegmentationScopesInner](sailpoint/org_config/docs/OrgConfigSegmentationScopesInner.md)
  - [ReportConfigDTO](sailpoint/org_config/docs/ReportConfigDTO.md)
 
 

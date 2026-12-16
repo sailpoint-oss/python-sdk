@@ -405,7 +405,7 @@ class DataSegmentationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetDataSegmentIdentityMembershipV1401Response",
             '403': "ErrorResponseDto",
@@ -486,7 +486,7 @@ class DataSegmentationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetDataSegmentIdentityMembershipV1401Response",
             '403': "ErrorResponseDto",
@@ -567,7 +567,7 @@ class DataSegmentationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetDataSegmentIdentityMembershipV1401Response",
             '403': "ErrorResponseDto",
@@ -950,6 +950,7 @@ class DataSegmentationApi:
     def get_data_segment_v1(
         self,
         segment_id: Annotated[StrictStr, Field(description="The segment ID to retrieve.")],
+        published: Annotated[Optional[StrictBool], Field(description="This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -970,6 +971,8 @@ class DataSegmentationApi:
 
         :param segment_id: The segment ID to retrieve. (required)
         :type segment_id: str
+        :param published: This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.
+        :type published: bool
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -996,6 +999,7 @@ class DataSegmentationApi:
 
         _param = self._get_data_segment_v1_serialize(
             segment_id=segment_id,
+            published=published,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1027,6 +1031,7 @@ class DataSegmentationApi:
     def get_data_segment_v1_with_http_info(
         self,
         segment_id: Annotated[StrictStr, Field(description="The segment ID to retrieve.")],
+        published: Annotated[Optional[StrictBool], Field(description="This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1047,6 +1052,8 @@ class DataSegmentationApi:
 
         :param segment_id: The segment ID to retrieve. (required)
         :type segment_id: str
+        :param published: This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.
+        :type published: bool
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1073,6 +1080,7 @@ class DataSegmentationApi:
 
         _param = self._get_data_segment_v1_serialize(
             segment_id=segment_id,
+            published=published,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1104,6 +1112,7 @@ class DataSegmentationApi:
     def get_data_segment_v1_without_preload_content(
         self,
         segment_id: Annotated[StrictStr, Field(description="The segment ID to retrieve.")],
+        published: Annotated[Optional[StrictBool], Field(description="This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1124,6 +1133,8 @@ class DataSegmentationApi:
 
         :param segment_id: The segment ID to retrieve. (required)
         :type segment_id: str
+        :param published: This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.
+        :type published: bool
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1150,6 +1161,7 @@ class DataSegmentationApi:
 
         _param = self._get_data_segment_v1_serialize(
             segment_id=segment_id,
+            published=published,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1176,6 +1188,7 @@ class DataSegmentationApi:
     def _get_data_segment_v1_serialize(
         self,
         segment_id,
+        published,
         x_sail_point_experimental,
         _request_auth,
         _content_type,
@@ -1201,6 +1214,10 @@ class DataSegmentationApi:
         if segment_id is not None:
             _path_params['segmentId'] = segment_id
         # process the query parameters
+        if published is not None:
+            
+            _query_params.append(('published', published))
+            
         # process the header parameters
         if x_sail_point_experimental is not None:
             _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
@@ -1538,10 +1555,10 @@ class DataSegmentationApi:
         enabled: Annotated[Optional[StrictBool], Field(description="This boolean indicates whether the segment is currently active. Inactive segments have no effect.")] = None,
         unique: Annotated[Optional[StrictBool], Field(description="This returns only one record if set to true and that would be the published record if exists.")] = None,
         published: Annotated[Optional[StrictBool], Field(description="This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published")] = None,
-        limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=0)]], Field(description="Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1566,13 +1583,13 @@ class DataSegmentationApi:
         :type unique: bool
         :param published: This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published
         :type published: bool
-        :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+        :param limit: Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
         :param count: If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type count: bool
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*
         :type filters: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -1639,10 +1656,10 @@ class DataSegmentationApi:
         enabled: Annotated[Optional[StrictBool], Field(description="This boolean indicates whether the segment is currently active. Inactive segments have no effect.")] = None,
         unique: Annotated[Optional[StrictBool], Field(description="This returns only one record if set to true and that would be the published record if exists.")] = None,
         published: Annotated[Optional[StrictBool], Field(description="This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published")] = None,
-        limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=0)]], Field(description="Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1667,13 +1684,13 @@ class DataSegmentationApi:
         :type unique: bool
         :param published: This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published
         :type published: bool
-        :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+        :param limit: Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
         :param count: If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type count: bool
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*
         :type filters: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -1740,10 +1757,10 @@ class DataSegmentationApi:
         enabled: Annotated[Optional[StrictBool], Field(description="This boolean indicates whether the segment is currently active. Inactive segments have no effect.")] = None,
         unique: Annotated[Optional[StrictBool], Field(description="This returns only one record if set to true and that would be the published record if exists.")] = None,
         published: Annotated[Optional[StrictBool], Field(description="This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published")] = None,
-        limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=0)]], Field(description="Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1768,13 +1785,13 @@ class DataSegmentationApi:
         :type unique: bool
         :param published: This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published
         :type published: bool
-        :param limit: Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+        :param limit: Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
         :param count: If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type count: bool
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*
         :type filters: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -2254,9 +2271,8 @@ class DataSegmentationApi:
     @validate_call
     def publish_data_segment_v1(
         self,
-        segment_id: Annotated[StrictStr, Field(description="The segmentId.")],
-        request_body: Annotated[List[StrictStr], Field(description="A list of segment ids that you wish to publish")],
-        publish_all: Annotated[Optional[StrictBool], Field(description="This flag decides whether you want to publish all unpublished or a list of specific segment ids")] = None,
+        request_body: Annotated[List[StrictStr], Field(description="A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.")],
+        publish_all: Annotated[Optional[StrictBool], Field(description="This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -2271,15 +2287,13 @@ class DataSegmentationApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> None:
-        """Publish segment by id
+        """Publish segments
 
         This will publish the segment so that it starts applying the segmentation to the desired users if enabled
 
-        :param segment_id: The segmentId. (required)
-        :type segment_id: str
-        :param request_body: A list of segment ids that you wish to publish (required)
+        :param request_body: A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`. (required)
         :type request_body: List[str]
-        :param publish_all: This flag decides whether you want to publish all unpublished or a list of specific segment ids
+        :param publish_all: This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.
         :type publish_all: bool
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -2306,7 +2320,6 @@ class DataSegmentationApi:
         """ # noqa: E501
 
         _param = self._publish_data_segment_v1_serialize(
-            segment_id=segment_id,
             request_body=request_body,
             publish_all=publish_all,
             x_sail_point_experimental=x_sail_point_experimental,
@@ -2339,9 +2352,8 @@ class DataSegmentationApi:
     @validate_call
     def publish_data_segment_v1_with_http_info(
         self,
-        segment_id: Annotated[StrictStr, Field(description="The segmentId.")],
-        request_body: Annotated[List[StrictStr], Field(description="A list of segment ids that you wish to publish")],
-        publish_all: Annotated[Optional[StrictBool], Field(description="This flag decides whether you want to publish all unpublished or a list of specific segment ids")] = None,
+        request_body: Annotated[List[StrictStr], Field(description="A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.")],
+        publish_all: Annotated[Optional[StrictBool], Field(description="This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -2356,15 +2368,13 @@ class DataSegmentationApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[None]:
-        """Publish segment by id
+        """Publish segments
 
         This will publish the segment so that it starts applying the segmentation to the desired users if enabled
 
-        :param segment_id: The segmentId. (required)
-        :type segment_id: str
-        :param request_body: A list of segment ids that you wish to publish (required)
+        :param request_body: A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`. (required)
         :type request_body: List[str]
-        :param publish_all: This flag decides whether you want to publish all unpublished or a list of specific segment ids
+        :param publish_all: This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.
         :type publish_all: bool
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -2391,7 +2401,6 @@ class DataSegmentationApi:
         """ # noqa: E501
 
         _param = self._publish_data_segment_v1_serialize(
-            segment_id=segment_id,
             request_body=request_body,
             publish_all=publish_all,
             x_sail_point_experimental=x_sail_point_experimental,
@@ -2424,9 +2433,8 @@ class DataSegmentationApi:
     @validate_call
     def publish_data_segment_v1_without_preload_content(
         self,
-        segment_id: Annotated[StrictStr, Field(description="The segmentId.")],
-        request_body: Annotated[List[StrictStr], Field(description="A list of segment ids that you wish to publish")],
-        publish_all: Annotated[Optional[StrictBool], Field(description="This flag decides whether you want to publish all unpublished or a list of specific segment ids")] = None,
+        request_body: Annotated[List[StrictStr], Field(description="A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.")],
+        publish_all: Annotated[Optional[StrictBool], Field(description="This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -2441,15 +2449,13 @@ class DataSegmentationApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Publish segment by id
+        """Publish segments
 
         This will publish the segment so that it starts applying the segmentation to the desired users if enabled
 
-        :param segment_id: The segmentId. (required)
-        :type segment_id: str
-        :param request_body: A list of segment ids that you wish to publish (required)
+        :param request_body: A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`. (required)
         :type request_body: List[str]
-        :param publish_all: This flag decides whether you want to publish all unpublished or a list of specific segment ids
+        :param publish_all: This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.
         :type publish_all: bool
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -2476,7 +2482,6 @@ class DataSegmentationApi:
         """ # noqa: E501
 
         _param = self._publish_data_segment_v1_serialize(
-            segment_id=segment_id,
             request_body=request_body,
             publish_all=publish_all,
             x_sail_point_experimental=x_sail_point_experimental,
@@ -2504,7 +2509,6 @@ class DataSegmentationApi:
 
     def _publish_data_segment_v1_serialize(
         self,
-        segment_id,
         request_body,
         publish_all,
         x_sail_point_experimental,
@@ -2530,12 +2534,10 @@ class DataSegmentationApi:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
-        if segment_id is not None:
-            _path_params['segmentId'] = segment_id
         # process the query parameters
         if publish_all is not None:
             
-            _query_params.append(('publishAll', publish_all))
+            _query_params.append(('PublishAll', publish_all))
             
         # process the header parameters
         if x_sail_point_experimental is not None:
@@ -2574,7 +2576,7 @@ class DataSegmentationApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/data-segments/v1/{segmentId}',
+            resource_path='/data-segments/v1/publish',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

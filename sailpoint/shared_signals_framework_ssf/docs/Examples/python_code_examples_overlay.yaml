@@ -54,7 +54,7 @@
               # SharedSignalsFrameworkSSFApi(api_client).delete_stream_v1(stream_id)
           except Exception as e:
               print("Exception when calling SharedSignalsFrameworkSSFApi->delete_stream_v1: %s\n" % e)
-- path: /ssf/v1/jwks
+- path: /ssf/jwks
   method: GET
   xCodeSample:
     - lang: Python
@@ -78,7 +78,7 @@
               print(results.model_dump_json(by_alias=True, indent=4))
           except Exception as e:
               print("Exception when calling SharedSignalsFrameworkSSFApi->get_jwks_data_v1: %s\n" % e)
-- path: /.well-known/v1/ssf-configuration
+- path: /.well-known/ssf-configuration
   method: GET
   xCodeSample:
     - lang: Python

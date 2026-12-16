@@ -11,13 +11,17 @@ tags: ['SDK', 'Software Development Kit', 'EntitlementRequestConfig', 'Entitleme
 
 # EntitlementRequestConfig
 
+Tenant-wide defaults for entitlement access requests and revocation requests.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**access_request_config** | [**EntitlementAccessRequestConfig**](entitlement-access-request-config) |  | [optional] 
-**revocation_request_config** | [**EntitlementRevocationRequestConfig**](entitlement-revocation-request-config) |  | [optional] 
+**allow_entitlement_request** | **bool** | If this is true, users can request entitlements. | [optional] [default to False]
+**request_comments_required** | **bool** | If this is true, the requester must add a comment when requesting an entitlement. | [optional] [default to False]
+**denied_comments_required** | **bool** | If this is true, the reviewer must add a comment when denying an entitlement request. | [optional] [default to False]
+**grant_request_approval_schemes** | **str** | Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required. | [optional] 
+**revoke_request_approval_schemes** | **str** | Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required. | [optional] 
 }
 
 ## Example
@@ -26,26 +30,11 @@ Name | Type | Description | Notes
 from sailpoint.access_requests.models.entitlement_request_config import EntitlementRequestConfig
 
 entitlement_request_config = EntitlementRequestConfig(
-access_request_config=sailpoint.access_requests.models.entitlement_access_request_config.Entitlement Access Request Config(
-                    approval_schemes = [
-                        sailpoint.access_requests.models.entitlement_approval_scheme.Entitlement Approval Scheme(
-                            approver_type = 'GOVERNANCE_GROUP', 
-                            approver_id = 'e3eab852-8315-467f-9de7-70eda97f63c8', )
-                        ], 
-                    request_comment_required = True, 
-                    denial_comment_required = False, 
-                    reauthorization_required = False, 
-                    require_end_date = True, 
-                    max_permitted_access_duration = sailpoint.access_requests.models.entitlement_access_request_config_max_permitted_access_duration.EntitlementAccessRequestConfig_maxPermittedAccessDuration(
-                        value = 5, 
-                        time_unit = 'DAYS', ), 
-                    form_definition_id = '78258e80-e9e2-4e1a-a11f-ce0b7c62f25d', ),
-revocation_request_config=sailpoint.access_requests.models.entitlement_revocation_request_config.Entitlement Revocation Request Config(
-                    approval_schemes = [
-                        sailpoint.access_requests.models.entitlement_approval_scheme.Entitlement Approval Scheme(
-                            approver_type = 'GOVERNANCE_GROUP', 
-                            approver_id = 'e3eab852-8315-467f-9de7-70eda97f63c8', )
-                        ], )
+allow_entitlement_request=True,
+request_comments_required=False,
+denied_comments_required=False,
+grant_request_approval_schemes='sourceOwner',
+revoke_request_approval_schemes='sourceOwner'
 )
 
 ```

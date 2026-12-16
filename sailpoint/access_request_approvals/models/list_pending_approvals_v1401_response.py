@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,8 @@ class ListPendingApprovalsV1401Response(BaseModel):
     ListPendingApprovalsV1401Response
     """ # noqa: E501
     error: Optional[Any] = Field(default=None, description="A message describing the error")
-    __properties: ClassVar[List[str]] = ["error"]
+    error_description: Optional[StrictStr] = Field(default=None, description="A longer description of the error, returned by some services.")
+    __properties: ClassVar[List[str]] = ["error", "error_description"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,7 +87,8 @@ class ListPendingApprovalsV1401Response(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "error": obj.get("error")
+            "error": obj.get("error"),
+            "error_description": obj.get("error_description")
         })
         return _obj
 

@@ -26,6 +26,18 @@ Name | Type | Description | Notes
 **arm_db** | **str** | ARM database name | [optional] 
 **arm_sso_url** | **str** | ARM SSO URL | [optional] 
 **iai_enable_certification_recommendations** | **bool** | Flag to determine whether IAI Certification Recommendations are enabled for the current org | [optional] [default to True]
+**iai_enable_access_request_recommendations** | **bool** | Flag to determine whether IAI Access Request Recommendations are enabled for the current org. | [optional] [default to False]
+**segmentation_enabled** | **bool** | Flag to determine whether segmentation is enabled for the current org. | [optional] [default to False]
+**segmentation_scopes** | [**[]OrgConfigSegmentationScopesInner**](org-config-segmentation-scopes-inner) | The object types that segmentation can apply to, and whether segmentation is enabled for each type. | [optional] 
+**harbor_pilot_enabled** | **bool** | Flag to determine whether Harbor Pilot is enabled for the current org. | [optional] [default to False]
+**natural_language_search_enabled** | **bool** | Flag to determine whether natural language search is enabled for the current org. | [optional] [default to False]
+**entitlement_stickiness_disabled** | **bool** | Flag to determine whether entitlement stickiness is disabled for the current org. | [optional] [default to False]
+**non_org_admins_can_manage_isc_entitlements** | **bool** | Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements. | [optional] [default to False]
+**machine_account_discovery_enabled** | **bool** | Flag to determine whether machine account discovery is enabled for the current org. | [optional] [default to False]
+**saf_activated** | **bool** | Flag to determine whether SAF is activated for the current org. | [optional] [default to False]
+**requestable_access_default_filter_config** | [**OrgConfigRequestableAccessDefaultFilterConfig**](org-config-requestable-access-default-filter-config) |  | [optional] 
+**revoke_request_removes_direct_entitlement_assignments** | **bool** | Flag to determine whether a revoke access request also removes direct entitlement assignments. | [optional] [default to False]
+**certification_revoke_removes_direct_entitlement_assignments** | **bool** | Flag to determine whether a certification revocation also removes direct entitlement assignments. | [optional] [default to False]
 **ai_agent_delete_request_enabled** | **bool** | Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org. | [optional] [default to False]
 **provisioning_max_retries** | **int** | The number of times a provisioning request is retried. | [optional] 
 **provisioning_retry_threshold** | **int** | The number of minutes between provisioning retries. | [optional] 
@@ -49,6 +61,20 @@ arm_auth='epiYNTRYA2S7swisDWk1Zv4VMNgvqEjiBh5_ufuCWsma2m-5XADijqBg0ijXLby5nS6lxZ
 arm_db='EU',
 arm_sso_url='https://your-arm-sso-url',
 iai_enable_certification_recommendations=True,
+iai_enable_access_request_recommendations=True,
+segmentation_enabled=False,
+segmentation_scopes=[{"scopeType":"ROLE","enabled":false},{"scopeType":"ACCESS_PROFILE","enabled":false},{"scopeType":"IDENTITY","enabled":false},{"scopeType":"ENTITLEMENT","enabled":false}],
+harbor_pilot_enabled=False,
+natural_language_search_enabled=False,
+entitlement_stickiness_disabled=False,
+non_org_admins_can_manage_isc_entitlements=False,
+machine_account_discovery_enabled=True,
+saf_activated=True,
+requestable_access_default_filter_config=sailpoint.org_config.models.org_config_requestable_access_default_filter_config.OrgConfig_requestableAccessDefaultFilterConfig(
+                    default_access_types = ["ACCESS_PROFILE","APPLICATION","ENTITLEMENT","ROLE"], 
+                    filter_behavior = 'CHANGEABLE', ),
+revoke_request_removes_direct_entitlement_assignments=False,
+certification_revoke_removes_direct_entitlement_assignments=True,
 ai_agent_delete_request_enabled=False,
 provisioning_max_retries=3,
 provisioning_retry_threshold=60,

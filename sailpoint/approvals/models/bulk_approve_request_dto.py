@@ -27,8 +27,8 @@ class BulkApproveRequestDTO(BaseModel):
     """
     BulkApproveRequestDTO is the input struct that represents the request body required to facilitate a bulk approval action for a set of generic approval requests.
     """ # noqa: E501
-    approval_ids: Optional[List[StrictStr]] = Field(default=None, description="Array of Approval IDs to be bulk approved", alias="approvalIds")
-    comment: Optional[StrictStr] = Field(default=None, description="Optional comment to include with the bulk approval request")
+    approval_ids: List[StrictStr] = Field(description="Array of Approval IDs (UUIDs) to be bulk approved. At least one ID is required (400 otherwise).", alias="approvalIds")
+    comment: StrictStr = Field(description="Comment to include with the bulk approval request. Required; an empty or blank comment is rejected with 400.")
     additional_attributes: Optional[Dict[str, Any]] = Field(default=None, description="Additional attributes to include with the bulk approval request", alias="additionalAttributes")
     __properties: ClassVar[List[str]] = ["approvalIds", "comment", "additionalAttributes"]
 

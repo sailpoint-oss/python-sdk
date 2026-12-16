@@ -35,7 +35,7 @@ class TestStartInvocationInput(unittest.TestCase):
         model = StartInvocationInput()
         if include_optional:
             return StartInvocationInput(
-                trigger_id = 'idn:access-requested',
+                trigger_id = 'idn:access-request-post-approval',
                 input = {"identityId":"201327fda1c44704ac01181e963d463c"},
                 content_json = {"workflowId":1234}
             )

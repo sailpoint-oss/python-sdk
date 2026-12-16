@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **modified** | **datetime** | The time when this template was last modified. This is auto-generated. | [optional] 
 **slack_template** | [**TemplateDtoSlackTemplate**](template-dto-slack-template) |  | [optional] 
 **teams_template** | [**TemplateDtoTeamsTemplate**](template-dto-teams-template) |  | [optional] 
+**inbox_template** | **map[string]object** | The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version. | [optional] 
 }
 
 ## Example
@@ -55,7 +56,8 @@ id='c17bea3a-574d-453c-9e04-4365fbf5af0b',
 created='2020-01-01T00:00Z',
 modified='2020-01-01T00:00Z',
 slack_template=,
-teams_template=
+teams_template=,
+inbox_template={ }
 )
 
 ```

@@ -45,7 +45,7 @@ class TestCreateSavedSearchV1Request(unittest.TestCase):
                 fields = [disabled],
                 order_by = {identity=[lastName, firstName], role=[name]},
                 sort = [displayName],
-                filters = None
+                filters = {attributes.cloudAuthoritativeSource={type=EXISTS, exclude=true}, accessCount={type=RANGE, range={lower={value=3}}}, created={type=RANGE, range={lower={value=2019-12-01, inclusive=true}, upper={value=2020-01-01}}}, source.name={type=TERMS, terms=[HR Employees, Corporate Active Directory], exclude=true}, protected={type=TERMS, terms=[true]}}
             )
         else:
             return CreateSavedSearchV1Request(

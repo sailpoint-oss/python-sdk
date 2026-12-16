@@ -37,10 +37,17 @@ class TestLoadEntitlementTask(unittest.TestCase):
             return LoadEntitlementTask(
                 id = 'ef38f94347e94562b5bb8424a56397d8',
                 type = 'QUARTZ',
-                unique_name = 'Cloud Group Aggregation',
+                name = 'Cloud Group Aggregation',
                 description = 'Aggregate from the specified application',
                 launcher = 'John Doe',
                 created = '2020-07-11T21:23:15Z',
+                launched = '2020-07-11T21:23:15.200Z',
+                completed = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                parent_name = '',
+                progress = 'Initializing...',
+                completion_status = '',
+                messages = [],
+                attributes = {"appId":"c31386cb18bb403cbb6df4c86294ff82"},
                 returns = [{"displayLabel":"TASK_OUT_ACCOUNT_GROUP_AGGREGATION_APPLICATIONS","attributeName":"applications"},{"displayLabel":"TASK_OUT_ACCOUNT_GROUP_AGGREGATION_TOTAL","attributeName":"total"},{"displayLabel":"TASK_OUT_ACCOUNT_GROUP_AGGREGATION_CREATED","attributeName":"groupsCreated"},{"displayLabel":"TASK_OUT_ACCOUNT_GROUP_AGGREGATION_UPDATED","attributeName":"groupsUpdated"},{"displayLabel":"TASK_OUT_ACCOUNT_GROUP_AGGREGATION_DELETED","attributeName":"groupsDeleted"}]
             )
         else:

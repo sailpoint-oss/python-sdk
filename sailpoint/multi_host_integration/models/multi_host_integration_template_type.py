@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,8 @@ class MultiHostIntegrationTemplateType(BaseModel):
     name: Optional[StrictStr] = Field(default=None, description="This is the name of the type.")
     type: StrictStr = Field(description="This is the type value for the type.")
     script_name: StrictStr = Field(description="This is the scriptName attribute value for the type.", alias="scriptName")
-    __properties: ClassVar[List[str]] = ["name", "type", "scriptName"]
+    generic: Optional[StrictBool] = Field(default=False, description="True if the type is a generic connector (for example JDBC or AIX) that can be used as a Multi-Host Integration, false if it is a dedicated Multi-Host connector.")
+    __properties: ClassVar[List[str]] = ["name", "type", "scriptName", "generic"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +86,8 @@ class MultiHostIntegrationTemplateType(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "type": obj.get("type"),
-            "scriptName": obj.get("scriptName")
+            "scriptName": obj.get("scriptName"),
+            "generic": obj.get("generic") if obj.get("generic") is not None else False
         })
         return _obj
 

@@ -30,10 +30,11 @@ class IdentityHistoryResponse(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="the identity ID")
     display_name: Optional[StrictStr] = Field(default=None, description="the display name of the identity", alias="displayName")
     snapshot: Optional[StrictStr] = Field(default=None, description="the date when the identity record was created")
-    deleted_date: Optional[StrictStr] = Field(default=None, description="the date when the identity was deleted", alias="deletedDate")
+    deleted_date: Optional[StrictStr] = Field(default=None, description="the date when the identity was deleted. Null when the identity is not deleted.", alias="deletedDate")
+    latest_event_snapshot_date: Optional[StrictStr] = Field(default=None, description="The date of the latest event of the identity. Null when the identity has no events, or when this date is not enabled for the tenant.", alias="latestEventSnapshotDate")
     access_item_count: Optional[Dict[str, StrictInt]] = Field(default=None, description="A map containing the count of each access item", alias="accessItemCount")
     attributes: Optional[Dict[str, Any]] = Field(default=None, description="A map containing the identity attributes")
-    __properties: ClassVar[List[str]] = ["id", "displayName", "snapshot", "deletedDate", "accessItemCount", "attributes"]
+    __properties: ClassVar[List[str]] = ["id", "displayName", "snapshot", "deletedDate", "latestEventSnapshotDate", "accessItemCount", "attributes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +75,16 @@ class IdentityHistoryResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if deleted_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.deleted_date is None and "deleted_date" in self.model_fields_set:
+            _dict['deletedDate'] = None
+
+        # set to None if latest_event_snapshot_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.latest_event_snapshot_date is None and "latest_event_snapshot_date" in self.model_fields_set:
+            _dict['latestEventSnapshotDate'] = None
+
         return _dict
 
     @classmethod
@@ -90,6 +101,7 @@ class IdentityHistoryResponse(BaseModel):
             "displayName": obj.get("displayName"),
             "snapshot": obj.get("snapshot"),
             "deletedDate": obj.get("deletedDate"),
+            "latestEventSnapshotDate": obj.get("latestEventSnapshotDate"),
             "accessItemCount": obj.get("accessItemCount"),
             "attributes": obj.get("attributes")
         })

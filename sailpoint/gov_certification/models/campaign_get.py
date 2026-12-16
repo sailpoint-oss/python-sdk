@@ -169,6 +169,21 @@ class CampaignGet(BaseModel):
                 if _item_sources_with_orphan_entitlements:
                     _items.append(_item_sources_with_orphan_entitlements.to_dict())
             _dict['sourcesWithOrphanEntitlements'] = _items
+        # set to None if filter_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.filter_ref is None and "filter_ref" in self.model_fields_set:
+            _dict['filterRef'] = None
+
+        # set to None if inline_filter (nullable) is None
+        # and model_fields_set contains the field
+        if self.inline_filter is None and "inline_filter" in self.model_fields_set:
+            _dict['inlineFilter'] = None
+
+        # set to None if remediator_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.remediator_ref is None and "remediator_ref" in self.model_fields_set:
+            _dict['remediatorRef'] = None
+
         return _dict
 
     @classmethod

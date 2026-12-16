@@ -119,6 +119,7 @@ class TestAccessReviewItem(unittest.TestCase):
                         description = 'Role for members of the accounting department with the necessary Access Profiles', 
                         privileged = False, 
                         revocable = False, 
+                        requestable = True, 
                         end_date = '2021-12-25T00:00Z', 
                         access_profiles = [
                             sailpoint.certifications.models.reviewable_access_profile.ReviewableAccessProfile(

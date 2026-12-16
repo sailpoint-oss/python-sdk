@@ -35,7 +35,8 @@ class TestGetReassignmentConfigTypesV1401Response(unittest.TestCase):
         model = GetReassignmentConfigTypesV1401Response()
         if include_optional:
             return GetReassignmentConfigTypesV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetReassignmentConfigTypesV1401Response(

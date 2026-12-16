@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'ReportResults', 'ReportResults']
 
 # ReportResults
 
-Details about report result or current state.
+Details about report result or current state. For an unknown task result ID, the API returns this object with every property null (and duration and rows 0).
 
 ## Properties
 

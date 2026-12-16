@@ -390,7 +390,7 @@ class IdentityHistoryApi:
         if id is not None:
             _path_params['id'] = id
         if access_type is not None:
-            _path_params['accessType'] = access_type
+            _path_params['access-type'] = access_type
         # process the query parameters
         if access_associated is not None:
             
@@ -477,7 +477,7 @@ class IdentityHistoryApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[IdentityCompareResponse]:
+    ) -> IdentityCompareResponse:
         """Gets a difference of count for each access item types for the given identity between 2 snapshots
 
         This method gets a difference of count for each access item types for the given identity between 2 snapshots Requires authorization scope of 'idn:identity-history:read' 
@@ -536,7 +536,7 @@ class IdentityHistoryApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[IdentityCompareResponse]",
+            '200': "IdentityCompareResponse",
             '400': "ErrorResponseDto",
             '401': "ListHistoricalIdentitiesV1401Response",
             '403': "ErrorResponseDto",
@@ -577,7 +577,7 @@ class IdentityHistoryApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[IdentityCompareResponse]]:
+    ) -> ApiResponse[IdentityCompareResponse]:
         """Gets a difference of count for each access item types for the given identity between 2 snapshots
 
         This method gets a difference of count for each access item types for the given identity between 2 snapshots Requires authorization scope of 'idn:identity-history:read' 
@@ -636,7 +636,7 @@ class IdentityHistoryApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[IdentityCompareResponse]",
+            '200': "IdentityCompareResponse",
             '400': "ErrorResponseDto",
             '401': "ListHistoricalIdentitiesV1401Response",
             '403': "ErrorResponseDto",
@@ -736,7 +736,7 @@ class IdentityHistoryApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[IdentityCompareResponse]",
+            '200': "IdentityCompareResponse",
             '400': "ErrorResponseDto",
             '401': "ListHistoricalIdentitiesV1401Response",
             '403': "ErrorResponseDto",
@@ -852,7 +852,7 @@ class IdentityHistoryApi:
         self,
         id: Annotated[StrictStr, Field(description="The identity id")],
         var_from: Annotated[Optional[StrictStr], Field(description="The optional instant until which access events are returned")] = None,
-        event_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of event types to return.  If null or empty, all events are returned")] = None,
+        event_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.")] = None,
         access_item_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -879,7 +879,7 @@ class IdentityHistoryApi:
         :type id: str
         :param var_from: The optional instant until which access events are returned
         :type var_from: str
-        :param event_types: An optional list of event types to return.  If null or empty, all events are returned
+        :param event_types: An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.
         :type event_types: List[str]
         :param access_item_types: An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned
         :type access_item_types: List[str]
@@ -953,7 +953,7 @@ class IdentityHistoryApi:
         self,
         id: Annotated[StrictStr, Field(description="The identity id")],
         var_from: Annotated[Optional[StrictStr], Field(description="The optional instant until which access events are returned")] = None,
-        event_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of event types to return.  If null or empty, all events are returned")] = None,
+        event_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.")] = None,
         access_item_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -980,7 +980,7 @@ class IdentityHistoryApi:
         :type id: str
         :param var_from: The optional instant until which access events are returned
         :type var_from: str
-        :param event_types: An optional list of event types to return.  If null or empty, all events are returned
+        :param event_types: An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.
         :type event_types: List[str]
         :param access_item_types: An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned
         :type access_item_types: List[str]
@@ -1054,7 +1054,7 @@ class IdentityHistoryApi:
         self,
         id: Annotated[StrictStr, Field(description="The identity id")],
         var_from: Annotated[Optional[StrictStr], Field(description="The optional instant until which access events are returned")] = None,
-        event_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of event types to return.  If null or empty, all events are returned")] = None,
+        event_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.")] = None,
         access_item_types: Annotated[Optional[List[StrictStr]], Field(description="An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -1081,7 +1081,7 @@ class IdentityHistoryApi:
         :type id: str
         :param var_from: The optional instant until which access events are returned
         :type var_from: str
-        :param event_types: An optional list of event types to return.  If null or empty, all events are returned
+        :param event_types: An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.
         :type event_types: List[str]
         :param access_item_types: An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned
         :type access_item_types: List[str]
@@ -1306,6 +1306,7 @@ class IdentityHistoryApi:
             '400': "ErrorResponseDto",
             '401': "ListHistoricalIdentitiesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListHistoricalIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1382,6 +1383,7 @@ class IdentityHistoryApi:
             '400': "ErrorResponseDto",
             '401': "ListHistoricalIdentitiesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListHistoricalIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1458,6 +1460,7 @@ class IdentityHistoryApi:
             '400': "ErrorResponseDto",
             '401': "ListHistoricalIdentitiesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListHistoricalIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }

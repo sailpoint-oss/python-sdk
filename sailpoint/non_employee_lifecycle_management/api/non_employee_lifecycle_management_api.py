@@ -119,6 +119,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -195,6 +196,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -271,6 +273,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1585,6 +1588,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1657,6 +1661,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1729,6 +1734,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2430,6 +2436,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2506,6 +2513,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2582,6 +2590,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2991,6 +3000,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3063,6 +3073,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3135,6 +3146,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3750,7 +3762,7 @@ class NonEmployeeLifecycleManagementApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/non-employee-sources/v1/{id}/schema-attributes-template/download',
+            resource_path='/non-employee-sources/v1/{id}/schema-attribute-template/download',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4103,6 +4115,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4179,6 +4192,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4255,6 +4269,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4666,6 +4681,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4738,6 +4754,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4810,6 +4827,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5498,6 +5516,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5574,6 +5593,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5650,6 +5670,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6062,6 +6083,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6134,6 +6156,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6206,6 +6229,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -8707,6 +8731,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -8783,6 +8808,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -8859,6 +8885,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -9011,6 +9038,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -9087,6 +9115,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -9163,6 +9192,7 @@ class NonEmployeeLifecycleManagementApi:
             '400': "ErrorResponseDto",
             '401': "ListNonEmployeeRecordsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListNonEmployeeRecordsV1429Response",
             '500': "ErrorResponseDto",
         }

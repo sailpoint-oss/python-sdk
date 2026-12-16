@@ -28,7 +28,9 @@ Name | Type | Description | Notes
 **is_manager** | **bool** | Whether this identity is a manager of another identity | [optional] [default to False]
 **last_refresh** | **datetime** | The last time the identity was refreshed by the system | [optional] 
 **attributes** | **object** | A map with the identity attributes for the identity | [optional] 
-**lifecycle_state** | [**IdentityLifecycleState**](identity-lifecycle-state) |  | [optional] 
+**lifecycle_state** | [**LifecycleStateDto**](lifecycle-state-dto) | Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state. | [optional] 
+**is_protected** | **bool** | Whether the identity is protected from accidental deletion or modification. | [optional] [default to False]
+**processing_details** | [**ProcessingDetails**](processing-details) | Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error. | [optional] 
 }
 
 ## Example
@@ -52,7 +54,16 @@ manager_ref=sailpoint.identities.models.identity_manager_ref.Identity_managerRef
 is_manager=True,
 last_refresh='2020-11-22T15:42:31.123Z',
 attributes={"uid":"86754","firstname":"Walter","cloudStatus":"UNREGISTERED","displayName":"Walter White","identificationNumber":"86754","lastSyncDate":1470348809380,"email":"walter.white@example.com","lastname":"White"},
-lifecycle_state=
+lifecycle_state=sailpoint.identities.models.lifecycle_state_dto.Lifecycle State Dto(
+                    state_name = 'active', 
+                    manually_updated = True, ),
+is_protected=False,
+processing_details=sailpoint.identities.models.processing_details.ProcessingDetails(
+                    date = '2018-06-25T20:22:28.104Z', 
+                    stage = 'In Process', 
+                    retry_count = 0, 
+                    stack_trace = '<stack trace>', 
+                    message = '<message>', )
 )
 
 ```

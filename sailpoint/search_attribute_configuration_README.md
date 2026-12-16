@@ -51,9 +51,7 @@ with sailpoint.search_attribute_configuration.ApiClient(configuration) as api_cl
 
     try:
         # Create extended search attributes
-        api_response = api_instance.create_search_attribute_config_v1(search_attribute_config)
-        print("The response of SearchAttributeConfigurationApi->create_search_attribute_config_v1:\n")
-        pprint(api_response)
+        api_instance.create_search_attribute_config_v1(search_attribute_config)
     except ApiException as e:
         print("Exception when calling SearchAttributeConfigurationApi->create_search_attribute_config_v1: %s\n" % e)
 

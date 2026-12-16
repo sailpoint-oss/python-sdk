@@ -38,7 +38,7 @@ class TestTemplateTeams(unittest.TestCase):
                 key = '',
                 title = '',
                 text = 'You have a new approval request',
-                message_json = '',
+                message_json = '{"type": "AdaptiveCard", "body": [{"type": "TextBlock", "text": "**Request submitted**"}]}',
                 is_subscription = True,
                 approval_id = '',
                 request_id = '',

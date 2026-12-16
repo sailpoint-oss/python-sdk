@@ -87,6 +87,11 @@ class InvocationStatus(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of complete_invocation_input
         if self.complete_invocation_input:
             _dict['completeInvocationInput'] = self.complete_invocation_input.to_dict()
+        # set to None if completed (nullable) is None
+        # and model_fields_set contains the field
+        if self.completed is None and "completed" in self.model_fields_set:
+            _dict['completed'] = None
+
         return _dict
 
     @classmethod

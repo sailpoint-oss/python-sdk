@@ -29,7 +29,7 @@ class GetLaunchersV1200Response(BaseModel):
     GetLaunchersV1200Response
     """ # noqa: E501
     next: Optional[StrictStr] = Field(default=None, description="Pagination marker")
-    items: Optional[List[Launcher]] = None
+    items: Optional[List[Launcher]] = Field(default=None, description="The launchers. `null` when no launcher matches.")
     __properties: ClassVar[List[str]] = ["next", "items"]
 
     model_config = ConfigDict(
@@ -78,6 +78,11 @@ class GetLaunchersV1200Response(BaseModel):
                 if _item_items:
                     _items.append(_item_items.to_dict())
             _dict['items'] = _items
+        # set to None if items (nullable) is None
+        # and model_fields_set contains the field
+        if self.items is None and "items" in self.model_fields_set:
+            _dict['items'] = None
+
         return _dict
 
     @classmethod

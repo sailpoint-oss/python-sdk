@@ -108,7 +108,7 @@ class IdentitiesApi:
             '400': "IdentityAssociationDetails",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IdentityAssociationDetails",
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -181,7 +181,7 @@ class IdentitiesApi:
             '400': "IdentityAssociationDetails",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IdentityAssociationDetails",
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -254,7 +254,7 @@ class IdentitiesApi:
             '400': "IdentityAssociationDetails",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IdentityAssociationDetails",
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -946,7 +946,7 @@ class IdentitiesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1023,7 +1023,7 @@ class IdentitiesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1100,7 +1100,7 @@ class IdentitiesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4120,7 +4120,7 @@ class IdentitiesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4197,7 +4197,7 @@ class IdentitiesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4274,7 +4274,7 @@ class IdentitiesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentitiesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListIdentitiesV1429Response",
             '500': "ErrorResponseDto",
         }

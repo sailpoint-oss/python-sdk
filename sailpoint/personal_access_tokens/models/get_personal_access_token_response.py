@@ -30,7 +30,7 @@ class GetPersonalAccessTokenResponse(BaseModel):
     GetPersonalAccessTokenResponse
     """ # noqa: E501
     id: StrictStr = Field(description="The ID of the personal access token (to be used as the username for Basic Auth).")
-    name: StrictStr = Field(description="The name of the personal access token. Cannot be the same as other personal access tokens owned by a user.")
+    name: Optional[StrictStr] = Field(description="The name of the personal access token. Cannot be the same as other personal access tokens owned by a user. Null for old tokens that were created without a name.")
     scope: Optional[List[StrictStr]] = Field(description="Scopes of the personal  access token.")
     owner: PatOwner
     created: datetime = Field(description="The date and time, down to the millisecond, when this personal access token was created.")
@@ -39,7 +39,9 @@ class GetPersonalAccessTokenResponse(BaseModel):
     access_token_validity_seconds: Optional[StrictInt] = Field(default=43200, description="Number of seconds an access token is valid when generated using this Personal Access Token. If no value is specified, the token will be created with the default value of 43200.", alias="accessTokenValiditySeconds")
     expiration_date: Optional[datetime] = Field(default=None, description="Date and time, down to the millisecond, when this personal access token will expire. **Important:** When `expirationDate` is `null` or empty, the token will never expire (and `userAwareTokenNeverExpires` will be `true`). When `expirationDate` is provided, this value must be a future date. There is no upper limit on how far in the future the expiration date can be set.", alias="expirationDate")
     user_aware_token_never_expires: Optional[StrictBool] = Field(default=False, description="Indicates that the user who created or updated this Personal Access Token is aware of and acknowledges the security implications of creating a token that will never expire. When `true`, this flag confirms that the user understood the security risks associated with non-expiring tokens at the time of creation or update. **Security Awareness:** This field serves as a record that the user acknowledged: * Tokens that never expire pose a greater security risk if compromised * Non-expiring tokens should be used only when necessary and with appropriate security measures * Regular rotation and monitoring of non-expiring tokens is recommended **Behavior:** * When `true`: Indicates that the user acknowledged they were creating a token that will never expire. When `expirationDate` is `null`, the token will never expire. * When `false`: The token follows normal expiration rules based on the `expirationDate` field and `accessTokenValiditySeconds` setting.", alias="userAwareTokenNeverExpires")
-    __properties: ClassVar[List[str]] = ["id", "name", "scope", "owner", "created", "lastUsed", "managed", "accessTokenValiditySeconds", "expirationDate", "userAwareTokenNeverExpires"]
+    integration_id: Optional[StrictStr] = Field(default=None, description="ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.", alias="integrationId")
+    send_notifications: Optional[StrictBool] = Field(default=False, description="Indicates whether notifications are sent about this personal access token, for example before it expires.", alias="sendNotifications")
+    __properties: ClassVar[List[str]] = ["id", "name", "scope", "owner", "created", "lastUsed", "managed", "accessTokenValiditySeconds", "expirationDate", "userAwareTokenNeverExpires", "integrationId", "sendNotifications"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,6 +85,11 @@ class GetPersonalAccessTokenResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of owner
         if self.owner:
             _dict['owner'] = self.owner.to_dict()
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         # set to None if scope (nullable) is None
         # and model_fields_set contains the field
         if self.scope is None and "scope" in self.model_fields_set:
@@ -97,6 +104,11 @@ class GetPersonalAccessTokenResponse(BaseModel):
         # and model_fields_set contains the field
         if self.expiration_date is None and "expiration_date" in self.model_fields_set:
             _dict['expirationDate'] = None
+
+        # set to None if integration_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.integration_id is None and "integration_id" in self.model_fields_set:
+            _dict['integrationId'] = None
 
         return _dict
 
@@ -119,7 +131,9 @@ class GetPersonalAccessTokenResponse(BaseModel):
             "managed": obj.get("managed") if obj.get("managed") is not None else False,
             "accessTokenValiditySeconds": obj.get("accessTokenValiditySeconds") if obj.get("accessTokenValiditySeconds") is not None else 43200,
             "expirationDate": obj.get("expirationDate"),
-            "userAwareTokenNeverExpires": obj.get("userAwareTokenNeverExpires") if obj.get("userAwareTokenNeverExpires") is not None else False
+            "userAwareTokenNeverExpires": obj.get("userAwareTokenNeverExpires") if obj.get("userAwareTokenNeverExpires") is not None else False,
+            "integrationId": obj.get("integrationId"),
+            "sendNotifications": obj.get("sendNotifications") if obj.get("sendNotifications") is not None else False
         })
         return _obj
 

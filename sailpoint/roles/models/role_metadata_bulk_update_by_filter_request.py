@@ -20,7 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.roles.models.role_metadata_bulk_update_by_filter_request_values_inner import RoleMetadataBulkUpdateByFilterRequestValuesInner
+from sailpoint.roles.models.role_metadata_bulk_update_by_id_request_values_inner import RoleMetadataBulkUpdateByIdRequestValuesInner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,7 +31,7 @@ class RoleMetadataBulkUpdateByFilterRequest(BaseModel):
     filters: StrictStr = Field(description="Filtering is supported for the following fields and operators:  **id** : *eq, in*  **name** : *eq, sw*  **created** : *gt, lt, ge, le*  **modified** : *gt, lt, ge, le*  **owner.id** : *eq, in*  **requestable** : *eq*")
     operation: StrictStr = Field(description="The operation to be performed")
     replace_scope: Optional[StrictStr] = Field(default=None, description="The choice of update scope.", alias="replaceScope")
-    values: List[RoleMetadataBulkUpdateByFilterRequestValuesInner] = Field(description="The metadata to be updated, including attribute key and value.")
+    values: List[RoleMetadataBulkUpdateByIdRequestValuesInner] = Field(description="The metadata to be updated, including attribute key and value.")
     __properties: ClassVar[List[str]] = ["filters", "operation", "replaceScope", "values"]
 
     @field_validator('operation')
@@ -112,7 +112,7 @@ class RoleMetadataBulkUpdateByFilterRequest(BaseModel):
             "filters": obj.get("filters"),
             "operation": obj.get("operation"),
             "replaceScope": obj.get("replaceScope"),
-            "values": [RoleMetadataBulkUpdateByFilterRequestValuesInner.from_dict(_item) for _item in obj["values"]] if obj.get("values") is not None else None
+            "values": [RoleMetadataBulkUpdateByIdRequestValuesInner.from_dict(_item) for _item in obj["values"]] if obj.get("values") is not None else None
         })
         return _obj
 

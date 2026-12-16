@@ -33,9 +33,10 @@ class RoleInsightsEntitlementChanges(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Description for the entitlement")
     attribute: Optional[StrictStr] = Field(default=None, description="Attribute for the entitlement")
     value: Optional[StrictStr] = Field(default=None, description="Attribute value for the entitlement")
+    privilege_level: Optional[StrictStr] = Field(default=None, description="The privilege level of the entitlement.", alias="privilegeLevel")
     source: Optional[StrictStr] = Field(default=None, description="Source or the application for the entitlement")
     insight: Optional[RoleInsightsInsight] = None
-    __properties: ClassVar[List[str]] = ["name", "id", "description", "attribute", "value", "source", "insight"]
+    __properties: ClassVar[List[str]] = ["name", "id", "description", "attribute", "value", "privilegeLevel", "source", "insight"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +85,11 @@ class RoleInsightsEntitlementChanges(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
+
         return _dict
 
     @classmethod
@@ -101,6 +107,7 @@ class RoleInsightsEntitlementChanges(BaseModel):
             "description": obj.get("description"),
             "attribute": obj.get("attribute"),
             "value": obj.get("value"),
+            "privilegeLevel": obj.get("privilegeLevel"),
             "source": obj.get("source"),
             "insight": RoleInsightsInsight.from_dict(obj["insight"]) if obj.get("insight") is not None else None
         })

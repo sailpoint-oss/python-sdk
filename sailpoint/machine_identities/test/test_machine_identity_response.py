@@ -65,7 +65,18 @@ class TestMachineIdentityResponse(unittest.TestCase):
                         entitlement_id = '6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa', 
                         display_name = 'Entitlement Name', 
                         source = sailpoint.machine_identities.models.machine_identity_response_source_1.Machine_Identity_Response_source_1(), )
-                    ]
+                    ],
+                exists_on_source = 'FALSE',
+                business_application_refs = [
+                    sailpoint.machine_identities.models.business_application_ref.Business Application Ref(
+                        type = 'BUSINESS_APPLICATION', 
+                        id = '2ee5e239-e68c-4d69-93fb-6c7ce4576190', 
+                        name = 'Cursor', 
+                        sanctioned_status = SANCTIONED, 
+                        correlation_type = MANUAL, )
+                    ],
+                effective_sanctioned_status = 'SANCTIONED',
+                privilege_level = 'HIGH'
             )
         else:
             return MachineIdentityResponse(

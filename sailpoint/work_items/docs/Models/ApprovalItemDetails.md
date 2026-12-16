@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **operation** | **str** | The attribute's operation | [optional] 
 **value** | **str** | The attribute's value | [optional] 
 **state** | [**WorkItemState**](work-item-state) |  | [optional] 
+**reviewer_comment** | **str** | Comment that the reviewer added when deciding this approval item. Null when there is no comment. | [optional] 
+**reviewer_comment_date** | **datetime** | When the reviewer added the comment. Null when there is no comment. | [optional] 
 }
 
 ## Example
@@ -37,7 +39,9 @@ application='Active Directory',
 name='emailAddress',
 operation='update',
 value='a@b.com',
-state=
+state=,
+reviewer_comment='Approved for the Q3 project.',
+reviewer_comment_date='2024-03-07T05:00Z'
 )
 
 ```

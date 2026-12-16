@@ -19,11 +19,9 @@
           try:
               # Bulk approve access request
               new_bulk_approve_access_request = BulkApproveAccessRequest.from_json(bulk_approve_access_request)
-              results = AccessRequestsApi(api_client).approve_bulk_access_request_v1(bulk_approve_access_request=new_bulk_approve_access_request)
+              AccessRequestsApi(api_client).approve_bulk_access_request_v1(bulk_approve_access_request=new_bulk_approve_access_request)
               # Below is a request that includes all optional parameters
-              # results = AccessRequestsApi(api_client).approve_bulk_access_request_v1(new_bulk_approve_access_request)
-              print("The response of AccessRequestsApi->approve_bulk_access_request_v1:\n")
-              print(results.model_dump_json(by_alias=True, indent=4))
+              # AccessRequestsApi(api_client).approve_bulk_access_request_v1(new_bulk_approve_access_request)
           except Exception as e:
               print("Exception when calling AccessRequestsApi->approve_bulk_access_request_v1: %s\n" % e)
 - path: /access-requests/v1/bulk-cancel
@@ -47,11 +45,9 @@
           try:
               # Bulk cancel access request
               new_bulk_cancel_access_request = BulkCancelAccessRequest.from_json(bulk_cancel_access_request)
-              results = AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(bulk_cancel_access_request=new_bulk_cancel_access_request)
+              AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(bulk_cancel_access_request=new_bulk_cancel_access_request)
               # Below is a request that includes all optional parameters
-              # results = AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(new_bulk_cancel_access_request)
-              print("The response of AccessRequestsApi->cancel_access_request_in_bulk_v1:\n")
-              print(results.model_dump_json(by_alias=True, indent=4))
+              # AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(new_bulk_cancel_access_request)
           except Exception as e:
               print("Exception when calling AccessRequestsApi->cancel_access_request_in_bulk_v1: %s\n" % e)
 - path: /access-requests/v1/cancel
@@ -75,11 +71,9 @@
           try:
               # Cancel access request
               new_cancel_access_request = CancelAccessRequest.from_json(cancel_access_request)
-              results = AccessRequestsApi(api_client).cancel_access_request_v1(cancel_access_request=new_cancel_access_request)
+              AccessRequestsApi(api_client).cancel_access_request_v1(cancel_access_request=new_cancel_access_request)
               # Below is a request that includes all optional parameters
-              # results = AccessRequestsApi(api_client).cancel_access_request_v1(new_cancel_access_request)
-              print("The response of AccessRequestsApi->cancel_access_request_v1:\n")
-              print(results.model_dump_json(by_alias=True, indent=4))
+              # AccessRequestsApi(api_client).cancel_access_request_v1(new_cancel_access_request)
           except Exception as e:
               print("Exception when calling AccessRequestsApi->cancel_access_request_v1: %s\n" % e)
 - path: /access-requests/v1/close
@@ -355,7 +349,7 @@
               print(results.model_dump_json(by_alias=True, indent=4))
           except Exception as e:
               print("Exception when calling AccessRequestsApi->get_access_request_config_v2: %s\n" % e)
-- path: /revocable-objects/v1
+- path: /revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}
   method: GET
   xCodeSample:
     - lang: Python
@@ -707,6 +701,8 @@
 
         with ApiClient(configuration) as api_client:
           access_request_config = '''{
+          "govGroupVisibilityEnabled" : true,
+          "fallbackAccessDurationInDays" : 30,
           "requestOnBehalfOfConfig" : {
             "allowRequestOnBehalfOfEmployeeByManager" : true,
             "allowRequestOnBehalfOfForMachineIdentity" : true,
@@ -726,33 +722,11 @@
           },
           "autoApprovalEnabled" : true,
           "entitlementRequestConfig" : {
-            "accessRequestConfig" : {
-              "denialCommentRequired" : false,
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ],
-              "reauthorizationRequired" : false,
-              "formDefinitionId" : "78258e80-e9e2-4e1a-a11f-ce0b7c62f25d",
-              "requestCommentRequired" : true,
-              "requireEndDate" : true,
-              "maxPermittedAccessDuration" : {
-                "value" : 5,
-                "timeUnit" : "DAYS"
-              }
-            },
-            "revocationRequestConfig" : {
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ]
-            }
+            "requestCommentsRequired" : false,
+            "deniedCommentsRequired" : false,
+            "revokeRequestApprovalSchemes" : "sourceOwner",
+            "allowEntitlementRequest" : true,
+            "grantRequestApprovalSchemes" : "sourceOwner"
           },
           "reauthorizationEnabled" : true,
           "approvalsMustBeExternal" : true

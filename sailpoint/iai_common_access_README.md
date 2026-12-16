@@ -84,6 +84,7 @@ Class | Method | HTTP request | Description
  - [ErrorMessageDto](sailpoint/iai_common_access/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/iai_common_access/docs/ErrorResponseDto.md)
  - [GetCommonAccessV1401Response](sailpoint/iai_common_access/docs/GetCommonAccessV1401Response.md)
+ - [IAIErrorResponseDto](sailpoint/iai_common_access/docs/IAIErrorResponseDto.md)
  - [LocaleOrigin](sailpoint/iai_common_access/docs/LocaleOrigin.md)
 
 

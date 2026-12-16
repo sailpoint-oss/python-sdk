@@ -29,10 +29,10 @@ class ServiceDeskIntegrationTemplateDto(BaseModel):
     """
     ServiceDeskIntegrationTemplateDto
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="System-generated unique ID of the Object")
+    id: Optional[StrictStr] = Field(default=None, description="System-generated unique ID of the Object. Templates have no ID, so this is null for a template.")
     name: Optional[StrictStr] = Field(description="Name of the Object")
-    created: Optional[datetime] = Field(default=None, description="Creation date of the Object")
-    modified: Optional[datetime] = Field(default=None, description="Last modification date of the Object")
+    created: Optional[datetime] = Field(default=None, description="Creation date of the Object. This is null for a template.")
+    modified: Optional[datetime] = Field(default=None, description="Last modification date of the Object. This is null for a template.")
     type: StrictStr = Field(description="The 'type' property specifies the type of the Service Desk integration template.")
     attributes: Dict[str, Any] = Field(description="The 'attributes' property value is a map of attributes available for integrations using this Service Desk integration template.")
     provisioning_config: ProvisioningConfig = Field(alias="provisioningConfig")
@@ -86,10 +86,25 @@ class ServiceDeskIntegrationTemplateDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of provisioning_config
         if self.provisioning_config:
             _dict['provisioningConfig'] = self.provisioning_config.to_dict()
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
+
+        # set to None if created (nullable) is None
+        # and model_fields_set contains the field
+        if self.created is None and "created" in self.model_fields_set:
+            _dict['created'] = None
+
+        # set to None if modified (nullable) is None
+        # and model_fields_set contains the field
+        if self.modified is None and "modified" in self.model_fields_set:
+            _dict['modified'] = None
 
         return _dict
 

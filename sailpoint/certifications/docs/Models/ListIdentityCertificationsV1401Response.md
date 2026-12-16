@@ -17,6 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ListIdentityCertificationsV1401Respon
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **object** | A message describing the error | [optional] 
+**error_description** | **str** | A longer description of the error, returned by some services. | [optional] 
 }
 
 ## Example
@@ -25,7 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.certifications.models.list_identity_certifications_v1401_response import ListIdentityCertificationsV1401Response
 
 list_identity_certifications_v1401_response = ListIdentityCertificationsV1401Response(
-error=JWT validation failed: JWT is expired
+error=JWT validation failed: JWT is expired,
+error_description='Full authentication is required to access this resource'
 )
 
 ```

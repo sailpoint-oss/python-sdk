@@ -199,9 +199,11 @@
           try:
               # Add tag to object
               new_tagged_object = TaggedObject.from_json(tagged_object)
-              TaggedObjectsApi(api_client).set_tag_to_object_v1(tagged_object=new_tagged_object)
+              results = TaggedObjectsApi(api_client).set_tag_to_object_v1(tagged_object=new_tagged_object)
               # Below is a request that includes all optional parameters
-              # TaggedObjectsApi(api_client).set_tag_to_object_v1(new_tagged_object)
+              # results = TaggedObjectsApi(api_client).set_tag_to_object_v1(new_tagged_object)
+              print("The response of TaggedObjectsApi->set_tag_to_object_v1:\n")
+              print(results.model_dump_json(by_alias=True, indent=4))
           except Exception as e:
               print("Exception when calling TaggedObjectsApi->set_tag_to_object_v1: %s\n" % e)
 - path: /tagged-objects/v1/bulk-add
@@ -213,7 +215,7 @@
         from sailpoint.tagged_objects.api.tagged_objects_api import TaggedObjectsApi
         from sailpoint.tagged_objects.api_client import ApiClient
         from sailpoint.tagged_objects.models.bulk_add_tagged_object import BulkAddTaggedObject
-        from sailpoint.tagged_objects.models.bulk_tagged_object_response import BulkTaggedObjectResponse
+        from sailpoint.tagged_objects.models.tagged_object import TaggedObject
         from sailpoint.configuration import Configuration
         configuration = Configuration()
 

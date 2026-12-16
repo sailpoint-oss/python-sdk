@@ -29,12 +29,13 @@ class MachineClassificationConfig(BaseModel):
     """
     MachineClassificationConfig
     """ # noqa: E501
+    source_id: Optional[StrictStr] = Field(default=None, description="ID of the source the config belongs to. Null when no config is saved for the source yet and the API returns the default config.", alias="sourceId")
     enabled: Optional[StrictBool] = Field(default=False, description="Indicates whether Classification is enabled for a Source")
     classification_method: Optional[StrictStr] = Field(default=None, description="Classification Method", alias="classificationMethod")
     criteria: Optional[MachineClassificationCriteriaLevel1] = None
-    created: Optional[datetime] = Field(default=None, description="Date the config was created")
+    created: Optional[datetime] = Field(default=None, description="Date the config was created. Null when no config is saved for the source yet.")
     modified: Optional[datetime] = Field(default=None, description="Date the config was last updated")
-    __properties: ClassVar[List[str]] = ["enabled", "classificationMethod", "criteria", "created", "modified"]
+    __properties: ClassVar[List[str]] = ["sourceId", "enabled", "classificationMethod", "criteria", "created", "modified"]
 
     @field_validator('classification_method')
     def classification_method_validate_enum(cls, value):
@@ -76,8 +77,10 @@ class MachineClassificationConfig(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "source_id",
         ])
 
         _dict = self.model_dump(
@@ -88,6 +91,21 @@ class MachineClassificationConfig(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of criteria
         if self.criteria:
             _dict['criteria'] = self.criteria.to_dict()
+        # set to None if source_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_id is None and "source_id" in self.model_fields_set:
+            _dict['sourceId'] = None
+
+        # set to None if criteria (nullable) is None
+        # and model_fields_set contains the field
+        if self.criteria is None and "criteria" in self.model_fields_set:
+            _dict['criteria'] = None
+
+        # set to None if created (nullable) is None
+        # and model_fields_set contains the field
+        if self.created is None and "created" in self.model_fields_set:
+            _dict['created'] = None
+
         # set to None if modified (nullable) is None
         # and model_fields_set contains the field
         if self.modified is None and "modified" in self.model_fields_set:
@@ -105,6 +123,7 @@ class MachineClassificationConfig(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "sourceId": obj.get("sourceId"),
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
             "classificationMethod": obj.get("classificationMethod"),
             "criteria": MachineClassificationCriteriaLevel1.from_dict(obj["criteria"]) if obj.get("criteria") is not None else None,

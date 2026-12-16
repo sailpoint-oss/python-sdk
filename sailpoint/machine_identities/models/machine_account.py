@@ -22,7 +22,10 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.machine_identities.models.machine_account_all_of_compliance import MachineAccountAllOfCompliance
+from sailpoint.machine_identities.models.machine_account_all_of_owners import MachineAccountAllOfOwners
+from sailpoint.machine_identities.models.machine_account_all_of_resource import MachineAccountAllOfResource
 from sailpoint.machine_identities.models.machine_account_all_of_risk import MachineAccountAllOfRisk
+from sailpoint.machine_identities.models.machine_account_all_of_subtype import MachineAccountAllOfSubtype
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -40,8 +43,9 @@ class MachineAccount(BaseModel):
     classification_method: StrictStr = Field(description="Classification Method", alias="classificationMethod")
     machine_identity: Optional[Any] = Field(default=None, description="The machine identity this account is associated with", alias="machineIdentity")
     owner_identity: Optional[Any] = Field(default=None, description="The identity who owns this account.", alias="ownerIdentity")
-    access_type: Optional[StrictStr] = Field(default=None, description="The connection type of the source this account is from", alias="accessType")
-    subtype: Optional[StrictStr] = Field(default=None, description="The sub-type")
+    access_type: Optional[StrictStr] = Field(default=None, description="The connection type of the source this account is from.", alias="accessType")
+    owners: Optional[MachineAccountAllOfOwners] = None
+    subtype: Optional[MachineAccountAllOfSubtype] = None
     environment: Optional[StrictStr] = Field(default=None, description="Environment")
     attributes: Optional[Dict[str, Any]] = Field(default=None, description="Custom attributes specific to the machine account")
     connector_attributes: Optional[Dict[str, Any]] = Field(description="The connector attributes for the account", alias="connectorAttributes")
@@ -55,7 +59,11 @@ class MachineAccount(BaseModel):
     permission_level: Optional[StrictStr] = Field(default=None, description="Entro permission level. Null when not enriched. Read-only; written only by aggregation.", alias="permissionLevel")
     compliance: Optional[List[MachineAccountAllOfCompliance]] = Field(default=None, description="Entro compliance control ids. Null when absent; empty when Entro recorded no violations. A violations count is the length of this array. There is no `complianceViolationsCount` field, and `compliance` is not a list filter or sort field. Read-only; written only by aggregation.")
     last_used_at: Optional[datetime] = Field(default=None, description="When the machine account was last used, from Entro. Null when not enriched. Read-only; written only by aggregation.", alias="lastUsedAt")
-    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "nativeIdentity", "uuid", "classificationMethod", "machineIdentity", "ownerIdentity", "accessType", "subtype", "environment", "attributes", "connectorAttributes", "manuallyCorrelated", "manuallyEdited", "locked", "enabled", "hasEntitlements", "source", "risk", "permissionLevel", "compliance", "lastUsedAt"]
+    resource: Optional[MachineAccountAllOfResource] = None
+    dataset_id: Optional[StrictStr] = Field(default=None, description="ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset.", alias="datasetId")
+    type: Optional[StrictStr] = Field(default=None, description="The classification of the machine account.")
+    account_type: Optional[StrictStr] = Field(default=None, description="Deprecated. Use `type`, which always has the same value.", alias="accountType")
+    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "nativeIdentity", "uuid", "classificationMethod", "machineIdentity", "ownerIdentity", "accessType", "owners", "subtype", "environment", "attributes", "connectorAttributes", "manuallyCorrelated", "manuallyEdited", "locked", "enabled", "hasEntitlements", "source", "risk", "permissionLevel", "compliance", "lastUsedAt", "resource", "datasetId", "type", "accountType"]
 
     @field_validator('classification_method')
     def classification_method_validate_enum(cls, value):
@@ -72,6 +80,26 @@ class MachineAccount(BaseModel):
 
         if value not in set(['PRIVILEGED', 'ELEVATED', 'BASIC', 'UNKNOWN']):
             warnings.warn(f"must be one of enum values ('PRIVILEGED', 'ELEVATED', 'BASIC', 'UNKNOWN') unknown value: {value}")
+        return value
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['MACHINE', 'MACHINE_DATASET', 'CANDIDATE', 'CANDIDATE_BY_SOURCE', 'DISCOVERED', 'AGENT']):
+            warnings.warn(f"must be one of enum values ('MACHINE', 'MACHINE_DATASET', 'CANDIDATE', 'CANDIDATE_BY_SOURCE', 'DISCOVERED', 'AGENT') unknown value: {value}")
+        return value
+
+    @field_validator('account_type')
+    def account_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['MACHINE', 'MACHINE_DATASET', 'CANDIDATE', 'CANDIDATE_BY_SOURCE', 'DISCOVERED', 'AGENT']):
+            warnings.warn(f"must be one of enum values ('MACHINE', 'MACHINE_DATASET', 'CANDIDATE', 'CANDIDATE_BY_SOURCE', 'DISCOVERED', 'AGENT') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -125,6 +153,12 @@ class MachineAccount(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of owners
+        if self.owners:
+            _dict['owners'] = self.owners.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of subtype
+        if self.subtype:
+            _dict['subtype'] = self.subtype.to_dict()
         # override the default output from pydantic by calling `to_dict()` of risk
         if self.risk:
             _dict['risk'] = self.risk.to_dict()
@@ -135,6 +169,9 @@ class MachineAccount(BaseModel):
                 if _item_compliance:
                     _items.append(_item_compliance.to_dict())
             _dict['compliance'] = _items
+        # override the default output from pydantic by calling `to_dict()` of resource
+        if self.resource:
+            _dict['resource'] = self.resource.to_dict()
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -159,6 +196,16 @@ class MachineAccount(BaseModel):
         # and model_fields_set contains the field
         if self.owner_identity is None and "owner_identity" in self.model_fields_set:
             _dict['ownerIdentity'] = None
+
+        # set to None if access_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_type is None and "access_type" in self.model_fields_set:
+            _dict['accessType'] = None
+
+        # set to None if owners (nullable) is None
+        # and model_fields_set contains the field
+        if self.owners is None and "owners" in self.model_fields_set:
+            _dict['owners'] = None
 
         # set to None if subtype (nullable) is None
         # and model_fields_set contains the field
@@ -205,6 +252,26 @@ class MachineAccount(BaseModel):
         if self.last_used_at is None and "last_used_at" in self.model_fields_set:
             _dict['lastUsedAt'] = None
 
+        # set to None if resource (nullable) is None
+        # and model_fields_set contains the field
+        if self.resource is None and "resource" in self.model_fields_set:
+            _dict['resource'] = None
+
+        # set to None if dataset_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.dataset_id is None and "dataset_id" in self.model_fields_set:
+            _dict['datasetId'] = None
+
+        # set to None if type (nullable) is None
+        # and model_fields_set contains the field
+        if self.type is None and "type" in self.model_fields_set:
+            _dict['type'] = None
+
+        # set to None if account_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.account_type is None and "account_type" in self.model_fields_set:
+            _dict['accountType'] = None
+
         return _dict
 
     @classmethod
@@ -228,7 +295,8 @@ class MachineAccount(BaseModel):
             "machineIdentity": obj.get("machineIdentity"),
             "ownerIdentity": obj.get("ownerIdentity"),
             "accessType": obj.get("accessType"),
-            "subtype": obj.get("subtype"),
+            "owners": MachineAccountAllOfOwners.from_dict(obj["owners"]) if obj.get("owners") is not None else None,
+            "subtype": MachineAccountAllOfSubtype.from_dict(obj["subtype"]) if obj.get("subtype") is not None else None,
             "environment": obj.get("environment"),
             "attributes": obj.get("attributes"),
             "connectorAttributes": obj.get("connectorAttributes"),
@@ -241,7 +309,11 @@ class MachineAccount(BaseModel):
             "risk": MachineAccountAllOfRisk.from_dict(obj["risk"]) if obj.get("risk") is not None else None,
             "permissionLevel": obj.get("permissionLevel"),
             "compliance": [MachineAccountAllOfCompliance.from_dict(_item) for _item in obj["compliance"]] if obj.get("compliance") is not None else None,
-            "lastUsedAt": obj.get("lastUsedAt")
+            "lastUsedAt": obj.get("lastUsedAt"),
+            "resource": MachineAccountAllOfResource.from_dict(obj["resource"]) if obj.get("resource") is not None else None,
+            "datasetId": obj.get("datasetId"),
+            "type": obj.get("type"),
+            "accountType": obj.get("accountType")
         })
         return _obj
 

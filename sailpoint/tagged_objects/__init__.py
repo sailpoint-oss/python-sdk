@@ -33,7 +33,6 @@ from sailpoint.tagged_objects.exceptions import ApiException
 # import models into sdk package
 from sailpoint.tagged_objects.models.bulk_add_tagged_object import BulkAddTaggedObject
 from sailpoint.tagged_objects.models.bulk_remove_tagged_object import BulkRemoveTaggedObject
-from sailpoint.tagged_objects.models.bulk_tagged_object_response import BulkTaggedObjectResponse
 from sailpoint.tagged_objects.models.error_message_dto import ErrorMessageDto
 from sailpoint.tagged_objects.models.error_response_dto import ErrorResponseDto
 from sailpoint.tagged_objects.models.list_tagged_objects_v1401_response import ListTaggedObjectsV1401Response

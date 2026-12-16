@@ -54,7 +54,9 @@ class TestMultiHostIntegrations(unittest.TestCase):
                     type = 'RULE', 
                     id = '2c918085708c274401708c2a8a760001', 
                     name = 'Example Rule', ),
-                manager_correlation_mapping = None,
+                manager_correlation_mapping = sailpoint.multi_host_integration.models.manager_correlation_mapping.Manager Correlation Mapping(
+                    account_attribute_name = 'manager', 
+                    identity_attribute_name = 'manager', ),
                 manager_correlation_rule = sailpoint.multi_host_integration.models.multi_host_integrations_manager_correlation_rule.MultiHostIntegrations_managerCorrelationRule(
                     type = 'RULE', 
                     id = '2c918085708c274401708c2a8a760001', 
@@ -69,7 +71,7 @@ class TestMultiHostIntegrations(unittest.TestCase):
                 type = 'Multi-Host - Microsoft SQL Server',
                 connector = 'multihost-microsoft-sql-server',
                 connector_class = 'sailpoint.connector.OpenConnectorAdapter',
-                connector_attributes = {"multiHostAttributes":{"password":"Password","user":"Username","connector_files":"mssql-jdbc-8.4.1.jre8.jar","authType":"SQLAuthentication"},"connectorFileUploadHistory":{"connectorFileNameUploadedDate":"2024-08-29T10:20:38.896479Z"},"maxAllowedSources":30,"lastSourceUploadCount":50,"showEntitlementSchema":true,"showAccountSchema":true,"multihost_status":"ready"},
+                connector_attributes = {"multiHostAttributes":{"password":"Password","user":"Username","connector_files":"mssql-jdbc-8.4.1.jre8.jar","authType":"SQLAuthentication"},"connectorFileUploadHistory":{"connectorFileNameUploadedDate":"2024-08-29T10:20:38.896479Z"},"maxAllowedSources":"250","lastSourceUploadCount":50,"showEntitlementSchema":"true","showAccountSchema":"true","multihost_status":"ready"},
                 delete_threshold = 10,
                 authoritative = False,
                 management_workgroup = sailpoint.multi_host_integration.models.multi_host_integrations_management_workgroup.MultiHostIntegrations_managementWorkgroup(
@@ -77,7 +79,7 @@ class TestMultiHostIntegrations(unittest.TestCase):
                     id = '2c91808568c529c60168cca6f90c2222', 
                     name = 'My Management Workgroup', ),
                 healthy = True,
-                status = 'SOURCE_STATE_HEALTHY',
+                status = 'READY',
                 since = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 connector_id = 'multihost-microsoft-sql-server',
                 connector_name = 'Multi-Host Microsoft SQL Server',
@@ -92,7 +94,17 @@ class TestMultiHostIntegrations(unittest.TestCase):
                     key = '2c91808568c529c60168cca6f90c2222', 
                     upload_time = '2022-02-08T14:50:03.827Z', 
                     expiry = '2022-02-08T14:50:03.827Z', 
-                    expired = False, )
+                    expired = False, ),
+                entitlement_files = {
+                    'key' : sailpoint.multi_host_integration.models.aggregation_file.Aggregation File(
+                        name = 'employees.csv', 
+                        key = 'acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv', 
+                        upload_time = '2025-12-11T15:54:48.272551Z', 
+                        expiry = '2026-08-22T00:00Z', 
+                        expired = False, 
+                        bucket = '', )
+                    },
+                meta = None
             )
         else:
             return MultiHostIntegrations(

@@ -35,8 +35,8 @@ class TestGetTenantContextV1200ResponseInner(unittest.TestCase):
         model = GetTenantContextV1200ResponseInner()
         if include_optional:
             return GetTenantContextV1200ResponseInner(
-                key = '',
-                value = ''
+                key = 'IAS',
+                value = 'International Accounting Standards'
             )
         else:
             return GetTenantContextV1200ResponseInner(

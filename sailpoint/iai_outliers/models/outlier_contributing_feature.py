@@ -32,7 +32,7 @@ class OutlierContributingFeature(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="Contributing feature id")
     name: Optional[StrictStr] = Field(default=None, description="The name of the feature")
-    value_type: Optional[OutlierValueType] = Field(default=None, alias="valueType")
+    value_type: Optional[Union[OutlierValueType, str]] = Field(default=None, alias="valueType")
     value: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The feature value")
     importance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The importance of the feature. This can also be a negative value")
     display_name: Optional[StrictStr] = Field(default=None, description="The (translated if header is passed) displayName for the feature", alias="displayName")
@@ -79,9 +79,6 @@ class OutlierContributingFeature(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of value_type
-        if self.value_type:
-            _dict['valueType'] = self.value_type.to_dict()
         # override the default output from pydantic by calling `to_dict()` of translation_messages
         if self.translation_messages:
             _dict['translationMessages'] = self.translation_messages.to_dict()
@@ -104,7 +101,7 @@ class OutlierContributingFeature(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
-            "valueType": OutlierValueType.from_dict(obj["valueType"]) if obj.get("valueType") is not None else None,
+            "valueType": obj.get("valueType"),
             "value": obj.get("value"),
             "importance": obj.get("importance"),
             "displayName": obj.get("displayName"),

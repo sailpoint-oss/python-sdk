@@ -40,6 +40,8 @@ class TestBulkRejectRequestDTO(unittest.TestCase):
             )
         else:
             return BulkRejectRequestDTO(
+                approval_ids = ["38453251-6be2-5f8f-df93-5ce19e295837","38453251-6be2-5f8f-df93-5ce19e295838"],
+                comment = 'Bulk reject by admin',
         )
         """
 

@@ -35,7 +35,8 @@ class TestCreateHumanAccountRequestV1401Response(unittest.TestCase):
         model = CreateHumanAccountRequestV1401Response()
         if include_optional:
             return CreateHumanAccountRequestV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return CreateHumanAccountRequestV1401Response(

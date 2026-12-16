@@ -93,7 +93,7 @@ Note that each tenant is limited to a maximum of 100 key-value pairs.
 
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
- Body  | json_patch_operation | [**JsonPatchOperation**](../models/json-patch-operation) | True  | 
+ Body  | json_patch_operation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | 
 
 ### Return type
  (empty response body)
@@ -124,11 +124,7 @@ configuration = Configuration()
 
 
 with ApiClient(configuration) as api_client:
-    json_patch_operation = '''{
-          "op" : "replace",
-          "path" : "/description",
-          "value" : "New description"
-        }''' # JsonPatchOperation | 
+    json_patch_operation = '''[{"op":"add","path":"/Key/IAS","value":"Integrated Automation System"},{"op":"replace","path":"/Key/IAS","value":"International Accounting Standards"},{"op":"remove","path":"/Key/NDR"}]''' # List[JsonPatchOperation] | 
 
     try:
         # Update tenant context

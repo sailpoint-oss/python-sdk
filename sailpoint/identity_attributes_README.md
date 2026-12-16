@@ -67,7 +67,7 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *IdentityAttributesApi* | [**create_identity_attribute_v1**](sailpoint/identity_attributes/docs/IdentityAttributesApi.md#create_identity_attribute_v1) | **POST** /identity-attributes/v1 | Create identity attribute
 *IdentityAttributesApi* | [**delete_identity_attribute_v1**](sailpoint/identity_attributes/docs/IdentityAttributesApi.md#delete_identity_attribute_v1) | **DELETE** /identity-attributes/v1/{name} | Delete identity attribute
-*IdentityAttributesApi* | [**delete_identity_attributes_in_bulk_v1**](sailpoint/identity_attributes/docs/IdentityAttributesApi.md#delete_identity_attributes_in_bulk_v1) | **DELETE** /identity-attributes/v1/bulk-delete | Bulk delete identity attributes
+*IdentityAttributesApi* | [**delete_identity_attributes_in_bulk_v1**](sailpoint/identity_attributes/docs/IdentityAttributesApi.md#delete_identity_attributes_in_bulk_v1) | **POST** /identity-attributes/v1/bulk-delete | Bulk delete identity attributes
 *IdentityAttributesApi* | [**get_identity_attribute_v1**](sailpoint/identity_attributes/docs/IdentityAttributesApi.md#get_identity_attribute_v1) | **GET** /identity-attributes/v1/{name} | Get identity attribute
 *IdentityAttributesApi* | [**list_identity_attributes_v1**](sailpoint/identity_attributes/docs/IdentityAttributesApi.md#list_identity_attributes_v1) | **GET** /identity-attributes/v1 | List identity attributes
 *IdentityAttributesApi* | [**put_identity_attribute_v1**](sailpoint/identity_attributes/docs/IdentityAttributesApi.md#put_identity_attribute_v1) | **PUT** /identity-attributes/v1/{name} | Update identity attribute
@@ -77,6 +77,7 @@ Class | Method | HTTP request | Description
 
  - [ErrorMessageDto](sailpoint/identity_attributes/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/identity_attributes/docs/ErrorResponseDto.md)
+ - [GetIdentityAttributeV1404Response](sailpoint/identity_attributes/docs/GetIdentityAttributeV1404Response.md)
  - [IdentityAttribute2](sailpoint/identity_attributes/docs/IdentityAttribute2.md)
  - [IdentityAttributeNames](sailpoint/identity_attributes/docs/IdentityAttributeNames.md)
  - [ListIdentityAttributesV1401Response](sailpoint/identity_attributes/docs/ListIdentityAttributesV1401Response.md)

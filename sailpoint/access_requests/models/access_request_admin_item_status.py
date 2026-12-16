@@ -22,19 +22,23 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from sailpoint.access_requests.models.access_item_requester import AccessItemRequester
+from sailpoint.access_requests.models.access_request_context import AccessRequestContext
 from sailpoint.access_requests.models.access_request_phases import AccessRequestPhases
 from sailpoint.access_requests.models.access_request_type import AccessRequestType
 from sailpoint.access_requests.models.approval_status_dto import ApprovalStatusDto
+from sailpoint.access_requests.models.cancelled_request_details import CancelledRequestDetails
+from sailpoint.access_requests.models.comment_dto import CommentDto
+from sailpoint.access_requests.models.entitlement_state_snapshot_jit_detail import EntitlementStateSnapshotJitDetail
 from sailpoint.access_requests.models.error_message_dto import ErrorMessageDto
 from sailpoint.access_requests.models.manual_work_item_details import ManualWorkItemDetails
-from sailpoint.access_requests.models.requested_item_status_cancelled_request_details import RequestedItemStatusCancelledRequestDetails
+from sailpoint.access_requests.models.pre_approval_trigger_details import PreApprovalTriggerDetails
+from sailpoint.access_requests.models.provisioning_details import ProvisioningDetails
+from sailpoint.access_requests.models.requested_account_ref import RequestedAccountRef
+from sailpoint.access_requests.models.requested_item_status_access_request_policy_check_details import RequestedItemStatusAccessRequestPolicyCheckDetails
 from sailpoint.access_requests.models.requested_item_status_form import RequestedItemStatusForm
-from sailpoint.access_requests.models.requested_item_status_pre_approval_trigger_details import RequestedItemStatusPreApprovalTriggerDetails
-from sailpoint.access_requests.models.requested_item_status_provisioning_details import RequestedItemStatusProvisioningDetails
 from sailpoint.access_requests.models.requested_item_status_request_state import RequestedItemStatusRequestState
 from sailpoint.access_requests.models.requested_item_status_requested_for import RequestedItemStatusRequestedFor
-from sailpoint.access_requests.models.requested_item_status_requester_comment import RequestedItemStatusRequesterComment
-from sailpoint.access_requests.models.requested_item_status_sod_violation_context import RequestedItemStatusSodViolationContext
+from sailpoint.access_requests.models.sod_violation_context_check_completed import SodViolationContextCheckCompleted
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -45,7 +49,7 @@ class AccessRequestAdminItemStatus(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="ID of the access request. This is a new property as of 2025. Older access requests may not have an ID.")
     name: Optional[StrictStr] = Field(default=None, description="Human-readable display name of the item being requested.")
     type: Optional[StrictStr] = Field(default=None, description="Type of requested object.")
-    cancelled_request_details: Optional[RequestedItemStatusCancelledRequestDetails] = Field(default=None, alias="cancelledRequestDetails")
+    cancelled_request_details: Optional[CancelledRequestDetails] = Field(default=None, alias="cancelledRequestDetails")
     error_messages: Optional[List[List[ErrorMessageDto]]] = Field(default=None, description="List of localized error messages, if any, encountered during the approval/provisioning process.", alias="errorMessages")
     state: Optional[Union[RequestedItemStatusRequestState, str]] = None
     approval_details: Optional[List[ApprovalStatusDto]] = Field(default=None, description="Approval details for each item.", alias="approvalDetails")
@@ -58,10 +62,10 @@ class AccessRequestAdminItemStatus(BaseModel):
     requester: Optional[AccessItemRequester] = None
     requested_for: Optional[RequestedItemStatusRequestedFor] = Field(default=None, alias="requestedFor")
     identity_type: Optional[StrictStr] = Field(default=None, description="Type of identity the access was requested for. Requests without a stored identity type are returned as `HUMAN`. ", alias="identityType")
-    requester_comment: Optional[RequestedItemStatusRequesterComment] = Field(default=None, alias="requesterComment")
-    sod_violation_context: Optional[RequestedItemStatusSodViolationContext] = Field(default=None, alias="sodViolationContext")
-    provisioning_details: Optional[RequestedItemStatusProvisioningDetails] = Field(default=None, alias="provisioningDetails")
-    pre_approval_trigger_details: Optional[RequestedItemStatusPreApprovalTriggerDetails] = Field(default=None, alias="preApprovalTriggerDetails")
+    requester_comment: Optional[CommentDto] = Field(default=None, alias="requesterComment")
+    sod_violation_context: Optional[SodViolationContextCheckCompleted] = Field(default=None, alias="sodViolationContext")
+    provisioning_details: Optional[ProvisioningDetails] = Field(default=None, alias="provisioningDetails")
+    pre_approval_trigger_details: Optional[PreApprovalTriggerDetails] = Field(default=None, alias="preApprovalTriggerDetails")
     access_request_phases: Optional[List[AccessRequestPhases]] = Field(default=None, description="A list of Phases that the Access Request has gone through in order, to help determine the status of the request.", alias="accessRequestPhases")
     description: Optional[StrictStr] = Field(default=None, description="Description associated to the requested object.")
     start_date: Optional[datetime] = Field(default=None, description="When the role access is scheduled for provisioning.", alias="startDate")
@@ -71,7 +75,15 @@ class AccessRequestAdminItemStatus(BaseModel):
     access_request_id: Optional[StrictStr] = Field(default=None, description="This is the account activity id.", alias="accessRequestId")
     client_metadata: Optional[Dict[str, StrictStr]] = Field(default=None, description="Arbitrary key-value pairs, if any were included in the corresponding access request", alias="clientMetadata")
     form: Optional[RequestedItemStatusForm] = None
-    __properties: ClassVar[List[str]] = ["id", "name", "type", "cancelledRequestDetails", "errorMessages", "state", "approvalDetails", "approvalIds", "manualWorkItemDetails", "accountActivityItemId", "requestType", "modified", "created", "requester", "requestedFor", "identityType", "requesterComment", "sodViolationContext", "provisioningDetails", "preApprovalTriggerDetails", "accessRequestPhases", "description", "startDate", "removeDate", "cancelable", "reauthorizationRequired", "accessRequestId", "clientMetadata", "form"]
+    sod_violation_id: Optional[StrictStr] = Field(default=None, description="ID of the separation of duties (SoD) violation record of this request item, if any.", alias="sodViolationId")
+    sod_policies_violated: Optional[List[Dict[str, Any]]] = Field(default=None, description="Separation of duties (SoD) policies that this request item violates, if any.", alias="sodPoliciesViolated")
+    access_request_policy_check_details: Optional[RequestedItemStatusAccessRequestPolicyCheckDetails] = Field(default=None, alias="accessRequestPolicyCheckDetails")
+    access_request_context: Optional[AccessRequestContext] = Field(default=None, alias="accessRequestContext")
+    privileged: Optional[StrictStr] = Field(default=None, description="Indicates whether the requested access item is privileged, if known.")
+    requested_accounts: Optional[List[RequestedAccountRef]] = Field(default=None, description="The accounts selected for the access to be provisioned on, in case the requested-for identity has multiple accounts on one or more sources.", alias="requestedAccounts")
+    privilege_level: Optional[StrictStr] = Field(default=None, description="The privilege level of the requested access item, if applicable.", alias="privilegeLevel")
+    jit_details: Optional[List[EntitlementStateSnapshotJitDetail]] = Field(default=None, description="JIT (Just-In-Time) details for the requested access item, if applicable.", alias="jitDetails")
+    __properties: ClassVar[List[str]] = ["id", "name", "type", "cancelledRequestDetails", "errorMessages", "state", "approvalDetails", "approvalIds", "manualWorkItemDetails", "accountActivityItemId", "requestType", "modified", "created", "requester", "requestedFor", "identityType", "requesterComment", "sodViolationContext", "provisioningDetails", "preApprovalTriggerDetails", "accessRequestPhases", "description", "startDate", "removeDate", "cancelable", "reauthorizationRequired", "accessRequestId", "clientMetadata", "form", "sodViolationId", "sodPoliciesViolated", "accessRequestPolicyCheckDetails", "accessRequestContext", "privileged", "requestedAccounts", "privilegeLevel", "jitDetails"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -186,6 +198,26 @@ class AccessRequestAdminItemStatus(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of form
         if self.form:
             _dict['form'] = self.form.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of access_request_policy_check_details
+        if self.access_request_policy_check_details:
+            _dict['accessRequestPolicyCheckDetails'] = self.access_request_policy_check_details.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of access_request_context
+        if self.access_request_context:
+            _dict['accessRequestContext'] = self.access_request_context.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in requested_accounts (list)
+        _items = []
+        if self.requested_accounts:
+            for _item_requested_accounts in self.requested_accounts:
+                if _item_requested_accounts:
+                    _items.append(_item_requested_accounts.to_dict())
+            _dict['requestedAccounts'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in jit_details (list)
+        _items = []
+        if self.jit_details:
+            for _item_jit_details in self.jit_details:
+                if _item_jit_details:
+                    _items.append(_item_jit_details.to_dict())
+            _dict['jitDetails'] = _items
         # set to None if id (nullable) is None
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
@@ -200,6 +232,11 @@ class AccessRequestAdminItemStatus(BaseModel):
         # and model_fields_set contains the field
         if self.type is None and "type" in self.model_fields_set:
             _dict['type'] = None
+
+        # set to None if cancelled_request_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.cancelled_request_details is None and "cancelled_request_details" in self.model_fields_set:
+            _dict['cancelledRequestDetails'] = None
 
         # set to None if error_messages (nullable) is None
         # and model_fields_set contains the field
@@ -226,6 +263,26 @@ class AccessRequestAdminItemStatus(BaseModel):
         if self.modified is None and "modified" in self.model_fields_set:
             _dict['modified'] = None
 
+        # set to None if requester_comment (nullable) is None
+        # and model_fields_set contains the field
+        if self.requester_comment is None and "requester_comment" in self.model_fields_set:
+            _dict['requesterComment'] = None
+
+        # set to None if sod_violation_context (nullable) is None
+        # and model_fields_set contains the field
+        if self.sod_violation_context is None and "sod_violation_context" in self.model_fields_set:
+            _dict['sodViolationContext'] = None
+
+        # set to None if provisioning_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.provisioning_details is None and "provisioning_details" in self.model_fields_set:
+            _dict['provisioningDetails'] = None
+
+        # set to None if pre_approval_trigger_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.pre_approval_trigger_details is None and "pre_approval_trigger_details" in self.model_fields_set:
+            _dict['preApprovalTriggerDetails'] = None
+
         # set to None if access_request_phases (nullable) is None
         # and model_fields_set contains the field
         if self.access_request_phases is None and "access_request_phases" in self.model_fields_set:
@@ -251,6 +308,46 @@ class AccessRequestAdminItemStatus(BaseModel):
         if self.client_metadata is None and "client_metadata" in self.model_fields_set:
             _dict['clientMetadata'] = None
 
+        # set to None if sod_violation_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.sod_violation_id is None and "sod_violation_id" in self.model_fields_set:
+            _dict['sodViolationId'] = None
+
+        # set to None if sod_policies_violated (nullable) is None
+        # and model_fields_set contains the field
+        if self.sod_policies_violated is None and "sod_policies_violated" in self.model_fields_set:
+            _dict['sodPoliciesViolated'] = None
+
+        # set to None if access_request_policy_check_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_request_policy_check_details is None and "access_request_policy_check_details" in self.model_fields_set:
+            _dict['accessRequestPolicyCheckDetails'] = None
+
+        # set to None if access_request_context (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_request_context is None and "access_request_context" in self.model_fields_set:
+            _dict['accessRequestContext'] = None
+
+        # set to None if privileged (nullable) is None
+        # and model_fields_set contains the field
+        if self.privileged is None and "privileged" in self.model_fields_set:
+            _dict['privileged'] = None
+
+        # set to None if requested_accounts (nullable) is None
+        # and model_fields_set contains the field
+        if self.requested_accounts is None and "requested_accounts" in self.model_fields_set:
+            _dict['requestedAccounts'] = None
+
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
+
+        # set to None if jit_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.jit_details is None and "jit_details" in self.model_fields_set:
+            _dict['jitDetails'] = None
+
         return _dict
 
     @classmethod
@@ -266,7 +363,7 @@ class AccessRequestAdminItemStatus(BaseModel):
             "id": obj.get("id"),
             "name": obj.get("name"),
             "type": obj.get("type"),
-            "cancelledRequestDetails": RequestedItemStatusCancelledRequestDetails.from_dict(obj["cancelledRequestDetails"]) if obj.get("cancelledRequestDetails") is not None else None,
+            "cancelledRequestDetails": CancelledRequestDetails.from_dict(obj["cancelledRequestDetails"]) if obj.get("cancelledRequestDetails") is not None else None,
             "errorMessages": [
                     [ErrorMessageDto.from_dict(_inner_item) for _inner_item in _item]
                     for _item in obj["errorMessages"]
@@ -282,10 +379,10 @@ class AccessRequestAdminItemStatus(BaseModel):
             "requester": AccessItemRequester.from_dict(obj["requester"]) if obj.get("requester") is not None else None,
             "requestedFor": RequestedItemStatusRequestedFor.from_dict(obj["requestedFor"]) if obj.get("requestedFor") is not None else None,
             "identityType": obj.get("identityType"),
-            "requesterComment": RequestedItemStatusRequesterComment.from_dict(obj["requesterComment"]) if obj.get("requesterComment") is not None else None,
-            "sodViolationContext": RequestedItemStatusSodViolationContext.from_dict(obj["sodViolationContext"]) if obj.get("sodViolationContext") is not None else None,
-            "provisioningDetails": RequestedItemStatusProvisioningDetails.from_dict(obj["provisioningDetails"]) if obj.get("provisioningDetails") is not None else None,
-            "preApprovalTriggerDetails": RequestedItemStatusPreApprovalTriggerDetails.from_dict(obj["preApprovalTriggerDetails"]) if obj.get("preApprovalTriggerDetails") is not None else None,
+            "requesterComment": CommentDto.from_dict(obj["requesterComment"]) if obj.get("requesterComment") is not None else None,
+            "sodViolationContext": SodViolationContextCheckCompleted.from_dict(obj["sodViolationContext"]) if obj.get("sodViolationContext") is not None else None,
+            "provisioningDetails": ProvisioningDetails.from_dict(obj["provisioningDetails"]) if obj.get("provisioningDetails") is not None else None,
+            "preApprovalTriggerDetails": PreApprovalTriggerDetails.from_dict(obj["preApprovalTriggerDetails"]) if obj.get("preApprovalTriggerDetails") is not None else None,
             "accessRequestPhases": [AccessRequestPhases.from_dict(_item) for _item in obj["accessRequestPhases"]] if obj.get("accessRequestPhases") is not None else None,
             "description": obj.get("description"),
             "startDate": obj.get("startDate"),
@@ -294,7 +391,15 @@ class AccessRequestAdminItemStatus(BaseModel):
             "reauthorizationRequired": obj.get("reauthorizationRequired") if obj.get("reauthorizationRequired") is not None else False,
             "accessRequestId": obj.get("accessRequestId"),
             "clientMetadata": obj.get("clientMetadata"),
-            "form": RequestedItemStatusForm.from_dict(obj["form"]) if obj.get("form") is not None else None
+            "form": RequestedItemStatusForm.from_dict(obj["form"]) if obj.get("form") is not None else None,
+            "sodViolationId": obj.get("sodViolationId"),
+            "sodPoliciesViolated": obj.get("sodPoliciesViolated"),
+            "accessRequestPolicyCheckDetails": RequestedItemStatusAccessRequestPolicyCheckDetails.from_dict(obj["accessRequestPolicyCheckDetails"]) if obj.get("accessRequestPolicyCheckDetails") is not None else None,
+            "accessRequestContext": AccessRequestContext.from_dict(obj["accessRequestContext"]) if obj.get("accessRequestContext") is not None else None,
+            "privileged": obj.get("privileged"),
+            "requestedAccounts": [RequestedAccountRef.from_dict(_item) for _item in obj["requestedAccounts"]] if obj.get("requestedAccounts") is not None else None,
+            "privilegeLevel": obj.get("privilegeLevel"),
+            "jitDetails": [EntitlementStateSnapshotJitDetail.from_dict(_item) for _item in obj["jitDetails"]] if obj.get("jitDetails") is not None else None
         })
         return _obj
 

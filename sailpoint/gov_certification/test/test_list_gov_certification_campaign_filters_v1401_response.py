@@ -35,7 +35,8 @@ class TestListGovCertificationCampaignFiltersV1401Response(unittest.TestCase):
         model = ListGovCertificationCampaignFiltersV1401Response()
         if include_optional:
             return ListGovCertificationCampaignFiltersV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListGovCertificationCampaignFiltersV1401Response(

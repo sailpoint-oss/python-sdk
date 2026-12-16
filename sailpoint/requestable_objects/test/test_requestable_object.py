@@ -41,9 +41,9 @@ class TestRequestableObject(unittest.TestCase):
                 modified = '2018-06-25T20:22:28.104Z',
                 description = 'Access to research information, lab results, and schematics.',
                 type = 'ACCESS_PROFILE',
-                request_status = None,
+                request_status = 'AVAILABLE',
                 identity_request_id = '',
-                owner_ref = sailpoint.requestable_objects.models.identity_reference_with_name_and_email.Identity Reference With Name And Email(
+                owner_ref = sailpoint.requestable_objects.models.requestable_object_owner.Requestable Object Owner(
                     type = 'IDENTITY', 
                     id = '5168015d32f890ca15812c9180835d2e', 
                     name = 'Alison Ferguso', 

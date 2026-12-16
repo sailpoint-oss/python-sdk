@@ -40,7 +40,7 @@ class MachineIdentityRequest(BaseModel):
     subtype: StrictStr = Field(description="The subtype value associated to the machine identity")
     owners: Optional[MachineIdentityDtoOwners] = None
     source_id: Optional[StrictStr] = Field(default=None, description="The source id associated to the machine identity", alias="sourceId")
-    uuid: Optional[StrictStr] = Field(default=None, description="The UUID associated to the machine identity directly aggregated from a source")
+    uuid: Optional[StrictStr] = Field(default=None, description="The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.")
     user_entitlements: Optional[List[MachineIdentityRequestUserEntitlements]] = Field(default=None, description="The user entitlements associated to the machine identity", alias="userEntitlements")
     __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "nativeIdentity", "description", "attributes", "subtype", "owners", "sourceId", "uuid", "userEntitlements"]
 
@@ -108,6 +108,11 @@ class MachineIdentityRequest(BaseModel):
         # and model_fields_set contains the field
         if self.owners is None and "owners" in self.model_fields_set:
             _dict['owners'] = None
+
+        # set to None if uuid (nullable) is None
+        # and model_fields_set contains the field
+        if self.uuid is None and "uuid" in self.model_fields_set:
+            _dict['uuid'] = None
 
         return _dict
 

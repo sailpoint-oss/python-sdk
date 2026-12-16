@@ -21,9 +21,10 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from sailpoint.access_requests.models.approval_decision_reference import ApprovalDecisionReference
 from sailpoint.access_requests.models.approval_forward_history import ApprovalForwardHistory
-from sailpoint.access_requests.models.manual_work_item_details_current_owner import ManualWorkItemDetailsCurrentOwner
-from sailpoint.access_requests.models.manual_work_item_details_original_owner import ManualWorkItemDetailsOriginalOwner
+from sailpoint.access_requests.models.approval_owner_group_reference import ApprovalOwnerGroupReference
+from sailpoint.access_requests.models.identity_reference_with_email import IdentityReferenceWithEmail
 from sailpoint.access_requests.models.manual_work_item_state import ManualWorkItemState
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,12 +34,15 @@ class ManualWorkItemDetails(BaseModel):
     ManualWorkItemDetails
     """ # noqa: E501
     forwarded: Optional[StrictBool] = Field(default=False, description="True if the request for this item was forwarded from one owner to another.")
-    original_owner: Optional[ManualWorkItemDetailsOriginalOwner] = Field(default=None, alias="originalOwner")
-    current_owner: Optional[ManualWorkItemDetailsCurrentOwner] = Field(default=None, alias="currentOwner")
+    original_owner: Optional[IdentityReferenceWithEmail] = Field(default=None, alias="originalOwner")
+    current_owner: Optional[IdentityReferenceWithEmail] = Field(default=None, alias="currentOwner")
     modified: Optional[datetime] = Field(default=None, description="Time at which item was modified.")
     status: Optional[Union[ManualWorkItemState, str]] = None
     forward_history: Optional[List[ApprovalForwardHistory]] = Field(default=None, description="The history of approval forward action.", alias="forwardHistory")
-    __properties: ClassVar[List[str]] = ["forwarded", "originalOwner", "currentOwner", "modified", "status", "forwardHistory"]
+    current_owners: Optional[List[ApprovalOwnerGroupReference]] = Field(default=None, description="Current owners of the work item, when it is assigned to several owners or owner groups.", alias="currentOwners")
+    reviewed_by: Optional[IdentityReferenceWithEmail] = Field(default=None, alias="reviewedBy")
+    reviewed_by_identities: Optional[List[ApprovalDecisionReference]] = Field(default=None, description="Identities or groups that reviewed the item, with their decisions.", alias="reviewedByIdentities")
+    __properties: ClassVar[List[str]] = ["forwarded", "originalOwner", "currentOwner", "modified", "status", "forwardHistory", "currentOwners", "reviewedBy", "reviewedByIdentities"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +96,23 @@ class ManualWorkItemDetails(BaseModel):
                 if _item_forward_history:
                     _items.append(_item_forward_history.to_dict())
             _dict['forwardHistory'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in current_owners (list)
+        _items = []
+        if self.current_owners:
+            for _item_current_owners in self.current_owners:
+                if _item_current_owners:
+                    _items.append(_item_current_owners.to_dict())
+            _dict['currentOwners'] = _items
+        # override the default output from pydantic by calling `to_dict()` of reviewed_by
+        if self.reviewed_by:
+            _dict['reviewedBy'] = self.reviewed_by.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in reviewed_by_identities (list)
+        _items = []
+        if self.reviewed_by_identities:
+            for _item_reviewed_by_identities in self.reviewed_by_identities:
+                if _item_reviewed_by_identities:
+                    _items.append(_item_reviewed_by_identities.to_dict())
+            _dict['reviewedByIdentities'] = _items
         # set to None if original_owner (nullable) is None
         # and model_fields_set contains the field
         if self.original_owner is None and "original_owner" in self.model_fields_set:
@@ -102,10 +123,30 @@ class ManualWorkItemDetails(BaseModel):
         if self.current_owner is None and "current_owner" in self.model_fields_set:
             _dict['currentOwner'] = None
 
+        # set to None if modified (nullable) is None
+        # and model_fields_set contains the field
+        if self.modified is None and "modified" in self.model_fields_set:
+            _dict['modified'] = None
+
         # set to None if forward_history (nullable) is None
         # and model_fields_set contains the field
         if self.forward_history is None and "forward_history" in self.model_fields_set:
             _dict['forwardHistory'] = None
+
+        # set to None if current_owners (nullable) is None
+        # and model_fields_set contains the field
+        if self.current_owners is None and "current_owners" in self.model_fields_set:
+            _dict['currentOwners'] = None
+
+        # set to None if reviewed_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewed_by is None and "reviewed_by" in self.model_fields_set:
+            _dict['reviewedBy'] = None
+
+        # set to None if reviewed_by_identities (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewed_by_identities is None and "reviewed_by_identities" in self.model_fields_set:
+            _dict['reviewedByIdentities'] = None
 
         return _dict
 
@@ -120,11 +161,14 @@ class ManualWorkItemDetails(BaseModel):
 
         _obj = cls.model_validate({
             "forwarded": obj.get("forwarded") if obj.get("forwarded") is not None else False,
-            "originalOwner": ManualWorkItemDetailsOriginalOwner.from_dict(obj["originalOwner"]) if obj.get("originalOwner") is not None else None,
-            "currentOwner": ManualWorkItemDetailsCurrentOwner.from_dict(obj["currentOwner"]) if obj.get("currentOwner") is not None else None,
+            "originalOwner": IdentityReferenceWithEmail.from_dict(obj["originalOwner"]) if obj.get("originalOwner") is not None else None,
+            "currentOwner": IdentityReferenceWithEmail.from_dict(obj["currentOwner"]) if obj.get("currentOwner") is not None else None,
             "modified": obj.get("modified"),
             "status": obj.get("status"),
-            "forwardHistory": [ApprovalForwardHistory.from_dict(_item) for _item in obj["forwardHistory"]] if obj.get("forwardHistory") is not None else None
+            "forwardHistory": [ApprovalForwardHistory.from_dict(_item) for _item in obj["forwardHistory"]] if obj.get("forwardHistory") is not None else None,
+            "currentOwners": [ApprovalOwnerGroupReference.from_dict(_item) for _item in obj["currentOwners"]] if obj.get("currentOwners") is not None else None,
+            "reviewedBy": IdentityReferenceWithEmail.from_dict(obj["reviewedBy"]) if obj.get("reviewedBy") is not None else None,
+            "reviewedByIdentities": [ApprovalDecisionReference.from_dict(_item) for _item in obj["reviewedByIdentities"]] if obj.get("reviewedByIdentities") is not None else None
         })
         return _obj
 

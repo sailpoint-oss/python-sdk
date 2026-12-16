@@ -17,6 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ListPendingApprovalsV1401Response', '
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **object** | A message describing the error | [optional] 
+**error_description** | **str** | A longer description of the error, returned by some services. | [optional] 
 }
 
 ## Example
@@ -25,7 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.access_request_approvals.models.list_pending_approvals_v1401_response import ListPendingApprovalsV1401Response
 
 list_pending_approvals_v1401_response = ListPendingApprovalsV1401Response(
-error=JWT validation failed: JWT is expired
+error=JWT validation failed: JWT is expired,
+error_description='Full authentication is required to access this resource'
 )
 
 ```

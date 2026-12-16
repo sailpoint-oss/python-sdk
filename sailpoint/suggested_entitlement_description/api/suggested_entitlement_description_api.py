@@ -23,7 +23,7 @@ from sailpoint.suggested_entitlement_description.models.auto_write_setting impor
 from sailpoint.suggested_entitlement_description.models.auto_write_setting_patch import AutoWriteSettingPatch
 from sailpoint.suggested_entitlement_description.models.auto_write_setting_response import AutoWriteSettingResponse
 from sailpoint.suggested_entitlement_description.models.bulk_approve_entitlement_recommendation_request import BulkApproveEntitlementRecommendationRequest
-from sailpoint.suggested_entitlement_description.models.bulk_approve_entitlement_recommendation_result import BulkApproveEntitlementRecommendationResult
+from sailpoint.suggested_entitlement_description.models.bulk_approve_entitlement_recommendation_response import BulkApproveEntitlementRecommendationResponse
 from sailpoint.suggested_entitlement_description.models.entitlement_recommendation_assign_request import EntitlementRecommendationAssignRequest
 from sailpoint.suggested_entitlement_description.models.entitlement_recommendation_assign_result import EntitlementRecommendationAssignResult
 from sailpoint.suggested_entitlement_description.models.entitlement_recommendation_record import EntitlementRecommendationRecord
@@ -75,7 +75,7 @@ class SuggestedEntitlementDescriptionApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[BulkApproveEntitlementRecommendationResult]:
+    ) -> BulkApproveEntitlementRecommendationResponse:
         """Bulk approve entitlement recommendations
 
         Approve multiple entitlement recommendations in a single request. Each item in the request must include the recommendation ID and, depending on the record type, either an approved description (SED items) or an approved privilege level (privilege items). Returns a per-item result indicating success or failure.
@@ -116,7 +116,7 @@ class SuggestedEntitlementDescriptionApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[BulkApproveEntitlementRecommendationResult]",
+            '200': "BulkApproveEntitlementRecommendationResponse",
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
@@ -151,7 +151,7 @@ class SuggestedEntitlementDescriptionApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[BulkApproveEntitlementRecommendationResult]]:
+    ) -> ApiResponse[BulkApproveEntitlementRecommendationResponse]:
         """Bulk approve entitlement recommendations
 
         Approve multiple entitlement recommendations in a single request. Each item in the request must include the recommendation ID and, depending on the record type, either an approved description (SED items) or an approved privilege level (privilege items). Returns a per-item result indicating success or failure.
@@ -192,7 +192,7 @@ class SuggestedEntitlementDescriptionApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[BulkApproveEntitlementRecommendationResult]",
+            '200': "BulkApproveEntitlementRecommendationResponse",
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
@@ -268,7 +268,7 @@ class SuggestedEntitlementDescriptionApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[BulkApproveEntitlementRecommendationResult]",
+            '200': "BulkApproveEntitlementRecommendationResponse",
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
@@ -2624,7 +2624,7 @@ class SuggestedEntitlementDescriptionApi:
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PatchEntitlementRecommendationV1404Response",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2705,7 +2705,7 @@ class SuggestedEntitlementDescriptionApi:
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PatchEntitlementRecommendationV1404Response",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2786,7 +2786,7 @@ class SuggestedEntitlementDescriptionApi:
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PatchEntitlementRecommendationV1404Response",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2942,7 +2942,7 @@ class SuggestedEntitlementDescriptionApi:
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PatchEntitlementRecommendationV1404Response",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3019,7 +3019,7 @@ class SuggestedEntitlementDescriptionApi:
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PatchEntitlementRecommendationV1404Response",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3096,7 +3096,7 @@ class SuggestedEntitlementDescriptionApi:
             '400': "ErrorResponseDto",
             '401': "GetAutoWriteSettingsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PatchEntitlementRecommendationV1404Response",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3171,7 +3171,7 @@ class SuggestedEntitlementDescriptionApi:
 
         return self.api_client.param_serialize(
             method='PATCH',
-            resource_path='/suggested-entitlement-descriptions/v1',
+            resource_path='/suggested-entitlement-descriptions/v1/{id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3493,7 +3493,7 @@ class SuggestedEntitlementDescriptionApi:
     @validate_call
     def submit_sed_approval_v1(
         self,
-        sed_approval: Annotated[List[SedApproval], Field(description="Sed Approval")],
+        sed_approval: Annotated[SedApproval, Field(description="Sed Approval")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3512,7 +3512,7 @@ class SuggestedEntitlementDescriptionApi:
         Submit Bulk Approval Request for SED. Request body takes list of SED Ids. API responses with list of SED Approval Status
 
         :param sed_approval: Sed Approval (required)
-        :type sed_approval: List[SedApproval]
+        :type sed_approval: SedApproval
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3551,6 +3551,7 @@ class SuggestedEntitlementDescriptionApi:
             '404': "ErrorResponseDto",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
+            '501': "SubmitSedApprovalV1501Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3566,7 +3567,7 @@ class SuggestedEntitlementDescriptionApi:
     @validate_call
     def submit_sed_approval_v1_with_http_info(
         self,
-        sed_approval: Annotated[List[SedApproval], Field(description="Sed Approval")],
+        sed_approval: Annotated[SedApproval, Field(description="Sed Approval")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3585,7 +3586,7 @@ class SuggestedEntitlementDescriptionApi:
         Submit Bulk Approval Request for SED. Request body takes list of SED Ids. API responses with list of SED Approval Status
 
         :param sed_approval: Sed Approval (required)
-        :type sed_approval: List[SedApproval]
+        :type sed_approval: SedApproval
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3624,6 +3625,7 @@ class SuggestedEntitlementDescriptionApi:
             '404': "ErrorResponseDto",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
+            '501': "SubmitSedApprovalV1501Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3639,7 +3641,7 @@ class SuggestedEntitlementDescriptionApi:
     @validate_call
     def submit_sed_approval_v1_without_preload_content(
         self,
-        sed_approval: Annotated[List[SedApproval], Field(description="Sed Approval")],
+        sed_approval: Annotated[SedApproval, Field(description="Sed Approval")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3658,7 +3660,7 @@ class SuggestedEntitlementDescriptionApi:
         Submit Bulk Approval Request for SED. Request body takes list of SED Ids. API responses with list of SED Approval Status
 
         :param sed_approval: Sed Approval (required)
-        :type sed_approval: List[SedApproval]
+        :type sed_approval: SedApproval
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3697,6 +3699,7 @@ class SuggestedEntitlementDescriptionApi:
             '404': "ErrorResponseDto",
             '429': "GetAutoWriteSettingsV1429Response",
             '500': "ErrorResponseDto",
+            '501': "SubmitSedApprovalV1501Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3717,7 +3720,6 @@ class SuggestedEntitlementDescriptionApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'SedApproval': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -3753,7 +3755,7 @@ class SuggestedEntitlementDescriptionApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json-patch+json'
+                        'application/json'
                     ]
                 )
             )

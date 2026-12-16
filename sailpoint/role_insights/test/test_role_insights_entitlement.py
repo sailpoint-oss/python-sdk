@@ -38,6 +38,7 @@ class TestRoleInsightsEntitlement(unittest.TestCase):
                 name = 'Administrator',
                 id = '8c190e67-87aa-4ed9-a90b-d9d5344523fb',
                 description = 'Full administrative access to IdentityNow',
+                privilege_level = 'HIGH',
                 source = 'IdentityNow',
                 attribute = 'assignedGroups',
                 value = 'ORG_ADMIN'

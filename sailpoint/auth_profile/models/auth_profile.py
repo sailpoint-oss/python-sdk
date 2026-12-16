@@ -20,6 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.auth_profile.models.auth_profile_auth_configs_inner import AuthProfileAuthConfigsInner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,6 +28,8 @@ class AuthProfile(BaseModel):
     """
     AuthProfile
     """ # noqa: E501
+    tenant: Optional[StrictStr] = Field(default=None, description="Name of the tenant that the Authentication Profile belongs to.")
+    id: Optional[StrictStr] = Field(default=None, description="ID of the Authentication Profile.")
     name: Optional[StrictStr] = Field(default=None, description="Authentication Profile name.")
     off_network: Optional[StrictBool] = Field(default=False, description="Use it to block access from off network.", alias="offNetwork")
     untrusted_geography: Optional[StrictBool] = Field(default=False, description="Use it to block access from untrusted geoographies.", alias="untrustedGeography")
@@ -34,7 +37,8 @@ class AuthProfile(BaseModel):
     application_name: Optional[StrictStr] = Field(default=None, description="Application name.", alias="applicationName")
     type: Optional[StrictStr] = Field(default=None, description="Type of the Authentication Profile.")
     strong_auth_login: Optional[StrictBool] = Field(default=False, description="Use it to enable strong authentication.", alias="strongAuthLogin")
-    __properties: ClassVar[List[str]] = ["name", "offNetwork", "untrustedGeography", "applicationId", "applicationName", "type", "strongAuthLogin"]
+    auth_configs: Optional[List[AuthProfileAuthConfigsInner]] = Field(default=None, description="The authentication configurations of the Authentication Profile. Each item has a `type`. The other fields of an item depend on its type. This field cannot be changed with PATCH.", alias="authConfigs")
+    __properties: ClassVar[List[str]] = ["tenant", "id", "name", "offNetwork", "untrustedGeography", "applicationId", "applicationName", "type", "strongAuthLogin", "authConfigs"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -85,6 +89,13 @@ class AuthProfile(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in auth_configs (list)
+        _items = []
+        if self.auth_configs:
+            for _item_auth_configs in self.auth_configs:
+                if _item_auth_configs:
+                    _items.append(_item_auth_configs.to_dict())
+            _dict['authConfigs'] = _items
         # set to None if application_id (nullable) is None
         # and model_fields_set contains the field
         if self.application_id is None and "application_id" in self.model_fields_set:
@@ -107,13 +118,16 @@ class AuthProfile(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "tenant": obj.get("tenant"),
+            "id": obj.get("id"),
             "name": obj.get("name"),
             "offNetwork": obj.get("offNetwork") if obj.get("offNetwork") is not None else False,
             "untrustedGeography": obj.get("untrustedGeography") if obj.get("untrustedGeography") is not None else False,
             "applicationId": obj.get("applicationId"),
             "applicationName": obj.get("applicationName"),
             "type": obj.get("type"),
-            "strongAuthLogin": obj.get("strongAuthLogin") if obj.get("strongAuthLogin") is not None else False
+            "strongAuthLogin": obj.get("strongAuthLogin") if obj.get("strongAuthLogin") is not None else False,
+            "authConfigs": [AuthProfileAuthConfigsInner.from_dict(_item) for _item in obj["authConfigs"]] if obj.get("authConfigs") is not None else None
         })
         return _obj
 

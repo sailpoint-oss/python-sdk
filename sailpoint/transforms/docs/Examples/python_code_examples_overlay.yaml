@@ -15,7 +15,9 @@
         with ApiClient(configuration) as api_client:
           transform = '''{
           "name" : "Timestamp To Date",
-          "attributes" : "{}",
+          "attributes" : {
+            "key" : ""
+          },
           "type" : "dateFormat"
         }''' # Transform | The transform to be created.
           try:
@@ -123,7 +125,9 @@
           id = '2cd78adghjkja34jh2b1hkjhasuecd' # str | ID of the transform to update # str | ID of the transform to update
           transform = '''{
           "name" : "Timestamp To Date",
-          "attributes" : "{}",
+          "attributes" : {
+            "key" : ""
+          },
           "type" : "dateFormat"
         }''' # Transform | The updated transform object. Must include \"name\", \"type\", and \"attributes\" fields, but \"name\" and \"type\" must not be modified. (optional)
           try:

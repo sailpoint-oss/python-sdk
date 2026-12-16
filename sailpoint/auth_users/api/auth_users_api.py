@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr
-from typing import List
+from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.auth_users.models.auth_user import AuthUser
 from sailpoint.auth_users.models.json_patch_operation import JsonPatchOperation
@@ -44,6 +44,7 @@ class AuthUsersApi:
     def get_auth_user_v1(
         self,
         id: Annotated[StrictStr, Field(description="Identity ID")],
+        detail_level: Annotated[Optional[StrictStr], Field(description="Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,6 +64,8 @@ class AuthUsersApi:
 
         :param id: Identity ID (required)
         :type id: str
+        :param detail_level: Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.
+        :type detail_level: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -87,6 +90,7 @@ class AuthUsersApi:
 
         _param = self._get_auth_user_v1_serialize(
             id=id,
+            detail_level=detail_level,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -117,6 +121,7 @@ class AuthUsersApi:
     def get_auth_user_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="Identity ID")],
+        detail_level: Annotated[Optional[StrictStr], Field(description="Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -136,6 +141,8 @@ class AuthUsersApi:
 
         :param id: Identity ID (required)
         :type id: str
+        :param detail_level: Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.
+        :type detail_level: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -160,6 +167,7 @@ class AuthUsersApi:
 
         _param = self._get_auth_user_v1_serialize(
             id=id,
+            detail_level=detail_level,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -190,6 +198,7 @@ class AuthUsersApi:
     def get_auth_user_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="Identity ID")],
+        detail_level: Annotated[Optional[StrictStr], Field(description="Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -209,6 +218,8 @@ class AuthUsersApi:
 
         :param id: Identity ID (required)
         :type id: str
+        :param detail_level: Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.
+        :type detail_level: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -233,6 +244,7 @@ class AuthUsersApi:
 
         _param = self._get_auth_user_v1_serialize(
             id=id,
+            detail_level=detail_level,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -258,6 +270,7 @@ class AuthUsersApi:
     def _get_auth_user_v1_serialize(
         self,
         id,
+        detail_level,
         _request_auth,
         _content_type,
         _headers,
@@ -282,6 +295,10 @@ class AuthUsersApi:
         if id is not None:
             _path_params['id'] = id
         # process the query parameters
+        if detail_level is not None:
+            
+            _query_params.append(('detailLevel', detail_level))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

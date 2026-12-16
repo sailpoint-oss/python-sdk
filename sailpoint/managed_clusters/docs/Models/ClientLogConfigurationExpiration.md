@@ -17,7 +17,7 @@ Client Runtime Logging Configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**client_id** | **str** | Log configuration's client ID | [optional] 
+**client_id** | **str** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **expiration** | **datetime** | Expiration date-time of the log configuration request.  Can be no greater than 24 hours from current date-time. | [optional] 
 **root_level** | **StandardLevel** |  | [required]
 **log_levels** | **map[string]StandardLevel** | Mapping of identifiers to Standard Log Level values | [optional] 

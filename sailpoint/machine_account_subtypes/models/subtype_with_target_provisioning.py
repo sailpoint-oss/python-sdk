@@ -36,7 +36,7 @@ class SubtypeWithTargetProvisioning(BaseModel):
     technical_name: StrictStr = Field(description="Technical name of the subtype. Unique within the target tier scope.", alias="technicalName")
     display_name: StrictStr = Field(description="Display name of the subtype.", alias="displayName")
     description: StrictStr = Field(description="Description of the subtype.")
-    type: Optional[StrictStr] = Field(default='MACHINE', description="Entity type of the subtype. Defaults to `MACHINE` when omitted.")
+    type: Optional[StrictStr] = Field(default='MACHINE', description="Entity type of the subtype. Defaults to `MACHINE` when omitted on create. Responses can return null for subtypes that have no entity type.")
     target_type: Optional[Union[SubtypeTargetType, str]] = Field(default=None, alias="targetType")
     target_id: StrictStr = Field(description="Scope key for the subtype. Source id when `targetType` is `SOURCE`. Connector type or connector specification id when `targetType` is `CONNECTOR`.", alias="targetId")
     target_name: Optional[StrictStr] = Field(default='', description="Human-readable target label. May be omitted on create; the service persists a display name.", alias="targetName")
@@ -114,6 +114,11 @@ class SubtypeWithTargetProvisioning(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of target
         if self.target:
             _dict['target'] = self.target.to_dict()
+        # set to None if type (nullable) is None
+        # and model_fields_set contains the field
+        if self.type is None and "type" in self.model_fields_set:
+            _dict['type'] = None
+
         # set to None if origin (nullable) is None
         # and model_fields_set contains the field
         if self.origin is None and "origin" in self.model_fields_set:

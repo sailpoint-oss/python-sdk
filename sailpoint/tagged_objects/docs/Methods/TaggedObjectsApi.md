@@ -101,6 +101,7 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListTaggedObjectsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not found. The object has no tags. The response has no body. |  |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListTaggedObjectsV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -476,12 +477,13 @@ Param Type | Name | Data Type | Required  | Description
  Body  | tagged_object | [**TaggedObject**](../models/tagged-object) | True  | 
 
 ### Return type
- (empty response body)
+[**TaggedObject**](../models/tagged-object)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-201 | Created. |  |  -  |
+200 | The object already had tags. The tags in the request were added to them. | TaggedObject |  -  |
+201 | Created. The object had no tags before. | TaggedObject |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListTaggedObjectsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -515,9 +517,11 @@ with ApiClient(configuration) as api_client:
     try:
         # Add tag to object
         new_tagged_object = TaggedObject.from_json(tagged_object)
-        TaggedObjectsApi(api_client).set_tag_to_object_v1(tagged_object=new_tagged_object)
+        results = TaggedObjectsApi(api_client).set_tag_to_object_v1(tagged_object=new_tagged_object)
         # Below is a request that includes all optional parameters
-        # TaggedObjectsApi(api_client).set_tag_to_object_v1(new_tagged_object)
+        # results = TaggedObjectsApi(api_client).set_tag_to_object_v1(new_tagged_object)
+        print("The response of TaggedObjectsApi->set_tag_to_object_v1:\n")
+        print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
         print("Exception when calling TaggedObjectsApi->set_tag_to_object_v1: %s\n" % e)
 ```
@@ -539,12 +543,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | bulk_add_tagged_object | [**BulkAddTaggedObject**](../models/bulk-add-tagged-object) | True  | Supported object types are ACCESS_PROFILE, APPLICATION, CAMPAIGN, ENTITLEMENT, IDENTITY, ROLE, SOD_POLICY, SOURCE.
 
 ### Return type
-[**List[BulkTaggedObjectResponse]**](../models/bulk-tagged-object-response)
+[**List[TaggedObject]**](../models/tagged-object)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | Request succeeded. | List[BulkTaggedObjectResponse] |  -  |
+200 | Request succeeded. The response holds one tagged object, with all of its tags, for each object reference in the request. | List[TaggedObject] |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListTaggedObjectsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -561,7 +565,7 @@ Code | Description  | Data Type | Response headers |
 from sailpoint.tagged_objects.api.tagged_objects_api import TaggedObjectsApi
 from sailpoint.tagged_objects.api_client import ApiClient
 from sailpoint.tagged_objects.models.bulk_add_tagged_object import BulkAddTaggedObject
-from sailpoint.tagged_objects.models.bulk_tagged_object_response import BulkTaggedObjectResponse
+from sailpoint.tagged_objects.models.tagged_object import TaggedObject
 from sailpoint.configuration import Configuration
 configuration = Configuration()
 

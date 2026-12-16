@@ -75,7 +75,7 @@ Class | Method | HTTP request | Description
 *SuggestedEntitlementDescriptionApi* | [**list_privileged_entitlement_recommendations_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#list_privileged_entitlement_recommendations_v1) | **GET** /privileged-recommendations/v1 | List privileged entitlement recommendations
 *SuggestedEntitlementDescriptionApi* | [**list_seds_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#list_seds_v1) | **GET** /suggested-entitlement-descriptions/v1 | List suggested entitlement descriptions
 *SuggestedEntitlementDescriptionApi* | [**patch_entitlement_recommendation_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#patch_entitlement_recommendation_v1) | **PATCH** /entitlement-recommendations/v1/{id} | Update an entitlement recommendation
-*SuggestedEntitlementDescriptionApi* | [**patch_sed_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#patch_sed_v1) | **PATCH** /suggested-entitlement-descriptions/v1 | Patch suggested entitlement description
+*SuggestedEntitlementDescriptionApi* | [**patch_sed_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#patch_sed_v1) | **PATCH** /suggested-entitlement-descriptions/v1/{id} | Patch suggested entitlement description
 *SuggestedEntitlementDescriptionApi* | [**submit_entitlement_recommendations_assignment_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#submit_entitlement_recommendations_assignment_v1) | **POST** /entitlement-recommendations/v1/assign | Assign entitlement recommendations for review
 *SuggestedEntitlementDescriptionApi* | [**submit_sed_approval_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#submit_sed_approval_v1) | **POST** /suggested-entitlement-description-approvals/v1 | Submit bulk approval request
 *SuggestedEntitlementDescriptionApi* | [**submit_sed_assignment_v1**](sailpoint/suggested_entitlement_description/docs/SuggestedEntitlementDescriptionApi.md#submit_sed_assignment_v1) | **POST** /suggested-entitlement-description-assignments/v1 | Submit sed assignment request
@@ -92,6 +92,7 @@ Class | Method | HTTP request | Description
  - [AutoWriteSettingResponse](sailpoint/suggested_entitlement_description/docs/AutoWriteSettingResponse.md)
  - [BulkApproveEntitlementRecommendationItem](sailpoint/suggested_entitlement_description/docs/BulkApproveEntitlementRecommendationItem.md)
  - [BulkApproveEntitlementRecommendationRequest](sailpoint/suggested_entitlement_description/docs/BulkApproveEntitlementRecommendationRequest.md)
+ - [BulkApproveEntitlementRecommendationResponse](sailpoint/suggested_entitlement_description/docs/BulkApproveEntitlementRecommendationResponse.md)
  - [BulkApproveEntitlementRecommendationResult](sailpoint/suggested_entitlement_description/docs/BulkApproveEntitlementRecommendationResult.md)
  - [CreateAutoWriteSettingsV1409Response](sailpoint/suggested_entitlement_description/docs/CreateAutoWriteSettingsV1409Response.md)
  - [EntitlementRecommendationAssignRequest](sailpoint/suggested_entitlement_description/docs/EntitlementRecommendationAssignRequest.md)
@@ -107,6 +108,7 @@ Class | Method | HTTP request | Description
  - [JsonPatchOperation](sailpoint/suggested_entitlement_description/docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](sailpoint/suggested_entitlement_description/docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](sailpoint/suggested_entitlement_description/docs/LocaleOrigin.md)
+ - [PatchEntitlementRecommendationV1404Response](sailpoint/suggested_entitlement_description/docs/PatchEntitlementRecommendationV1404Response.md)
  - [PrivilegedRecommendationGroup](sailpoint/suggested_entitlement_description/docs/PrivilegedRecommendationGroup.md)
  - [PrivilegedRecommendationInstance](sailpoint/suggested_entitlement_description/docs/PrivilegedRecommendationInstance.md)
  - [SearchCriteria](sailpoint/suggested_entitlement_description/docs/SearchCriteria.md)
@@ -118,6 +120,7 @@ Class | Method | HTTP request | Description
  - [SearchCriteriaTextQuery](sailpoint/suggested_entitlement_description/docs/SearchCriteriaTextQuery.md)
  - [Sed](sailpoint/suggested_entitlement_description/docs/Sed.md)
  - [SedApproval](sailpoint/suggested_entitlement_description/docs/SedApproval.md)
+ - [SedApprovalItems](sailpoint/suggested_entitlement_description/docs/SedApprovalItems.md)
  - [SedApprovalStatus](sailpoint/suggested_entitlement_description/docs/SedApprovalStatus.md)
  - [SedAssignee](sailpoint/suggested_entitlement_description/docs/SedAssignee.md)
  - [SedAssignment](sailpoint/suggested_entitlement_description/docs/SedAssignment.md)
@@ -127,6 +130,7 @@ Class | Method | HTTP request | Description
  - [SedBatchResponse](sailpoint/suggested_entitlement_description/docs/SedBatchResponse.md)
  - [SedBatchStats](sailpoint/suggested_entitlement_description/docs/SedBatchStats.md)
  - [SedPatch](sailpoint/suggested_entitlement_description/docs/SedPatch.md)
+ - [SubmitSedApprovalV1501Response](sailpoint/suggested_entitlement_description/docs/SubmitSedApprovalV1501Response.md)
 
 
 <a id="documentation-for-authorization"></a>

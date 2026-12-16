@@ -44,7 +44,8 @@ class TestViolationPrediction(unittest.TestCase):
                                 criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","existing":true},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","existing":false}], ), 
                             right_criteria = sailpoint.sod_violations.models.exception_criteria.ExceptionCriteria(
                                 criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","existing":true},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","existing":false}], ), ), )
-                    ]
+                    ],
+                prevent_setting = 'NONE'
             )
         else:
             return ViolationPrediction(

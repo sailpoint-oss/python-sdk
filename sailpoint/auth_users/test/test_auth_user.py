@@ -54,7 +54,15 @@ class TestAuthUser(unittest.TestCase):
                 last_unlock_timestamp = '2021-03-08T22:37:33.901Z',
                 capabilities = [
                     'ORG_ADMIN'
-                    ]
+                    ],
+                capability_details = [
+                    sailpoint.auth_users.models.auth_user_capability_details_inner.AuthUser_capabilityDetails_inner(
+                        id = 'ORG_ADMIN', 
+                        legacy_id = 'ORG_ADMIN', 
+                        name = 'Admin', 
+                        description = 'Full access to all of Identity Security Cloud.', )
+                    ],
+                enabled = True
             )
         else:
             return AuthUser(

@@ -35,6 +35,9 @@ Name | Type | Description | Notes
 **approved_type** | **str** | How the recommendation was approved (e.g. \"direct\"). | [optional] 
 **approved_when** | **datetime** | The timestamp when the recommendation was approved. | [optional] 
 **llm_batch_created_at** | **datetime** | The timestamp when the LLM batch that generated this recommendation was created. | [optional] 
+**org_count** | **int** | The number of organizations in which this entitlement was found to be privileged (privilege records only). It is null for SED records. | [optional] 
+**recommendation_score** | **float** | The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED records. | [optional] 
+**is_privilege_level_edited** | **bool** | Indicates whether the privilege level was changed from the suggested value when the recommendation was approved. It is null when the recommendation has not been approved or for SED records. | [optional] [default to False]
 }
 
 ## Example
@@ -60,7 +63,10 @@ suggested_privilege='high',
 approved_by='2c91808a7f3b2e8a017f3c3e5f6d0099',
 approved_type='direct',
 approved_when='2026-03-15T14:22Z',
-llm_batch_created_at='2026-03-01T00:00Z'
+llm_batch_created_at='2026-03-01T00:00Z',
+org_count=17,
+recommendation_score=0.9875,
+is_privilege_level_edited=False
 )
 
 ```

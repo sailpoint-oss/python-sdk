@@ -59,6 +59,9 @@ class TestWorkflow(unittest.TestCase):
                     type = 'IDENTITY', 
                     id = '2c9180a46faadee4016fb4e018c20639', 
                     name = 'Thomas Edison', ),
+                daily_execution_count = 12,
+                daily_execution_count_warning_threshold = 5000,
+                daily_execution_count_limit_threshold = 10000,
                 creator = sailpoint.workflows.models.workflow_all_of_creator.Workflow_allOf_creator(
                     type = 'IDENTITY', 
                     id = '2c7180a46faadee4016fb4e018c20642', 

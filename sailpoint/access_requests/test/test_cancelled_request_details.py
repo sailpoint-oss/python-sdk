@@ -36,10 +36,11 @@ class TestCancelledRequestDetails(unittest.TestCase):
         if include_optional:
             return CancelledRequestDetails(
                 comment = 'This request must be cancelled.',
-                owner = sailpoint.access_requests.models.owner_dto.Owner Dto(
+                owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
                     type = 'IDENTITY', 
-                    id = '2c9180a46faadee4016fb4e018c20639', 
-                    name = 'Support', ),
+                    id = '2c3780a46faadee4016fb4e018c20652', 
+                    name = 'Allen Albertson', 
+                    email = 'allen.albertson@example.com', ),
                 modified = '2019-12-20T09:17:12.192Z'
             )
         else:

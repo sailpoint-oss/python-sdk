@@ -35,7 +35,7 @@ class TestConnectorCustomizerVersionCreateResponse(unittest.TestCase):
         model = ConnectorCustomizerVersionCreateResponse()
         if include_optional:
             return ConnectorCustomizerVersionCreateResponse(
-                customizer_id = 'b07dc46a-1498-4de8-bfbb-259a68e70c8a',
+                connector_customizer_id = 'b07dc46a-1498-4de8-bfbb-259a68e70c8a',
                 image_id = '2c91808568c529c60168cca6f90c1324',
                 version = 1,
                 created = '2022-02-08T14:50:03.827Z'

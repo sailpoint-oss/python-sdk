@@ -116,6 +116,7 @@ This API bulk approves Approval Items. Either an admin, or the owning/current us
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | id | **str** | True  | The ID of the work item
+ Body  | approval_items_payload | [**ApprovalItemsPayload**](../models/approval-items-payload) | True  | 
 
 ### Return type
 [**WorkItems**](../models/work-items)
@@ -132,7 +133,7 @@ Code | Description  | Data Type | Response headers |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
 ### HTTP request headers
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### Example
@@ -140,6 +141,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.work_items.api.work_items_api import WorkItemsApi
 from sailpoint.work_items.api_client import ApiClient
+from sailpoint.work_items.models.approval_items_payload import ApprovalItemsPayload
 from sailpoint.work_items.models.work_items import WorkItems
 from sailpoint.configuration import Configuration
 configuration = Configuration()
@@ -147,13 +149,16 @@ configuration = Configuration()
 
 with ApiClient(configuration) as api_client:
     id = 'ef38f94347e94562b5bb8424a56397d8' # str | The ID of the work item # str | The ID of the work item
+    approval_items_payload = '''{
+          "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+        }''' # ApprovalItemsPayload | 
 
     try:
         # Bulk approve approval items
-        
-        results = WorkItemsApi(api_client).approve_approval_items_in_bulk_v1(id=id)
+        new_approval_items_payload = ApprovalItemsPayload.from_json(approval_items_payload)
+        results = WorkItemsApi(api_client).approve_approval_items_in_bulk_v1(id=id, approval_items_payload=new_approval_items_payload)
         # Below is a request that includes all optional parameters
-        # results = WorkItemsApi(api_client).approve_approval_items_in_bulk_v1(id)
+        # results = WorkItemsApi(api_client).approve_approval_items_in_bulk_v1(id, new_approval_items_payload)
         print("The response of WorkItemsApi->approve_approval_items_in_bulk_v1:\n")
         print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
@@ -248,6 +253,7 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkItemsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkItemsV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -719,6 +725,7 @@ This API bulk rejects Approval Items. Either an admin, or the owning/current use
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | id | **str** | True  | The ID of the work item
+ Body  | approval_items_payload | [**ApprovalItemsPayload**](../models/approval-items-payload) | True  | 
 
 ### Return type
 [**WorkItems**](../models/work-items)
@@ -735,7 +742,7 @@ Code | Description  | Data Type | Response headers |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
 ### HTTP request headers
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### Example
@@ -743,6 +750,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.work_items.api.work_items_api import WorkItemsApi
 from sailpoint.work_items.api_client import ApiClient
+from sailpoint.work_items.models.approval_items_payload import ApprovalItemsPayload
 from sailpoint.work_items.models.work_items import WorkItems
 from sailpoint.configuration import Configuration
 configuration = Configuration()
@@ -750,13 +758,16 @@ configuration = Configuration()
 
 with ApiClient(configuration) as api_client:
     id = 'ef38f94347e94562b5bb8424a56397d8' # str | The ID of the work item # str | The ID of the work item
+    approval_items_payload = '''{
+          "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+        }''' # ApprovalItemsPayload | 
 
     try:
         # Bulk reject approval items
-        
-        results = WorkItemsApi(api_client).reject_approval_items_in_bulk_v1(id=id)
+        new_approval_items_payload = ApprovalItemsPayload.from_json(approval_items_payload)
+        results = WorkItemsApi(api_client).reject_approval_items_in_bulk_v1(id=id, approval_items_payload=new_approval_items_payload)
         # Below is a request that includes all optional parameters
-        # results = WorkItemsApi(api_client).reject_approval_items_in_bulk_v1(id)
+        # results = WorkItemsApi(api_client).reject_approval_items_in_bulk_v1(id, new_approval_items_payload)
         print("The response of WorkItemsApi->reject_approval_items_in_bulk_v1:\n")
         print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:

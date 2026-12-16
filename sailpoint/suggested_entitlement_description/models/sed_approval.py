@@ -18,16 +18,17 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict
+from typing import Any, ClassVar, Dict, List
+from sailpoint.suggested_entitlement_description.models.sed_approval_items import SedApprovalItems
 from typing import Optional, Set
 from typing_extensions import Self
 
 class SedApproval(BaseModel):
     """
-    Sed Approval Request Body
+    Sed Approval Request Body. The shape of **items** depends on the tenant: when SED admin approval validation is on, **items** is a map of SED ID to the description being approved; otherwise it is a list of SED IDs.
     """ # noqa: E501
-    items: Optional[List[StrictStr]] = Field(default=None, description="List of SED id's")
+    items: SedApprovalItems
     __properties: ClassVar[List[str]] = ["items"]
 
     model_config = ConfigDict(
@@ -69,6 +70,9 @@ class SedApproval(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of items
+        if self.items:
+            _dict['items'] = self.items.to_dict()
         return _dict
 
     @classmethod
@@ -81,7 +85,7 @@ class SedApproval(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "items": obj.get("items")
+            "items": SedApprovalItems.from_dict(obj["items"]) if obj.get("items") is not None else None
         })
         return _obj
 

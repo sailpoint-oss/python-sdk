@@ -28,6 +28,7 @@ from sailpoint.intelligence.models.intelmachineidentityowners import Intelmachin
 from sailpoint.intelligence.models.intelmachinesourcewire import Intelmachinesourcewire
 from sailpoint.intelligence.models.intelmachineuserentitlement import Intelmachineuserentitlement
 from sailpoint.intelligence.models.intelnhicapabilities import Intelnhicapabilities
+from sailpoint.intelligence.models.intelnhichangehistory import Intelnhichangehistory
 from sailpoint.intelligence.models.intelnhirisk import Intelnhirisk
 from sailpoint.intelligence.models.intelnhirisksignals import Intelnhirisksignals
 from typing import Optional, Set
@@ -50,6 +51,7 @@ class Intelidentitymachineaggregate(BaseModel):
     capabilities: Intelnhicapabilities
     risk: Optional[Intelnhirisk] = None
     risk_signals: Intelnhirisksignals = Field(alias="riskSignals")
+    change_history: Intelnhichangehistory = Field(alias="changeHistory")
     native_identity: StrictStr = Field(description="Native identifier on the source system.", alias="nativeIdentity")
     dataset_id: Optional[StrictStr] = Field(default=None, description="Dataset identifier from upstream machine-identity services when present.", alias="datasetId")
     source: Optional[Intelmachinesourcewire] = Field(default=None, description="Source metadata for the machine identity when present upstream.")
@@ -60,7 +62,7 @@ class Intelidentitymachineaggregate(BaseModel):
     user_entitlements: Optional[List[Intelmachineuserentitlement]] = Field(default=None, description="Entitlements associated with the machine identity from upstream.", alias="userEntitlements")
     attributes: Dict[str, Any] = Field(description="Connector or runtime metadata; empty object when absent upstream.")
     derived: Intelmachinederived
-    __properties: ClassVar[List[str]] = ["id", "type", "displayName", "description", "subtype", "created", "modified", "matchConfidence", "identityGraph", "accounts", "capabilities", "risk", "riskSignals", "nativeIdentity", "datasetId", "source", "existsOnSource", "manuallyEdited", "manuallyCreated", "owners", "userEntitlements", "attributes", "derived"]
+    __properties: ClassVar[List[str]] = ["id", "type", "displayName", "description", "subtype", "created", "modified", "matchConfidence", "identityGraph", "accounts", "capabilities", "risk", "riskSignals", "changeHistory", "nativeIdentity", "datasetId", "source", "existsOnSource", "manuallyEdited", "manuallyCreated", "owners", "userEntitlements", "attributes", "derived"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -133,6 +135,9 @@ class Intelidentitymachineaggregate(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of risk_signals
         if self.risk_signals:
             _dict['riskSignals'] = self.risk_signals.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of change_history
+        if self.change_history:
+            _dict['changeHistory'] = self.change_history.to_dict()
         # override the default output from pydantic by calling `to_dict()` of source
         if self.source:
             _dict['source'] = self.source.to_dict()
@@ -204,6 +209,7 @@ class Intelidentitymachineaggregate(BaseModel):
             "capabilities": Intelnhicapabilities.from_dict(obj["capabilities"]) if obj.get("capabilities") is not None else None,
             "risk": Intelnhirisk.from_dict(obj["risk"]) if obj.get("risk") is not None else None,
             "riskSignals": Intelnhirisksignals.from_dict(obj["riskSignals"]) if obj.get("riskSignals") is not None else None,
+            "changeHistory": Intelnhichangehistory.from_dict(obj["changeHistory"]) if obj.get("changeHistory") is not None else None,
             "nativeIdentity": obj.get("nativeIdentity"),
             "datasetId": obj.get("datasetId"),
             "source": Intelmachinesourcewire.from_dict(obj["source"]) if obj.get("source") is not None else None,

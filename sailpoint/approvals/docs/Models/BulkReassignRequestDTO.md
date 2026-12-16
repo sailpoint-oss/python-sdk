@@ -17,8 +17,8 @@ BulkReassignRequestDTO is the input struct that represents the request body requ
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**approval_ids** | **[]str** | Array of Approval IDs to be bulk reassigned | [optional] 
-**comment** | **str** | Optional comment to include with the bulk reassignment request | [optional] 
+**approval_ids** | **[]str** | Array of Approval IDs (UUIDs) to be bulk reassigned. At least one ID is required (400 otherwise). | [required]
+**comment** | **str** | Comment to include with the bulk reassignment request. Required; an empty or blank comment is rejected with 400. | [required]
 **reassign_from** | **str** | Identity ID from which the approval requests are being reassigned | [optional] 
 **reassign_to** | **str** | ReassignTo signifies the Identity ID that the approval request is being reassigned to | [optional] 
 }

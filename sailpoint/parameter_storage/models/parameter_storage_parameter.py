@@ -18,8 +18,10 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.parameter_storage.models.parameter_storage_parameter_owner import ParameterStorageParameterOwner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -34,11 +36,14 @@ class ParameterStorageParameter(BaseModel):
     primary_field: Optional[StrictStr] = Field(default=None, description="The name of the primary field in the public fields.", alias="primaryField")
     public_fields: Dict[str, Any] = Field(description="The public fields stored for this parameter. See the types document for information about what can be stored.", alias="publicFields")
     description: Optional[StrictStr] = Field(default=None, description="Describe the parameter")
-    last_modified_at: Optional[StrictStr] = Field(default=None, description="ISO8606 format datetime of the last time any field of the parameter was changed.", alias="lastModifiedAt")
+    last_modified_at: Optional[datetime] = Field(default=None, description="ISO8606 format datetime of the last time any field of the parameter was changed.", alias="lastModifiedAt")
     last_modified_by: Optional[StrictStr] = Field(default=None, description="The ID of the user who last modified the parameter. Empty when identity is not known.", alias="lastModifiedBy")
-    private_fields_last_modified_at: Optional[StrictStr] = Field(default=None, description="ISO8606 format datetime of the time the secret fields were changed on the parameter.", alias="privateFieldsLastModifiedAt")
+    private_fields_last_modified_at: Optional[datetime] = Field(default=None, description="ISO8606 format datetime of the time the secret fields were changed on the parameter.", alias="privateFieldsLastModifiedAt")
     private_fields_last_modified_by: Optional[StrictStr] = Field(default=None, description="The ID of the user who last modified the private fields. Empty when identity is not known.", alias="privateFieldsLastModifiedBy")
-    __properties: ClassVar[List[str]] = ["id", "ownerId", "type", "name", "primaryField", "publicFields", "description", "lastModifiedAt", "lastModifiedBy", "privateFieldsLastModifiedAt", "privateFieldsLastModifiedBy"]
+    enabled: Optional[StrictBool] = Field(default=False, description="Whether the parameter is enabled and can be used by consumers.")
+    has_references: Optional[StrictBool] = Field(default=False, description="Whether one or more consumers (for example, sources) reference the parameter.", alias="hasReferences")
+    owner: Optional[ParameterStorageParameterOwner] = None
+    __properties: ClassVar[List[str]] = ["id", "ownerId", "type", "name", "primaryField", "publicFields", "description", "lastModifiedAt", "lastModifiedBy", "privateFieldsLastModifiedAt", "privateFieldsLastModifiedBy", "enabled", "hasReferences", "owner"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,6 +84,9 @@ class ParameterStorageParameter(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of owner
+        if self.owner:
+            _dict['owner'] = self.owner.to_dict()
         return _dict
 
     @classmethod
@@ -101,7 +109,10 @@ class ParameterStorageParameter(BaseModel):
             "lastModifiedAt": obj.get("lastModifiedAt"),
             "lastModifiedBy": obj.get("lastModifiedBy"),
             "privateFieldsLastModifiedAt": obj.get("privateFieldsLastModifiedAt"),
-            "privateFieldsLastModifiedBy": obj.get("privateFieldsLastModifiedBy")
+            "privateFieldsLastModifiedBy": obj.get("privateFieldsLastModifiedBy"),
+            "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
+            "hasReferences": obj.get("hasReferences") if obj.get("hasReferences") is not None else False,
+            "owner": ParameterStorageParameterOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None
         })
         return _obj
 

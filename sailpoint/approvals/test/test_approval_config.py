@@ -35,6 +35,8 @@ class TestApprovalConfig(unittest.TestCase):
         model = ApprovalConfig()
         if include_optional:
             return ApprovalConfig(
+                id = '2c91808568c529c60168cca6f90c1313',
+                scope = 'DOMAIN_OBJECT',
                 reminder_config = sailpoint.approvals.models.approval_config_reminder_config.ApprovalConfig_reminderConfig(
                     enabled = False, 
                     days_until_first_reminder = 0, 
@@ -46,6 +48,7 @@ class TestApprovalConfig(unittest.TestCase):
                     escalation_cron_schedule = '@every 72h', 
                     escalation_chain = [
                         sailpoint.approvals.models.approval_config_escalation_config_escalation_chain_inner.ApprovalConfig_escalationConfig_escalationChain_inner(
+                            tier = 1, 
                             identity_id = 'fdfda352157d4cc79bb749953131b457', 
                             identity_type = 'IDENTITY', )
                         ], ),
@@ -58,6 +61,7 @@ class TestApprovalConfig(unittest.TestCase):
                     offset = '', ),
                 serial_chain = [
                     sailpoint.approvals.models.approval_config_serial_chain_inner.ApprovalConfig_serialChain_inner(
+                        tier = 1, 
                         identity_id = '2c9180858090ea8801809a0465e829da', 
                         identity_type = 'IDENTITY', )
                     ],
@@ -65,9 +69,39 @@ class TestApprovalConfig(unittest.TestCase):
                 fallback_approver = sailpoint.approvals.models.approval_config_fallback_approver.ApprovalConfig_fallbackApprover(
                     identity_id = 'fdfda352157d4cc79bb749953131b457', 
                     type = 'MANAGER_OF', ),
-                machine_identity_manager_assignment = 'MANAGER_OF_REQUESTER',
+                machine_identity_manager_assignment = 'MACHINE_IDENTITY_OWNER',
                 circumvent_approval_process = False,
-                auto_approve = 'OFF'
+                auto_approve = 'OFF',
+                email_config = sailpoint.approvals.models.approval_config_email_config.ApprovalConfig_emailConfig(
+                    assigned_template_key = 'DEFAULT', 
+                    requester_completed_template_key = 'DEFAULT', 
+                    requestee_completed_template_key = 'DEFAULT', 
+                    commented_template_key = 'DEFAULT', 
+                    reassigned_template_key = 'DEFAULT', 
+                    reminder_template_key = 'DEFAULT', 
+                    approver_escalation_template_key = 'DEFAULT', 
+                    requester_escalation_template_key = 'DEFAULT', 
+                    timeout_template_key = 'OFF', ),
+                teams_config = sailpoint.approvals.models.approval_config_teams_config.ApprovalConfig_teamsConfig(
+                    assigned_template_key = 'DEFAULT', 
+                    requester_completed_template_key = 'DEFAULT', 
+                    requestee_completed_template_key = 'DEFAULT', 
+                    commented_template_key = 'DEFAULT', 
+                    reassigned_template_key = 'DEFAULT', 
+                    reminder_template_key = 'DEFAULT', 
+                    approver_escalation_template_key = 'DEFAULT', 
+                    requester_escalation_template_key = 'DEFAULT', 
+                    timeout_template_key = 'OFF', ),
+                slack_config = sailpoint.approvals.models.approval_config_slack_config.ApprovalConfig_slackConfig(
+                    assigned_template_key = 'DEFAULT', 
+                    requester_completed_template_key = 'DEFAULT', 
+                    requestee_completed_template_key = 'DEFAULT', 
+                    commented_template_key = 'DEFAULT', 
+                    reassigned_template_key = 'DEFAULT', 
+                    reminder_template_key = 'DEFAULT', 
+                    approver_escalation_template_key = 'DEFAULT', 
+                    requester_escalation_template_key = 'DEFAULT', 
+                    timeout_template_key = 'OFF', )
             )
         else:
             return ApprovalConfig(

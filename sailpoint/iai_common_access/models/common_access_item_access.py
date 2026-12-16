@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from sailpoint.iai_common_access.models.common_access_type import CommonAccessType
 from typing import Optional, Set
@@ -30,11 +30,22 @@ class CommonAccessItemAccess(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="Common access ID")
     type: Optional[Union[CommonAccessType, str]] = None
+    common_access_type: Optional[StrictStr] = Field(default=None, description="How this access item was identified as common access.", alias="commonAccessType")
     name: Optional[StrictStr] = Field(default=None, description="Common access name")
     description: Optional[StrictStr] = Field(default=None, description="Common access description")
     owner_name: Optional[StrictStr] = Field(default=None, description="Common access owner name", alias="ownerName")
     owner_id: Optional[StrictStr] = Field(default=None, description="Common access owner ID", alias="ownerId")
-    __properties: ClassVar[List[str]] = ["id", "type", "name", "description", "ownerName", "ownerId"]
+    __properties: ClassVar[List[str]] = ["id", "type", "commonAccessType", "name", "description", "ownerName", "ownerId"]
+
+    @field_validator('common_access_type')
+    def common_access_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['USER_LABELED', 'ROLE_DISCOVERY', 'EXISTING_NON_OUTLIER', 'EXISTING_OUTLIER', 'FUNCTIONAL_OUTLIER', 'UNSET']):
+            warnings.warn(f"must be one of enum values ('USER_LABELED', 'ROLE_DISCOVERY', 'EXISTING_NON_OUTLIER', 'EXISTING_OUTLIER', 'FUNCTIONAL_OUTLIER', 'UNSET') unknown value: {value}")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -75,6 +86,11 @@ class CommonAccessItemAccess(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if common_access_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.common_access_type is None and "common_access_type" in self.model_fields_set:
+            _dict['commonAccessType'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -94,6 +110,7 @@ class CommonAccessItemAccess(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "type": obj.get("type"),
+            "commonAccessType": obj.get("commonAccessType"),
             "name": obj.get("name"),
             "description": obj.get("description"),
             "ownerName": obj.get("ownerName"),

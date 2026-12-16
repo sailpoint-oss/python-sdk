@@ -55,7 +55,13 @@ class TestManagedClient(unittest.TestCase):
                 secret = 'ef878e15eaa8c8d3e2fa52f41125e2a0eeadadc6a14f931a33ad3e1b62d56381',
                 created_at = '2023-08-04T20:48:01.865Z',
                 updated_at = '2023-08-04T20:48:01.865Z',
-                provision_status = 'PROVISIONED'
+                provision_status = 'PROVISIONED',
+                health_indicators = {"cpu":{"errors":[],"warnings":[{"uuid":"5","detailedMessage":"CPU utilization is high","timestamp":"2025-03-25T14:46:58.605Z"}]}},
+                consolidated_health_indicators_status = 'NORMAL',
+                cpos = False,
+                deployed_processes = [
+                    { }
+                    ]
             )
         else:
             return ManagedClient(

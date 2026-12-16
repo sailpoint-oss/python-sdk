@@ -11,13 +11,13 @@ tags: ['SDK', 'Software Development Kit', 'SedApproval', 'SedApproval']
 
 # SedApproval
 
-Sed Approval Request Body
+Sed Approval Request Body. The shape of **items** depends on the tenant: when SED admin approval validation is on, **items** is a map of SED ID to the description being approved; otherwise it is a list of SED IDs.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | **[]str** | List of SED id's | [optional] 
+**items** | [**SedApprovalItems**](sed-approval-items) |  | [required]
 }
 
 ## Example
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 from sailpoint.suggested_entitlement_description.models.sed_approval import SedApproval
 
 sed_approval = SedApproval(
-items=016629d1-1d25-463f-97f3-c6686846650
+items=["016629d1-1d25-463f-97f3-c66868466502"]
 )
 
 ```

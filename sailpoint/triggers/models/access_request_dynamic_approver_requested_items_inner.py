@@ -20,7 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.triggers.models.access_request_dynamic_approver_requested_items_inner_form import AccessRequestDynamicApproverRequestedItemsInnerForm
+from sailpoint.triggers.models.access_request_post_approval_requested_items_status_inner_form import AccessRequestPostApprovalRequestedItemsStatusInnerForm
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -34,7 +34,7 @@ class AccessRequestDynamicApproverRequestedItemsInner(BaseModel):
     type: StrictStr = Field(description="The type of access item being requested.")
     operation: StrictStr = Field(description="Grant or revoke the access item")
     comment: Optional[StrictStr] = Field(default=None, description="A comment from the requestor on why the access is needed.")
-    form: Optional[AccessRequestDynamicApproverRequestedItemsInnerForm] = None
+    form: Optional[AccessRequestPostApprovalRequestedItemsStatusInnerForm] = None
     __properties: ClassVar[List[str]] = ["id", "name", "description", "type", "operation", "comment", "form"]
 
     @field_validator('type')
@@ -121,7 +121,7 @@ class AccessRequestDynamicApproverRequestedItemsInner(BaseModel):
             "type": obj.get("type"),
             "operation": obj.get("operation"),
             "comment": obj.get("comment"),
-            "form": AccessRequestDynamicApproverRequestedItemsInnerForm.from_dict(obj["form"]) if obj.get("form") is not None else None
+            "form": AccessRequestPostApprovalRequestedItemsStatusInnerForm.from_dict(obj["form"]) if obj.get("form") is not None else None
         })
         return _obj
 

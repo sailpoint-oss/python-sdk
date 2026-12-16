@@ -17,6 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ListTransformsV1401Response', 'ListTr
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **object** | A message describing the error | [optional] 
+**error_description** | **str** | A longer description of the error, returned by some services. | [optional] 
 }
 
 ## Example
@@ -25,7 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.transforms.models.list_transforms_v1401_response import ListTransformsV1401Response
 
 list_transforms_v1401_response = ListTransformsV1401Response(
-error=JWT validation failed: JWT is expired
+error=JWT validation failed: JWT is expired,
+error_description='Full authentication is required to access this resource'
 )
 
 ```

@@ -37,7 +37,7 @@ class TestAccessProfileUpdateItem(unittest.TestCase):
             return AccessProfileUpdateItem(
                 id = '2c7180a46faadee4016fb4e018c20642',
                 requestable = False,
-                status = '201',
+                status = 201,
                 description = '
 > Access profile is updated successfully.
 
@@ -48,7 +48,7 @@ class TestAccessProfileUpdateItem(unittest.TestCase):
             return AccessProfileUpdateItem(
                 id = '2c7180a46faadee4016fb4e018c20642',
                 requestable = False,
-                status = '201',
+                status = 201,
         )
         """
 

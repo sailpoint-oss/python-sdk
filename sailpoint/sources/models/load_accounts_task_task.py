@@ -18,8 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.sources.models.load_accounts_task_task_attributes import LoadAccountsTaskTaskAttributes
 from sailpoint.sources.models.load_accounts_task_task_messages_inner import LoadAccountsTaskTaskMessagesInner
@@ -36,9 +35,9 @@ class LoadAccountsTaskTask(BaseModel):
     name: Optional[StrictStr] = Field(default=None, description="The name of the aggregation process")
     description: Optional[StrictStr] = Field(default=None, description="The description of the task")
     launcher: Optional[StrictStr] = Field(default=None, description="The user who initiated the task")
-    created: Optional[datetime] = Field(default=None, description="The Task creation date")
-    launched: Optional[datetime] = Field(default=None, description="The task start date")
-    completed: Optional[datetime] = Field(default=None, description="The task completion date")
+    created: Optional[StrictInt] = Field(default=None, description="The task creation date, in milliseconds since the Unix epoch.")
+    launched: Optional[StrictInt] = Field(default=None, description="The task start date, in milliseconds since the Unix epoch. This is null when the task has not started.")
+    completed: Optional[StrictInt] = Field(default=None, description="The task completion date, in milliseconds since the Unix epoch. This is null when the task has not completed.")
     completion_status: Optional[StrictStr] = Field(default=None, description="Task completion status.", alias="completionStatus")
     parent_name: Optional[StrictStr] = Field(default=None, description="Name of the parent task if exists.", alias="parentName")
     messages: Optional[List[LoadAccountsTaskTaskMessagesInner]] = Field(default=None, description="List of the messages dedicated to the report.  From task definition perspective here usually should be warnings or errors.")

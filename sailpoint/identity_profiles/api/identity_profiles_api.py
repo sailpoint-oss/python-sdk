@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictStr
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.identity_profiles.models.identity_attribute_config import IdentityAttributeConfig
 from sailpoint.identity_profiles.models.identity_preview_request import IdentityPreviewRequest
@@ -26,7 +26,7 @@ from sailpoint.identity_profiles.models.identity_profile import IdentityProfile
 from sailpoint.identity_profiles.models.identity_profile_exported_object import IdentityProfileExportedObject
 from sailpoint.identity_profiles.models.json_patch_operation import JsonPatchOperation
 from sailpoint.identity_profiles.models.object_import_result import ObjectImportResult
-from sailpoint.identity_profiles.models.task_result_simplified import TaskResultSimplified
+from sailpoint.identity_profiles.models.task_result_reference import TaskResultReference
 
 from sailpoint.identity_profiles.api_client import ApiClient, RequestSerialized
 from sailpoint.identity_profiles.api_response import ApiResponse
@@ -350,10 +350,10 @@ class IdentityProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TaskResultSimplified:
+    ) -> TaskResultReference:
         """Delete identity profile
 
-        Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.
+        Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.  The request does not check that the identity profile exists. An unknown ID also returns 202 with a task reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
 
         :param identity_profile_id: Identity profile ID. (required)
         :type identity_profile_id: str
@@ -388,7 +388,7 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "TaskResultSimplified",
+            '202': "TaskResultReference",
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
@@ -423,10 +423,10 @@ class IdentityProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TaskResultSimplified]:
+    ) -> ApiResponse[TaskResultReference]:
         """Delete identity profile
 
-        Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.
+        Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.  The request does not check that the identity profile exists. An unknown ID also returns 202 with a task reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
 
         :param identity_profile_id: Identity profile ID. (required)
         :type identity_profile_id: str
@@ -461,7 +461,7 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "TaskResultSimplified",
+            '202': "TaskResultReference",
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
@@ -499,7 +499,7 @@ class IdentityProfilesApi:
     ) -> RESTResponseType:
         """Delete identity profile
 
-        Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.
+        Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.  The request does not check that the identity profile exists. An unknown ID also returns 202 with a task reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
 
         :param identity_profile_id: Identity profile ID. (required)
         :type identity_profile_id: str
@@ -534,7 +534,7 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "TaskResultSimplified",
+            '202': "TaskResultReference",
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
@@ -628,7 +628,7 @@ class IdentityProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TaskResultSimplified:
+    ) -> TaskResultReference:
         """Delete identity profiles
 
         This deletes multiple Identity Profiles via a list of supplied IDs.  On success, this endpoint will return a reference to the bulk delete task result.  The following rights are required to access this endpoint: idn:identity-profile:delete
@@ -666,7 +666,7 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "TaskResultSimplified",
+            '202': "TaskResultReference",
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
@@ -700,7 +700,7 @@ class IdentityProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TaskResultSimplified]:
+    ) -> ApiResponse[TaskResultReference]:
         """Delete identity profiles
 
         This deletes multiple Identity Profiles via a list of supplied IDs.  On success, this endpoint will return a reference to the bulk delete task result.  The following rights are required to access this endpoint: idn:identity-profile:delete
@@ -738,7 +738,7 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "TaskResultSimplified",
+            '202': "TaskResultReference",
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
@@ -810,7 +810,7 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "TaskResultSimplified",
+            '202': "TaskResultReference",
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
@@ -2740,7 +2740,7 @@ class IdentityProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Process identities under profile
 
         Process identities under the profile This operation should not be used to schedule your own identity processing or to perform system wide identity refreshes. The system will use a combination of [event-based processing](https://documentation.sailpoint.com/saas/help/setup/identity_processing.html?h=process#event-based-processing) and [scheduled processing](https://documentation.sailpoint.com/saas/help/setup/identity_processing.html?h=process#scheduled-processing) that runs every day at 8:00 AM and 8:00 PM in the tenant's timezone to keep your identities synchronized.  This should only be run on identity profiles that have the `identityRefreshRequired` attribute set to `true`. If `identityRefreshRequired` is false, then there is no benefit to running this operation. Typically, this operation is performed when a change is made to the identity profile or its related lifecycle states that requires a refresh. This operation will perform the following activities on all identities under the identity profile. 1. Updates identity attribute according to the identity profile mappings. 2. Determines the identity's correct manager through manager correlation. 3. Updates the identity's access according to their assigned lifecycle state. 4. Updates the identity's access based on role assignment criteria.
@@ -2778,11 +2778,10 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListIdentityProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2813,7 +2812,7 @@ class IdentityProfilesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Process identities under profile
 
         Process identities under the profile This operation should not be used to schedule your own identity processing or to perform system wide identity refreshes. The system will use a combination of [event-based processing](https://documentation.sailpoint.com/saas/help/setup/identity_processing.html?h=process#event-based-processing) and [scheduled processing](https://documentation.sailpoint.com/saas/help/setup/identity_processing.html?h=process#scheduled-processing) that runs every day at 8:00 AM and 8:00 PM in the tenant's timezone to keep your identities synchronized.  This should only be run on identity profiles that have the `identityRefreshRequired` attribute set to `true`. If `identityRefreshRequired` is false, then there is no benefit to running this operation. Typically, this operation is performed when a change is made to the identity profile or its related lifecycle states that requires a refresh. This operation will perform the following activities on all identities under the identity profile. 1. Updates identity attribute according to the identity profile mappings. 2. Determines the identity's correct manager through manager correlation. 3. Updates the identity's access according to their assigned lifecycle state. 4. Updates the identity's access based on role assignment criteria.
@@ -2851,11 +2850,10 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListIdentityProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2924,11 +2922,10 @@ class IdentityProfilesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "ListIdentityProfilesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListIdentityProfilesV1429Response",
             '500': "ErrorResponseDto",
         }

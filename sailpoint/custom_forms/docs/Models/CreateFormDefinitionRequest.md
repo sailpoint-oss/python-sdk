@@ -73,7 +73,8 @@ name='My form',
 owner=sailpoint.custom_forms.models.form_owner.FormOwner(
                     type = 'IDENTITY', 
                     id = '2c9180867624cbd7017642d8c8c81f67', 
-                    name = 'Grant Smith', ),
+                    name = 'Grant Smith', 
+                    full_name = 'Grant Smith', ),
 used_by=[
                     sailpoint.custom_forms.models.form_used_by.FormUsedBy(
                         type = 'WORKFLOW', 

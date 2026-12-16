@@ -47,7 +47,7 @@ class AccountDetailsDto(BaseModel):
     has_entitlements: Optional[StrictBool] = Field(default=False, description="Indicates if the account has entitlements", alias="hasEntitlements")
     identity: Optional[BaseReferenceDto] = None
     source_owner: Optional[BaseReferenceDto] = Field(default=None, alias="sourceOwner")
-    features: Optional[StrictStr] = Field(default=None, description="A string list containing the owning source's features")
+    features: Optional[StrictStr] = Field(default=None, description="A comma-separated list of the features of the owning source. It is null when the source has no features.")
     created: Optional[datetime] = Field(default=None, description="Creation date of the Object")
     modified: Optional[datetime] = Field(default=None, description="Last modification date of the Object")
     __properties: ClassVar[List[str]] = ["id", "name", "sourceId", "sourceName", "identityId", "attributes", "authoritative", "description", "disabled", "locked", "nativeIdentity", "systemAccount", "uncorrelated", "uuid", "manuallyCorrelated", "hasEntitlements", "identity", "sourceOwner", "features", "created", "modified"]
@@ -97,6 +97,26 @@ class AccountDetailsDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of source_owner
         if self.source_owner:
             _dict['sourceOwner'] = self.source_owner.to_dict()
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
+        # set to None if uuid (nullable) is None
+        # and model_fields_set contains the field
+        if self.uuid is None and "uuid" in self.model_fields_set:
+            _dict['uuid'] = None
+
+        # set to None if source_owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_owner is None and "source_owner" in self.model_fields_set:
+            _dict['sourceOwner'] = None
+
+        # set to None if features (nullable) is None
+        # and model_fields_set contains the field
+        if self.features is None and "features" in self.model_fields_set:
+            _dict['features'] = None
+
         return _dict
 
     @classmethod

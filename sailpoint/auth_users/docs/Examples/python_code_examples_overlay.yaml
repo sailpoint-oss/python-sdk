@@ -13,12 +13,13 @@
 
         with ApiClient(configuration) as api_client:
           id = 'ef38f94347e94562b5bb8424a56397d8' # str | Identity ID # str | Identity ID
+          detail_level = 'full' # str | Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored. (optional) # str | Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored. (optional)
           try:
               # Auth user details
               
               results = AuthUsersApi(api_client).get_auth_user_v1(id=id)
               # Below is a request that includes all optional parameters
-              # results = AuthUsersApi(api_client).get_auth_user_v1(id)
+              # results = AuthUsersApi(api_client).get_auth_user_v1(id, detail_level)
               print("The response of AuthUsersApi->get_auth_user_v1:\n")
               print(results.model_dump_json(by_alias=True, indent=4))
           except Exception as e:

@@ -19,8 +19,9 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.auth_users.models.auth_user_capability_details_inner import AuthUserCapabilityDetailsInner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -46,7 +47,9 @@ class AuthUser(BaseModel):
     current_login_timestamp: Optional[StrictInt] = Field(default=None, description="Timestamp of the current login (long type value).", alias="currentLoginTimestamp")
     last_unlock_timestamp: Optional[datetime] = Field(default=None, description="The date and time when the user was last unlocked.", alias="lastUnlockTimestamp")
     capabilities: Optional[List[StrictStr]] = Field(default=None, description="Array of the auth user's capabilities.")
-    __properties: ClassVar[List[str]] = ["tenant", "id", "uid", "profile", "identificationNumber", "email", "phone", "workPhone", "personalEmail", "firstname", "lastname", "displayName", "alias", "lastPasswordChangeDate", "lastLoginTimestamp", "currentLoginTimestamp", "lastUnlockTimestamp", "capabilities"]
+    capability_details: Optional[List[AuthUserCapabilityDetailsInner]] = Field(default=None, description="Details of the auth user's capabilities, sorted by capability ID. The API returns this list only when the request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is null.", alias="capabilityDetails")
+    enabled: Optional[StrictBool] = Field(default=False, description="Indicates whether the auth user is enabled.")
+    __properties: ClassVar[List[str]] = ["tenant", "id", "uid", "profile", "identificationNumber", "email", "phone", "workPhone", "personalEmail", "firstname", "lastname", "displayName", "alias", "lastPasswordChangeDate", "lastLoginTimestamp", "currentLoginTimestamp", "lastUnlockTimestamp", "capabilities", "capabilityDetails", "enabled"]
 
     @field_validator('capabilities')
     def capabilities_validate_enum(cls, value):
@@ -98,6 +101,13 @@ class AuthUser(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in capability_details (list)
+        _items = []
+        if self.capability_details:
+            for _item_capability_details in self.capability_details:
+                if _item_capability_details:
+                    _items.append(_item_capability_details.to_dict())
+            _dict['capabilityDetails'] = _items
         # set to None if identification_number (nullable) is None
         # and model_fields_set contains the field
         if self.identification_number is None and "identification_number" in self.model_fields_set:
@@ -148,6 +158,11 @@ class AuthUser(BaseModel):
         if self.capabilities is None and "capabilities" in self.model_fields_set:
             _dict['capabilities'] = None
 
+        # set to None if capability_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.capability_details is None and "capability_details" in self.model_fields_set:
+            _dict['capabilityDetails'] = None
+
         return _dict
 
     @classmethod
@@ -177,7 +192,9 @@ class AuthUser(BaseModel):
             "lastLoginTimestamp": obj.get("lastLoginTimestamp"),
             "currentLoginTimestamp": obj.get("currentLoginTimestamp"),
             "lastUnlockTimestamp": obj.get("lastUnlockTimestamp"),
-            "capabilities": obj.get("capabilities")
+            "capabilities": obj.get("capabilities"),
+            "capabilityDetails": [AuthUserCapabilityDetailsInner.from_dict(_item) for _item in obj["capabilityDetails"]] if obj.get("capabilityDetails") is not None else None,
+            "enabled": obj.get("enabled") if obj.get("enabled") is not None else False
         })
         return _obj
 

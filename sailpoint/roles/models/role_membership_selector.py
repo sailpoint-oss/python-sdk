@@ -30,7 +30,7 @@ class RoleMembershipSelector(BaseModel):
     """
     When present, specifies that the Role is to be granted to Identities which either satisfy specific criteria or which are members of a given list of Identities.
     """ # noqa: E501
-    type: Optional[Union[RoleMembershipSelectorType, str]] = None
+    type: Optional[Union[RoleMembershipSelectorType, str]] = Field(default=None, description="Type of the Role's membership selector. It can be null in responses from the v2 (Search Lite) APIs when the role has no membership selector.")
     criteria: Optional[RoleCriteriaLevel1] = None
     identities: Optional[List[RoleMembershipIdentity]] = Field(default=None, description="Defines role membership as being exclusive to the specified Identities, when type is IDENTITY_LIST.")
     __properties: ClassVar[List[str]] = ["type", "criteria", "identities"]
@@ -84,6 +84,11 @@ class RoleMembershipSelector(BaseModel):
                 if _item_identities:
                     _items.append(_item_identities.to_dict())
             _dict['identities'] = _items
+        # set to None if type (nullable) is None
+        # and model_fields_set contains the field
+        if self.type is None and "type" in self.model_fields_set:
+            _dict['type'] = None
+
         # set to None if criteria (nullable) is None
         # and model_fields_set contains the field
         if self.criteria is None and "criteria" in self.model_fields_set:

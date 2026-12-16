@@ -35,7 +35,8 @@ class TestIdentityAttributeNames(unittest.TestCase):
         model = IdentityAttributeNames()
         if include_optional:
             return IdentityAttributeNames(
-                ids = ["name","displayName"]
+                ids = ["name","displayName"],
+                ensure_not_used_in_correlation = False
             )
         else:
             return IdentityAttributeNames(

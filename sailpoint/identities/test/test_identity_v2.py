@@ -52,13 +52,43 @@ class TestIdentityV2(unittest.TestCase):
                     id = '2c4180a46faadee4016fb4e018c20626', 
                     name = 'Robert Robinson', 
                     type = 'IDENTITY', ),
-                lifecycle_state = None,
+                lifecycle_state = sailpoint.identities.models.lifecycle_state_dto.Lifecycle State Dto(
+                    state_name = 'active', 
+                    manually_updated = True, ),
                 created = '2023-01-03T21:16:22.432Z',
                 modified = '2023-01-03T21:16:22.432Z',
                 synced = '2023-01-03T21:16:22.432Z',
                 last_refresh = '2020-11-22T15:42:31.123Z',
                 privilege_level = sailpoint.identities.models.identity_v2_privilege_level.IdentityV2PrivilegeLevel(
-                    effective = 'HIGH', )
+                    effective = 'HIGH', ),
+                first_name = 'John',
+                last_name = 'Mathews',
+                display_name = 'John Mathews',
+                email = 'john.mathews@example.com',
+                phone = '+1 440-527-3672',
+                status = 'UNREGISTERED',
+                employee_number = '1a2a3d4e',
+                access_count = 5,
+                entitlement_count = 10,
+                tags_count = 1,
+                role_count = 1,
+                account_count = 3,
+                access_profile_count = 1,
+                identity_profile = sailpoint.identities.models.identity_v2_identity_profile.IdentityV2_identityProfile(
+                    id = '3bc8ad26b8664945866b31339d1ff7d2', 
+                    name = 'HR Employees', ),
+                source = sailpoint.identities.models.identity_v2_source.IdentityV2_source(
+                    id = '2c91808b6e9e6fb8016eec1a2b6f7b5f', 
+                    name = 'ODS-HR-Employees', ),
+                owns = {"sources":[{"id":"2c91808b6e9e6fb8016eec1a2b6f7b5f","name":"ODS-HR-Employees"}]},
+                attributes = {"uid":"john.mathews","firstname":"John","lastname":"Mathews","email":"john.mathews@example.com","cloudStatus":"UNREGISTERED","identityState":"ACTIVE"},
+                tags = ["TAG_1"],
+                pod = 'stg01-useast1',
+                org = 'acme',
+                visible_segments = ["All Employees"],
+                access = [{"id":"2c918087682f9a86016839c050861ab1","name":"CN=Information Access,OU=test,OU=test-service,DC=TestAD,DC=local","type":"ENTITLEMENT"}],
+                accounts = [{"id":"2c91808b6e9e6fb8016eec1a2b6f7b5f","name":"john.mathews","source":{"id":"2c91808b6e9e6fb8016eec1a2b6f7b5f","name":"ODS-HR-Employees"}}],
+                apps = [{"id":"2c91808b6e9e6fb8016eec1a2b6f7b5f","name":"Workday"}]
             )
         else:
             return IdentityV2(

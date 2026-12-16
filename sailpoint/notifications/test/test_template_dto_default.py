@@ -71,7 +71,7 @@ class TestTemplateDtoDefault(unittest.TestCase):
                     key = '', 
                     title = '', 
                     text = 'You have a new approval request', 
-                    message_json = '', 
+                    message_json = '{"type": "AdaptiveCard", "body": [{"type": "TextBlock", "text": "**Request submitted**"}]}', 
                     is_subscription = True, 
                     approval_id = '', 
                     request_id = '', 
@@ -87,7 +87,8 @@ class TestTemplateDtoDefault(unittest.TestCase):
                         request_type = '', 
                         contains_deny = '', 
                         campaign_id = '', 
-                        campaign_status = '', ), )
+                        campaign_status = '', ), ),
+                inbox_template = { }
             )
         else:
             return TemplateDtoDefault(

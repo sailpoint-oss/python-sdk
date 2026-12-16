@@ -96,7 +96,6 @@ Class | Method | HTTP request | Description
  - [Error](sailpoint/custom_forms/docs/Error.md)
  - [ErrorMessage](sailpoint/custom_forms/docs/ErrorMessage.md)
  - [ExportFormDefinitionsByTenantV1200ResponseInner](sailpoint/custom_forms/docs/ExportFormDefinitionsByTenantV1200ResponseInner.md)
- - [ExportFormDefinitionsByTenantV1200ResponseInnerSelf](sailpoint/custom_forms/docs/ExportFormDefinitionsByTenantV1200ResponseInnerSelf.md)
  - [FormCondition](sailpoint/custom_forms/docs/FormCondition.md)
  - [FormDefinitionDynamicSchemaRequest](sailpoint/custom_forms/docs/FormDefinitionDynamicSchemaRequest.md)
  - [FormDefinitionDynamicSchemaRequestAttributes](sailpoint/custom_forms/docs/FormDefinitionDynamicSchemaRequestAttributes.md)
@@ -119,13 +118,14 @@ Class | Method | HTTP request | Description
  - [FormUsedBy](sailpoint/custom_forms/docs/FormUsedBy.md)
  - [ImportFormDefinitionsV1202Response](sailpoint/custom_forms/docs/ImportFormDefinitionsV1202Response.md)
  - [ImportFormDefinitionsV1202ResponseErrorsInner](sailpoint/custom_forms/docs/ImportFormDefinitionsV1202ResponseErrorsInner.md)
- - [ImportFormDefinitionsV1RequestInner](sailpoint/custom_forms/docs/ImportFormDefinitionsV1RequestInner.md)
  - [ListFormDefinitionsByTenantResponse](sailpoint/custom_forms/docs/ListFormDefinitionsByTenantResponse.md)
  - [ListFormElementDataByElementIDResponse](sailpoint/custom_forms/docs/ListFormElementDataByElementIDResponse.md)
  - [ListFormInstancesByTenantResponse](sailpoint/custom_forms/docs/ListFormInstancesByTenantResponse.md)
  - [ListPredefinedSelectOptionsResponse](sailpoint/custom_forms/docs/ListPredefinedSelectOptionsResponse.md)
+ - [Operation2](sailpoint/custom_forms/docs/Operation2.md)
  - [PreviewDataSourceResponse](sailpoint/custom_forms/docs/PreviewDataSourceResponse.md)
  - [SearchFormDefinitionsByTenantV1400Response](sailpoint/custom_forms/docs/SearchFormDefinitionsByTenantV1400Response.md)
+ - [SearchFormDefinitionsByTenantV1401Response](sailpoint/custom_forms/docs/SearchFormDefinitionsByTenantV1401Response.md)
 
 
 <a id="documentation-for-authorization"></a>

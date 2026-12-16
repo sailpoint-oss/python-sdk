@@ -346,7 +346,7 @@
               # NonEmployeeLifecycleManagementApi(api_client).export_non_employee_records_v1(id)
           except Exception as e:
               print("Exception when calling NonEmployeeLifecycleManagementApi->export_non_employee_records_v1: %s\n" % e)
-- path: /non-employee-sources/v1/{id}/schema-attributes-template/download
+- path: /non-employee-sources/v1/{id}/schema-attribute-template/download
   method: GET
   xCodeSample:
     - lang: Python

@@ -72,6 +72,21 @@ class MultiHostIntegrationsConnectorAttributesMultiHostAttributes(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if password (nullable) is None
+        # and model_fields_set contains the field
+        if self.password is None and "password" in self.model_fields_set:
+            _dict['password'] = None
+
+        # set to None if connector_files (nullable) is None
+        # and model_fields_set contains the field
+        if self.connector_files is None and "connector_files" in self.model_fields_set:
+            _dict['connector_files'] = None
+
+        # set to None if user (nullable) is None
+        # and model_fields_set contains the field
+        if self.user is None and "user" in self.model_fields_set:
+            _dict['user'] = None
+
         return _dict
 
     @classmethod

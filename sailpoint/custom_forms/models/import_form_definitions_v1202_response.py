@@ -20,8 +20,8 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.custom_forms.models.form_definition_self_import_export_dto import FormDefinitionSelfImportExportDto
 from sailpoint.custom_forms.models.import_form_definitions_v1202_response_errors_inner import ImportFormDefinitionsV1202ResponseErrorsInner
-from sailpoint.custom_forms.models.import_form_definitions_v1_request_inner import ImportFormDefinitionsV1RequestInner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,7 +30,7 @@ class ImportFormDefinitionsV1202Response(BaseModel):
     ImportFormDefinitionsV1202Response
     """ # noqa: E501
     errors: Optional[List[ImportFormDefinitionsV1202ResponseErrorsInner]] = None
-    imported_objects: Optional[List[ImportFormDefinitionsV1RequestInner]] = Field(default=None, alias="importedObjects")
+    imported_objects: Optional[List[FormDefinitionSelfImportExportDto]] = Field(default=None, description="References to the form definitions that were imported.", alias="importedObjects")
     infos: Optional[List[ImportFormDefinitionsV1202ResponseErrorsInner]] = None
     warnings: Optional[List[ImportFormDefinitionsV1202ResponseErrorsInner]] = None
     __properties: ClassVar[List[str]] = ["errors", "importedObjects", "infos", "warnings"]
@@ -115,7 +115,7 @@ class ImportFormDefinitionsV1202Response(BaseModel):
 
         _obj = cls.model_validate({
             "errors": [ImportFormDefinitionsV1202ResponseErrorsInner.from_dict(_item) for _item in obj["errors"]] if obj.get("errors") is not None else None,
-            "importedObjects": [ImportFormDefinitionsV1RequestInner.from_dict(_item) for _item in obj["importedObjects"]] if obj.get("importedObjects") is not None else None,
+            "importedObjects": [FormDefinitionSelfImportExportDto.from_dict(_item) for _item in obj["importedObjects"]] if obj.get("importedObjects") is not None else None,
             "infos": [ImportFormDefinitionsV1202ResponseErrorsInner.from_dict(_item) for _item in obj["infos"]] if obj.get("infos") is not None else None,
             "warnings": [ImportFormDefinitionsV1202ResponseErrorsInner.from_dict(_item) for _item in obj["warnings"]] if obj.get("warnings") is not None else None
         })

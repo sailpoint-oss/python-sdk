@@ -18,7 +18,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Subscription name. | [optional] 
 **description** | **str** | Subscription description. | [optional] 
-**type** | **SubscriptionType** |  | [optional] 
+**trigger_id** | **str** | ID of the trigger that the subscription is for. It is required, and it must be the same as the trigger ID of the existing subscription, because the trigger of a subscription cannot be changed. | [required]
+**type** | **SubscriptionType** |  | [required]
 **response_deadline** | **str** | Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format. | [optional] [default to 'PT1H']
 **http_config** | [**HttpConfig**](http-config) |  | [optional] 
 **event_bridge_config** | [**EventBridgeConfig**](event-bridge-config) |  | [optional] 
@@ -34,6 +35,7 @@ from sailpoint.triggers.models.subscription_put_request import SubscriptionPutRe
 subscription_put_request = SubscriptionPutRequest(
 name='Access request subscription',
 description='Access requested to site xyz',
+trigger_id='idn:access-request-post-approval',
 type='HTTP',
 response_deadline='PT1H',
 http_config=sailpoint.triggers.models.http_config.Http Config(

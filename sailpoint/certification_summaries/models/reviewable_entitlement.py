@@ -98,6 +98,11 @@ class ReviewableEntitlement(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of account
         if self.account:
             _dict['account'] = self.account.to_dict()
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -107,6 +112,21 @@ class ReviewableEntitlement(BaseModel):
         # and model_fields_set contains the field
         if self.owner is None and "owner" in self.model_fields_set:
             _dict['owner'] = None
+
+        # set to None if source_schema_object_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_schema_object_type is None and "source_schema_object_type" in self.model_fields_set:
+            _dict['sourceSchemaObjectType'] = None
+
+        # set to None if source_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_type is None and "source_type" in self.model_fields_set:
+            _dict['sourceType'] = None
+
+        # set to None if source_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_id is None and "source_id" in self.model_fields_set:
+            _dict['sourceId'] = None
 
         # set to None if data_access (nullable) is None
         # and model_fields_set contains the field

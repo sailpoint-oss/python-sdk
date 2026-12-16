@@ -44,7 +44,8 @@ class TestRoleInsight(unittest.TestCase):
                     id = '1467e61e-f284-439c-ba2d-c6cc11cf0941', 
                     description = 'Person who develops software', 
                     owner_name = 'Bob', 
-                    owner_id = '1467e61e-f284-439c-ba2d-c6cc11cf0941', ),
+                    owner_id = '1467e61e-f284-439c-ba2d-c6cc11cf0941', 
+                    privilege_level = 'HIGH', ),
                 insight = sailpoint.role_insights.models.role_insights_insight.Role Insights Insight(
                     type = 'ADD', 
                     identities_with_access = 850, 

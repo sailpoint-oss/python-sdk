@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictStr
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.iai_common_access.models.common_access_id_status import CommonAccessIDStatus
 from sailpoint.iai_common_access.models.common_access_item_request import CommonAccessItemRequest
@@ -100,10 +100,11 @@ class IAICommonAccessApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "CommonAccessItemResponse",
-            '400': "ErrorResponseDto",
+            '201': "CommonAccessItemResponse",
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
+            '409': None,
             '429': "CreateCommonAccessV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -176,10 +177,11 @@ class IAICommonAccessApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "CommonAccessItemResponse",
-            '400': "ErrorResponseDto",
+            '201': "CommonAccessItemResponse",
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
+            '409': None,
             '429': "CreateCommonAccessV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -252,10 +254,11 @@ class IAICommonAccessApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "CommonAccessItemResponse",
-            '400': "ErrorResponseDto",
+            '201': "CommonAccessItemResponse",
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
+            '409': None,
             '429': "CreateCommonAccessV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -352,7 +355,7 @@ class IAICommonAccessApi:
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq*")] = None,
-        sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending.")] = None,
+        sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -379,7 +382,7 @@ class IAICommonAccessApi:
         :type count: bool
         :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq*
         :type filters: str
-        :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending.
+        :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending.
         :type sorters: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -420,7 +423,7 @@ class IAICommonAccessApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[CommonAccessResponse]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -443,7 +446,7 @@ class IAICommonAccessApi:
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq*")] = None,
-        sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending.")] = None,
+        sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -470,7 +473,7 @@ class IAICommonAccessApi:
         :type count: bool
         :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq*
         :type filters: str
-        :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending.
+        :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending.
         :type sorters: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -511,7 +514,7 @@ class IAICommonAccessApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[CommonAccessResponse]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -534,7 +537,7 @@ class IAICommonAccessApi:
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq*")] = None,
-        sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending.")] = None,
+        sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -561,7 +564,7 @@ class IAICommonAccessApi:
         :type count: bool
         :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq*
         :type filters: str
-        :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending.
+        :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending.
         :type sorters: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
@@ -602,7 +605,7 @@ class IAICommonAccessApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[CommonAccessResponse]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -705,7 +708,7 @@ class IAICommonAccessApi:
     @validate_call
     def update_common_access_status_in_bulk_v1(
         self,
-        common_access_id_status: Annotated[List[CommonAccessIDStatus], Field(description="Confirm or deny in bulk the common access ids that are (or aren't) common access")],
+        common_access_id_status: Annotated[CommonAccessIDStatus, Field(description="Confirm or deny in bulk the common access ids that are (or aren't) common access")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -719,13 +722,13 @@ class IAICommonAccessApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Bulk update common access status
 
         This submits an update request to the common access application. At this time there are no parameters. Requires authorization scope of iai:access-modeling:update
 
         :param common_access_id_status: Confirm or deny in bulk the common access ids that are (or aren't) common access (required)
-        :type common_access_id_status: List[CommonAccessIDStatus]
+        :type common_access_id_status: CommonAccessIDStatus
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -760,8 +763,8 @@ class IAICommonAccessApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
-            '400': "ErrorResponseDto",
+            '204': None,
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateCommonAccessV1429Response",
@@ -781,7 +784,7 @@ class IAICommonAccessApi:
     @validate_call
     def update_common_access_status_in_bulk_v1_with_http_info(
         self,
-        common_access_id_status: Annotated[List[CommonAccessIDStatus], Field(description="Confirm or deny in bulk the common access ids that are (or aren't) common access")],
+        common_access_id_status: Annotated[CommonAccessIDStatus, Field(description="Confirm or deny in bulk the common access ids that are (or aren't) common access")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -795,13 +798,13 @@ class IAICommonAccessApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Bulk update common access status
 
         This submits an update request to the common access application. At this time there are no parameters. Requires authorization scope of iai:access-modeling:update
 
         :param common_access_id_status: Confirm or deny in bulk the common access ids that are (or aren't) common access (required)
-        :type common_access_id_status: List[CommonAccessIDStatus]
+        :type common_access_id_status: CommonAccessIDStatus
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -836,8 +839,8 @@ class IAICommonAccessApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
-            '400': "ErrorResponseDto",
+            '204': None,
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateCommonAccessV1429Response",
@@ -857,7 +860,7 @@ class IAICommonAccessApi:
     @validate_call
     def update_common_access_status_in_bulk_v1_without_preload_content(
         self,
-        common_access_id_status: Annotated[List[CommonAccessIDStatus], Field(description="Confirm or deny in bulk the common access ids that are (or aren't) common access")],
+        common_access_id_status: Annotated[CommonAccessIDStatus, Field(description="Confirm or deny in bulk the common access ids that are (or aren't) common access")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -877,7 +880,7 @@ class IAICommonAccessApi:
         This submits an update request to the common access application. At this time there are no parameters. Requires authorization scope of iai:access-modeling:update
 
         :param common_access_id_status: Confirm or deny in bulk the common access ids that are (or aren't) common access (required)
-        :type common_access_id_status: List[CommonAccessIDStatus]
+        :type common_access_id_status: CommonAccessIDStatus
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -912,8 +915,8 @@ class IAICommonAccessApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
-            '400': "ErrorResponseDto",
+            '204': None,
+            '400': "IAIErrorResponseDto",
             '401': "GetCommonAccessV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateCommonAccessV1429Response",
@@ -939,7 +942,6 @@ class IAICommonAccessApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'CommonAccessIDStatus': '',
         }
 
         _path_params: Dict[str, str] = {}

@@ -38,6 +38,7 @@ class TestSpConfigObject(unittest.TestCase):
                 object_type = 'TRIGGER_SUBSCRIPTION',
                 reference_extractors = ["$.owner"],
                 signature_required = False,
+                internal_import_allowed = False,
                 always_resolve_by_id = True,
                 legacy_object = False,
                 one_per_tenant = False,

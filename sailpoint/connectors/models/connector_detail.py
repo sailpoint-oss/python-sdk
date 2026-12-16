@@ -20,6 +20,8 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.connectors.models.connector_detail_datasets_inner import ConnectorDetailDatasetsInner
+from sailpoint.connectors.models.connector_detail_privilege_criteria_inner import ConnectorDetailPrivilegeCriteriaInner
 from sailpoint.connectors.models.provisioning_policy_dto import ProvisioningPolicyDto
 from typing import Optional, Set
 from typing_extensions import Self
@@ -45,7 +47,15 @@ class ConnectorDetail(BaseModel):
     translation_properties: Optional[Dict[str, Any]] = Field(default=None, description="A map containing translation attributes by loacale key", alias="translationProperties")
     connector_metadata: Optional[Dict[str, Any]] = Field(default=None, description="A map containing metadata pertinent to the UI to be used", alias="connectorMetadata")
     status: Optional[StrictStr] = Field(default=None, description="The connector status")
-    __properties: ClassVar[List[str]] = ["name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status"]
+    licenses: Optional[List[Dict[str, StrictStr]]] = Field(default=None, description="License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).")
+    privilege_criteria: Optional[List[ConnectorDetailPrivilegeCriteriaInner]] = Field(default=None, description="Recommended criteria that mark entitlements or roles of this connector as privileged. Null when the connector defines none.", alias="privilegeCriteria")
+    machine_classification_criteria: Optional[Dict[str, Any]] = Field(default=None, description="Criteria (a tree of filter operations) used to classify accounts of this connector as machine accounts. Null when the connector defines none.", alias="machineClassificationCriteria")
+    feature_dependent_schema_attributes: Optional[StrictStr] = Field(default=None, description="A JSON document, as a string, that lists schema attributes that are added when a connector feature is turned on. Null when the connector defines none.", alias="featureDependentSchemaAttributes")
+    account_correlation_config: Optional[StrictStr] = Field(default=None, description="The default account correlation configuration of the connector, as a JSON string. Null when the connector defines none.", alias="accountCorrelationConfig")
+    express_setup_config: Optional[Dict[str, Any]] = Field(default=None, description="The configuration of the express source setup form of the connector. Null when the connector has no express setup.", alias="expressSetupConfig")
+    datasets: Optional[List[ConnectorDetailDatasetsInner]] = Field(default=None, description="The datasets from the sp-connect connector specification, when present. Always null for connectors that are not sp-connect connectors.")
+    resources: Optional[List[Dict[str, Any]]] = Field(default=None, description="The resources from the sp-connect connector specification, when present. Null for most connectors.")
+    __properties: ClassVar[List[str]] = ["name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status", "licenses", "privilegeCriteria", "machineClassificationCriteria", "featureDependentSchemaAttributes", "accountCorrelationConfig", "expressSetupConfig", "datasets", "resources"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -103,6 +113,20 @@ class ConnectorDetail(BaseModel):
                 if _item_provisioning_policies:
                     _items.append(_item_provisioning_policies.to_dict())
             _dict['provisioningPolicies'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in privilege_criteria (list)
+        _items = []
+        if self.privilege_criteria:
+            for _item_privilege_criteria in self.privilege_criteria:
+                if _item_privilege_criteria:
+                    _items.append(_item_privilege_criteria.to_dict())
+            _dict['privilegeCriteria'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in datasets (list)
+        _items = []
+        if self.datasets:
+            for _item_datasets in self.datasets:
+                if _item_datasets:
+                    _items.append(_item_datasets.to_dict())
+            _dict['datasets'] = _items
         # set to None if source_config (nullable) is None
         # and model_fields_set contains the field
         if self.source_config is None and "source_config" in self.model_fields_set:
@@ -117,6 +141,46 @@ class ConnectorDetail(BaseModel):
         # and model_fields_set contains the field
         if self.uploaded_files is None and "uploaded_files" in self.model_fields_set:
             _dict['uploadedFiles'] = None
+
+        # set to None if licenses (nullable) is None
+        # and model_fields_set contains the field
+        if self.licenses is None and "licenses" in self.model_fields_set:
+            _dict['licenses'] = None
+
+        # set to None if privilege_criteria (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_criteria is None and "privilege_criteria" in self.model_fields_set:
+            _dict['privilegeCriteria'] = None
+
+        # set to None if machine_classification_criteria (nullable) is None
+        # and model_fields_set contains the field
+        if self.machine_classification_criteria is None and "machine_classification_criteria" in self.model_fields_set:
+            _dict['machineClassificationCriteria'] = None
+
+        # set to None if feature_dependent_schema_attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.feature_dependent_schema_attributes is None and "feature_dependent_schema_attributes" in self.model_fields_set:
+            _dict['featureDependentSchemaAttributes'] = None
+
+        # set to None if account_correlation_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.account_correlation_config is None and "account_correlation_config" in self.model_fields_set:
+            _dict['accountCorrelationConfig'] = None
+
+        # set to None if express_setup_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.express_setup_config is None and "express_setup_config" in self.model_fields_set:
+            _dict['expressSetupConfig'] = None
+
+        # set to None if datasets (nullable) is None
+        # and model_fields_set contains the field
+        if self.datasets is None and "datasets" in self.model_fields_set:
+            _dict['datasets'] = None
+
+        # set to None if resources (nullable) is None
+        # and model_fields_set contains the field
+        if self.resources is None and "resources" in self.model_fields_set:
+            _dict['resources'] = None
 
         return _dict
 
@@ -146,7 +210,15 @@ class ConnectorDetail(BaseModel):
             "directConnect": obj.get("directConnect") if obj.get("directConnect") is not None else False,
             "translationProperties": obj.get("translationProperties"),
             "connectorMetadata": obj.get("connectorMetadata"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "licenses": obj.get("licenses"),
+            "privilegeCriteria": [ConnectorDetailPrivilegeCriteriaInner.from_dict(_item) for _item in obj["privilegeCriteria"]] if obj.get("privilegeCriteria") is not None else None,
+            "machineClassificationCriteria": obj.get("machineClassificationCriteria"),
+            "featureDependentSchemaAttributes": obj.get("featureDependentSchemaAttributes"),
+            "accountCorrelationConfig": obj.get("accountCorrelationConfig"),
+            "expressSetupConfig": obj.get("expressSetupConfig"),
+            "datasets": [ConnectorDetailDatasetsInner.from_dict(_item) for _item in obj["datasets"]] if obj.get("datasets") is not None else None,
+            "resources": obj.get("resources")
         })
         return _obj
 

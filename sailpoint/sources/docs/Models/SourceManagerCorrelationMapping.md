@@ -11,6 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'SourceManagerCorrelationMapping', 'So
 
 # SourceManagerCorrelationMapping
 
+Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. This is null when the source has no manager correlation mapping. 
 
 ## Properties
 

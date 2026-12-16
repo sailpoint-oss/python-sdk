@@ -27,7 +27,7 @@ class MachineSubtypeApprovalConfig(BaseModel):
     """
     MachineSubtypeApprovalConfig
     """ # noqa: E501
-    approvers: Optional[StrictStr] = Field(default=None, description="Comma separated string of approvers.  Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId] (Governance group).  Approval request will be assigned based on the order of the approvers passed.  Multiple workgroups(governance groups) can be selected as an approver.  >**Note:** accountOwner approver type is only for machine account delete approval settings.")
+    approvers: Optional[StrictStr] = Field(default=None, description="Comma separated string of approvers. Null when no approvers are set.  Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId] (Governance group).  Approval request will be assigned based on the order of the approvers passed.  Multiple workgroups(governance groups) can be selected as an approver.  >**Note:** accountOwner approver type is only for machine account delete approval settings.")
     comments: Optional[StrictStr] = Field(default=None, description="Comment configurations for the approval request.  Following are the options for comments: ALL, OFF, APPROVAL, REJECT.")
     __properties: ClassVar[List[str]] = ["approvers", "comments"]
 
@@ -70,6 +70,11 @@ class MachineSubtypeApprovalConfig(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if approvers (nullable) is None
+        # and model_fields_set contains the field
+        if self.approvers is None and "approvers" in self.model_fields_set:
+            _dict['approvers'] = None
+
         return _dict
 
     @classmethod

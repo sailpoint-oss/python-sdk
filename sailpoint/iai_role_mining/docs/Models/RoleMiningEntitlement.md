@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **identity_count** | **int** | The number of identities with this entitlement in a role. | [optional] 
 **popularity** | **float** | The % popularity of this entitlement in a role. | [optional] 
 **popularity_in_org** | **float** | The % popularity of this entitlement in the org. | [optional] 
+**privilege_level** | **str** | The privilege level of the entitlement. | [optional] 
 **source_id** | **str** | The ID of the source/application. | [optional] 
 **activity_source_state** | **str** | The status of activity data for the source.   Value is complete or notComplete. | [optional] 
 **source_usage_percent** | **float** | The percentage of identities in the potential role that have usage of the source/application of this entitlement. | [optional] 
@@ -43,6 +44,7 @@ application_name='AppName',
 identity_count=45,
 popularity=65.2,
 popularity_in_org=35.8,
+privilege_level='HIGH',
 source_id='2c9180877620c1460176267f336a106f',
 activity_source_state='complete',
 source_usage_percent=65.6

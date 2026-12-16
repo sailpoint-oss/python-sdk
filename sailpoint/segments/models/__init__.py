@@ -23,6 +23,5 @@ from sailpoint.segments.models.list_segments_v1429_response import ListSegmentsV
 from sailpoint.segments.models.locale_origin import LocaleOrigin
 from sailpoint.segments.models.owner_reference_segments import OwnerReferenceSegments
 from sailpoint.segments.models.segment import Segment
-from sailpoint.segments.models.segment_visibility_criteria import SegmentVisibilityCriteria
 from sailpoint.segments.models.value import Value
 from sailpoint.segments.models.visibility_criteria import VisibilityCriteria

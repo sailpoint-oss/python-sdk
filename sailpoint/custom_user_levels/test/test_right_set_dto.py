@@ -43,6 +43,7 @@ class TestRightSetDTO(unittest.TestCase):
                 right_set_ids = ["idn:ui-right-set-example-update","idn:ui-right-set-example-delete"],
                 ui_assignable_child_right_set_ids = ["idn:ui-right-set-example-detail","idn:ui-right-set-example-management"],
                 ui_assignable = True,
+                deprecate = False,
                 translated_name = 'Translated Right Set Name',
                 translated_description = 'This is a translated description of the RightSet.',
                 parent_id = 'idn:ui-parent-example'

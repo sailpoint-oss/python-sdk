@@ -30,7 +30,9 @@ class ServiceDeskIntegrationTemplateType(BaseModel):
     name: Optional[StrictStr] = Field(default=None, description="This is the name of the type.")
     type: StrictStr = Field(description="This is the type value for the type.")
     script_name: StrictStr = Field(description="This is the scriptName attribute value for the type.", alias="scriptName")
-    __properties: ClassVar[List[str]] = ["name", "type", "scriptName"]
+    licenses: Optional[List[Dict[str, StrictStr]]] = Field(default=None, description="Licenses that the tenant needs to use this type. Each item maps a license category to a license name. An empty list means that no license is needed.")
+    connector_metadata: Optional[Dict[str, StrictStr]] = Field(default=None, description="Metadata of the connector that implements this type.", alias="connectorMetadata")
+    __properties: ClassVar[List[str]] = ["name", "type", "scriptName", "licenses", "connectorMetadata"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +87,9 @@ class ServiceDeskIntegrationTemplateType(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "type": obj.get("type"),
-            "scriptName": obj.get("scriptName")
+            "scriptName": obj.get("scriptName"),
+            "licenses": obj.get("licenses"),
+            "connectorMetadata": obj.get("connectorMetadata")
         })
         return _obj
 

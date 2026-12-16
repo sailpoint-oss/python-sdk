@@ -20,7 +20,6 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from sailpoint.launchers.models.launcher_request_reference import LauncherRequestReference
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,7 +33,7 @@ class LauncherRequest(BaseModel):
     type: StrictStr = Field(description="Launcher type")
     disabled: StrictBool = Field(description="State of the Launcher")
     reference: Optional[LauncherRequestReference] = None
-    config: Annotated[str, Field(strict=True)] = Field(description="JSON configuration associated with this Launcher, restricted to a max size of 4KB ")
+    config: StrictStr = Field(description="JSON configuration associated with this Launcher, restricted to a max size of 4KB ")
     __properties: ClassVar[List[str]] = ["name", "description", "type", "disabled", "reference", "config"]
 
     @field_validator('type')
@@ -42,13 +41,6 @@ class LauncherRequest(BaseModel):
         """Validates the enum"""
         if value not in set(['INTERACTIVE_PROCESS']):
             warnings.warn(f"must be one of enum values ('INTERACTIVE_PROCESS') unknown value: {value}")
-        return value
-
-    @field_validator('config')
-    def config_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^\{\}$", value):
-            raise ValueError(r"must validate the regular expression /^\{\}$/")
         return value
 
     model_config = ConfigDict(

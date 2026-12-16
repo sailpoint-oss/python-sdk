@@ -81,6 +81,11 @@ class DetailedDecisionSummary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of role_decisions
         if self.role_decisions:
             _dict['roleDecisions'] = self.role_decisions.to_dict()
+        # set to None if role_decisions (nullable) is None
+        # and model_fields_set contains the field
+        if self.role_decisions is None and "role_decisions" in self.model_fields_set:
+            _dict['roleDecisions'] = None
+
         return _dict
 
     @classmethod

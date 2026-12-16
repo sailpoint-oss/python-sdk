@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class PublicMachineIdentityOwner(BaseModel):
     """
-    Primary owner of a machine identity exposed by the public list endpoint.
+    Primary owner of a machine identity exposed by the public list endpoint. Null when no primary owner is configured or when your tenant does not return enriched public machine identity data.
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="Identity id of the primary owner.")
     name: Optional[StrictStr] = Field(default=None, description="Human-readable display name of the primary owner.")

@@ -17,7 +17,7 @@ Client Runtime Logging Configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**client_id** | **str** | Log configuration's client ID | [optional] 
+**client_id** | **str** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **duration_minutes** | **int** | Duration in minutes for log configuration to remain in effect before resetting to defaults. | [optional] [default to 240]
 **expiration** | **datetime** | Expiration date-time of the log configuration request.  Can be no greater than 24 hours from current date-time. | [optional] 
 **root_level** | **StandardLevel** |  | [required]

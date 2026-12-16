@@ -88,6 +88,21 @@ class ReviewData(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of role
         if self.role:
             _dict['role'] = self.role.to_dict()
+        # set to None if entitlement (nullable) is None
+        # and model_fields_set contains the field
+        if self.entitlement is None and "entitlement" in self.model_fields_set:
+            _dict['entitlement'] = None
+
+        # set to None if access_profile (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_profile is None and "access_profile" in self.model_fields_set:
+            _dict['accessProfile'] = None
+
+        # set to None if role (nullable) is None
+        # and model_fields_set contains the field
+        if self.role is None and "role" in self.model_fields_set:
+            _dict['role'] = None
+
         return _dict
 
     @classmethod

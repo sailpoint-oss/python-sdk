@@ -40,7 +40,7 @@ class TestSearch(unittest.TestCase):
                 query_version = None,
                 query = sailpoint.access_model_metadata.models.query.Query(
                     query = 'name:a*', 
-                    fields = '["firstName,lastName,email"]', 
+                    fields = ["firstName","lastName","email"], 
                     time_zone = 'America/Chicago', 
                     inner_hit = sailpoint.access_model_metadata.models.inner_hit.InnerHit(
                         query = 'source.name:\"Active Directory\"', 

@@ -19,6 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictStr
 from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
+from sailpoint.work_items.models.approval_items_payload import ApprovalItemsPayload
 from sailpoint.work_items.models.work_item_forward import WorkItemForward
 from sailpoint.work_items.models.work_items import WorkItems
 from sailpoint.work_items.models.work_items_count import WorkItemsCount
@@ -339,6 +340,7 @@ class WorkItemsApi:
     def approve_approval_items_in_bulk_v1(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the work item")],
+        approval_items_payload: ApprovalItemsPayload,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -358,6 +360,8 @@ class WorkItemsApi:
 
         :param id: The ID of the work item (required)
         :type id: str
+        :param approval_items_payload: (required)
+        :type approval_items_payload: ApprovalItemsPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -382,6 +386,7 @@ class WorkItemsApi:
 
         _param = self._approve_approval_items_in_bulk_v1_serialize(
             id=id,
+            approval_items_payload=approval_items_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -412,6 +417,7 @@ class WorkItemsApi:
     def approve_approval_items_in_bulk_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the work item")],
+        approval_items_payload: ApprovalItemsPayload,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -431,6 +437,8 @@ class WorkItemsApi:
 
         :param id: The ID of the work item (required)
         :type id: str
+        :param approval_items_payload: (required)
+        :type approval_items_payload: ApprovalItemsPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -455,6 +463,7 @@ class WorkItemsApi:
 
         _param = self._approve_approval_items_in_bulk_v1_serialize(
             id=id,
+            approval_items_payload=approval_items_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -485,6 +494,7 @@ class WorkItemsApi:
     def approve_approval_items_in_bulk_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the work item")],
+        approval_items_payload: ApprovalItemsPayload,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -504,6 +514,8 @@ class WorkItemsApi:
 
         :param id: The ID of the work item (required)
         :type id: str
+        :param approval_items_payload: (required)
+        :type approval_items_payload: ApprovalItemsPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -528,6 +540,7 @@ class WorkItemsApi:
 
         _param = self._approve_approval_items_in_bulk_v1_serialize(
             id=id,
+            approval_items_payload=approval_items_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -553,6 +566,7 @@ class WorkItemsApi:
     def _approve_approval_items_in_bulk_v1_serialize(
         self,
         id,
+        approval_items_payload,
         _request_auth,
         _content_type,
         _headers,
@@ -580,6 +594,8 @@ class WorkItemsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if approval_items_payload is not None:
+            _body_params = approval_items_payload
 
 
         # set the HTTP header `Accept`
@@ -590,6 +606,19 @@ class WorkItemsApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -981,6 +1010,7 @@ class WorkItemsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkItemsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkItemsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1057,6 +1087,7 @@ class WorkItemsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkItemsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkItemsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1133,6 +1164,7 @@ class WorkItemsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkItemsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkItemsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3275,6 +3307,7 @@ class WorkItemsApi:
     def reject_approval_items_in_bulk_v1(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the work item")],
+        approval_items_payload: ApprovalItemsPayload,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3294,6 +3327,8 @@ class WorkItemsApi:
 
         :param id: The ID of the work item (required)
         :type id: str
+        :param approval_items_payload: (required)
+        :type approval_items_payload: ApprovalItemsPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3318,6 +3353,7 @@ class WorkItemsApi:
 
         _param = self._reject_approval_items_in_bulk_v1_serialize(
             id=id,
+            approval_items_payload=approval_items_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3348,6 +3384,7 @@ class WorkItemsApi:
     def reject_approval_items_in_bulk_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the work item")],
+        approval_items_payload: ApprovalItemsPayload,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3367,6 +3404,8 @@ class WorkItemsApi:
 
         :param id: The ID of the work item (required)
         :type id: str
+        :param approval_items_payload: (required)
+        :type approval_items_payload: ApprovalItemsPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3391,6 +3430,7 @@ class WorkItemsApi:
 
         _param = self._reject_approval_items_in_bulk_v1_serialize(
             id=id,
+            approval_items_payload=approval_items_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3421,6 +3461,7 @@ class WorkItemsApi:
     def reject_approval_items_in_bulk_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the work item")],
+        approval_items_payload: ApprovalItemsPayload,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3440,6 +3481,8 @@ class WorkItemsApi:
 
         :param id: The ID of the work item (required)
         :type id: str
+        :param approval_items_payload: (required)
+        :type approval_items_payload: ApprovalItemsPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3464,6 +3507,7 @@ class WorkItemsApi:
 
         _param = self._reject_approval_items_in_bulk_v1_serialize(
             id=id,
+            approval_items_payload=approval_items_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3489,6 +3533,7 @@ class WorkItemsApi:
     def _reject_approval_items_in_bulk_v1_serialize(
         self,
         id,
+        approval_items_payload,
         _request_auth,
         _content_type,
         _headers,
@@ -3516,6 +3561,8 @@ class WorkItemsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if approval_items_payload is not None:
+            _body_params = approval_items_payload
 
 
         # set the HTTP header `Accept`
@@ -3526,6 +3573,19 @@ class WorkItemsApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [

@@ -35,7 +35,8 @@ class TestListControlsV1401Response(unittest.TestCase):
         model = ListControlsV1401Response()
         if include_optional:
             return ListControlsV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListControlsV1401Response(

@@ -22,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from sailpoint.org_config.models.idn_source_to_arm_system import IdnSourceToArmSystem
+from sailpoint.org_config.models.org_config_requestable_access_default_filter_config import OrgConfigRequestableAccessDefaultFilterConfig
+from sailpoint.org_config.models.org_config_segmentation_scopes_inner import OrgConfigSegmentationScopesInner
 from sailpoint.org_config.models.report_config_dto import ReportConfigDTO
 from typing import Optional, Set
 from typing_extensions import Self
@@ -39,13 +41,25 @@ class OrgConfig(BaseModel):
     arm_db: Optional[StrictStr] = Field(default=None, description="ARM database name", alias="armDb")
     arm_sso_url: Optional[StrictStr] = Field(default=None, description="ARM SSO URL", alias="armSsoUrl")
     iai_enable_certification_recommendations: Optional[StrictBool] = Field(default=True, description="Flag to determine whether IAI Certification Recommendations are enabled for the current org", alias="iaiEnableCertificationRecommendations")
+    iai_enable_access_request_recommendations: Optional[StrictBool] = Field(default=False, description="Flag to determine whether IAI Access Request Recommendations are enabled for the current org.", alias="iaiEnableAccessRequestRecommendations")
+    segmentation_enabled: Optional[StrictBool] = Field(default=False, description="Flag to determine whether segmentation is enabled for the current org.", alias="segmentationEnabled")
+    segmentation_scopes: Optional[List[OrgConfigSegmentationScopesInner]] = Field(default=None, description="The object types that segmentation can apply to, and whether segmentation is enabled for each type.", alias="segmentationScopes")
+    harbor_pilot_enabled: Optional[StrictBool] = Field(default=False, description="Flag to determine whether Harbor Pilot is enabled for the current org.", alias="harborPilotEnabled")
+    natural_language_search_enabled: Optional[StrictBool] = Field(default=False, description="Flag to determine whether natural language search is enabled for the current org.", alias="naturalLanguageSearchEnabled")
+    entitlement_stickiness_disabled: Optional[StrictBool] = Field(default=False, description="Flag to determine whether entitlement stickiness is disabled for the current org.", alias="entitlementStickinessDisabled")
+    non_org_admins_can_manage_isc_entitlements: Optional[StrictBool] = Field(default=False, description="Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements.", alias="nonOrgAdminsCanManageIscEntitlements")
+    machine_account_discovery_enabled: Optional[StrictBool] = Field(default=False, description="Flag to determine whether machine account discovery is enabled for the current org.", alias="machineAccountDiscoveryEnabled")
+    saf_activated: Optional[StrictBool] = Field(default=False, description="Flag to determine whether SAF is activated for the current org.", alias="safActivated")
+    requestable_access_default_filter_config: Optional[OrgConfigRequestableAccessDefaultFilterConfig] = Field(default=None, alias="requestableAccessDefaultFilterConfig")
+    revoke_request_removes_direct_entitlement_assignments: Optional[StrictBool] = Field(default=False, description="Flag to determine whether a revoke access request also removes direct entitlement assignments.", alias="revokeRequestRemovesDirectEntitlementAssignments")
+    certification_revoke_removes_direct_entitlement_assignments: Optional[StrictBool] = Field(default=False, description="Flag to determine whether a certification revocation also removes direct entitlement assignments.", alias="certificationRevokeRemovesDirectEntitlementAssignments")
     ai_agent_delete_request_enabled: Optional[StrictBool] = Field(default=False, description="Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org.", alias="aiAgentDeleteRequestEnabled")
     provisioning_max_retries: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="The number of times a provisioning request is retried.", alias="provisioningMaxRetries")
     provisioning_retry_threshold: Optional[Annotated[int, Field(le=1440, strict=True, ge=1)]] = Field(default=None, description="The number of minutes between provisioning retries.", alias="provisioningRetryThreshold")
     provisioning_status_check_interval: Optional[Annotated[int, Field(le=1440, strict=True, ge=1)]] = Field(default=None, description="The number of minutes between status checks of a queued provisioning request.", alias="provisioningStatusCheckInterval")
     provisioning_max_status_checks: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = Field(default=None, description="The number of status checks that run before a queued provisioning request times out.", alias="provisioningMaxStatusChecks")
     sod_report_configs: Optional[List[ReportConfigDTO]] = Field(default=None, alias="sodReportConfigs")
-    __properties: ClassVar[List[str]] = ["orgName", "timeZone", "lcsChangeHonorsSourceEnableFeature", "armCustomerId", "armSapSystemIdMappings", "armAuth", "armDb", "armSsoUrl", "iaiEnableCertificationRecommendations", "aiAgentDeleteRequestEnabled", "provisioningMaxRetries", "provisioningRetryThreshold", "provisioningStatusCheckInterval", "provisioningMaxStatusChecks", "sodReportConfigs"]
+    __properties: ClassVar[List[str]] = ["orgName", "timeZone", "lcsChangeHonorsSourceEnableFeature", "armCustomerId", "armSapSystemIdMappings", "armAuth", "armDb", "armSsoUrl", "iaiEnableCertificationRecommendations", "iaiEnableAccessRequestRecommendations", "segmentationEnabled", "segmentationScopes", "harborPilotEnabled", "naturalLanguageSearchEnabled", "entitlementStickinessDisabled", "nonOrgAdminsCanManageIscEntitlements", "machineAccountDiscoveryEnabled", "safActivated", "requestableAccessDefaultFilterConfig", "revokeRequestRemovesDirectEntitlementAssignments", "certificationRevokeRemovesDirectEntitlementAssignments", "aiAgentDeleteRequestEnabled", "provisioningMaxRetries", "provisioningRetryThreshold", "provisioningStatusCheckInterval", "provisioningMaxStatusChecks", "sodReportConfigs"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +107,16 @@ class OrgConfig(BaseModel):
                 if _item_arm_sap_system_id_mappings:
                     _items.append(_item_arm_sap_system_id_mappings.to_dict())
             _dict['armSapSystemIdMappings'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in segmentation_scopes (list)
+        _items = []
+        if self.segmentation_scopes:
+            for _item_segmentation_scopes in self.segmentation_scopes:
+                if _item_segmentation_scopes:
+                    _items.append(_item_segmentation_scopes.to_dict())
+            _dict['segmentationScopes'] = _items
+        # override the default output from pydantic by calling `to_dict()` of requestable_access_default_filter_config
+        if self.requestable_access_default_filter_config:
+            _dict['requestableAccessDefaultFilterConfig'] = self.requestable_access_default_filter_config.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in sod_report_configs (list)
         _items = []
         if self.sod_report_configs:
@@ -166,6 +190,18 @@ class OrgConfig(BaseModel):
             "armDb": obj.get("armDb"),
             "armSsoUrl": obj.get("armSsoUrl"),
             "iaiEnableCertificationRecommendations": obj.get("iaiEnableCertificationRecommendations") if obj.get("iaiEnableCertificationRecommendations") is not None else True,
+            "iaiEnableAccessRequestRecommendations": obj.get("iaiEnableAccessRequestRecommendations") if obj.get("iaiEnableAccessRequestRecommendations") is not None else False,
+            "segmentationEnabled": obj.get("segmentationEnabled") if obj.get("segmentationEnabled") is not None else False,
+            "segmentationScopes": [OrgConfigSegmentationScopesInner.from_dict(_item) for _item in obj["segmentationScopes"]] if obj.get("segmentationScopes") is not None else None,
+            "harborPilotEnabled": obj.get("harborPilotEnabled") if obj.get("harborPilotEnabled") is not None else False,
+            "naturalLanguageSearchEnabled": obj.get("naturalLanguageSearchEnabled") if obj.get("naturalLanguageSearchEnabled") is not None else False,
+            "entitlementStickinessDisabled": obj.get("entitlementStickinessDisabled") if obj.get("entitlementStickinessDisabled") is not None else False,
+            "nonOrgAdminsCanManageIscEntitlements": obj.get("nonOrgAdminsCanManageIscEntitlements") if obj.get("nonOrgAdminsCanManageIscEntitlements") is not None else False,
+            "machineAccountDiscoveryEnabled": obj.get("machineAccountDiscoveryEnabled") if obj.get("machineAccountDiscoveryEnabled") is not None else False,
+            "safActivated": obj.get("safActivated") if obj.get("safActivated") is not None else False,
+            "requestableAccessDefaultFilterConfig": OrgConfigRequestableAccessDefaultFilterConfig.from_dict(obj["requestableAccessDefaultFilterConfig"]) if obj.get("requestableAccessDefaultFilterConfig") is not None else None,
+            "revokeRequestRemovesDirectEntitlementAssignments": obj.get("revokeRequestRemovesDirectEntitlementAssignments") if obj.get("revokeRequestRemovesDirectEntitlementAssignments") is not None else False,
+            "certificationRevokeRemovesDirectEntitlementAssignments": obj.get("certificationRevokeRemovesDirectEntitlementAssignments") if obj.get("certificationRevokeRemovesDirectEntitlementAssignments") is not None else False,
             "aiAgentDeleteRequestEnabled": obj.get("aiAgentDeleteRequestEnabled") if obj.get("aiAgentDeleteRequestEnabled") is not None else False,
             "provisioningMaxRetries": obj.get("provisioningMaxRetries"),
             "provisioningRetryThreshold": obj.get("provisioningRetryThreshold"),

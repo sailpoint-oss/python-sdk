@@ -96,6 +96,11 @@ class CertificationSubjectSummary(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if subject_manager_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.subject_manager_name is None and "subject_manager_name" in self.model_fields_set:
+            _dict['subjectManagerName'] = None
+
         return _dict
 
     @classmethod

@@ -19,7 +19,7 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,8 +29,8 @@ class ConnectorRuleValidationResponseDetailsInner(BaseModel):
     """ # noqa: E501
     line: StrictInt = Field(description="The line number where the issue occurred")
     column: StrictInt = Field(description="the column number where the issue occurred")
-    messsage: Optional[StrictStr] = Field(default=None, description="a description of the issue in the code")
-    __properties: ClassVar[List[str]] = ["line", "column", "messsage"]
+    message: StrictStr = Field(description="a description of the issue in the code")
+    __properties: ClassVar[List[str]] = ["line", "column", "message"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +85,7 @@ class ConnectorRuleValidationResponseDetailsInner(BaseModel):
         _obj = cls.model_validate({
             "line": obj.get("line"),
             "column": obj.get("column"),
-            "messsage": obj.get("messsage")
+            "message": obj.get("message")
         })
         return _obj
 

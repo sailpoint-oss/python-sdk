@@ -45,8 +45,8 @@ class TestBrandingItemCreate(unittest.TestCase):
                 dark_navigation_color = '011E69',
                 email_from_address = 'no-reply@sailpoint.com',
                 login_informational_message = '',
-                file_standard = '[B@6754ef00',
-                dark_file_standard = '[B@619bd14c'
+                file_standard = '[B@7561db12',
+                dark_file_standard = '[B@3301500b'
             )
         else:
             return BrandingItemCreate(

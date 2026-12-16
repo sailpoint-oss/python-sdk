@@ -21,10 +21,10 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.access_profiles.models.access_profile_entitlement_privilege_level import AccessProfileEntitlementPrivilegeLevel
 from sailpoint.access_profiles.models.additional_owner_ref import AdditionalOwnerRef
 from sailpoint.access_profiles.models.entitlement_access_model_metadata import EntitlementAccessModelMetadata
 from sailpoint.access_profiles.models.entitlement_owner import EntitlementOwner
+from sailpoint.access_profiles.models.entitlement_privilege_level import EntitlementPrivilegeLevel
 from sailpoint.access_profiles.models.entitlement_source import EntitlementSource
 from sailpoint.access_profiles.models.permission_dto import PermissionDTO
 from typing import Optional, Set
@@ -54,8 +54,9 @@ class Accessprofileentitlementv2(BaseModel):
     segments: Optional[List[StrictStr]] = Field(default=None, description="List of IDs of segments, if any, to which this Entitlement is assigned.")
     direct_permissions: Optional[List[PermissionDTO]] = Field(default=None, alias="directPermissions")
     tags: Optional[List[StrictStr]] = Field(default=None, description="List of tags assigned to the entitlement")
-    privilege_level: Optional[AccessProfileEntitlementPrivilegeLevel] = Field(default=None, alias="privilegeLevel")
-    __properties: ClassVar[List[str]] = ["id", "name", "attribute", "value", "sourceSchemaObjectType", "description", "privileged", "cloudGoverned", "requestable", "owner", "additionalOwners", "manuallyUpdatedFields", "accessModelMetadata", "created", "modified", "source", "attributes", "segments", "directPermissions", "tags", "privilegeLevel"]
+    privilege_level: Optional[EntitlementPrivilegeLevel] = Field(default=None, description="Privilege level of the entitlement. Read-only. It is null when no privilege level is set.", alias="privilegeLevel")
+    jit: Optional[StrictBool] = Field(default=False, description="Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available.")
+    __properties: ClassVar[List[str]] = ["id", "name", "attribute", "value", "sourceSchemaObjectType", "description", "privileged", "cloudGoverned", "requestable", "owner", "additionalOwners", "manuallyUpdatedFields", "accessModelMetadata", "created", "modified", "source", "attributes", "segments", "directPermissions", "tags", "privilegeLevel", "jit"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,8 +88,10 @@ class Accessprofileentitlementv2(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "privilege_level",
         ])
 
         _dict = self.model_dump(
@@ -152,6 +155,11 @@ class Accessprofileentitlementv2(BaseModel):
         if self.tags is None and "tags" in self.model_fields_set:
             _dict['tags'] = None
 
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
+
         return _dict
 
     @classmethod
@@ -184,7 +192,8 @@ class Accessprofileentitlementv2(BaseModel):
             "segments": obj.get("segments"),
             "directPermissions": [PermissionDTO.from_dict(_item) for _item in obj["directPermissions"]] if obj.get("directPermissions") is not None else None,
             "tags": obj.get("tags"),
-            "privilegeLevel": AccessProfileEntitlementPrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None
+            "privilegeLevel": EntitlementPrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None,
+            "jit": obj.get("jit") if obj.get("jit") is not None else False
         })
         return _obj
 

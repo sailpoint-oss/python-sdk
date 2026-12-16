@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'GetLaunchersV1200Response', 'GetLaunc
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **next** | **str** | Pagination marker | [optional] 
-**items** | [**[]Launcher**](launcher) |  | [optional] 
+**items** | [**[]Launcher**](launcher) | The launchers. `null` when no launcher matches. | [optional] 
 }
 
 ## Example

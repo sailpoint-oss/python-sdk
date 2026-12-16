@@ -71,6 +71,7 @@ Class | Method | HTTP request | Description
 *IntelligenceApi* | [**get_intel_identity_accounts_v1**](sailpoint/intelligence/docs/IntelligenceApi.md#get_intel_identity_accounts_v1) | **GET** /intelligence/v1/identities/{id}/accounts | List identity accounts
 *IntelligenceApi* | [**get_intel_identity_capabilities_v1**](sailpoint/intelligence/docs/IntelligenceApi.md#get_intel_identity_capabilities_v1) | **GET** /intelligence/v1/identities/{id}/capabilities | List NHI capabilities
 *IntelligenceApi* | [**get_intel_identity_certification_history_v1**](sailpoint/intelligence/docs/IntelligenceApi.md#get_intel_identity_certification_history_v1) | **GET** /intelligence/v1/identities/{id}/access-history/certifications | List identity certification history
+*IntelligenceApi* | [**get_intel_identity_change_history_v1**](sailpoint/intelligence/docs/IntelligenceApi.md#get_intel_identity_change_history_v1) | **GET** /intelligence/v1/identities/{id}/change-history | List non-human identity audit events
 *IntelligenceApi* | [**get_intel_identity_non_human_identity_ownership_v1**](sailpoint/intelligence/docs/IntelligenceApi.md#get_intel_identity_non_human_identity_ownership_v1) | **GET** /intelligence/v1/identities/{id}/non-human-identity-ownership/{category} | List owned NHI identities
 *IntelligenceApi* | [**get_intel_identity_rare_access_v1**](sailpoint/intelligence/docs/IntelligenceApi.md#get_intel_identity_rare_access_v1) | **GET** /intelligence/v1/identities/{id}/outliers/rare-access | List identity rare access
 *IntelligenceApi* | [**get_intel_identity_risk_signals_v1**](sailpoint/intelligence/docs/IntelligenceApi.md#get_intel_identity_risk_signals_v1) | **GET** /intelligence/v1/identities/{id}/risk-signals | List non-human identity risk factors
@@ -117,6 +118,10 @@ Class | Method | HTTP request | Description
  - [Intelnhicapabilities](sailpoint/intelligence/docs/Intelnhicapabilities.md)
  - [Intelnhicapabilitybucket](sailpoint/intelligence/docs/Intelnhicapabilitybucket.md)
  - [Intelnhicapabilitywire](sailpoint/intelligence/docs/Intelnhicapabilitywire.md)
+ - [Intelnhichangehistory](sailpoint/intelligence/docs/Intelnhichangehistory.md)
+ - [Intelnhichangehistoryeventwire](sailpoint/intelligence/docs/Intelnhichangehistoryeventwire.md)
+ - [IntelnhichangehistoryeventwireActor](sailpoint/intelligence/docs/IntelnhichangehistoryeventwireActor.md)
+ - [IntelnhichangehistoryeventwireAttributes](sailpoint/intelligence/docs/IntelnhichangehistoryeventwireAttributes.md)
  - [Intelnhirisk](sailpoint/intelligence/docs/Intelnhirisk.md)
  - [Intelnhirisksignals](sailpoint/intelligence/docs/Intelnhirisksignals.md)
  - [Intelnhirisksignalwire](sailpoint/intelligence/docs/Intelnhirisksignalwire.md)

@@ -415,6 +415,7 @@ class WorkReassignmentApi:
             '400': "ErrorResponseDto",
             '401': "GetReassignmentConfigTypesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetReassignmentConfigTypesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -495,6 +496,7 @@ class WorkReassignmentApi:
             '400': "ErrorResponseDto",
             '401': "GetReassignmentConfigTypesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetReassignmentConfigTypesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -575,6 +577,7 @@ class WorkReassignmentApi:
             '400': "ErrorResponseDto",
             '401': "GetReassignmentConfigTypesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetReassignmentConfigTypesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -660,6 +663,8 @@ class WorkReassignmentApi:
         identity_id: Annotated[StrictStr, Field(description="unique identity id")],
         config_type: Annotated[ConfigTypeEnum, Field(description="Reassignment work type")],
         exclusion_filters: Annotated[Optional[List[StrictStr]], Field(description="Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments")] = None,
+        requested_by: Annotated[Optional[StrictStr], Field(description="ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.")] = None,
+        requested_for: Annotated[Optional[StrictStr], Field(description="ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -673,7 +678,7 @@ class WorkReassignmentApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[EvaluateResponse]:
+    ) -> EvaluateResponse:
         """Evaluate reassignment configuration
 
         Evaluates the Reassignment Configuration for an `Identity` to determine if work items for the specified type should be reassigned. If a valid Reassignment Configuration is found for the identity & work type, then a lookup is initiated which recursively fetches the Reassignment Configuration for the next `TargetIdentity` until no more results are found or a max depth of 5. That lookup trail is provided in the response and the final reassigned identity in the lookup list is returned as the `reassignToId` property. If no Reassignment Configuration is found for the specified identity & config type then the requested Identity ID will be used as the `reassignToId` value and the lookupTrail node will be empty.
@@ -684,6 +689,10 @@ class WorkReassignmentApi:
         :type config_type: ConfigTypeEnum
         :param exclusion_filters: Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments
         :type exclusion_filters: List[str]
+        :param requested_by: ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+        :type requested_by: str
+        :param requested_for: ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+        :type requested_for: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -712,6 +721,8 @@ class WorkReassignmentApi:
             identity_id=identity_id,
             config_type=config_type,
             exclusion_filters=exclusion_filters,
+            requested_by=requested_by,
+            requested_for=requested_for,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -720,7 +731,7 @@ class WorkReassignmentApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[EvaluateResponse]",
+            '200': "EvaluateResponse",
             '400': "ErrorResponseDto",
             '401': "GetReassignmentConfigTypesV1401Response",
             '403': "ErrorResponseDto",
@@ -744,6 +755,8 @@ class WorkReassignmentApi:
         identity_id: Annotated[StrictStr, Field(description="unique identity id")],
         config_type: Annotated[ConfigTypeEnum, Field(description="Reassignment work type")],
         exclusion_filters: Annotated[Optional[List[StrictStr]], Field(description="Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments")] = None,
+        requested_by: Annotated[Optional[StrictStr], Field(description="ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.")] = None,
+        requested_for: Annotated[Optional[StrictStr], Field(description="ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -757,7 +770,7 @@ class WorkReassignmentApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[EvaluateResponse]]:
+    ) -> ApiResponse[EvaluateResponse]:
         """Evaluate reassignment configuration
 
         Evaluates the Reassignment Configuration for an `Identity` to determine if work items for the specified type should be reassigned. If a valid Reassignment Configuration is found for the identity & work type, then a lookup is initiated which recursively fetches the Reassignment Configuration for the next `TargetIdentity` until no more results are found or a max depth of 5. That lookup trail is provided in the response and the final reassigned identity in the lookup list is returned as the `reassignToId` property. If no Reassignment Configuration is found for the specified identity & config type then the requested Identity ID will be used as the `reassignToId` value and the lookupTrail node will be empty.
@@ -768,6 +781,10 @@ class WorkReassignmentApi:
         :type config_type: ConfigTypeEnum
         :param exclusion_filters: Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments
         :type exclusion_filters: List[str]
+        :param requested_by: ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+        :type requested_by: str
+        :param requested_for: ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+        :type requested_for: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -796,6 +813,8 @@ class WorkReassignmentApi:
             identity_id=identity_id,
             config_type=config_type,
             exclusion_filters=exclusion_filters,
+            requested_by=requested_by,
+            requested_for=requested_for,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -804,7 +823,7 @@ class WorkReassignmentApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[EvaluateResponse]",
+            '200': "EvaluateResponse",
             '400': "ErrorResponseDto",
             '401': "GetReassignmentConfigTypesV1401Response",
             '403': "ErrorResponseDto",
@@ -828,6 +847,8 @@ class WorkReassignmentApi:
         identity_id: Annotated[StrictStr, Field(description="unique identity id")],
         config_type: Annotated[ConfigTypeEnum, Field(description="Reassignment work type")],
         exclusion_filters: Annotated[Optional[List[StrictStr]], Field(description="Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments")] = None,
+        requested_by: Annotated[Optional[StrictStr], Field(description="ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.")] = None,
+        requested_for: Annotated[Optional[StrictStr], Field(description="ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.")] = None,
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -852,6 +873,10 @@ class WorkReassignmentApi:
         :type config_type: ConfigTypeEnum
         :param exclusion_filters: Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments
         :type exclusion_filters: List[str]
+        :param requested_by: ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+        :type requested_by: str
+        :param requested_for: ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+        :type requested_for: str
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -880,6 +905,8 @@ class WorkReassignmentApi:
             identity_id=identity_id,
             config_type=config_type,
             exclusion_filters=exclusion_filters,
+            requested_by=requested_by,
+            requested_for=requested_for,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -888,7 +915,7 @@ class WorkReassignmentApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[EvaluateResponse]",
+            '200': "EvaluateResponse",
             '400': "ErrorResponseDto",
             '401': "GetReassignmentConfigTypesV1401Response",
             '403': "ErrorResponseDto",
@@ -907,6 +934,8 @@ class WorkReassignmentApi:
         identity_id,
         config_type,
         exclusion_filters,
+        requested_by,
+        requested_for,
         x_sail_point_experimental,
         _request_auth,
         _content_type,
@@ -938,6 +967,14 @@ class WorkReassignmentApi:
         if exclusion_filters is not None:
             
             _query_params.append(('exclusionFilters', exclusion_filters))
+            
+        if requested_by is not None:
+            
+            _query_params.append(('requestedBy', requested_by))
+            
+        if requested_for is not None:
+            
+            _query_params.append(('requestedFor', requested_for))
             
         # process the header parameters
         if x_sail_point_experimental is not None:

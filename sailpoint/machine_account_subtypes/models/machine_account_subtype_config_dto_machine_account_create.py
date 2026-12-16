@@ -30,12 +30,13 @@ class MachineAccountSubtypeConfigDtoMachineAccountCreate(BaseModel):
     """ # noqa: E501
     account_create_enabled: Optional[StrictBool] = Field(default=False, description="Specifies if the creation of machine accounts is allowed for this subtype.", alias="accountCreateEnabled")
     approval_required: Optional[StrictBool] = Field(default=False, description="Specifies if approval is required for machine account creation requests for this subtype.", alias="approvalRequired")
-    form_id: Optional[StrictStr] = Field(default=None, description="Id of the form linked to subtype.", alias="formId")
-    entitlement_id: Optional[StrictStr] = Field(default=None, description="Id of the system created entitlement entitlement upon enabling account creation for this subtype.", alias="entitlementId")
+    form_id: Optional[StrictStr] = Field(default=None, description="Id of the form linked to subtype. Null when no form is linked.", alias="formId")
+    entitlement_id: Optional[StrictStr] = Field(default=None, description="Id of the system created entitlement upon enabling account creation for this subtype. Null until account creation is enabled.", alias="entitlementId")
     password_setting: Optional[StrictStr] = Field(default=None, description="This is required before enabling the account creation to true. Default value will be null.", alias="passwordSetting")
-    password_attribute: Optional[StrictStr] = Field(default=None, description="Name of the account attribute from the source's schema or new custom attribute to use when password settings is enabled.", alias="passwordAttribute")
+    password_attribute: Optional[StrictStr] = Field(default=None, description="Name of the account attribute from the source's schema or new custom attribute to use when password settings is enabled. Null when no password attribute is set.", alias="passwordAttribute")
     approval_config: Optional[MachineSubtypeApprovalConfig] = Field(default=None, alias="approvalConfig")
-    __properties: ClassVar[List[str]] = ["accountCreateEnabled", "approvalRequired", "formId", "entitlementId", "passwordSetting", "passwordAttribute", "approvalConfig"]
+    policy: Optional[Dict[str, Any]] = Field(default=None, description="Not used by this API and always null. Read and change the machine account create provisioning policy of the subtype with the subtype provisioning policy API (`/source-subtypes/v2/{id}/provisioning-policy`).")
+    __properties: ClassVar[List[str]] = ["accountCreateEnabled", "approvalRequired", "formId", "entitlementId", "passwordSetting", "passwordAttribute", "approvalConfig", "policy"]
 
     @field_validator('password_setting')
     def password_setting_validate_enum(cls, value):
@@ -77,8 +78,10 @@ class MachineAccountSubtypeConfigDtoMachineAccountCreate(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "policy",
         ])
 
         _dict = self.model_dump(
@@ -89,6 +92,31 @@ class MachineAccountSubtypeConfigDtoMachineAccountCreate(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of approval_config
         if self.approval_config:
             _dict['approvalConfig'] = self.approval_config.to_dict()
+        # set to None if form_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.form_id is None and "form_id" in self.model_fields_set:
+            _dict['formId'] = None
+
+        # set to None if entitlement_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.entitlement_id is None and "entitlement_id" in self.model_fields_set:
+            _dict['entitlementId'] = None
+
+        # set to None if password_setting (nullable) is None
+        # and model_fields_set contains the field
+        if self.password_setting is None and "password_setting" in self.model_fields_set:
+            _dict['passwordSetting'] = None
+
+        # set to None if password_attribute (nullable) is None
+        # and model_fields_set contains the field
+        if self.password_attribute is None and "password_attribute" in self.model_fields_set:
+            _dict['passwordAttribute'] = None
+
+        # set to None if policy (nullable) is None
+        # and model_fields_set contains the field
+        if self.policy is None and "policy" in self.model_fields_set:
+            _dict['policy'] = None
+
         return _dict
 
     @classmethod
@@ -107,7 +135,8 @@ class MachineAccountSubtypeConfigDtoMachineAccountCreate(BaseModel):
             "entitlementId": obj.get("entitlementId"),
             "passwordSetting": obj.get("passwordSetting"),
             "passwordAttribute": obj.get("passwordAttribute"),
-            "approvalConfig": MachineSubtypeApprovalConfig.from_dict(obj["approvalConfig"]) if obj.get("approvalConfig") is not None else None
+            "approvalConfig": MachineSubtypeApprovalConfig.from_dict(obj["approvalConfig"]) if obj.get("approvalConfig") is not None else None,
+            "policy": obj.get("policy")
         })
         return _obj
 

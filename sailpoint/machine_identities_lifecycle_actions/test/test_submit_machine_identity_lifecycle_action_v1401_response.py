@@ -35,7 +35,8 @@ class TestSubmitMachineIdentityLifecycleActionV1401Response(unittest.TestCase):
         model = SubmitMachineIdentityLifecycleActionV1401Response()
         if include_optional:
             return SubmitMachineIdentityLifecycleActionV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return SubmitMachineIdentityLifecycleActionV1401Response(

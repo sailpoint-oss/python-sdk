@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **modified** | **datetime** | The time when this SOD policy is modified. | [optional] [readonly] 
 **description** | **str** | Optional description of the SOD policy | [optional] 
 **owner_ref** | [**SodPolicyOwnerRef**](sod-policy-owner-ref) |  | [optional] 
+**creator_ref** | [**SodPolicyCreatorRef**](sod-policy-creator-ref) |  | [optional] 
 **secondary_owner_refs** | [**[]SodPolicySecondaryOwnerRefsInner**](sod-policy-secondary-owner-refs-inner) | Additional owners of the SOD policy.(Max 10). Applicable only to Conflicting Access Based policies. | [optional] 
 **allowed_controls** | [**[]SodPolicyAllowedControlsInner**](sod-policy-allowed-controls-inner) | Compensating or other controls allowed for this policy.(Max 10). Applicable only to Conflicting Access Based policies. | [optional] 
 **level** |  **Enum** [  'CRITICAL',    'HIGH',    'MEDIUM',    'LOW' ] | Policy severity or priority level. Applicable only to Conflicting Access Based policies. If not specified, default will be HIGH. | [optional] 
@@ -37,6 +38,8 @@ Name | Type | Description | Notes
 **scheduled** | **bool** | defines whether a policy has been scheduled or not | [optional] [default to False]
 **type** |  **Enum** [  'GENERAL',    'CONFLICTING_ACCESS_BASED' ] | whether a policy is query based or conflicting access based | [optional] [default to 'GENERAL']
 **conflicting_access_criteria** | [**ConflictingAccessCriteria**](conflicting-access-criteria) |  | [optional] 
+**prevent_setting** | **str** | Preventive setting of the policy. It controls what happens to an access request that would cause a violation of this policy, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive setting is configured for the policy. | [optional] 
+**approval_guidance** | **str** | Guidance text that is shown to approvers of an access request that would cause a violation of this policy. `null` when no guidance is configured. | [optional] 
 }
 
 ## Example
@@ -54,6 +57,7 @@ owner_ref=sailpoint.sod_policies.models.sod_policy_owner_ref.SodPolicy_ownerRef(
                     type = 'IDENTITY', 
                     id = '2c9180a46faadee4016fb4e018c20639', 
                     name = 'Support', ),
+creator_ref=,
 secondary_owner_refs=[{"type":"IDENTITY","id":"2c9180a46faadee4016fb4e018c20639","name":"Support"}],
 allowed_controls=[{"type":"COMPENSATING_CONTROL","id":"2c9180a46faadee4016fb4e018c20639","name":"Mitigating Control 1"}],
 level='HIGH',
@@ -79,7 +83,9 @@ conflicting_access_criteria=sailpoint.sod_policies.models.conflicting_access_cri
                         criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), 
                     right_criteria = sailpoint.sod_policies.models.access_criteria.Access Criteria(
                         name = 'money-in', 
-                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), )
+                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), ),
+prevent_setting='ALLOW_WITH_JUSTIFICATION',
+approval_guidance='Approve only when the requester has a documented business need for both access items.'
 )
 
 ```

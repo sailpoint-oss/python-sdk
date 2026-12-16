@@ -28,8 +28,8 @@ class SpConfigRules(BaseModel):
     """
     Rules to be applied to the config object during the draft process.
     """ # noqa: E501
-    take_from_target_rules: Optional[List[SpConfigRule]] = Field(default=None, alias="takeFromTargetRules")
-    default_rules: Optional[List[SpConfigRule]] = Field(default=None, alias="defaultRules")
+    take_from_target_rules: Optional[List[SpConfigRule]] = Field(default=None, description="Rules that take the value of a path from the target object instead of the source object. Null when the object type has no such rules.", alias="takeFromTargetRules")
+    default_rules: Optional[List[SpConfigRule]] = Field(default=None, description="Rules that set a default value for a path in the object. Null when the object type has no default rules.", alias="defaultRules")
     editable: Optional[StrictBool] = Field(default=False, description="Indicates whether the object can be edited.")
     __properties: ClassVar[List[str]] = ["takeFromTargetRules", "defaultRules", "editable"]
 
@@ -86,6 +86,16 @@ class SpConfigRules(BaseModel):
                 if _item_default_rules:
                     _items.append(_item_default_rules.to_dict())
             _dict['defaultRules'] = _items
+        # set to None if take_from_target_rules (nullable) is None
+        # and model_fields_set contains the field
+        if self.take_from_target_rules is None and "take_from_target_rules" in self.model_fields_set:
+            _dict['takeFromTargetRules'] = None
+
+        # set to None if default_rules (nullable) is None
+        # and model_fields_set contains the field
+        if self.default_rules is None and "default_rules" in self.model_fields_set:
+            _dict['defaultRules'] = None
+
         return _dict
 
     @classmethod

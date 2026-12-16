@@ -33,8 +33,8 @@ class Scope(BaseModel):
     """ # noqa: E501
     scope: Optional[Union[ScopeType, str]] = None
     visibility: Optional[Union[ScopeVisibilityType, str]] = None
-    scope_filter: Optional[VisibilityCriteria] = Field(default=None, alias="scopeFilter")
-    scope_selection: Optional[List[Ref]] = Field(default=None, description="List of Identities that are assigned to the segment", alias="scopeSelection")
+    scope_filter: Optional[VisibilityCriteria] = Field(default=None, description="The filter that selects the objects of the scope. `null` when the visibility is not `FILTER`.", alias="scopeFilter")
+    scope_selection: Optional[List[Ref]] = Field(default=None, description="The objects selected for the scope. `null` when the visibility is not `SELECTION`.", alias="scopeSelection")
     __properties: ClassVar[List[str]] = ["scope", "visibility", "scopeFilter", "scopeSelection"]
 
     model_config = ConfigDict(
@@ -86,6 +86,16 @@ class Scope(BaseModel):
                 if _item_scope_selection:
                     _items.append(_item_scope_selection.to_dict())
             _dict['scopeSelection'] = _items
+        # set to None if scope_filter (nullable) is None
+        # and model_fields_set contains the field
+        if self.scope_filter is None and "scope_filter" in self.model_fields_set:
+            _dict['scopeFilter'] = None
+
+        # set to None if scope_selection (nullable) is None
+        # and model_fields_set contains the field
+        if self.scope_selection is None and "scope_selection" in self.model_fields_set:
+            _dict['scopeSelection'] = None
+
         return _dict
 
     @classmethod

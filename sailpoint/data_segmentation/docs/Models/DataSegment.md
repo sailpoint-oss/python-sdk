@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **membership** | **MembershipType** |  | [optional] 
 **enabled** | **bool** | This boolean indicates whether the segment is currently active. Inactive segments have no effect. | [optional] [default to False]
 **published** | **bool** | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified to until published | [optional] [default to False]
+**has_counterpart** | **bool** | Indicates whether the segment also exists in the other state: for a published segment, whether an unpublished draft exists, and for an unpublished segment, whether a published copy exists. Can be `null`, for example in the response of a create request. | [optional] [default to False]
 }
 
 ## Example
@@ -48,10 +49,17 @@ member_filter=sailpoint.data_segmentation.models.visibility_criteria.Visibility 
                         attribute = 'location', 
                         value = sailpoint.data_segmentation.models.value.Value(
                             type = 'STRING', ), 
+                        metadata = sailpoint.data_segmentation.models.expression_metadata.Expression_metadata(
+                            source_id = '2c9180835d2e5168015d32f890ca1581', 
+                            schema_id = '2c9180835d2e5168015d32f890ca1582', 
+                            schema_name = 'account', 
+                            extra_expression = null, 
+                            is_amm = False, ), 
                         children = [], ), ),
 membership='ALL',
 enabled=True,
-published=True
+published=True,
+has_counterpart=False
 )
 
 ```

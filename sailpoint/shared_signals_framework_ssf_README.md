@@ -67,8 +67,8 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *SharedSignalsFrameworkSSFApi* | [**create_stream_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#create_stream_v1) | **POST** /ssf/v1/streams | Create stream
 *SharedSignalsFrameworkSSFApi* | [**delete_stream_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#delete_stream_v1) | **DELETE** /ssf/v1/streams | Delete stream
-*SharedSignalsFrameworkSSFApi* | [**get_jwks_data_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#get_jwks_data_v1) | **GET** /ssf/v1/jwks | Get JWKS
-*SharedSignalsFrameworkSSFApi* | [**get_ssf_configuration_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#get_ssf_configuration_v1) | **GET** /.well-known/v1/ssf-configuration | Get SSF configuration
+*SharedSignalsFrameworkSSFApi* | [**get_jwks_data_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#get_jwks_data_v1) | **GET** /ssf/jwks | Get JWKS
+*SharedSignalsFrameworkSSFApi* | [**get_ssf_configuration_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#get_ssf_configuration_v1) | **GET** /.well-known/ssf-configuration | Get SSF configuration
 *SharedSignalsFrameworkSSFApi* | [**get_stream_status_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#get_stream_status_v1) | **GET** /ssf/v1/streams/status | Get stream status
 *SharedSignalsFrameworkSSFApi* | [**get_stream_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#get_stream_v1) | **GET** /ssf/v1/streams | Get stream(s)
 *SharedSignalsFrameworkSSFApi* | [**send_stream_verification_v1**](sailpoint/shared_signals_framework_ssf/docs/SharedSignalsFrameworkSSFApi.md#send_stream_verification_v1) | **POST** /ssf/v1/streams/verify | Verify stream

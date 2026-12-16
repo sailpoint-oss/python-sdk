@@ -149,6 +149,9 @@ Delete identity profile
 Delete an identity profile by ID.
 On success, this endpoint will return a reference to the bulk delete task result.
 
+The request does not check that the identity profile exists. An unknown ID also returns 202 with a task
+reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
+
 [API Spec](https://developer.sailpoint.com/docs/api/delete-identity-profile-v-1)
 
 ### Parameters 
@@ -158,12 +161,12 @@ Param Type | Name | Data Type | Required  | Description
 Path   | identity_profile_id | **str** | True  | Identity profile ID.
 
 ### Return type
-[**TaskResultSimplified**](../models/task-result-simplified)
+[**TaskResultReference**](../models/task-result-reference)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returns a TaskResult object referencing the bulk delete job created. | TaskResultSimplified |  -  |
+202 | Accepted - Returns a TaskResult object referencing the bulk delete job created. | TaskResultReference |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListIdentityProfilesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -180,7 +183,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.identity_profiles.api.identity_profiles_api import IdentityProfilesApi
 from sailpoint.identity_profiles.api_client import ApiClient
-from sailpoint.identity_profiles.models.task_result_simplified import TaskResultSimplified
+from sailpoint.identity_profiles.models.task_result_reference import TaskResultReference
 from sailpoint.configuration import Configuration
 configuration = Configuration()
 
@@ -221,12 +224,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | request_body | **[]str** | True  | Identity Profile bulk delete request body.
 
 ### Return type
-[**TaskResultSimplified**](../models/task-result-simplified)
+[**TaskResultReference**](../models/task-result-reference)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returns a TaskResult object referencing the bulk delete job created. | TaskResultSimplified |  -  |
+202 | Accepted - Returns a TaskResult object referencing the bulk delete job created. | TaskResultReference |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListIdentityProfilesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -242,7 +245,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.identity_profiles.api.identity_profiles_api import IdentityProfilesApi
 from sailpoint.identity_profiles.api_client import ApiClient
-from sailpoint.identity_profiles.models.task_result_simplified import TaskResultSimplified
+from sailpoint.identity_profiles.models.task_result_reference import TaskResultReference
 from sailpoint.configuration import Configuration
 configuration = Configuration()
 
@@ -679,16 +682,15 @@ Param Type | Name | Data Type | Required  | Description
 Path   | identity_profile_id | **str** | True  | The Identity Profile ID to be processed
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+202 | Accepted - the processing of the identities of the profile has started. The response has no body. |  |  -  |
+400 | Client Error - Returned if the request is invalid. An unknown identity profile ID also gives 400, with detailCode \&quot;400.1.404 Referenced object not found\&quot;. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListIdentityProfilesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListIdentityProfilesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -711,11 +713,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Process identities under profile
         
-        results = IdentityProfilesApi(api_client).sync_identity_profile_v1(identity_profile_id=identity_profile_id)
+        IdentityProfilesApi(api_client).sync_identity_profile_v1(identity_profile_id=identity_profile_id)
         # Below is a request that includes all optional parameters
-        # results = IdentityProfilesApi(api_client).sync_identity_profile_v1(identity_profile_id)
-        print("The response of IdentityProfilesApi->sync_identity_profile_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # IdentityProfilesApi(api_client).sync_identity_profile_v1(identity_profile_id)
     except Exception as e:
         print("Exception when calling IdentityProfilesApi->sync_identity_profile_v1: %s\n" % e)
 ```

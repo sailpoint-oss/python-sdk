@@ -22,6 +22,8 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.workflows.models.workflow_library_form_fields import WorkflowLibraryFormFields
+from sailpoint.workflows.models.workflow_library_trigger_output_translation_rules_value import WorkflowLibraryTriggerOutputTranslationRulesValue
+from sailpoint.workflows.models.workflow_library_trigger_required_actions_inner import WorkflowLibraryTriggerRequiredActionsInner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -39,9 +41,13 @@ class WorkflowLibraryTrigger(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Trigger Description")
     is_dynamic_schema: Optional[StrictBool] = Field(default=False, description="Determines whether the dynamic output schema is returned in place of the action's output schema. The dynamic schema lists non-static properties, like properties of a workflow form where each form has different fields. These will be provided dynamically based on available form fields.", alias="isDynamicSchema")
     input_example: Optional[Dict[str, Any]] = Field(default=None, description="Example trigger payload if applicable", alias="inputExample")
+    input_schema: Optional[Dict[str, Any]] = Field(default=None, description="JSON schema of the trigger payload, if the trigger defines one.", alias="inputSchema")
+    output_example: Optional[Dict[str, Any]] = Field(default=None, description="Example of the output that an `INTERNAL` trigger expects from the workflow, if applicable.", alias="outputExample")
+    output_translation_rules: Optional[Dict[str, WorkflowLibraryTriggerOutputTranslationRulesValue]] = Field(default=None, description="For `INTERNAL` triggers, maps each output field of the trigger to the action and the path in the action's output that it is taken from.", alias="outputTranslationRules")
+    required_actions: Optional[List[WorkflowLibraryTriggerRequiredActionsInner]] = Field(default=None, description="For `INTERNAL` triggers, the actions that the workflow must contain.", alias="requiredActions")
     form_fields: Optional[List[WorkflowLibraryFormFields]] = Field(default=None, description="One or more inputs that the trigger accepts", alias="formFields")
     filter_mode: Optional[List[StrictStr]] = Field(default=None, description="Modes that the trigger uses, however no filterMode means the trigger is not filtered", alias="filterMode")
-    __properties: ClassVar[List[str]] = ["id", "type", "deprecated", "deprecatedBy", "isSimulationEnabled", "outputSchema", "name", "description", "isDynamicSchema", "inputExample", "formFields", "filterMode"]
+    __properties: ClassVar[List[str]] = ["id", "type", "deprecated", "deprecatedBy", "isSimulationEnabled", "outputSchema", "name", "description", "isDynamicSchema", "inputExample", "inputSchema", "outputExample", "outputTranslationRules", "requiredActions", "formFields", "filterMode"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -49,8 +55,8 @@ class WorkflowLibraryTrigger(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['EVENT', 'SCHEDULED', 'EXTERNAL', 'AccessRequestTrigger']):
-            warnings.warn(f"must be one of enum values ('EVENT', 'SCHEDULED', 'EXTERNAL', 'AccessRequestTrigger') unknown value: {value}")
+        if value not in set(['EVENT', 'SCHEDULED', 'EXTERNAL', 'AccessRequestTrigger', 'INTERNAL']):
+            warnings.warn(f"must be one of enum values ('EVENT', 'SCHEDULED', 'EXTERNAL', 'AccessRequestTrigger', 'INTERNAL') unknown value: {value}")
         return value
 
     @field_validator('filter_mode')
@@ -103,6 +109,20 @@ class WorkflowLibraryTrigger(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each value in output_translation_rules (dict)
+        _field_dict = {}
+        if self.output_translation_rules:
+            for _key_output_translation_rules in self.output_translation_rules:
+                if self.output_translation_rules[_key_output_translation_rules]:
+                    _field_dict[_key_output_translation_rules] = self.output_translation_rules[_key_output_translation_rules].to_dict()
+            _dict['outputTranslationRules'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of each item in required_actions (list)
+        _items = []
+        if self.required_actions:
+            for _item_required_actions in self.required_actions:
+                if _item_required_actions:
+                    _items.append(_item_required_actions.to_dict())
+            _dict['requiredActions'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in form_fields (list)
         _items = []
         if self.form_fields:
@@ -142,6 +162,15 @@ class WorkflowLibraryTrigger(BaseModel):
             "description": obj.get("description"),
             "isDynamicSchema": obj.get("isDynamicSchema") if obj.get("isDynamicSchema") is not None else False,
             "inputExample": obj.get("inputExample"),
+            "inputSchema": obj.get("inputSchema"),
+            "outputExample": obj.get("outputExample"),
+            "outputTranslationRules": dict(
+                (_k, WorkflowLibraryTriggerOutputTranslationRulesValue.from_dict(_v))
+                for _k, _v in obj["outputTranslationRules"].items()
+            )
+            if obj.get("outputTranslationRules") is not None
+            else None,
+            "requiredActions": [WorkflowLibraryTriggerRequiredActionsInner.from_dict(_item) for _item in obj["requiredActions"]] if obj.get("requiredActions") is not None else None,
             "formFields": [WorkflowLibraryFormFields.from_dict(_item) for _item in obj["formFields"]] if obj.get("formFields") is not None else None,
             "filterMode": obj.get("filterMode")
         })

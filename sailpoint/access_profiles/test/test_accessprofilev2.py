@@ -94,7 +94,8 @@ class TestAccessprofilev2(unittest.TestCase):
                         id = '2c9180a46faadee4016fb4e018c20639', 
                         name = 'support', )
                     ],
-                privilege_level = None
+                privilege_level = sailpoint.access_profiles.models.access_profile_privilege_level.Access Profile Privilege Level(
+                    effective = 'MEDIUM', )
             )
         else:
             return Accessprofilev2(

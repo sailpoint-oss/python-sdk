@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'ResourceV2', 'ResourceV2']
 
 # ResourceV2
 
-The source resource a machine identity is derived from.
+The source resource a machine identity is derived from. Null when the machine identity is not derived from a source resource, for example when it was created manually.
 
 ## Properties
 

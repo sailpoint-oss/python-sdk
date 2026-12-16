@@ -35,23 +35,23 @@ class TestRoleMetadataBulkUpdateByQueryRequest(unittest.TestCase):
         model = RoleMetadataBulkUpdateByQueryRequest()
         if include_optional:
             return RoleMetadataBulkUpdateByQueryRequest(
-                query = {"query\"":{"indices":["roles"],"queryType":"TEXT","textQuery":{"terms":["test123"],"fields":["id"],"matchAny":false,"contains":true},"includeNested":false}},
+                query = {"indices":["roles"],"queryType":"TEXT","textQuery":{"terms":["test123"],"fields":["id"],"matchAny":false,"contains":true},"includeNested":false},
                 operation = 'REPLACE',
                 replace_scope = 'ALL',
                 values = [
                     sailpoint.roles.models.role_metadata_bulk_update_by_query_request_values_inner.RoleMetadataBulkUpdateByQueryRequest_values_inner(
-                        attribute_key = 'iscFederalClassifications', 
-                        attribute_value = ["topSecret"], )
+                        attribute = 'iscFederalClassifications', 
+                        values = ["topSecret"], )
                     ]
             )
         else:
             return RoleMetadataBulkUpdateByQueryRequest(
-                query = {"query\"":{"indices":["roles"],"queryType":"TEXT","textQuery":{"terms":["test123"],"fields":["id"],"matchAny":false,"contains":true},"includeNested":false}},
+                query = {"indices":["roles"],"queryType":"TEXT","textQuery":{"terms":["test123"],"fields":["id"],"matchAny":false,"contains":true},"includeNested":false},
                 operation = 'REPLACE',
                 values = [
                     sailpoint.roles.models.role_metadata_bulk_update_by_query_request_values_inner.RoleMetadataBulkUpdateByQueryRequest_values_inner(
-                        attribute_key = 'iscFederalClassifications', 
-                        attribute_value = ["topSecret"], )
+                        attribute = 'iscFederalClassifications', 
+                        values = ["topSecret"], )
                     ],
         )
         """

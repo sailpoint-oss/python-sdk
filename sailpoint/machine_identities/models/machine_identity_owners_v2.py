@@ -28,7 +28,7 @@ from typing_extensions import Self
 
 class MachineIdentityOwnersV2(BaseModel):
     """
-    Owner configuration for a machine identity. A single primary (human IDENTITY) owner plus additional owners that are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both.
+    Owner configuration for a machine identity. A single primary (human IDENTITY) owner plus additional owners that are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both. Null when no owners are assigned.
     """ # noqa: E501
     primary: Optional[MachineIdentityOwnersV2Primary] = None
     secondary: Optional[Annotated[List[BaseReferenceDto], Field(max_length=10)]] = Field(default=None, description="Additional owners. Entries are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both. Governance-group owners appear here with type GOVERNANCE_GROUP.")

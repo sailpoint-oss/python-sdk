@@ -52,8 +52,6 @@ Method | HTTP request | Description
 Create a deploy
 This API performs a deploy based on an existing daft.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-deploy-v-1)
 
 ### Parameters 
@@ -72,6 +70,7 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetObjectMappingsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetObjectMappingsV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -350,8 +349,6 @@ Configuration files can be managed and deployed via Configuration Hub by uploadi
 
 Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
-**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-uploaded-configuration-v-1)
 
 ### Parameters 
@@ -534,6 +531,9 @@ This deletes an existing object mapping.
 Source org should be "default" when deleting an object mapping that is not associated to any particular org.
 The request will need the following security scope:
 - sp:config-object-mapping:manage
+
+If no object mapping with the given ID exists, the API returns 400 with detail code
+"400.1.409 Reference conflict" (not 404). The API returns 404 when no connection to the source org exists.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-object-mapping-v-1)
 
@@ -1262,7 +1262,7 @@ This API updates an existing scheduled action using JSON Patch format.
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | id | **str** | True  | The ID of the scheduled action.
- Body  | json_patch | [**JsonPatch**](../models/json-patch) | True  | The JSON Patch document containing the changes to apply to the scheduled action.
+ Body  | json_patch_operation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | The JSON Patch document containing the changes to apply to the scheduled action.
 
 ### Return type
 [**ScheduledActionResponse**](../models/scheduled-action-response)
@@ -1279,7 +1279,7 @@ Code | Description  | Data Type | Response headers |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
 ### HTTP request headers
- - **Content-Type**: application/json-patch+json
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### Example
@@ -1287,7 +1287,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.configuration_hub.api.configuration_hub_api import ConfigurationHubApi
 from sailpoint.configuration_hub.api_client import ApiClient
-from sailpoint.configuration_hub.models.json_patch import JsonPatch
+from sailpoint.configuration_hub.models.json_patch_operation import JsonPatchOperation
 from sailpoint.configuration_hub.models.scheduled_action_response import ScheduledActionResponse
 from sailpoint.configuration import Configuration
 configuration = Configuration()
@@ -1295,24 +1295,14 @@ configuration = Configuration()
 
 with ApiClient(configuration) as api_client:
     id = '0f11f2a4-7c94-4bf3-a2bd-742580fe3bde' # str | The ID of the scheduled action. # str | The ID of the scheduled action.
-    json_patch = '''{
-          "operations" : [ {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          }, {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          } ]
-        }''' # JsonPatch | The JSON Patch document containing the changes to apply to the scheduled action.
+    json_patch_operation = '''[{"op":"replace","path":"/content/name","value":"Updated Backup Name"},{"op":"replace","path":"/cronString","value":"0 0 9 * * ?"}]''' # List[JsonPatchOperation] | The JSON Patch document containing the changes to apply to the scheduled action.
 
     try:
         # Update scheduled action
-        new_json_patch = JsonPatch.from_json(json_patch)
-        results = ConfigurationHubApi(api_client).update_scheduled_action_v1(id=id, json_patch=new_json_patch)
+        new_json_patch_operation = JsonPatchOperation.from_json(json_patch_operation)
+        results = ConfigurationHubApi(api_client).update_scheduled_action_v1(id=id, json_patch_operation=new_json_patch_operation)
         # Below is a request that includes all optional parameters
-        # results = ConfigurationHubApi(api_client).update_scheduled_action_v1(id, new_json_patch)
+        # results = ConfigurationHubApi(api_client).update_scheduled_action_v1(id, new_json_patch_operation)
         print("The response of ConfigurationHubApi->update_scheduled_action_v1:\n")
         print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:

@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.access_requests.models.access_request_config2_sod_config import AccessRequestConfig2SodConfig
 from sailpoint.access_requests.models.entitlement_request_config2 import EntitlementRequestConfig2
 from sailpoint.access_requests.models.request_on_behalf_of_config2 import RequestOnBehalfOfConfig2
 from typing import Optional, Set
@@ -35,7 +36,9 @@ class AccessRequestConfig2(BaseModel):
     entitlement_request_config: Optional[EntitlementRequestConfig2] = Field(default=None, alias="entitlementRequestConfig")
     gov_group_visibility_enabled: Optional[StrictBool] = Field(default=False, description="If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed.", alias="govGroupVisibilityEnabled")
     machine_identity_access_request_enabled: Optional[StrictBool] = Field(default=True, description="If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, \"Machine identity access request is disabled in access request configuration.\"). Defaults to true. Exposed on access-request-config v2 only. ", alias="machineIdentityAccessRequestEnabled")
-    __properties: ClassVar[List[str]] = ["approvalsMustBeExternal", "reauthorizationEnabled", "requestOnBehalfOfConfig", "entitlementRequestConfig", "govGroupVisibilityEnabled", "machineIdentityAccessRequestEnabled"]
+    fallback_access_duration_in_days: Optional[StrictInt] = Field(default=None, description="Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.", alias="fallbackAccessDurationInDays")
+    sod_config: Optional[AccessRequestConfig2SodConfig] = Field(default=None, alias="sodConfig")
+    __properties: ClassVar[List[str]] = ["approvalsMustBeExternal", "reauthorizationEnabled", "requestOnBehalfOfConfig", "entitlementRequestConfig", "govGroupVisibilityEnabled", "machineIdentityAccessRequestEnabled", "fallbackAccessDurationInDays", "sodConfig"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,6 +85,14 @@ class AccessRequestConfig2(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of entitlement_request_config
         if self.entitlement_request_config:
             _dict['entitlementRequestConfig'] = self.entitlement_request_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sod_config
+        if self.sod_config:
+            _dict['sodConfig'] = self.sod_config.to_dict()
+        # set to None if fallback_access_duration_in_days (nullable) is None
+        # and model_fields_set contains the field
+        if self.fallback_access_duration_in_days is None and "fallback_access_duration_in_days" in self.model_fields_set:
+            _dict['fallbackAccessDurationInDays'] = None
+
         return _dict
 
     @classmethod
@@ -99,7 +110,9 @@ class AccessRequestConfig2(BaseModel):
             "requestOnBehalfOfConfig": RequestOnBehalfOfConfig2.from_dict(obj["requestOnBehalfOfConfig"]) if obj.get("requestOnBehalfOfConfig") is not None else None,
             "entitlementRequestConfig": EntitlementRequestConfig2.from_dict(obj["entitlementRequestConfig"]) if obj.get("entitlementRequestConfig") is not None else None,
             "govGroupVisibilityEnabled": obj.get("govGroupVisibilityEnabled") if obj.get("govGroupVisibilityEnabled") is not None else False,
-            "machineIdentityAccessRequestEnabled": obj.get("machineIdentityAccessRequestEnabled") if obj.get("machineIdentityAccessRequestEnabled") is not None else True
+            "machineIdentityAccessRequestEnabled": obj.get("machineIdentityAccessRequestEnabled") if obj.get("machineIdentityAccessRequestEnabled") is not None else True,
+            "fallbackAccessDurationInDays": obj.get("fallbackAccessDurationInDays"),
+            "sodConfig": AccessRequestConfig2SodConfig.from_dict(obj["sodConfig"]) if obj.get("sodConfig") is not None else None
         })
         return _obj
 

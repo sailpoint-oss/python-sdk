@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,8 +27,8 @@ class GetTenantContextV1200ResponseInner(BaseModel):
     """
     GetTenantContextV1200ResponseInner
     """ # noqa: E501
-    key: Optional[StrictStr] = None
-    value: Optional[StrictStr] = None
+    key: Optional[StrictStr] = Field(default=None, description="The name of the context key.")
+    value: Optional[StrictStr] = Field(default=None, description="The value of the context key.")
     __properties: ClassVar[List[str]] = ["key", "value"]
 
     model_config = ConfigDict(

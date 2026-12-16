@@ -37,9 +37,7 @@ class TestOutlierContributingFeature(unittest.TestCase):
             return OutlierContributingFeature(
                 id = '66e38828-5017-47af-92ff-9844871352c5',
                 name = 'entitlement_count',
-                value_type = sailpoint.iai_outliers.models.outlier_value_type.OutlierValueType(
-                    name = 'INTEGER', 
-                    ordinal = 0, ),
+                value_type = 'INTEGER',
                 value = 1,
                 importance = -0.15,
                 display_name = 'Number of entitlements',

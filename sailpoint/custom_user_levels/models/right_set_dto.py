@@ -35,10 +35,11 @@ class RightSetDTO(BaseModel):
     right_set_ids: Optional[List[StrictStr]] = Field(default=None, description="List of unique identifiers for related RightSets, current RightSet contains rights from these RightSets.", alias="rightSetIds")
     ui_assignable_child_right_set_ids: Optional[List[StrictStr]] = Field(default=None, description="List of unique identifiers for UI-assignable child RightSets, used to build UI components.", alias="uiAssignableChildRightSetIds")
     ui_assignable: Optional[StrictBool] = Field(default=False, description="Indicates whether the RightSet is UI-assignable.", alias="uiAssignable")
+    deprecate: Optional[StrictBool] = Field(default=False, description="Indicates whether the RightSet is deprecated. A deprecated RightSet should not be assigned to new user levels.")
     translated_name: Optional[StrictStr] = Field(default=None, description="The translated name of the RightSet.", alias="translatedName")
     translated_description: Optional[StrictStr] = Field(default=None, description="The translated description of the RightSet.", alias="translatedDescription")
     parent_id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the parent RightSet for UI Assignable RightSet.", alias="parentId")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "category", "rights", "rightSetIds", "uiAssignableChildRightSetIds", "uiAssignable", "translatedName", "translatedDescription", "parentId"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "category", "rights", "rightSetIds", "uiAssignableChildRightSetIds", "uiAssignable", "deprecate", "translatedName", "translatedDescription", "parentId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -109,6 +110,7 @@ class RightSetDTO(BaseModel):
             "rightSetIds": obj.get("rightSetIds"),
             "uiAssignableChildRightSetIds": obj.get("uiAssignableChildRightSetIds"),
             "uiAssignable": obj.get("uiAssignable") if obj.get("uiAssignable") is not None else False,
+            "deprecate": obj.get("deprecate") if obj.get("deprecate") is not None else False,
             "translatedName": obj.get("translatedName"),
             "translatedDescription": obj.get("translatedDescription"),
             "parentId": obj.get("parentId")

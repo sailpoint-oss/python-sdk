@@ -81,6 +81,7 @@ source_owner_campaign_info=sailpoint.certification_campaigns.models.campaign_2_a
 search_campaign_info=sailpoint.certification_campaigns.models.campaign_2_all_of_search_campaign_info.Campaign_2_allOf_searchCampaignInfo(
                     type = 'ACCESS', 
                     description = 'Search Campaign description', 
+                    reviewer_id = '2c91808568c529c60168cca6f90c1313', 
                     reviewer = sailpoint.certification_campaigns.models.campaign_2_all_of_search_campaign_info_reviewer.Campaign_2_allOf_searchCampaignInfo_reviewer(
                         type = 'IDENTITY', 
                         id = '2c91808568c529c60168cca6f90c1313', 

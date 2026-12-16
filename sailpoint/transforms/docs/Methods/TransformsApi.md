@@ -31,8 +31,6 @@ Method | HTTP request | Description
 Create transform
 Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-transform-v-1)
 
 ### Parameters 
@@ -73,7 +71,9 @@ configuration = Configuration()
 with ApiClient(configuration) as api_client:
     transform = '''{
           "name" : "Timestamp To Date",
-          "attributes" : "{}",
+          "attributes" : {
+            "key" : ""
+          },
           "type" : "dateFormat"
         }''' # Transform | The transform to be created.
 
@@ -280,8 +280,6 @@ with ApiClient(configuration) as api_client:
 Update a transform
 Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/update-transform-v-1)
 
 ### Parameters 
@@ -324,7 +322,9 @@ with ApiClient(configuration) as api_client:
     id = '2cd78adghjkja34jh2b1hkjhasuecd' # str | ID of the transform to update # str | ID of the transform to update
     transform = '''{
           "name" : "Timestamp To Date",
-          "attributes" : "{}",
+          "attributes" : {
+            "key" : ""
+          },
           "type" : "dateFormat"
         }''' # Transform | The updated transform object. Must include \"name\", \"type\", and \"attributes\" fields, but \"name\" and \"type\" must not be modified. (optional)
 

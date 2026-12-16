@@ -48,7 +48,8 @@ class TestSearchSchedule(unittest.TestCase):
                 recipients = [
                     sailpoint.scheduled_search.models.search_schedule_recipients_inner.SearchSchedule_recipients_inner(
                         type = 'IDENTITY', 
-                        id = '2c9180867624cbd7017642d8c8c81f67', )
+                        id = '2c9180867624cbd7017642d8c8c81f67', 
+                        name = 'john.doe', )
                     ],
                 enabled = False,
                 email_empty_results = False,
@@ -67,7 +68,8 @@ class TestSearchSchedule(unittest.TestCase):
                 recipients = [
                     sailpoint.scheduled_search.models.search_schedule_recipients_inner.SearchSchedule_recipients_inner(
                         type = 'IDENTITY', 
-                        id = '2c9180867624cbd7017642d8c8c81f67', )
+                        id = '2c9180867624cbd7017642d8c8c81f67', 
+                        name = 'john.doe', )
                     ],
         )
         """

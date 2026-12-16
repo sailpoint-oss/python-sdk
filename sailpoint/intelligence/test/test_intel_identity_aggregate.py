@@ -51,7 +51,11 @@ class TestIntelIdentityAggregate(unittest.TestCase):
                     href = 'https://tenant.identitynow.com/ui/identity-graph?entity=human_identity&id=ef38f94347e94562b5bb8424a56397d8', ),
                 non_human_identity_ownership = sailpoint.intelligence.models.intelnonhumanidentityownership.Intelnonhumanidentityownership(
                     agents = null, 
-                    applications = null, ),
+                    applications = null, 
+                    mcp_servers = null, 
+                    credentials = null, 
+                    machine_accounts = null, 
+                    endpoints = null, ),
                 accounts = sailpoint.intelligence.models.intel_accounts_slice.IntelAccountsSlice(
                     items = [
                         sailpoint.intelligence.models.intel_access_account_wire.IntelAccessAccountWire(

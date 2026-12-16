@@ -100,7 +100,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "RoleInsightsResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateRoleInsightRequestsV1429Response",
@@ -173,7 +173,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "RoleInsightsResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateRoleInsightRequestsV1429Response",
@@ -246,7 +246,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "RoleInsightsResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateRoleInsightRequestsV1429Response",
@@ -389,7 +389,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -472,7 +472,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -555,7 +555,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -731,7 +731,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsIdentities]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -834,7 +834,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsIdentities]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -937,7 +937,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsIdentities]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1107,9 +1107,10 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsight",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -1182,9 +1183,10 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsight",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -1257,9 +1259,10 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsight",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -1398,7 +1401,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1477,7 +1480,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1556,7 +1559,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1706,7 +1709,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsEntitlementChanges]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1789,7 +1792,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsEntitlementChanges]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1872,7 +1875,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsightsEntitlementChanges]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2020,7 +2023,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsightsResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateRoleInsightRequestsV1429Response",
@@ -2097,7 +2100,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsightsResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateRoleInsightRequestsV1429Response",
@@ -2174,7 +2177,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsightsResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '429': "CreateRoleInsightRequestsV1429Response",
@@ -2308,7 +2311,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsightsSummary",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2379,7 +2382,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsightsSummary",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2450,7 +2453,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleInsightsSummary",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2600,7 +2603,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsight]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2691,7 +2694,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsight]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2782,7 +2785,7 @@ class RoleInsightsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleInsight]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "CreateRoleInsightRequestsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",

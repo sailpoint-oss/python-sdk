@@ -38,8 +38,8 @@ class ManagedClientHealthIndicators(BaseModel):
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['NORMAL', 'UNDEFINED', 'WARNING', 'ERROR', 'FAILED']):
-            warnings.warn(f"must be one of enum values ('NORMAL', 'UNDEFINED', 'WARNING', 'ERROR', 'FAILED') unknown value: {value}")
+        if value not in set(['NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY']):
+            warnings.warn(f"must be one of enum values ('NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY') unknown value: {value}")
         return value
 
     @field_validator('type')

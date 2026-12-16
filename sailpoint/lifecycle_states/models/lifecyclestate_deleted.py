@@ -29,7 +29,7 @@ class LifecyclestateDeleted(BaseModel):
     """ # noqa: E501
     type: Optional[StrictStr] = Field(default=None, description="Deleted lifecycle state's DTO type.")
     id: Optional[StrictStr] = Field(default=None, description="Deleted lifecycle state ID.")
-    name: Optional[StrictStr] = Field(default=None, description="Deleted lifecycle state's display name.")
+    name: Optional[StrictStr] = Field(default=None, description="Deleted lifecycle state's display name. Can be null, for example for a task result reference.")
     __properties: ClassVar[List[str]] = ["type", "id", "name"]
 
     @field_validator('type')
@@ -81,6 +81,11 @@ class LifecyclestateDeleted(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod

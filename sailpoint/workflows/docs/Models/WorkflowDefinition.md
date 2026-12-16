@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'WorkflowDefinition', 'WorkflowDefinit
 
 # WorkflowDefinition
 
-The map of steps that the workflow will execute.
+The map of steps that the workflow will execute. It can be null in responses for a workflow that has no definition yet.
 
 ## Properties
 

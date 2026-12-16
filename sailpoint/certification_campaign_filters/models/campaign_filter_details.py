@@ -29,19 +29,33 @@ class CampaignFilterDetails(BaseModel):
     Campaign Filter Details
     """ # noqa: E501
     id: StrictStr = Field(description="The unique ID of the campaign filter")
-    name: StrictStr = Field(description="Campaign filter name.")
+    name: Optional[StrictStr] = Field(default=None, description="Campaign filter name. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a name.")
     description: Optional[StrictStr] = Field(default=None, description="Campaign filter description.")
     owner: Optional[StrictStr] = Field(description="Owner of the filter. This field automatically populates at creation time with the current user.")
-    mode: StrictStr = Field(description="Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria.")
+    mode: Optional[StrictStr] = Field(default=None, description="Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a mode.")
+    migration_status: Optional[StrictStr] = Field(default=None, description="Migration status of a legacy campaign filter. Only returned for legacy filters that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.", alias="migrationStatus")
     criteria_list: Optional[List[CampaignFilterDetailsCriteriaListInner]] = Field(default=None, description="List of criteria.", alias="criteriaList")
     is_system_filter: StrictBool = Field(description="If true, the filter is created by the system. If false, the filter is created by a user.", alias="isSystemFilter")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "owner", "mode", "criteriaList", "isSystemFilter"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "owner", "mode", "migrationStatus", "criteriaList", "isSystemFilter"]
 
     @field_validator('mode')
     def mode_validate_enum(cls, value):
         """Validates the enum"""
+        if value is None:
+            return value
+
         if value not in set(['INCLUSION', 'EXCLUSION']):
             warnings.warn(f"must be one of enum values ('INCLUSION', 'EXCLUSION') unknown value: {value}")
+        return value
+
+    @field_validator('migration_status')
+    def migration_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['MIGRATION_FAILED', 'MIGRATED', 'TO_BE_MIGRATED']):
+            warnings.warn(f"must be one of enum values ('MIGRATION_FAILED', 'MIGRATED', 'TO_BE_MIGRATED') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -74,8 +88,10 @@ class CampaignFilterDetails(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "migration_status",
         ])
 
         _dict = self.model_dump(
@@ -112,6 +128,7 @@ class CampaignFilterDetails(BaseModel):
             "description": obj.get("description"),
             "owner": obj.get("owner"),
             "mode": obj.get("mode"),
+            "migrationStatus": obj.get("migrationStatus"),
             "criteriaList": [CampaignFilterDetailsCriteriaListInner.from_dict(_item) for _item in obj["criteriaList"]] if obj.get("criteriaList") is not None else None,
             "isSystemFilter": obj.get("isSystemFilter") if obj.get("isSystemFilter") is not None else False
         })

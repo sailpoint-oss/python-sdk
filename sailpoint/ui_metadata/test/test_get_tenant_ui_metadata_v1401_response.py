@@ -35,7 +35,8 @@ class TestGetTenantUiMetadataV1401Response(unittest.TestCase):
         model = GetTenantUiMetadataV1401Response()
         if include_optional:
             return GetTenantUiMetadataV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetTenantUiMetadataV1401Response(

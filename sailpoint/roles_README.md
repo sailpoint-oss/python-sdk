@@ -69,7 +69,7 @@ Class | Method | HTTP request | Description
 *RolesApi* | [**delete_bulk_roles_v1**](sailpoint/roles/docs/RolesApi.md#delete_bulk_roles_v1) | **POST** /roles/v1/bulk-delete | Delete role(s)
 *RolesApi* | [**delete_metadata_from_role_by_key_and_value_v1**](sailpoint/roles/docs/RolesApi.md#delete_metadata_from_role_by_key_and_value_v1) | **DELETE** /roles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue} | Remove a metadata from role.
 *RolesApi* | [**delete_role_v1**](sailpoint/roles/docs/RolesApi.md#delete_role_v1) | **DELETE** /roles/v1/{id} | Delete a role
-*RolesApi* | [**get_bulk_update_status_by_id_v1**](sailpoint/roles/docs/RolesApi.md#get_bulk_update_status_by_id_v1) | **GET** /roles/v1/access-model-metadata/bulk-update/id | Get bulk-update status by id
+*RolesApi* | [**get_bulk_update_status_by_id_v1**](sailpoint/roles/docs/RolesApi.md#get_bulk_update_status_by_id_v1) | **GET** /roles/v1/access-model-metadata/bulk-update/{id} | Get bulk-update status by id
 *RolesApi* | [**get_bulk_update_status_v1**](sailpoint/roles/docs/RolesApi.md#get_bulk_update_status_v1) | **GET** /roles/v1/access-model-metadata/bulk-update | Get bulk-update statuses
 *RolesApi* | [**get_role_assigned_identities_v1**](sailpoint/roles/docs/RolesApi.md#get_role_assigned_identities_v1) | **GET** /roles/v1/{id}/assigned-identities | List identities assigned a role
 *RolesApi* | [**get_role_entitlements_v1**](sailpoint/roles/docs/RolesApi.md#get_role_entitlements_v1) | **GET** /roles/v1/{id}/entitlements | List role&#39;s entitlements
@@ -110,7 +110,6 @@ Class | Method | HTTP request | Description
  - [EntitlementV2](sailpoint/roles/docs/EntitlementV2.md)
  - [EntitlementV2AccessModelMetadata](sailpoint/roles/docs/EntitlementV2AccessModelMetadata.md)
  - [EntitlementV2Owner](sailpoint/roles/docs/EntitlementV2Owner.md)
- - [EntitlementV2PrivilegeLevel](sailpoint/roles/docs/EntitlementV2PrivilegeLevel.md)
  - [EntitlementV2Source](sailpoint/roles/docs/EntitlementV2Source.md)
  - [ErrorMessageDto](sailpoint/roles/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/roles/docs/ErrorResponseDto.md)
@@ -141,7 +140,6 @@ Class | Method | HTTP request | Description
  - [RoleMembershipSelector](sailpoint/roles/docs/RoleMembershipSelector.md)
  - [RoleMembershipSelectorType](sailpoint/roles/docs/RoleMembershipSelectorType.md)
  - [RoleMetadataBulkUpdateByFilterRequest](sailpoint/roles/docs/RoleMetadataBulkUpdateByFilterRequest.md)
- - [RoleMetadataBulkUpdateByFilterRequestValuesInner](sailpoint/roles/docs/RoleMetadataBulkUpdateByFilterRequestValuesInner.md)
  - [RoleMetadataBulkUpdateByIdRequest](sailpoint/roles/docs/RoleMetadataBulkUpdateByIdRequest.md)
  - [RoleMetadataBulkUpdateByIdRequestValuesInner](sailpoint/roles/docs/RoleMetadataBulkUpdateByIdRequestValuesInner.md)
  - [RoleMetadataBulkUpdateByQueryRequest](sailpoint/roles/docs/RoleMetadataBulkUpdateByQueryRequest.md)

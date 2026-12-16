@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictStr, field_validator
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.approvals.models.approval2 import Approval2
 from sailpoint.approvals.models.approval_approve_request import ApprovalApproveRequest
@@ -66,7 +66,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Post Bulk Approve Approvals
 
         Bulk Approves specified approval requests on behalf of the caller
@@ -104,7 +104,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -139,7 +139,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Post Bulk Approve Approvals
 
         Bulk Approves specified approval requests on behalf of the caller
@@ -177,7 +177,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -250,7 +250,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -969,7 +969,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Post Bulk Cancel Approvals
 
         Bulk cancels specified approval requests on behalf of the caller.  Note: To bulk cancel access request approvals, please use the following: /access-requests/bulk-cancel
@@ -1007,7 +1007,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -1042,7 +1042,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Post Bulk Cancel Approvals
 
         Bulk cancels specified approval requests on behalf of the caller.  Note: To bulk cancel access request approvals, please use the following: /access-requests/bulk-cancel
@@ -1080,7 +1080,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -1153,7 +1153,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -2590,7 +2590,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Post Bulk Reassign Approvals
 
         Bulk reassigns specified approval requests on behalf of the caller
@@ -2628,7 +2628,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -2663,7 +2663,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Post Bulk Reassign Approvals
 
         Bulk reassigns specified approval requests on behalf of the caller
@@ -2701,7 +2701,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -2774,7 +2774,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -3202,7 +3202,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Post Bulk Reject Approvals
 
         Bulk reject specified approval requests on behalf of the caller
@@ -3240,7 +3240,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -3275,7 +3275,7 @@ class ApprovalsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Post Bulk Reject Approvals
 
         Bulk reject specified approval requests on behalf of the caller
@@ -3313,7 +3313,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",
@@ -3386,7 +3386,7 @@ class ApprovalsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetApprovalsV1401Response",
             '403': "ErrorResponseDto",

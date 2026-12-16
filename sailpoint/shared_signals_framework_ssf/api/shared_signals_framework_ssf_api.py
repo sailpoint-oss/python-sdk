@@ -635,7 +635,7 @@ class SharedSignalsFrameworkSSFApi:
     ) -> JWKS:
         """Get JWKS
 
-        Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests.
+        Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the `jwks_uri` of the SSF configuration. It needs no authentication.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -703,7 +703,7 @@ class SharedSignalsFrameworkSSFApi:
     ) -> ApiResponse[JWKS]:
         """Get JWKS
 
-        Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests.
+        Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the `jwks_uri` of the SSF configuration. It needs no authentication.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -771,7 +771,7 @@ class SharedSignalsFrameworkSSFApi:
     ) -> RESTResponseType:
         """Get JWKS
 
-        Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests.
+        Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the `jwks_uri` of the SSF configuration. It needs no authentication.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -861,7 +861,7 @@ class SharedSignalsFrameworkSSFApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/ssf/v1/jwks',
+            resource_path='/ssf/jwks',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -895,7 +895,7 @@ class SharedSignalsFrameworkSSFApi:
     ) -> TransmitterMetadata:
         """Get SSF configuration
 
-        Returns the SSF transmitter discovery metadata (well-known configuration).
+        Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -963,7 +963,7 @@ class SharedSignalsFrameworkSSFApi:
     ) -> ApiResponse[TransmitterMetadata]:
         """Get SSF configuration
 
-        Returns the SSF transmitter discovery metadata (well-known configuration).
+        Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1031,7 +1031,7 @@ class SharedSignalsFrameworkSSFApi:
     ) -> RESTResponseType:
         """Get SSF configuration
 
-        Returns the SSF transmitter discovery metadata (well-known configuration).
+        Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1121,7 +1121,7 @@ class SharedSignalsFrameworkSSFApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/.well-known/v1/ssf-configuration',
+            resource_path='/.well-known/ssf-configuration',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1755,6 +1755,7 @@ class SharedSignalsFrameworkSSFApi:
             '400': "ErrorResponseDto",
             '401': "GetSSFConfigurationV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetSSFConfigurationV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1827,6 +1828,7 @@ class SharedSignalsFrameworkSSFApi:
             '400': "ErrorResponseDto",
             '401': "GetSSFConfigurationV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetSSFConfigurationV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1899,6 +1901,7 @@ class SharedSignalsFrameworkSSFApi:
             '400': "ErrorResponseDto",
             '401': "GetSSFConfigurationV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetSSFConfigurationV1429Response",
             '500': "ErrorResponseDto",
         }

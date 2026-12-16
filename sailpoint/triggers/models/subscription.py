@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.triggers.models.event_bridge_config import EventBridgeConfig
 from sailpoint.triggers.models.http_config import HttpConfig
 from sailpoint.triggers.models.subscription_type import SubscriptionType
+from sailpoint.triggers.models.subscription_workflow_config import SubscriptionWorkflowConfig
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -39,9 +40,10 @@ class Subscription(BaseModel):
     response_deadline: Optional[StrictStr] = Field(default='PT1H', description="Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format.", alias="responseDeadline")
     http_config: Optional[HttpConfig] = Field(default=None, alias="httpConfig")
     event_bridge_config: Optional[EventBridgeConfig] = Field(default=None, alias="eventBridgeConfig")
+    workflow_config: Optional[SubscriptionWorkflowConfig] = Field(default=None, alias="workflowConfig")
     enabled: StrictBool = Field(description="Whether subscription should receive real-time trigger invocations or not. Test trigger invocations are always enabled regardless of this option.")
     filter: Optional[StrictStr] = Field(default=None, description="JSONPath filter to conditionally invoke trigger when expression evaluates to true.")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "triggerId", "triggerName", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "enabled", "filter"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "triggerId", "triggerName", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "workflowConfig", "enabled", "filter"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +90,9 @@ class Subscription(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of event_bridge_config
         if self.event_bridge_config:
             _dict['eventBridgeConfig'] = self.event_bridge_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of workflow_config
+        if self.workflow_config:
+            _dict['workflowConfig'] = self.workflow_config.to_dict()
         return _dict
 
     @classmethod
@@ -109,6 +114,7 @@ class Subscription(BaseModel):
             "responseDeadline": obj.get("responseDeadline") if obj.get("responseDeadline") is not None else 'PT1H',
             "httpConfig": HttpConfig.from_dict(obj["httpConfig"]) if obj.get("httpConfig") is not None else None,
             "eventBridgeConfig": EventBridgeConfig.from_dict(obj["eventBridgeConfig"]) if obj.get("eventBridgeConfig") is not None else None,
+            "workflowConfig": SubscriptionWorkflowConfig.from_dict(obj["workflowConfig"]) if obj.get("workflowConfig") is not None else None,
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else True,
             "filter": obj.get("filter")
         })

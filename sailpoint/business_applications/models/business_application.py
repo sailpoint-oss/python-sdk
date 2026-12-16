@@ -21,11 +21,10 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from sailpoint.business_applications.models.base_reference_dto import BaseReferenceDto
 from sailpoint.business_applications.models.business_application_additional_owners_inner import BusinessApplicationAdditionalOwnersInner
 from sailpoint.business_applications.models.business_application_origin import BusinessApplicationOrigin
-from sailpoint.business_applications.models.business_application_owner import BusinessApplicationOwner
 from sailpoint.business_applications.models.business_application_signature import BusinessApplicationSignature
-from sailpoint.business_applications.models.business_application_source import BusinessApplicationSource
 from sailpoint.business_applications.models.sanctioned_status import SanctionedStatus
 from typing import Optional, Set
 from typing_extensions import Self
@@ -39,11 +38,11 @@ class BusinessApplication(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Free-text description of the Business Application.")
     vendor: Optional[StrictStr] = Field(default=None, description="Vendor or publisher of the Business Application.")
     signatures: Optional[List[BusinessApplicationSignature]] = Field(default=None, description="Signatures used to automatically correlate machine identities to this Business Application. Modifying this field requires the custom Business Application feature to be enabled.")
-    owner: Optional[BusinessApplicationOwner] = None
+    owner: Optional[BaseReferenceDto] = None
     additional_owners: Optional[List[BusinessApplicationAdditionalOwnersInner]] = Field(default=None, description="Additional (secondary) owners of the Business Application.", alias="additionalOwners")
     sanctioned_status: Optional[Union[SanctionedStatus, str]] = Field(default=None, description="Sanctioned status of the Business Application. Defaults to `UNKNOWN`.", alias="sanctionedStatus")
     origin: Optional[Union[BusinessApplicationOrigin, str]] = None
-    source: Optional[BusinessApplicationSource] = None
+    source: Optional[BaseReferenceDto] = None
     created: Optional[datetime] = Field(default=None, description="Time the Business Application was created.")
     modified: Optional[datetime] = Field(default=None, description="Time the Business Application was last modified.")
     __properties: ClassVar[List[str]] = ["id", "name", "description", "vendor", "signatures", "owner", "additionalOwners", "sanctionedStatus", "origin", "source", "created", "modified"]
@@ -157,11 +156,11 @@ class BusinessApplication(BaseModel):
             "description": obj.get("description"),
             "vendor": obj.get("vendor"),
             "signatures": [BusinessApplicationSignature.from_dict(_item) for _item in obj["signatures"]] if obj.get("signatures") is not None else None,
-            "owner": BusinessApplicationOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
+            "owner": BaseReferenceDto.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "additionalOwners": [BusinessApplicationAdditionalOwnersInner.from_dict(_item) for _item in obj["additionalOwners"]] if obj.get("additionalOwners") is not None else None,
             "sanctionedStatus": obj.get("sanctionedStatus"),
             "origin": obj.get("origin"),
-            "source": BusinessApplicationSource.from_dict(obj["source"]) if obj.get("source") is not None else None,
+            "source": BaseReferenceDto.from_dict(obj["source"]) if obj.get("source") is not None else None,
             "created": obj.get("created"),
             "modified": obj.get("modified")
         })

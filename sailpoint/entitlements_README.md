@@ -104,7 +104,6 @@ Class | Method | HTTP request | Description
  - [EntitlementV2](sailpoint/entitlements/docs/EntitlementV2.md)
  - [EntitlementV2AccessModelMetadata](sailpoint/entitlements/docs/EntitlementV2AccessModelMetadata.md)
  - [EntitlementV2Owner](sailpoint/entitlements/docs/EntitlementV2Owner.md)
- - [EntitlementV2PrivilegeLevel](sailpoint/entitlements/docs/EntitlementV2PrivilegeLevel.md)
  - [EntitlementV2Source](sailpoint/entitlements/docs/EntitlementV2Source.md)
  - [Entitlementmetadatabulkupdatebyfilterrequest](sailpoint/entitlements/docs/Entitlementmetadatabulkupdatebyfilterrequest.md)
  - [Entitlementmetadatabulkupdatebyidrequest](sailpoint/entitlements/docs/Entitlementmetadatabulkupdatebyidrequest.md)

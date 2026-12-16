@@ -37,7 +37,8 @@ class TestRoleMiningPotentialRoleExportResponse(unittest.TestCase):
             return RoleMiningPotentialRoleExportResponse(
                 min_entitlement_popularity = 0,
                 include_common_access = True,
-                export_id = '0c6cdb76-1227-4aaf-af21-192dbdfbfa04',
+                export_id = '0dffde95ac7f4b488881646ac2272bae',
+                progress = 100,
                 status = 'QUEUED'
             )
         else:

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.custom_user_levels.models.nested_config import NestedConfig
 from typing import Optional, Set
@@ -31,10 +31,11 @@ class HierarchicalRightSet(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the RightSet.")
     name: Optional[StrictStr] = Field(default=None, description="The human-readable name of the RightSet.")
     description: Optional[StrictStr] = Field(default=None, description="A human-readable description of the RightSet.")
-    category: Optional[StrictStr] = Field(default=None, description="The category of the RightSet.")
+    category: Optional[StrictStr] = Field(default=None, description="The category of the RightSet. Null when the RightSet has no category.")
     nested_config: Optional[NestedConfig] = Field(default=None, alias="nestedConfig")
+    total_children_count: Optional[StrictInt] = Field(default=None, description="The total number of descendant RightSets of this RightSet.", alias="totalChildrenCount")
     children: Optional[List[HierarchicalRightSet]] = Field(default=None, description="List of child HierarchicalRightSets.")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "category", "nestedConfig", "children"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "category", "nestedConfig", "totalChildrenCount", "children"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -90,6 +91,11 @@ class HierarchicalRightSet(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if category (nullable) is None
+        # and model_fields_set contains the field
+        if self.category is None and "category" in self.model_fields_set:
+            _dict['category'] = None
+
         return _dict
 
     @classmethod
@@ -107,6 +113,7 @@ class HierarchicalRightSet(BaseModel):
             "description": obj.get("description"),
             "category": obj.get("category"),
             "nestedConfig": NestedConfig.from_dict(obj["nestedConfig"]) if obj.get("nestedConfig") is not None else None,
+            "totalChildrenCount": obj.get("totalChildrenCount"),
             "children": [HierarchicalRightSet.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None
         })
         return _obj

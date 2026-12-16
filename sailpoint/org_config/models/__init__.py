@@ -24,4 +24,6 @@ from sailpoint.org_config.models.json_patch_operation import JsonPatchOperation
 from sailpoint.org_config.models.json_patch_operation_value import JsonPatchOperationValue
 from sailpoint.org_config.models.locale_origin import LocaleOrigin
 from sailpoint.org_config.models.org_config import OrgConfig
+from sailpoint.org_config.models.org_config_requestable_access_default_filter_config import OrgConfigRequestableAccessDefaultFilterConfig
+from sailpoint.org_config.models.org_config_segmentation_scopes_inner import OrgConfigSegmentationScopesInner
 from sailpoint.org_config.models.report_config_dto import ReportConfigDTO

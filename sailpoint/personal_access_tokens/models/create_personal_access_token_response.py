@@ -19,7 +19,7 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.personal_access_tokens.models.pat_owner import PatOwner
 from typing import Optional, Set
@@ -30,14 +30,17 @@ class CreatePersonalAccessTokenResponse(BaseModel):
     CreatePersonalAccessTokenResponse
     """ # noqa: E501
     id: StrictStr = Field(description="The ID of the personal access token (to be used as the username for Basic Auth).")
-    secret: StrictStr = Field(description="The secret of the personal access token (to be used as the password for Basic Auth).")
+    secret: SecretStr = Field(description="**Secret.** The secret of the personal access token (to be used as the password for Basic Auth). The API returns it only in this response. Store it in a safe place.")
     scope: Optional[List[StrictStr]] = Field(description="Scopes of the personal  access token.")
     name: StrictStr = Field(description="The name of the personal access token. Cannot be the same as other personal access tokens owned by a user.")
     owner: PatOwner
     created: datetime = Field(description="The date and time, down to the millisecond, when this personal access token was created.")
     access_token_validity_seconds: StrictInt = Field(description="Number of seconds an access token is valid when generated using this Personal Access Token. If no value is specified, the token will be created with the default value of 43200.", alias="accessTokenValiditySeconds")
     expiration_date: datetime = Field(description="Date and time, down to the millisecond, when this personal access token will expire. If not provided, the token will expire 6 months after its creation date. The value must be a valid date-time string between the current date and 6 months from the creation date.", alias="expirationDate")
-    __properties: ClassVar[List[str]] = ["id", "secret", "scope", "name", "owner", "created", "accessTokenValiditySeconds", "expirationDate"]
+    user_aware_token_never_expires: Optional[StrictBool] = Field(default=False, description="Indicates that the user who created this personal access token acknowledged that the token never expires. `true` when the token was created without an `expirationDate`.", alias="userAwareTokenNeverExpires")
+    integration_id: Optional[StrictStr] = Field(default=None, description="ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.", alias="integrationId")
+    send_notifications: Optional[StrictBool] = Field(default=False, description="Indicates whether notifications are sent about this personal access token, for example before it expires.", alias="sendNotifications")
+    __properties: ClassVar[List[str]] = ["id", "secret", "scope", "name", "owner", "created", "accessTokenValiditySeconds", "expirationDate", "userAwareTokenNeverExpires", "integrationId", "sendNotifications"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +89,11 @@ class CreatePersonalAccessTokenResponse(BaseModel):
         if self.scope is None and "scope" in self.model_fields_set:
             _dict['scope'] = None
 
+        # set to None if integration_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.integration_id is None and "integration_id" in self.model_fields_set:
+            _dict['integrationId'] = None
+
         return _dict
 
     @classmethod
@@ -105,7 +113,10 @@ class CreatePersonalAccessTokenResponse(BaseModel):
             "owner": PatOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "created": obj.get("created"),
             "accessTokenValiditySeconds": obj.get("accessTokenValiditySeconds"),
-            "expirationDate": obj.get("expirationDate")
+            "expirationDate": obj.get("expirationDate"),
+            "userAwareTokenNeverExpires": obj.get("userAwareTokenNeverExpires") if obj.get("userAwareTokenNeverExpires") is not None else False,
+            "integrationId": obj.get("integrationId"),
+            "sendNotifications": obj.get("sendNotifications") if obj.get("sendNotifications") is not None else False
         })
         return _obj
 

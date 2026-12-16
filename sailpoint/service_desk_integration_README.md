@@ -80,7 +80,6 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [ArrayInner](sailpoint/service_desk_integration/docs/ArrayInner.md)
- - [BaseCommonDto](sailpoint/service_desk_integration/docs/BaseCommonDto.md)
  - [BeforeProvisioningRuleDto](sailpoint/service_desk_integration/docs/BeforeProvisioningRuleDto.md)
  - [ErrorMessageDto](sailpoint/service_desk_integration/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/service_desk_integration/docs/ErrorResponseDto.md)

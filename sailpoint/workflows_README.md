@@ -88,7 +88,10 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](sailpoint/workflows/docs/ArrayInner.md)
  - [CreateExternalExecuteWorkflowV1200Response](sailpoint/workflows/docs/CreateExternalExecuteWorkflowV1200Response.md)
+ - [CreateExternalExecuteWorkflowV1401Response](sailpoint/workflows/docs/CreateExternalExecuteWorkflowV1401Response.md)
+ - [CreateExternalExecuteWorkflowV1401ResponseAnyOf](sailpoint/workflows/docs/CreateExternalExecuteWorkflowV1401ResponseAnyOf.md)
  - [CreateExternalExecuteWorkflowV1Request](sailpoint/workflows/docs/CreateExternalExecuteWorkflowV1Request.md)
+ - [CreateWorkflowV1400Response](sailpoint/workflows/docs/CreateWorkflowV1400Response.md)
  - [CreateWorkflowV1Request](sailpoint/workflows/docs/CreateWorkflowV1Request.md)
  - [ErrorMessageDto](sailpoint/workflows/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/workflows/docs/ErrorResponseDto.md)
@@ -102,6 +105,8 @@ Class | Method | HTTP request | Description
  - [TestExternalExecuteWorkflowV1Request](sailpoint/workflows/docs/TestExternalExecuteWorkflowV1Request.md)
  - [TestWorkflowV1200Response](sailpoint/workflows/docs/TestWorkflowV1200Response.md)
  - [TestWorkflowV1Request](sailpoint/workflows/docs/TestWorkflowV1Request.md)
+ - [TestWorkflowV1RequestOptions](sailpoint/workflows/docs/TestWorkflowV1RequestOptions.md)
+ - [TestWorkflowV1RequestOptionsSimulatedValue](sailpoint/workflows/docs/TestWorkflowV1RequestOptionsSimulatedValue.md)
  - [Workflow](sailpoint/workflows/docs/Workflow.md)
  - [WorkflowAllOfCreator](sailpoint/workflows/docs/WorkflowAllOfCreator.md)
  - [WorkflowBody](sailpoint/workflows/docs/WorkflowBody.md)
@@ -115,9 +120,12 @@ Class | Method | HTTP request | Description
  - [WorkflowLibraryFormFields](sailpoint/workflows/docs/WorkflowLibraryFormFields.md)
  - [WorkflowLibraryOperator](sailpoint/workflows/docs/WorkflowLibraryOperator.md)
  - [WorkflowLibraryTrigger](sailpoint/workflows/docs/WorkflowLibraryTrigger.md)
+ - [WorkflowLibraryTriggerOutputTranslationRulesValue](sailpoint/workflows/docs/WorkflowLibraryTriggerOutputTranslationRulesValue.md)
+ - [WorkflowLibraryTriggerRequiredActionsInner](sailpoint/workflows/docs/WorkflowLibraryTriggerRequiredActionsInner.md)
  - [WorkflowModifiedBy](sailpoint/workflows/docs/WorkflowModifiedBy.md)
  - [WorkflowOAuthClient](sailpoint/workflows/docs/WorkflowOAuthClient.md)
  - [WorkflowTrigger](sailpoint/workflows/docs/WorkflowTrigger.md)
+ - [WorkflowValidationError](sailpoint/workflows/docs/WorkflowValidationError.md)
 
 
 <a id="documentation-for-authorization"></a>

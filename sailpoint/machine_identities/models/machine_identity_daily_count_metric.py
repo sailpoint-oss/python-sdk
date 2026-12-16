@@ -27,11 +27,11 @@ class MachineIdentityDailyCountMetric(BaseModel):
     """
     Counts for one entity type and subtype on a single day.
     """ # noqa: E501
-    entity_type: Optional[StrictStr] = Field(default=None, description="Entity type the counts apply to.", alias="entityType")
+    entity_type: Optional[StrictStr] = Field(default=None, description="Entity type the counts apply to. `credential_secret` metrics come from Entro and are returned only when Entro credential counts are enabled for the tenant.", alias="entityType")
     sub_type: Optional[StrictStr] = Field(default=None, description="Subtype the counts apply to. `UNKNOWN` is used for entities that have no subtype.", alias="subType")
     total_count: Optional[StrictInt] = Field(default=None, description="Number of entities of this type and subtype that existed on the day.", alias="totalCount")
-    created_count: Optional[StrictInt] = Field(default=None, description="Number of entities of this type and subtype created on the day.", alias="createdCount")
-    created_count30d: Optional[StrictInt] = Field(default=None, description="Number of entities of this type and subtype created in the 30 days ending on the day.", alias="createdCount30d")
+    created_count: Optional[StrictInt] = Field(default=None, description="Number of entities of this type and subtype created on the day. Null when the source does not report creations, for example for `credential_secret`.", alias="createdCount")
+    created_count30d: Optional[StrictInt] = Field(default=None, description="Number of entities of this type and subtype created in the 30 days ending on the day. Null when the source does not report creations, for example for `credential_secret`.", alias="createdCount30d")
     __properties: ClassVar[List[str]] = ["entityType", "subType", "totalCount", "createdCount", "createdCount30d"]
 
     @field_validator('entity_type')
@@ -40,8 +40,8 @@ class MachineIdentityDailyCountMetric(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['machine_identity', 'machine_account', 'capability', 'credential', 'browser_profile']):
-            warnings.warn(f"must be one of enum values ('machine_identity', 'machine_account', 'capability', 'credential', 'browser_profile') unknown value: {value}")
+        if value not in set(['machine_identity', 'machine_account', 'capability', 'credential', 'credential_secret']):
+            warnings.warn(f"must be one of enum values ('machine_identity', 'machine_account', 'capability', 'credential', 'credential_secret') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -83,6 +83,16 @@ class MachineIdentityDailyCountMetric(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if created_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.created_count is None and "created_count" in self.model_fields_set:
+            _dict['createdCount'] = None
+
+        # set to None if created_count30d (nullable) is None
+        # and model_fields_set contains the field
+        if self.created_count30d is None and "created_count30d" in self.model_fields_set:
+            _dict['createdCount30d'] = None
+
         return _dict
 
     @classmethod

@@ -19,7 +19,7 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,8 +27,8 @@ class BulkRejectRequestDTO(BaseModel):
     """
     BulkRejectRequestDTO is the input struct that represents the request body required to facilitate a bulk reject action for a set of generic approval requests.
     """ # noqa: E501
-    approval_ids: Optional[List[StrictStr]] = Field(default=None, description="Array of Approval IDs to be bulk rejected", alias="approvalIds")
-    comment: Optional[StrictStr] = Field(default=None, description="Optional comment to include with the bulk reject request")
+    approval_ids: List[StrictStr] = Field(description="Array of Approval IDs (UUIDs) to be bulk rejected. At least one ID is required (400 otherwise).", alias="approvalIds")
+    comment: StrictStr = Field(description="Comment to include with the bulk reject request. Required; an empty or blank comment is rejected with 400.")
     __properties: ClassVar[List[str]] = ["approvalIds", "comment"]
 
     model_config = ConfigDict(

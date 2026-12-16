@@ -46,7 +46,14 @@ class TestWorkflowLibraryAction(unittest.TestCase):
                         label = 'Campaign Name', 
                         name = 'name', 
                         required = False, 
-                        type = 'text', )
+                        type = 'text', 
+                        placeholder = 'Enter a value', 
+                        default = false, 
+                        value_only = True, 
+                        checkbox_label = 'Send to all recipients', 
+                        options = [{"label":"Low","value":"LOW"},{"label":"High","value":"HIGH"}], 
+                        config = {"advancedSubfields":[{"helpText":"A JSONPath expression to limit the conditions under which this trigger starts the workflow.","label":"Filter","name":"filter","required":false,"type":"jsonpath"}]}, 
+                        dynamic_config = {"method":"GET","path":"connector-instances","service":"sp-connect"}, )
                     ],
                 example_output = None,
                 deprecated = True,

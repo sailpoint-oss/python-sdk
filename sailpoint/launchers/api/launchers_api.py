@@ -97,7 +97,7 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
@@ -170,7 +170,7 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
@@ -243,7 +243,7 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
@@ -388,10 +388,9 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -461,10 +460,9 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -534,10 +532,9 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -666,10 +663,10 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -739,10 +736,10 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -812,10 +809,10 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -892,7 +889,7 @@ class LaunchersApi:
     @validate_call
     def get_launchers_v1(
         self,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw*")] = None,
         next: Annotated[Optional[StrictStr], Field(description="Pagination marker")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of Launchers to return")] = None,
         _request_timeout: Union[
@@ -912,7 +909,7 @@ class LaunchersApi:
 
         Return a list of Launchers for the authenticated tenant
 
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw*
         :type filters: str
         :param next: Pagination marker
         :type next: str
@@ -952,7 +949,7 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetLaunchersV1200Response",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
@@ -973,7 +970,7 @@ class LaunchersApi:
     @validate_call
     def get_launchers_v1_with_http_info(
         self,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw*")] = None,
         next: Annotated[Optional[StrictStr], Field(description="Pagination marker")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of Launchers to return")] = None,
         _request_timeout: Union[
@@ -993,7 +990,7 @@ class LaunchersApi:
 
         Return a list of Launchers for the authenticated tenant
 
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw*
         :type filters: str
         :param next: Pagination marker
         :type next: str
@@ -1033,7 +1030,7 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetLaunchersV1200Response",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
@@ -1054,7 +1051,7 @@ class LaunchersApi:
     @validate_call
     def get_launchers_v1_without_preload_content(
         self,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw*")] = None,
         next: Annotated[Optional[StrictStr], Field(description="Pagination marker")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of Launchers to return")] = None,
         _request_timeout: Union[
@@ -1074,7 +1071,7 @@ class LaunchersApi:
 
         Return a list of Launchers for the authenticated tenant
 
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw*
         :type filters: str
         :param next: Pagination marker
         :type next: str
@@ -1114,7 +1111,7 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetLaunchersV1200Response",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
             '404': "ErrorResponseDto",
@@ -1262,10 +1259,10 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1339,10 +1336,10 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1416,10 +1413,10 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Launcher",
-            '400': "ErrorResponseDto",
+            '400': "LauncherError",
             '401': "GetLaunchersV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1564,10 +1561,11 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StartLauncherV1200Response",
-            '400': "ErrorResponseDto",
-            '401': "GetLaunchersV1401Response",
+            '400': "LauncherError",
+            '401': "StartLauncherV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
+            '409': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1637,10 +1635,11 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StartLauncherV1200Response",
-            '400': "ErrorResponseDto",
-            '401': "GetLaunchersV1401Response",
+            '400': "LauncherError",
+            '401': "StartLauncherV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
+            '409': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1710,10 +1709,11 @@ class LaunchersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StartLauncherV1200Response",
-            '400': "ErrorResponseDto",
-            '401': "GetLaunchersV1401Response",
+            '400': "LauncherError",
+            '401': "StartLauncherV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "LauncherError",
+            '409': "LauncherError",
             '429': "GetLaunchersV1429Response",
             '500': "ErrorResponseDto",
         }

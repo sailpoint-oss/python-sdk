@@ -85,7 +85,6 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](sailpoint/sim_integrations/docs/ErrorResponseDto.md)
  - [GetSIMIntegrationV1401Response](sailpoint/sim_integrations/docs/GetSIMIntegrationV1401Response.md)
  - [GetSIMIntegrationV1429Response](sailpoint/sim_integrations/docs/GetSIMIntegrationV1429Response.md)
- - [JsonPatch](sailpoint/sim_integrations/docs/JsonPatch.md)
  - [JsonPatchOperation](sailpoint/sim_integrations/docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](sailpoint/sim_integrations/docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](sailpoint/sim_integrations/docs/LocaleOrigin.md)

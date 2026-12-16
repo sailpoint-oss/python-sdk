@@ -32,11 +32,12 @@ class Campaign2AllOfSearchCampaignInfo(BaseModel):
     """ # noqa: E501
     type: StrictStr = Field(description="The type of search campaign represented.")
     description: Optional[StrictStr] = Field(default=None, description="Describes this search campaign. Intended for storing the query used, and possibly the number of identities selected/available.")
+    reviewer_id: Optional[StrictStr] = Field(default=None, description="The ID of the reviewer identity. Deprecated: use `reviewer` instead. Returned for campaigns and templates that were created with this legacy field, otherwise null.", alias="reviewerId")
     reviewer: Optional[Campaign2AllOfSearchCampaignInfoReviewer] = None
     query: Optional[StrictStr] = Field(default=None, description="The scope for the campaign. The campaign will cover identities returned by the query and identities that have access items returned by the query. One of `query` or `identityIds` must be set.")
     identity_ids: Optional[List[StrictStr]] = Field(default=None, description="A direct list of identities to include in this campaign. One of `identityIds` or `query` must be set.", alias="identityIds")
     access_constraints: Optional[Annotated[List[AccessConstraint], Field(max_length=1000)]] = Field(default=None, description="Further reduces the scope of the campaign by excluding identities (from `query` or `identityIds`) that do not have this access.", alias="accessConstraints")
-    __properties: ClassVar[List[str]] = ["type", "description", "reviewer", "query", "identityIds", "accessConstraints"]
+    __properties: ClassVar[List[str]] = ["type", "description", "reviewerId", "reviewer", "query", "identityIds", "accessConstraints"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -94,6 +95,11 @@ class Campaign2AllOfSearchCampaignInfo(BaseModel):
                 if _item_access_constraints:
                     _items.append(_item_access_constraints.to_dict())
             _dict['accessConstraints'] = _items
+        # set to None if reviewer_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewer_id is None and "reviewer_id" in self.model_fields_set:
+            _dict['reviewerId'] = None
+
         # set to None if reviewer (nullable) is None
         # and model_fields_set contains the field
         if self.reviewer is None and "reviewer" in self.model_fields_set:
@@ -123,6 +129,7 @@ class Campaign2AllOfSearchCampaignInfo(BaseModel):
         _obj = cls.model_validate({
             "type": obj.get("type"),
             "description": obj.get("description"),
+            "reviewerId": obj.get("reviewerId"),
             "reviewer": Campaign2AllOfSearchCampaignInfoReviewer.from_dict(obj["reviewer"]) if obj.get("reviewer") is not None else None,
             "query": obj.get("query"),
             "identityIds": obj.get("identityIds"),

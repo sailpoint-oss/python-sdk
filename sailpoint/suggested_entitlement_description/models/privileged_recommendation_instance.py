@@ -29,6 +29,8 @@ class PrivilegedRecommendationInstance(BaseModel):
     An individual entitlement instance within a privileged recommendation group.
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The unique identifier for this entitlement instance.")
+    entitlement_id: Optional[StrictStr] = Field(default=None, description="The ID of the entitlement.", alias="entitlementId")
+    entitlement_name: Optional[StrictStr] = Field(default=None, description="The name of the entitlement.", alias="entitlementName")
     attribute: Optional[StrictStr] = Field(default=None, description="The entitlement attribute name.")
     source_id: Optional[StrictStr] = Field(default=None, description="The ID of the source that owns this entitlement.", alias="sourceId")
     source_name: Optional[StrictStr] = Field(default=None, description="The display name of the source.", alias="sourceName")
@@ -38,7 +40,9 @@ class PrivilegedRecommendationInstance(BaseModel):
     privilege_level: Optional[StrictStr] = Field(default=None, description="The currently assigned privilege level, if any.", alias="privilegeLevel")
     description: Optional[StrictStr] = Field(default=None, description="The current description of the entitlement, if one exists.")
     recommended_at: Optional[datetime] = Field(default=None, description="The timestamp when this instance was recommended.", alias="recommendedAt")
-    __properties: ClassVar[List[str]] = ["id", "attribute", "sourceId", "sourceName", "type", "value", "status", "privilegeLevel", "description", "recommendedAt"]
+    source_owner_id: Optional[StrictStr] = Field(default=None, description="The ID of the identity that owns the source of the entitlement.", alias="sourceOwnerId")
+    entitlement_owner_name: Optional[StrictStr] = Field(default=None, description="The name of the owner of the entitlement. It is null when the entitlement has no owner.", alias="entitlementOwnerName")
+    __properties: ClassVar[List[str]] = ["id", "entitlementId", "entitlementName", "attribute", "sourceId", "sourceName", "type", "value", "status", "privilegeLevel", "description", "recommendedAt", "sourceOwnerId", "entitlementOwnerName"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,6 +83,16 @@ class PrivilegedRecommendationInstance(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if entitlement_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.entitlement_id is None and "entitlement_id" in self.model_fields_set:
+            _dict['entitlementId'] = None
+
+        # set to None if entitlement_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.entitlement_name is None and "entitlement_name" in self.model_fields_set:
+            _dict['entitlementName'] = None
+
         # set to None if privilege_level (nullable) is None
         # and model_fields_set contains the field
         if self.privilege_level is None and "privilege_level" in self.model_fields_set:
@@ -88,6 +102,16 @@ class PrivilegedRecommendationInstance(BaseModel):
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
+
+        # set to None if source_owner_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_owner_id is None and "source_owner_id" in self.model_fields_set:
+            _dict['sourceOwnerId'] = None
+
+        # set to None if entitlement_owner_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.entitlement_owner_name is None and "entitlement_owner_name" in self.model_fields_set:
+            _dict['entitlementOwnerName'] = None
 
         return _dict
 
@@ -102,6 +126,8 @@ class PrivilegedRecommendationInstance(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
+            "entitlementId": obj.get("entitlementId"),
+            "entitlementName": obj.get("entitlementName"),
             "attribute": obj.get("attribute"),
             "sourceId": obj.get("sourceId"),
             "sourceName": obj.get("sourceName"),
@@ -110,7 +136,9 @@ class PrivilegedRecommendationInstance(BaseModel):
             "status": obj.get("status"),
             "privilegeLevel": obj.get("privilegeLevel"),
             "description": obj.get("description"),
-            "recommendedAt": obj.get("recommendedAt")
+            "recommendedAt": obj.get("recommendedAt"),
+            "sourceOwnerId": obj.get("sourceOwnerId"),
+            "entitlementOwnerName": obj.get("entitlementOwnerName")
         })
         return _obj
 

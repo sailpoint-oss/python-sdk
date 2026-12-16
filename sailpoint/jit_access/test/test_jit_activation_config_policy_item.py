@@ -43,7 +43,7 @@ class TestJITActivationConfigPolicyItem(unittest.TestCase):
                     max_activation_period_extension_mins = 30, 
                     default_max_activation_period_mins = 60, 
                     default_max_activation_period_extension_mins = 15, 
-                    notification_recipients = ["owner@example.com"], 
+                    notification_recipients = ["ADMIN"], 
                     notification_template = 'jit-activation-default', 
                     apply_to_future_assignments = True, )
             )
@@ -57,7 +57,7 @@ class TestJITActivationConfigPolicyItem(unittest.TestCase):
                     max_activation_period_extension_mins = 30, 
                     default_max_activation_period_mins = 60, 
                     default_max_activation_period_extension_mins = 15, 
-                    notification_recipients = ["owner@example.com"], 
+                    notification_recipients = ["ADMIN"], 
                     notification_template = 'jit-activation-default', 
                     apply_to_future_assignments = True, ),
         )

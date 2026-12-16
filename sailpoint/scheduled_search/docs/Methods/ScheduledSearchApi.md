@@ -428,9 +428,11 @@ with ApiClient(configuration) as api_client:
             "type" : "WEEKLY"
           },
           "recipients" : [ {
+            "name" : "john.doe",
             "id" : "2c9180867624cbd7017642d8c8c81f67",
             "type" : "IDENTITY"
           }, {
+            "name" : "john.doe",
             "id" : "2c9180867624cbd7017642d8c8c81f67",
             "type" : "IDENTITY"
           } ],

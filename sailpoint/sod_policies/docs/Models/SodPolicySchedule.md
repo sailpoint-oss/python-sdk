@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 **recipients** | [**[]SodRecipient**](sod-recipient) |  | [optional] 
 **email_empty_results** | **bool** | Indicates if empty results need to be emailed | [optional] [default to False]
 **creator_id** | **str** | Policy's creator ID | [optional] [readonly] 
-**modifier_id** | **str** | Policy's modifier ID | [optional] [readonly] 
+**modifier_id** | **str** | ID of the identity that last changed the schedule. It is null when the schedule was never changed. | [optional] [readonly] 
 }
 
 ## Example

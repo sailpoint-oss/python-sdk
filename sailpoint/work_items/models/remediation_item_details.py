@@ -77,6 +77,21 @@ class RemediationItemDetails(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if target_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.target_id is None and "target_id" in self.model_fields_set:
+            _dict['targetId'] = None
+
+        # set to None if target_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.target_name is None and "target_name" in self.model_fields_set:
+            _dict['targetName'] = None
+
+        # set to None if target_display_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.target_display_name is None and "target_display_name" in self.model_fields_set:
+            _dict['targetDisplayName'] = None
+
         return _dict
 
     @classmethod

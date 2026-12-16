@@ -54,7 +54,7 @@ Method | HTTP request | Description
 [**delete-access-profile-v1**](#delete-access-profile-v1) | **DELETE** `/access-profiles/v1/{id}` | Delete the specified access profile
 [**delete-access-profile-v2**](#delete-access-profile-v2) | **DELETE** `/access-profiles/v2/{id}` | Delete the specified access profile
 [**delete-access-profiles-in-bulk-v1**](#delete-access-profiles-in-bulk-v1) | **POST** `/access-profiles/v1/bulk-delete` | Delete access profile(s)
-[**delete-access-profiles-in-bulk-v2**](#delete-access-profiles-in-bulk-v2) | **POST** `/access-profiles/v2/bulk-delete` | Delete access profile(s)
+[**delete-access-profiles-in-bulk-v2**](#delete-access-profiles-in-bulk-v2) | **POST** `/access-profiles/v2/access-profile-bulk-delete` | Delete access profile(s)
 [**delete-metadata-from-access-profile-by-key-and-value-v1**](#delete-metadata-from-access-profile-by-key-and-value-v1) | **DELETE** `/access-profiles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue}` | Remove metadata from access profile
 [**get-access-profile-entitlements-v1**](#get-access-profile-entitlements-v1) | **GET** `/access-profiles/v1/{id}/entitlements` | List access profile&#39;s entitlements
 [**get-access-profile-entitlements-v2**](#get-access-profile-entitlements-v2) | **GET** `/access-profiles/v2/{id}/entitlements` | List access profile&#39;s entitlements
@@ -133,6 +133,7 @@ with ApiClient(configuration) as api_client:
             "id" : "2c91809773dee32014e13e122092014e",
             "type" : "ENTITLEMENT"
           } ],
+          "privilegeLevel" : "",
           "created" : "2021-03-01T22:32:58.104Z",
           "description" : "Collection of entitlements to read/write the employee database",
           "source" : {
@@ -328,9 +329,7 @@ with ApiClient(configuration) as api_client:
             "id" : "2c91809773dee32014e13e122092014e",
             "type" : "ENTITLEMENT"
           } ],
-          "privilegeLevel" : {
-            "effective" : "MEDIUM"
-          },
+          "privilegeLevel" : "",
           "created" : "2021-03-01T22:32:58.104Z",
           "description" : "Collection of entitlements to read/write the employee database",
           "source" : {
@@ -477,6 +476,7 @@ Code | Description  | Data Type | Response headers |
 400 | Returned when an access profile cannot be deleted as it&#39;s being used. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessProfilesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessProfilesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -827,6 +827,7 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessProfilesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessProfilesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -982,6 +983,7 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessProfilesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessProfilesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -1319,6 +1321,7 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessProfilesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessProfilesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 

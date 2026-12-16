@@ -18,8 +18,8 @@ The result for a single item in a bulk entitlement recommendation approval respo
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | The unique identifier of the processed recommendation record. | [optional] 
-**status** |  **Enum** [  'SUCCESS',    'FAILURE' ] | The outcome of the approval for this item. | [optional] 
-**failed_reason** | **str** | The reason for failure if status is FAILURE; null on success. | [optional] 
+**status** |  **Enum** [  'SUCCESS',    'FAILED' ] | The outcome of the approval for this item. | [optional] 
+**failed_reason** | **str** | The reason for failure if status is FAILED; null on success. | [optional] 
 }
 
 ## Example

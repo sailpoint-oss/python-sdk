@@ -38,7 +38,7 @@ class TestIdentityAccountSelections(unittest.TestCase):
                 requested_items = [
                     sailpoint.access_requests.models.requested_item_account_selections.RequestedItemAccountSelections(
                         description = 'An access profile for the admins', 
-                        accounts_selection_blocked = False, 
+                        accounts_selection_blocked_for_item = False, 
                         accounts_selection_blocked_reason = 'ACCESS_PROFILE_ALREADY_ASSIGNED_TO_AN_ACCOUNT', 
                         type = 'ACCESS_PROFILE', 
                         id = '720fd239701344aea76c93ba91376aec', 
@@ -57,7 +57,8 @@ class TestIdentityAccountSelections(unittest.TestCase):
                                     ], )
                             ], )
                     ],
-                accounts_selection_required = False,
+                accounts_selection_required_for_user = False,
+                access_request_blocked = False,
                 type = 'IDENTITY',
                 id = '70016590f2df4b879bdb1313a9e4e19e',
                 name = 'User name'

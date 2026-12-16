@@ -21,7 +21,8 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from sailpoint.requestable_objects.models.identity_reference_with_name_and_email import IdentityReferenceWithNameAndEmail
+from sailpoint.requestable_objects.models.requestable_object_owner import RequestableObjectOwner
+from sailpoint.requestable_objects.models.requestable_object_request_status import RequestableObjectRequestStatus
 from sailpoint.requestable_objects.models.requestable_object_type import RequestableObjectType
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,9 +37,9 @@ class RequestableObject(BaseModel):
     modified: Optional[datetime] = Field(default=None, description="The time when the requestable object was last modified")
     description: Optional[StrictStr] = Field(default=None, description="Description of the requestable object.")
     type: Optional[Union[RequestableObjectType, str]] = None
-    request_status: Optional[Any] = Field(default=None, alias="requestStatus")
+    request_status: Optional[Union[RequestableObjectRequestStatus, str]] = Field(default=None, alias="requestStatus")
     identity_request_id: Optional[StrictStr] = Field(default=None, description="If *requestStatus* is *PENDING*, indicates the id of the associated account activity.", alias="identityRequestId")
-    owner_ref: Optional[IdentityReferenceWithNameAndEmail] = Field(default=None, alias="ownerRef")
+    owner_ref: Optional[RequestableObjectOwner] = Field(default=None, alias="ownerRef")
     request_comments_required: Optional[StrictBool] = Field(default=None, description="Whether the requester must provide comments when requesting the object.", alias="requestCommentsRequired")
     __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "type", "requestStatus", "identityRequestId", "ownerRef", "requestCommentsRequired"]
 
@@ -81,9 +82,6 @@ class RequestableObject(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of request_status
-        if self.request_status:
-            _dict['requestStatus'] = self.request_status.to_dict()
         # override the default output from pydantic by calling `to_dict()` of owner_ref
         if self.owner_ref:
             _dict['ownerRef'] = self.owner_ref.to_dict()
@@ -96,6 +94,11 @@ class RequestableObject(BaseModel):
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
+
+        # set to None if request_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.request_status is None and "request_status" in self.model_fields_set:
+            _dict['requestStatus'] = None
 
         # set to None if identity_request_id (nullable) is None
         # and model_fields_set contains the field
@@ -125,9 +128,9 @@ class RequestableObject(BaseModel):
             "modified": obj.get("modified"),
             "description": obj.get("description"),
             "type": obj.get("type"),
-            "requestStatus": RequestableObjectRequestStatus.from_dict(obj["requestStatus"]) if obj.get("requestStatus") is not None else None,
+            "requestStatus": obj.get("requestStatus"),
             "identityRequestId": obj.get("identityRequestId"),
-            "ownerRef": IdentityReferenceWithNameAndEmail.from_dict(obj["ownerRef"]) if obj.get("ownerRef") is not None else None,
+            "ownerRef": RequestableObjectOwner.from_dict(obj["ownerRef"]) if obj.get("ownerRef") is not None else None,
             "requestCommentsRequired": obj.get("requestCommentsRequired")
         })
         return _obj

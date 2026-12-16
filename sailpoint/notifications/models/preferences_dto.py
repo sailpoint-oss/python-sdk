@@ -34,9 +34,10 @@ class PreferencesDto(BaseModel):
     key: Optional[StrictStr] = Field(default=None, description="The template notification key.")
     mediums: Optional[List[Union[Medium, str]]] = Field(default=None, description="List of preferred notification mediums, i.e., the mediums (or method) for which notifications are enabled. An empty list means the notification is disabled for the tenant. More mediums may be added in the future.")
     modified: Optional[datetime] = Field(default=None, description="Modified date of preference.")
+    value: Optional[StrictStr] = Field(default=None, description="Returned by the set preferences endpoint. It is null.")
     cc_list: Optional[Annotated[List[CcBccPreferenceEntry], Field(max_length=5)]] = Field(default=None, description="Optional CC recipients for email notifications for this key. Requires EMAIL to be included in `mediums`. Maximum of five entries. The same recipient cannot appear in both `ccList` and `bccList`.", alias="ccList")
     bcc_list: Optional[Annotated[List[CcBccPreferenceEntry], Field(max_length=5)]] = Field(default=None, description="Optional BCC recipients for email notifications for this key. Requires EMAIL to be included in `mediums`. Maximum of five entries. The same recipient cannot appear in both `ccList` and `bccList`.", alias="bccList")
-    __properties: ClassVar[List[str]] = ["key", "mediums", "modified", "ccList", "bccList"]
+    __properties: ClassVar[List[str]] = ["key", "mediums", "modified", "value", "ccList", "bccList"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -69,9 +70,11 @@ class PreferencesDto(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "modified",
+            "value",
         ])
 
         _dict = self.model_dump(
@@ -93,6 +96,26 @@ class PreferencesDto(BaseModel):
                 if _item_bcc_list:
                     _items.append(_item_bcc_list.to_dict())
             _dict['bccList'] = _items
+        # set to None if modified (nullable) is None
+        # and model_fields_set contains the field
+        if self.modified is None and "modified" in self.model_fields_set:
+            _dict['modified'] = None
+
+        # set to None if value (nullable) is None
+        # and model_fields_set contains the field
+        if self.value is None and "value" in self.model_fields_set:
+            _dict['value'] = None
+
+        # set to None if cc_list (nullable) is None
+        # and model_fields_set contains the field
+        if self.cc_list is None and "cc_list" in self.model_fields_set:
+            _dict['ccList'] = None
+
+        # set to None if bcc_list (nullable) is None
+        # and model_fields_set contains the field
+        if self.bcc_list is None and "bcc_list" in self.model_fields_set:
+            _dict['bccList'] = None
+
         return _dict
 
     @classmethod
@@ -108,6 +131,7 @@ class PreferencesDto(BaseModel):
             "key": obj.get("key"),
             "mediums": obj.get("mediums"),
             "modified": obj.get("modified"),
+            "value": obj.get("value"),
             "ccList": [CcBccPreferenceEntry.from_dict(_item) for _item in obj["ccList"]] if obj.get("ccList") is not None else None,
             "bccList": [CcBccPreferenceEntry.from_dict(_item) for _item in obj["bccList"]] if obj.get("bccList") is not None else None
         })

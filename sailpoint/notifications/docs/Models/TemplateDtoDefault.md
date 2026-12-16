@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **description** | **str** | The description of the default template | [optional] 
 **slack_template** | [**TemplateSlack**](template-slack) |  | [optional] 
 **teams_template** | [**TemplateTeams**](template-teams) |  | [optional] 
+**inbox_template** | **map[string]object** | The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version. | [optional] 
 }
 
 ## Example
@@ -73,7 +74,7 @@ teams_template=sailpoint.notifications.models.template_teams.Template Teams(
                     key = '', 
                     title = '', 
                     text = 'You have a new approval request', 
-                    message_json = '', 
+                    message_json = '{"type": "AdaptiveCard", "body": [{"type": "TextBlock", "text": "**Request submitted**"}]}', 
                     is_subscription = True, 
                     approval_id = '', 
                     request_id = '', 
@@ -89,7 +90,8 @@ teams_template=sailpoint.notifications.models.template_teams.Template Teams(
                         request_type = '', 
                         contains_deny = '', 
                         campaign_id = '', 
-                        campaign_status = '', ), )
+                        campaign_status = '', ), ),
+inbox_template={ }
 )
 
 ```

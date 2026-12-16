@@ -77,6 +77,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [ArrayInner](sailpoint/managed_clients/docs/ArrayInner.md)
+ - [DeployedProcess](sailpoint/managed_clients/docs/DeployedProcess.md)
  - [ErrorMessageDto](sailpoint/managed_clients/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/managed_clients/docs/ErrorResponseDto.md)
  - [GetManagedClientsV1401Response](sailpoint/managed_clients/docs/GetManagedClientsV1401Response.md)

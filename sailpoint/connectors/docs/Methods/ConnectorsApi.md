@@ -112,7 +112,7 @@ with ApiClient(configuration) as api_client:
 
 ## delete-custom-connector-v1
 Delete connector by script name
-Delete a custom connector that using its script name.
+Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name exists, the API returns 204 and deletes nothing.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-custom-connector-v-1)
 

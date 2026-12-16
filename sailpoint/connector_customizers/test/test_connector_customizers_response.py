@@ -40,7 +40,7 @@ class TestConnectorCustomizersResponse(unittest.TestCase):
                 image_version = 1,
                 image_id = '2c91808568c529c60168cca6f90c1324',
                 tenant_id = '2c91808568c529c60168cca6f90c1324',
-                created = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created = '2024-11-10T23:00:00.123Z'
             )
         else:
             return ConnectorCustomizersResponse(

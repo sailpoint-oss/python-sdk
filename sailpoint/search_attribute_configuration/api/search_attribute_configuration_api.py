@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.search_attribute_configuration.models.json_patch_operation import JsonPatchOperation
 from sailpoint.search_attribute_configuration.models.search_attribute_config import SearchAttributeConfig
@@ -56,7 +56,7 @@ class SearchAttributeConfigurationApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Create extended search attributes
 
         Create and configure extended search attributes.  This API accepts an attribute name, an attribute display name and a list of name/value pair associates of application IDs to attribute names.  It will then validate the inputs and configure/create the attribute promotion configuration in the Link ObjectConfig. >**Note: Give searchable attributes unique names.  Do not give them the same names used for account attributes or source attributes.  Also, do not give them the same names present in account schema for a current or future source, regardless of whether that source is included in the searchable attributes' `applicationAttributes`.**
@@ -94,7 +94,7 @@ class SearchAttributeConfigurationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetSearchAttributeConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -129,7 +129,7 @@ class SearchAttributeConfigurationApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Create extended search attributes
 
         Create and configure extended search attributes.  This API accepts an attribute name, an attribute display name and a list of name/value pair associates of application IDs to attribute names.  It will then validate the inputs and configure/create the attribute promotion configuration in the Link ObjectConfig. >**Note: Give searchable attributes unique names.  Do not give them the same names used for account attributes or source attributes.  Also, do not give them the same names present in account schema for a current or future source, regardless of whether that source is included in the searchable attributes' `applicationAttributes`.**
@@ -167,7 +167,7 @@ class SearchAttributeConfigurationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetSearchAttributeConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -240,7 +240,7 @@ class SearchAttributeConfigurationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetSearchAttributeConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -1237,10 +1237,10 @@ class SearchAttributeConfigurationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchAttributeConfig",
-            '400': "ErrorResponseDto",
+            '400': "str",
             '401': "GetSearchAttributeConfigV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "str",
             '429': "GetSearchAttributeConfigV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1314,10 +1314,10 @@ class SearchAttributeConfigurationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchAttributeConfig",
-            '400': "ErrorResponseDto",
+            '400': "str",
             '401': "GetSearchAttributeConfigV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "str",
             '429': "GetSearchAttributeConfigV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1391,10 +1391,10 @@ class SearchAttributeConfigurationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchAttributeConfig",
-            '400': "ErrorResponseDto",
+            '400': "str",
             '401': "GetSearchAttributeConfigV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "str",
             '429': "GetSearchAttributeConfigV1429Response",
             '500': "ErrorResponseDto",
         }

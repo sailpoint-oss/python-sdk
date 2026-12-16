@@ -353,7 +353,7 @@ class ConnectorsApi:
     ) -> None:
         """Delete connector by script name
 
-        Delete a custom connector that using its script name.
+        Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name exists, the API returns 204 and deletes nothing.
 
         :param script_name: The scriptName value of the connector. ScriptName is the unique id generated at connector creation. (required)
         :type script_name: str
@@ -426,7 +426,7 @@ class ConnectorsApi:
     ) -> ApiResponse[None]:
         """Delete connector by script name
 
-        Delete a custom connector that using its script name.
+        Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name exists, the API returns 204 and deletes nothing.
 
         :param script_name: The scriptName value of the connector. ScriptName is the unique id generated at connector creation. (required)
         :type script_name: str
@@ -499,7 +499,7 @@ class ConnectorsApi:
     ) -> RESTResponseType:
         """Delete connector by script name
 
-        Delete a custom connector that using its script name.
+        Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name exists, the API returns 204 and deletes nothing.
 
         :param script_name: The scriptName value of the connector. ScriptName is the unique id generated at connector creation. (required)
         :type script_name: str

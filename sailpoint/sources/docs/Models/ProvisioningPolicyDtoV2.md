@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **id** | **str** | System-generated unique ID of the provisioning policy. | [optional] 
 **name** | **str** | the provisioning policy name | [required]
 **subtype_id** | **str** | Subtype ID for which provisioning policy will be created when usageType is CREATE_MACHINE_ACCOUNT. | [optional] 
-**description** | **str** | the description of the provisioning policy | [optional] 
+**description** | **str** | the description of the provisioning policy. This is null when the policy has no description. | [optional] 
 **usage_type** | **Usagetypev2** |  | [optional] 
 **fields** | [**[]FieldDetailsDtoV2**](field-details-dto-v2) |  | [optional] 
 }

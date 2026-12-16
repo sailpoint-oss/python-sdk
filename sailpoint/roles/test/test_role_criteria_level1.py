@@ -41,6 +41,7 @@ class TestRoleCriteriaLevel1(unittest.TestCase):
                     property = 'attribute.email', 
                     source_id = '2c9180867427f3a301745aec18211519', ),
                 string_value = 'carlee.cert1c9f9b6fd@mailinator.com',
+                values = ["Engineering","Product"],
                 children = [
                     sailpoint.roles.models.role_criteria_level2.RoleCriteriaLevel2(
                         operation = 'EQUALS', 
@@ -49,9 +50,11 @@ class TestRoleCriteriaLevel1(unittest.TestCase):
                             property = 'attribute.email', 
                             source_id = '2c9180867427f3a301745aec18211519', ), 
                         string_value = 'carlee.cert1c9f9b6fd@mailinator.com', 
+                        values = ["Engineering","Product"], 
                         children = [
                             sailpoint.roles.models.role_criteria_level3.RoleCriteriaLevel3(
-                                string_value = 'carlee.cert1c9f9b6fd@mailinator.com', )
+                                string_value = 'carlee.cert1c9f9b6fd@mailinator.com', 
+                                values = ["Engineering","Product"], )
                             ], )
                     ]
             )

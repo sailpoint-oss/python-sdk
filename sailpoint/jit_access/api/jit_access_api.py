@@ -717,7 +717,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -794,7 +794,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -871,7 +871,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1010,7 +1010,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1087,7 +1087,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1164,7 +1164,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1299,7 +1299,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1372,7 +1372,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1445,7 +1445,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1577,7 +1577,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1650,7 +1650,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1723,7 +1723,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1859,7 +1859,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1936,7 +1936,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2013,7 +2013,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2427,7 +2427,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2504,7 +2504,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2581,7 +2581,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2995,7 +2995,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3072,7 +3072,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3149,7 +3149,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3306,7 +3306,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3387,7 +3387,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3468,7 +3468,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3628,7 +3628,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3709,7 +3709,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3790,7 +3790,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3946,7 +3946,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
             '502': "JITTicketConnectionTestResponse",
@@ -4024,7 +4024,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
             '502': "JITTicketConnectionTestResponse",
@@ -4102,7 +4102,7 @@ class JITAccessApi:
             '400': "ErrorResponseDto",
             '401': "GetJitActivationConfigsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetJitActivationConfigsV1429Response",
             '500': "ErrorResponseDto",
             '502': "JITTicketConnectionTestResponse",

@@ -29,7 +29,7 @@ class BulkApproveEntitlementRecommendationResult(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the processed recommendation record.")
     status: Optional[StrictStr] = Field(default=None, description="The outcome of the approval for this item.")
-    failed_reason: Optional[StrictStr] = Field(default=None, description="The reason for failure if status is FAILURE; null on success.", alias="failedReason")
+    failed_reason: Optional[StrictStr] = Field(default=None, description="The reason for failure if status is FAILED; null on success.", alias="failedReason")
     __properties: ClassVar[List[str]] = ["id", "status", "failedReason"]
 
     @field_validator('status')
@@ -38,8 +38,8 @@ class BulkApproveEntitlementRecommendationResult(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['SUCCESS', 'FAILURE']):
-            warnings.warn(f"must be one of enum values ('SUCCESS', 'FAILURE') unknown value: {value}")
+        if value not in set(['SUCCESS', 'FAILED']):
+            warnings.warn(f"must be one of enum values ('SUCCESS', 'FAILED') unknown value: {value}")
         return value
 
     model_config = ConfigDict(

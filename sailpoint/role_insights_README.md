@@ -82,6 +82,7 @@ Class | Method | HTTP request | Description
  - [CreateRoleInsightRequestsV1429Response](sailpoint/role_insights/docs/CreateRoleInsightRequestsV1429Response.md)
  - [ErrorMessageDto](sailpoint/role_insights/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/role_insights/docs/ErrorResponseDto.md)
+ - [IAIErrorResponseDto](sailpoint/role_insights/docs/IAIErrorResponseDto.md)
  - [LocaleOrigin](sailpoint/role_insights/docs/LocaleOrigin.md)
  - [RoleInsight](sailpoint/role_insights/docs/RoleInsight.md)
  - [RoleInsightsEntitlement](sailpoint/role_insights/docs/RoleInsightsEntitlement.md)

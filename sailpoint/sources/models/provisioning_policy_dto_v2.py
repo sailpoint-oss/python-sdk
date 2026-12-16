@@ -32,7 +32,7 @@ class ProvisioningPolicyDtoV2(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="System-generated unique ID of the provisioning policy.")
     name: Optional[StrictStr] = Field(description="the provisioning policy name")
     subtype_id: Optional[StrictStr] = Field(default=None, description="Subtype ID for which provisioning policy will be created when usageType is CREATE_MACHINE_ACCOUNT.", alias="subtypeId")
-    description: Optional[StrictStr] = Field(default=None, description="the description of the provisioning policy")
+    description: Optional[StrictStr] = Field(default=None, description="the description of the provisioning policy. This is null when the policy has no description.")
     usage_type: Optional[Union[Usagetypev2, str]] = Field(default=None, alias="usageType")
     fields: Optional[List[FieldDetailsDtoV2]] = None
     __properties: ClassVar[List[str]] = ["id", "name", "subtypeId", "description", "usageType", "fields"]
@@ -92,6 +92,11 @@ class ProvisioningPolicyDtoV2(BaseModel):
         # and model_fields_set contains the field
         if self.subtype_id is None and "subtype_id" in self.model_fields_set:
             _dict['subtypeId'] = None
+
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
 
         return _dict
 

@@ -150,6 +150,7 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetReassignmentConfigTypesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetReassignmentConfigTypesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -211,15 +212,17 @@ Param Type | Name | Data Type | Required  | Description
 Path   | identity_id | **str** | True  | unique identity id
 Path   | config_type | [**ConfigTypeEnum**](../models/config-type-enum) | True  | Reassignment work type
   Query | exclusion_filters | **[]str** |   (optional) | Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments
+  Query | requested_by | **str** |   (optional) | ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+  Query | requested_for | **str** |   (optional) | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
    | x_sail_point_experimental | **str** |   (optional) (default to 'true') | Use this header to enable this experimental API.
 
 ### Return type
-[**List[EvaluateResponse]**](../models/evaluate-response)
+[**EvaluateResponse**](../models/evaluate-response)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | Evaluated Reassignment Configuration | List[EvaluateResponse] |  -  |
+200 | Evaluated Reassignment Configuration | EvaluateResponse |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetReassignmentConfigTypesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -246,6 +249,8 @@ with ApiClient(configuration) as api_client:
     identity_id = '2c91808781a71ddb0181b9090b5c504e' # str | unique identity id # str | unique identity id
     config_type = sailpoint.work_reassignment.ConfigTypeEnum() # ConfigTypeEnum | Reassignment work type # ConfigTypeEnum | Reassignment work type
     exclusion_filters = '''['SELF_REVIEW_DELEGATION']''' # List[str] | Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments (optional)
+    requested_by = '2c91808781a71ddb0181b9090b5c504f' # str | ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional) # str | ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional)
+    requested_for = '2c91808781a71ddb0181b9090b5c5050' # str | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional) # str | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional)
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:
@@ -253,10 +258,9 @@ with ApiClient(configuration) as api_client:
         
         results = WorkReassignmentApi(api_client).get_evaluate_reassignment_configuration_v1(identity_id=identity_id, config_type=config_type)
         # Below is a request that includes all optional parameters
-        # results = WorkReassignmentApi(api_client).get_evaluate_reassignment_configuration_v1(identity_id, config_type, exclusion_filters, x_sail_point_experimental)
+        # results = WorkReassignmentApi(api_client).get_evaluate_reassignment_configuration_v1(identity_id, config_type, exclusion_filters, requested_by, requested_for, x_sail_point_experimental)
         print("The response of WorkReassignmentApi->get_evaluate_reassignment_configuration_v1:\n")
-        for item in results:
-            print(item.model_dump_json(by_alias=True, indent=4))
+        print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
         print("Exception when calling WorkReassignmentApi->get_evaluate_reassignment_configuration_v1: %s\n" % e)
 ```

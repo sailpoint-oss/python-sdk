@@ -45,6 +45,7 @@ class TestRoleMiningEntitlement(unittest.TestCase):
                 identity_count = 45,
                 popularity = 65.2,
                 popularity_in_org = 35.8,
+                privilege_level = 'HIGH',
                 source_id = '2c9180877620c1460176267f336a106f',
                 activity_source_state = 'complete',
                 source_usage_percent = 65.6

@@ -42,6 +42,8 @@ class TestBulkReassignRequestDTO(unittest.TestCase):
             )
         else:
             return BulkReassignRequestDTO(
+                approval_ids = ["38453251-6be2-5f8f-df93-5ce19e295837","38453251-6be2-5f8f-df93-5ce19e295838"],
+                comment = 'Bulk reassignment by admin',
         )
         """
 

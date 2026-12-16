@@ -28,11 +28,11 @@ class ConnectorCustomizerVersionCreateResponse(BaseModel):
     """
     ConnectorCustomizerVersionCreateResponse
     """ # noqa: E501
-    customizer_id: Optional[StrictStr] = Field(default=None, description="ID of connector customizer.", alias="customizerID")
-    image_id: Optional[StrictStr] = Field(default=None, description="ImageID of the connector customizer.", alias="imageID")
+    connector_customizer_id: Optional[StrictStr] = Field(default=None, description="ID of connector customizer.", alias="connectorCustomizerId")
+    image_id: Optional[StrictStr] = Field(default=None, description="Image ID of the connector customizer version.", alias="imageId")
     version: Optional[StrictInt] = Field(default=None, description="Image version of the connector customizer.")
     created: Optional[datetime] = Field(default=None, description="Date-time when the connector customizer version was created.")
-    __properties: ClassVar[List[str]] = ["customizerID", "imageID", "version", "created"]
+    __properties: ClassVar[List[str]] = ["connectorCustomizerId", "imageId", "version", "created"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,8 +85,8 @@ class ConnectorCustomizerVersionCreateResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "customizerID": obj.get("customizerID"),
-            "imageID": obj.get("imageID"),
+            "connectorCustomizerId": obj.get("connectorCustomizerId"),
+            "imageId": obj.get("imageId"),
             "version": obj.get("version"),
             "created": obj.get("created")
         })

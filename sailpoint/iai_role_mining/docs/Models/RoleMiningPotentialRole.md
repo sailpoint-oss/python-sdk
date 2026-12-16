@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **density** | **int** | The density of a potential role. | [optional] 
 **description** | **str** | The description of a potential role. | [optional] 
 **entitlement_count** | **int** | The number of entitlements in a potential role. | [optional] 
+**exclude_popularity** | **int** | The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded. | [optional] 
 **excluded_entitlements** | **[]str** | The list of entitlement ids to be excluded. | [optional] 
 **freshness** | **int** | The freshness of a potential role. | [optional] 
 **identity_count** | **int** | The number of identities in a potential role. | [optional] 
@@ -27,6 +28,7 @@ Name | Type | Description | Notes
 **identity_ids** | **[]str** | The list of ids in a potential role. | [optional] 
 **identity_group_status** | **str** | The status for this identity group which can be OBTAINED or COMPRESSED | [optional] 
 **name** | **str** | Name of the potential role. | [optional] 
+**nested_louvain_layer** | **int** | The layer of the nested Louvain community detection that produced this potential role. | [optional] 
 **potential_role_ref** | [**RoleMiningPotentialRolePotentialRoleRef**](role-mining-potential-role-potential-role-ref) |  | [optional] 
 **provision_state** | [**RoleMiningPotentialRoleProvisionState**](role-mining-potential-role-provision-state) |  | [optional] 
 **quality** | **int** | The quality of a potential role. | [optional] 
@@ -49,6 +51,7 @@ created_by=,
 density=75,
 description='Potential Role for Accounting dept',
 entitlement_count=25,
+exclude_popularity=0,
 excluded_entitlements=["07a0b4e2","13b4e2a0"],
 freshness=75,
 identity_count=25,
@@ -64,6 +67,7 @@ identity_distribution=[
 identity_ids=["07a0b4e2","13b4e2a0"],
 identity_group_status='OBTAINED',
 name='Saved Potential Role - 07/10',
+nested_louvain_layer=1,
 potential_role_ref=sailpoint.iai_role_mining.models.role_mining_potential_role_potential_role_ref.RoleMiningPotentialRole_potentialRoleRef(
                     id = 'e0cc5d7d-bf7f-4f81-b2af-8885b09d9923', 
                     name = 'Saved Potential Role - 07/10', ),

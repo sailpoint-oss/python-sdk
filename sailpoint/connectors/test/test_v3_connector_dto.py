@@ -42,7 +42,8 @@ class TestV3ConnectorDto(unittest.TestCase):
                 features = ["PROVISIONING","SYNC_PROVISIONING","SEARCH","UNSTRUCTURED_TARGETS"],
                 direct_connect = True,
                 connector_metadata = {"supportedUI":"ANGULAR","platform":"ccg","shortDesc":"connector description"},
-                status = 'RELEASED'
+                status = 'RELEASED',
+                licenses = [{"integrations":"SAAM_QC"}]
             )
         else:
             return V3ConnectorDto(

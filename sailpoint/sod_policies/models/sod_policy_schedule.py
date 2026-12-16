@@ -38,7 +38,7 @@ class SodPolicySchedule(BaseModel):
     recipients: Optional[List[SodRecipient]] = None
     email_empty_results: Optional[StrictBool] = Field(default=False, description="Indicates if empty results need to be emailed", alias="emailEmptyResults")
     creator_id: Optional[StrictStr] = Field(default=None, description="Policy's creator ID", alias="creatorId")
-    modifier_id: Optional[StrictStr] = Field(default=None, description="Policy's modifier ID", alias="modifierId")
+    modifier_id: Optional[StrictStr] = Field(default=None, description="ID of the identity that last changed the schedule. It is null when the schedule was never changed.", alias="modifierId")
     __properties: ClassVar[List[str]] = ["name", "created", "modified", "description", "schedule", "recipients", "emailEmptyResults", "creatorId", "modifierId"]
 
     model_config = ConfigDict(
@@ -98,6 +98,11 @@ class SodPolicySchedule(BaseModel):
                 if _item_recipients:
                     _items.append(_item_recipients.to_dict())
             _dict['recipients'] = _items
+        # set to None if modifier_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.modifier_id is None and "modifier_id" in self.model_fields_set:
+            _dict['modifierId'] = None
+
         return _dict
 
     @classmethod

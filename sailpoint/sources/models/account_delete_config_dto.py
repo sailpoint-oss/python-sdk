@@ -20,7 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.sources.models.approval_config import ApprovalConfig
+from sailpoint.sources.models.account_delete_config_dto_approval_config import AccountDeleteConfigDtoApprovalConfig
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,7 +29,7 @@ class AccountDeleteConfigDto(BaseModel):
     detailed information about account delete approval config
     """ # noqa: E501
     approval_required: Optional[StrictBool] = Field(default=False, description="Specifies if an account deletion request requires approval.", alias="approvalRequired")
-    approval_config: Optional[ApprovalConfig] = Field(default=None, alias="approvalConfig")
+    approval_config: Optional[AccountDeleteConfigDtoApprovalConfig] = Field(default=None, alias="approvalConfig")
     __properties: ClassVar[List[str]] = ["approvalRequired", "approvalConfig"]
 
     model_config = ConfigDict(
@@ -74,6 +74,11 @@ class AccountDeleteConfigDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of approval_config
         if self.approval_config:
             _dict['approvalConfig'] = self.approval_config.to_dict()
+        # set to None if approval_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval_config is None and "approval_config" in self.model_fields_set:
+            _dict['approvalConfig'] = None
+
         return _dict
 
     @classmethod
@@ -87,7 +92,7 @@ class AccountDeleteConfigDto(BaseModel):
 
         _obj = cls.model_validate({
             "approvalRequired": obj.get("approvalRequired") if obj.get("approvalRequired") is not None else False,
-            "approvalConfig": ApprovalConfig.from_dict(obj["approvalConfig"]) if obj.get("approvalConfig") is not None else None
+            "approvalConfig": AccountDeleteConfigDtoApprovalConfig.from_dict(obj["approvalConfig"]) if obj.get("approvalConfig") is not None else None
         })
         return _obj
 

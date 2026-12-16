@@ -37,7 +37,8 @@ class TestSourceSchemasInner(unittest.TestCase):
             return SourceSchemasInner(
                 type = 'CONNECTOR_SCHEMA',
                 id = '2c91808568c529c60168cca6f90c1777',
-                name = 'MySchema'
+                name = 'MySchema',
+                configuration = {"groupMemberAttribute":"member"}
             )
         else:
             return SourceSchemasInner(

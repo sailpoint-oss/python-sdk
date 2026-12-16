@@ -21,8 +21,8 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.access_profiles.models.access_profile_privilege_level import AccessProfilePrivilegeLevel
 from sailpoint.access_profiles.models.access_profile_source_ref import AccessProfileSourceRef
-from sailpoint.access_profiles.models.accessprofilev2_privilege_level import Accessprofilev2PrivilegeLevel
 from sailpoint.access_profiles.models.additional_owner_ref import AdditionalOwnerRef
 from sailpoint.access_profiles.models.attribute_dto_list import AttributeDTOList
 from sailpoint.access_profiles.models.entitlement_ref import EntitlementRef
@@ -53,7 +53,7 @@ class Accessprofilev2(BaseModel):
     access_model_metadata: Optional[AttributeDTOList] = Field(default=None, alias="accessModelMetadata")
     provisioning_criteria: Optional[ProvisioningCriteriaLevel1] = Field(default=None, alias="provisioningCriteria")
     additional_owners: Optional[List[AdditionalOwnerRef]] = Field(default=None, description="List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP).", alias="additionalOwners")
-    privilege_level: Optional[Accessprofilev2PrivilegeLevel] = Field(default=None, alias="privilegeLevel")
+    privilege_level: Optional[AccessProfilePrivilegeLevel] = Field(default=None, description="Effective privilege level of the access profile. Read-only. It is null when the privilege level has not been calculated.", alias="privilegeLevel")
     __properties: ClassVar[List[str]] = ["id", "name", "description", "created", "modified", "enabled", "owner", "source", "entitlements", "requestable", "accessRequestConfig", "revocationRequestConfig", "segments", "accessModelMetadata", "provisioningCriteria", "additionalOwners", "privilegeLevel"]
 
     model_config = ConfigDict(
@@ -89,11 +89,13 @@ class Accessprofilev2(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "created",
             "modified",
+            "privilege_level",
         ])
 
         _dict = self.model_dump(
@@ -176,6 +178,11 @@ class Accessprofilev2(BaseModel):
         if self.additional_owners is None and "additional_owners" in self.model_fields_set:
             _dict['additionalOwners'] = None
 
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
+
         return _dict
 
     @classmethod
@@ -204,7 +211,7 @@ class Accessprofilev2(BaseModel):
             "accessModelMetadata": AttributeDTOList.from_dict(obj["accessModelMetadata"]) if obj.get("accessModelMetadata") is not None else None,
             "provisioningCriteria": ProvisioningCriteriaLevel1.from_dict(obj["provisioningCriteria"]) if obj.get("provisioningCriteria") is not None else None,
             "additionalOwners": [AdditionalOwnerRef.from_dict(_item) for _item in obj["additionalOwners"]] if obj.get("additionalOwners") is not None else None,
-            "privilegeLevel": Accessprofilev2PrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None
+            "privilegeLevel": AccessProfilePrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None
         })
         return _obj
 

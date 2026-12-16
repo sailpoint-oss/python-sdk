@@ -37,6 +37,7 @@ class RoleMiningPotentialRole(BaseModel):
     density: Optional[StrictInt] = Field(default=None, description="The density of a potential role.")
     description: Optional[StrictStr] = Field(default=None, description="The description of a potential role.")
     entitlement_count: Optional[StrictInt] = Field(default=None, description="The number of entitlements in a potential role.", alias="entitlementCount")
+    exclude_popularity: Optional[StrictInt] = Field(default=None, description="The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded.", alias="excludePopularity")
     excluded_entitlements: Optional[List[StrictStr]] = Field(default=None, description="The list of entitlement ids to be excluded.", alias="excludedEntitlements")
     freshness: Optional[StrictInt] = Field(default=None, description="The freshness of a potential role.")
     identity_count: Optional[StrictInt] = Field(default=None, description="The number of identities in a potential role.", alias="identityCount")
@@ -44,6 +45,7 @@ class RoleMiningPotentialRole(BaseModel):
     identity_ids: Optional[List[StrictStr]] = Field(default=None, description="The list of ids in a potential role.", alias="identityIds")
     identity_group_status: Optional[StrictStr] = Field(default=None, description="The status for this identity group which can be OBTAINED or COMPRESSED", alias="identityGroupStatus")
     name: Optional[StrictStr] = Field(default=None, description="Name of the potential role.")
+    nested_louvain_layer: Optional[StrictInt] = Field(default=None, description="The layer of the nested Louvain community detection that produced this potential role.", alias="nestedLouvainLayer")
     potential_role_ref: Optional[RoleMiningPotentialRolePotentialRoleRef] = Field(default=None, alias="potentialRoleRef")
     provision_state: Optional[Any] = Field(default=None, alias="provisionState")
     quality: Optional[StrictInt] = Field(default=None, description="The quality of a potential role.")
@@ -54,7 +56,7 @@ class RoleMiningPotentialRole(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="Id of the potential role")
     created_date: Optional[datetime] = Field(default=None, description="The date-time when this potential role was created.", alias="createdDate")
     modified_date: Optional[datetime] = Field(default=None, description="The date-time when this potential role was modified.", alias="modifiedDate")
-    __properties: ClassVar[List[str]] = ["createdBy", "density", "description", "entitlementCount", "excludedEntitlements", "freshness", "identityCount", "identityDistribution", "identityIds", "identityGroupStatus", "name", "potentialRoleRef", "provisionState", "quality", "roleId", "saved", "session", "type", "id", "createdDate", "modifiedDate"]
+    __properties: ClassVar[List[str]] = ["createdBy", "density", "description", "entitlementCount", "excludePopularity", "excludedEntitlements", "freshness", "identityCount", "identityDistribution", "identityIds", "identityGroupStatus", "name", "nestedLouvainLayer", "potentialRoleRef", "provisionState", "quality", "roleId", "saved", "session", "type", "id", "createdDate", "modifiedDate"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -119,6 +121,11 @@ class RoleMiningPotentialRole(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if exclude_popularity (nullable) is None
+        # and model_fields_set contains the field
+        if self.exclude_popularity is None and "exclude_popularity" in self.model_fields_set:
+            _dict['excludePopularity'] = None
+
         # set to None if excluded_entitlements (nullable) is None
         # and model_fields_set contains the field
         if self.excluded_entitlements is None and "excluded_entitlements" in self.model_fields_set:
@@ -133,6 +140,11 @@ class RoleMiningPotentialRole(BaseModel):
         # and model_fields_set contains the field
         if self.identity_group_status is None and "identity_group_status" in self.model_fields_set:
             _dict['identityGroupStatus'] = None
+
+        # set to None if nested_louvain_layer (nullable) is None
+        # and model_fields_set contains the field
+        if self.nested_louvain_layer is None and "nested_louvain_layer" in self.model_fields_set:
+            _dict['nestedLouvainLayer'] = None
 
         # set to None if potential_role_ref (nullable) is None
         # and model_fields_set contains the field
@@ -160,6 +172,7 @@ class RoleMiningPotentialRole(BaseModel):
             "density": obj.get("density"),
             "description": obj.get("description"),
             "entitlementCount": obj.get("entitlementCount"),
+            "excludePopularity": obj.get("excludePopularity"),
             "excludedEntitlements": obj.get("excludedEntitlements"),
             "freshness": obj.get("freshness"),
             "identityCount": obj.get("identityCount"),
@@ -167,6 +180,7 @@ class RoleMiningPotentialRole(BaseModel):
             "identityIds": obj.get("identityIds"),
             "identityGroupStatus": obj.get("identityGroupStatus"),
             "name": obj.get("name"),
+            "nestedLouvainLayer": obj.get("nestedLouvainLayer"),
             "potentialRoleRef": RoleMiningPotentialRolePotentialRoleRef.from_dict(obj["potentialRoleRef"]) if obj.get("potentialRoleRef") is not None else None,
             "provisionState": RoleMiningPotentialRoleProvisionState.from_dict(obj["provisionState"]) if obj.get("provisionState") is not None else None,
             "quality": obj.get("quality"),

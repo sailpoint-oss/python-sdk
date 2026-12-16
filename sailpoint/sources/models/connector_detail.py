@@ -45,7 +45,11 @@ class ConnectorDetail(BaseModel):
     translation_properties: Optional[Dict[str, Any]] = Field(default=None, description="A map containing translation attributes by loacale key", alias="translationProperties")
     connector_metadata: Optional[Dict[str, Any]] = Field(default=None, description="A map containing metadata pertinent to the UI to be used", alias="connectorMetadata")
     status: Optional[StrictStr] = Field(default=None, description="The connector status")
-    __properties: ClassVar[List[str]] = ["name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status"]
+    machine_classification_criteria: Optional[Any] = Field(default=None, description="Criteria from the connector that classify accounts of the source as machine accounts. This is a tree of conditions (operation, attribute, value and children). This is null when the connector has no machine classification criteria.", alias="machineClassificationCriteria")
+    feature_dependent_schema_attributes: Optional[Any] = Field(default=None, description="Schema attributes that the connector adds when some features are enabled, as configured in the connector. This is null when the connector has none.", alias="featureDependentSchemaAttributes")
+    express_setup_config: Optional[Any] = Field(default=None, description="Express setup configuration of the connector. This is null when the connector has no express setup.", alias="expressSetupConfig")
+    account_correlation_config: Optional[StrictStr] = Field(default=None, description="Default account correlation configuration of the connector. This is null when the connector has no default account correlation configuration.", alias="accountCorrelationConfig")
+    __properties: ClassVar[List[str]] = ["name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status", "machineClassificationCriteria", "featureDependentSchemaAttributes", "expressSetupConfig", "accountCorrelationConfig"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -118,6 +122,26 @@ class ConnectorDetail(BaseModel):
         if self.uploaded_files is None and "uploaded_files" in self.model_fields_set:
             _dict['uploadedFiles'] = None
 
+        # set to None if machine_classification_criteria (nullable) is None
+        # and model_fields_set contains the field
+        if self.machine_classification_criteria is None and "machine_classification_criteria" in self.model_fields_set:
+            _dict['machineClassificationCriteria'] = None
+
+        # set to None if feature_dependent_schema_attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.feature_dependent_schema_attributes is None and "feature_dependent_schema_attributes" in self.model_fields_set:
+            _dict['featureDependentSchemaAttributes'] = None
+
+        # set to None if express_setup_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.express_setup_config is None and "express_setup_config" in self.model_fields_set:
+            _dict['expressSetupConfig'] = None
+
+        # set to None if account_correlation_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.account_correlation_config is None and "account_correlation_config" in self.model_fields_set:
+            _dict['accountCorrelationConfig'] = None
+
         return _dict
 
     @classmethod
@@ -146,7 +170,11 @@ class ConnectorDetail(BaseModel):
             "directConnect": obj.get("directConnect") if obj.get("directConnect") is not None else False,
             "translationProperties": obj.get("translationProperties"),
             "connectorMetadata": obj.get("connectorMetadata"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "machineClassificationCriteria": obj.get("machineClassificationCriteria"),
+            "featureDependentSchemaAttributes": obj.get("featureDependentSchemaAttributes"),
+            "expressSetupConfig": obj.get("expressSetupConfig"),
+            "accountCorrelationConfig": obj.get("accountCorrelationConfig")
         })
         return _obj
 

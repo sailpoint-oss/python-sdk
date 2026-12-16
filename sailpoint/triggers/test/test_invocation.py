@@ -36,7 +36,7 @@ class TestInvocation(unittest.TestCase):
         if include_optional:
             return Invocation(
                 id = '0f11f2a4-7c94-4bf3-a2bd-742580fe3bde',
-                trigger_id = 'idn:access-requested',
+                trigger_id = 'idn:access-request-post-approval',
                 secret = '0f979022-08be-44f2-b6f9-7393ec73ed9b',
                 content_json = {"workflowId":1234}
             )

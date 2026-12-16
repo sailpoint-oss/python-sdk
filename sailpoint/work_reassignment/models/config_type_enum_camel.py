@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class ConfigTypeEnumCamel(str, Enum):
     """
-    Enum list of valid work types that can be selected for a Reassignment Configuration
+    Enum list of valid work types that can be selected for a Reassignment Configuration. `genericApprovals` is returned only when generic approvals reassignment is enabled for the tenant.
     """
 
     """
@@ -29,6 +29,7 @@ class ConfigTypeEnumCamel(str, Enum):
     ACCESSREQUESTS = 'accessRequests'
     CERTIFICATIONS = 'certifications'
     MANUALTASKS = 'manualTasks'
+    GENERICAPPROVALS = 'genericApprovals'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

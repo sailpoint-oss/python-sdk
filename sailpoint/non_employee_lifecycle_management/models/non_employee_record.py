@@ -82,6 +82,16 @@ class NonEmployeeRecord(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if modified (nullable) is None
+        # and model_fields_set contains the field
+        if self.modified is None and "modified" in self.model_fields_set:
+            _dict['modified'] = None
+
+        # set to None if created (nullable) is None
+        # and model_fields_set contains the field
+        if self.created is None and "created" in self.model_fields_set:
+            _dict['created'] = None
+
         return _dict
 
     @classmethod

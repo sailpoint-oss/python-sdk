@@ -44,6 +44,7 @@ class TestSodPolicy(unittest.TestCase):
                     type = 'IDENTITY', 
                     id = '2c9180a46faadee4016fb4e018c20639', 
                     name = 'Support', ),
+                creator_ref = None,
                 secondary_owner_refs = [{"type":"IDENTITY","id":"2c9180a46faadee4016fb4e018c20639","name":"Support"}],
                 allowed_controls = [{"type":"COMPENSATING_CONTROL","id":"2c9180a46faadee4016fb4e018c20639","name":"Mitigating Control 1"}],
                 level = 'HIGH',
@@ -69,7 +70,9 @@ class TestSodPolicy(unittest.TestCase):
                         criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), 
                     right_criteria = sailpoint.sod_policies.models.access_criteria.Access Criteria(
                         name = 'money-in', 
-                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), )
+                        criteria_list = [{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a66","name":"Administrator"},{"type":"ENTITLEMENT","id":"2c9180866166b5b0016167c32ef31a67","name":"Administrator"}], ), ),
+                prevent_setting = 'ALLOW_WITH_JUSTIFICATION',
+                approval_guidance = 'Approve only when the requester has a documented business need for both access items.'
             )
         else:
             return SodPolicy(

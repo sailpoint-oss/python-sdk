@@ -35,11 +35,13 @@ class TestRoleMetadataBulkUpdateByQueryRequestValuesInner(unittest.TestCase):
         model = RoleMetadataBulkUpdateByQueryRequestValuesInner()
         if include_optional:
             return RoleMetadataBulkUpdateByQueryRequestValuesInner(
-                attribute_key = 'iscFederalClassifications',
-                attribute_value = ["topSecret"]
+                attribute = 'iscFederalClassifications',
+                values = ["topSecret"]
             )
         else:
             return RoleMetadataBulkUpdateByQueryRequestValuesInner(
+                attribute = 'iscFederalClassifications',
+                values = ["topSecret"],
         )
         """
 

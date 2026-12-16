@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'MachineIdentityOwnersV2', 'MachineIde
 
 # MachineIdentityOwnersV2
 
-Owner configuration for a machine identity. A single primary (human IDENTITY) owner plus additional owners that are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both.
+Owner configuration for a machine identity. A single primary (human IDENTITY) owner plus additional owners that are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both. Null when no owners are assigned.
 
 ## Properties
 

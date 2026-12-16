@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **id** | **str** | Owner's identity ID. | [optional] 
 **name** | **str** | Owner's name. | [optional] 
 **display_name** | **str** | The display name of the identity | [optional] [readonly] 
-**email_address** | **str** | The primary email address of the identity | [optional] [readonly] 
+**email_address** | **str** | The primary email address of the identity. `null` when the identity has no email address. | [optional] [readonly] 
 }
 
 ## Example

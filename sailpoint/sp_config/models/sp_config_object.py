@@ -31,12 +31,13 @@ class SpConfigObject(BaseModel):
     object_type: Optional[StrictStr] = Field(default=None, description="Object type the configuration is for.", alias="objectType")
     reference_extractors: Optional[List[StrictStr]] = Field(default=None, description="List of JSON paths within an exported object of this type, representing references that must be resolved.", alias="referenceExtractors")
     signature_required: Optional[StrictBool] = Field(default=False, description="Indicates whether this type of object will be JWS signed and cannot be modified before import.", alias="signatureRequired")
+    internal_import_allowed: Optional[StrictBool] = Field(default=False, description="Indicates whether internal import is allowed for this object type.", alias="internalImportAllowed")
     always_resolve_by_id: Optional[StrictBool] = Field(default=False, description="Indicates whether this object type must be always be resolved by ID.", alias="alwaysResolveById")
     legacy_object: Optional[StrictBool] = Field(default=False, description="Indicates whether this is a legacy object.", alias="legacyObject")
     one_per_tenant: Optional[StrictBool] = Field(default=False, description="Indicates whether there is only one object of this type.", alias="onePerTenant")
     exportable: Optional[StrictBool] = Field(default=False, description="Indicates whether the object can be exported or is just a reference object.")
     rules: Optional[SpConfigRules] = None
-    __properties: ClassVar[List[str]] = ["objectType", "referenceExtractors", "signatureRequired", "alwaysResolveById", "legacyObject", "onePerTenant", "exportable", "rules"]
+    __properties: ClassVar[List[str]] = ["objectType", "referenceExtractors", "signatureRequired", "internalImportAllowed", "alwaysResolveById", "legacyObject", "onePerTenant", "exportable", "rules"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +101,7 @@ class SpConfigObject(BaseModel):
             "objectType": obj.get("objectType"),
             "referenceExtractors": obj.get("referenceExtractors"),
             "signatureRequired": obj.get("signatureRequired") if obj.get("signatureRequired") is not None else False,
+            "internalImportAllowed": obj.get("internalImportAllowed") if obj.get("internalImportAllowed") is not None else False,
             "alwaysResolveById": obj.get("alwaysResolveById") if obj.get("alwaysResolveById") is not None else False,
             "legacyObject": obj.get("legacyObject") if obj.get("legacyObject") is not None else False,
             "onePerTenant": obj.get("onePerTenant") if obj.get("onePerTenant") is not None else False,

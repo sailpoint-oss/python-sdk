@@ -38,7 +38,14 @@ class TestRequestedItemStatus(unittest.TestCase):
                 id = '2c9180926cbfbddd016cbfc7c3b10010',
                 name = 'AccessProfile1',
                 type = 'ACCESS_PROFILE',
-                cancelled_request_details = None,
+                cancelled_request_details = sailpoint.access_requests.models.cancelled_request_details.Cancelled Request Details(
+                    comment = 'This request must be cancelled.', 
+                    owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
+                        type = 'IDENTITY', 
+                        id = '2c3780a46faadee4016fb4e018c20652', 
+                        name = 'Allen Albertson', 
+                        email = 'allen.albertson@example.com', ), 
+                    modified = '2019-12-20T09:17:12.192Z', ),
                 error_messages = [
                     {"locale":"en-US","localeOrigin":"DEFAULT","text":"Error Message"}
                     ],
@@ -47,11 +54,43 @@ class TestRequestedItemStatus(unittest.TestCase):
                     sailpoint.access_requests.models.approval_status_dto.Approval Status Dto(
                         approval_id = '2c9180877b2b6ea4017b2c545f971429', 
                         forwarded = False, 
-                        original_owner = sailpoint.access_requests.models.approval_status_dto_original_owner.ApprovalStatusDto_originalOwner(
+                        forward_history = [
+                            sailpoint.access_requests.models.approval_forward_history.Approval Forward History(
+                                old_approver_name = 'Frank Mir', 
+                                new_approver_name = 'Al Volta', 
+                                comment = 'Forwarding from Frank to Al', 
+                                modified = '2019-08-23T18:52:57.398Z', 
+                                forwarder_name = 'William Wilson', 
+                                reassignment_type = 'AUTOMATIC_REASSIGNMENT', )
+                            ], 
+                        original_owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
                             type = 'IDENTITY', 
-                            id = '2c7180a46faadee4016fb4e018c20642', 
-                            name = 'Michael Michaels', ), 
-                        current_owner = null, 
+                            id = '2c3780a46faadee4016fb4e018c20652', 
+                            name = 'Allen Albertson', 
+                            email = 'allen.albertson@example.com', ), 
+                        current_owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
+                            type = 'IDENTITY', 
+                            id = '2c3780a46faadee4016fb4e018c20652', 
+                            name = 'Allen Albertson', 
+                            email = 'allen.albertson@example.com', ), 
+                        current_owners = [
+                            sailpoint.access_requests.models.approval_owner_group_reference.Approval Owner Group Reference(
+                                type = 'GOVERNANCE_GROUP', 
+                                id = '2c9180835d2e5168015d32f890ca1581', 
+                                name = 'Finance Approvers', 
+                                serial_order = 0, 
+                                members = [
+                                    
+                                    ], )
+                            ], 
+                        reviewed_by = , 
+                        reviewed_by_identities = [
+                            sailpoint.access_requests.models.approval_decision_reference.Approval Decision Reference(
+                                type = 'IDENTITY', 
+                                id = '2c3780a46faadee4016fb4e018c20652', 
+                                name = 'Allen Albertson', 
+                                decision = 'PENDING', )
+                            ], 
                         modified = '2019-08-23T18:52:57.398Z', 
                         status = 'PENDING', 
                         scheme = 'MANAGER', 
@@ -62,20 +101,43 @@ class TestRequestedItemStatus(unittest.TestCase):
                                 text = 'The request was syntactically correct but its content is semantically invalid.', )
                             ], 
                         comment = 'I approve this request', 
-                        remove_date = '2020-07-11T00:00Z', )
+                        approver_comments = [
+                            sailpoint.access_requests.models.approval_status_dto_approver_comments_inner.ApprovalStatusDto_approverComments_inner(
+                                comment = 'Approved for the Q3 project.', 
+                                author = sailpoint.access_requests.models.approval_status_dto_approver_comments_inner_author.ApprovalStatusDto_approverComments_inner_author(
+                                    identity_id = '2c3780a46faadee4016fb4e018c20652', 
+                                    name = 'Allen Albertson', ), 
+                                created_date = '2024-03-07T05:00Z', )
+                            ], 
+                        start_date = '2020-07-01T00:00Z', 
+                        remove_date = '2020-07-11T00:00Z', 
+                        timeout_config = sailpoint.access_requests.models.approval_status_dto_timeout_config.ApprovalStatusDto_timeoutConfig(
+                            enabled = True, 
+                            days_until_timeout = 2, 
+                            timeout_result = 'EXPIRED', ), 
+                        approval_criteria = sailpoint.access_requests.models.approval_status_dto_approval_criteria.ApprovalStatusDto_approvalCriteria(
+                            type = 'SERIAL', 
+                            approval = sailpoint.access_requests.models.approval_status_dto_approval_criteria_approval.ApprovalStatusDto_approvalCriteria_approval(
+                                calculation_type = 'COUNT', 
+                                value = 1, ), 
+                            rejection = sailpoint.access_requests.models.approval_status_dto_approval_criteria_rejection.ApprovalStatusDto_approvalCriteria_rejection(
+                                calculation_type = 'COUNT', 
+                                value = 1, ), ), )
                     ],
                 approval_ids = ["85f0cf482dd44327b593624c07906c21","fa57e1bfa36f41ee85e33ee59fcbeac5"],
                 manual_work_item_details = [
                     sailpoint.access_requests.models.manual_work_item_details.Manual Work Item Details(
                         forwarded = True, 
-                        original_owner = sailpoint.access_requests.models.manual_work_item_details_original_owner.ManualWorkItemDetails_originalOwner(
-                            type = 'IDENTITY', 
-                            id = '2c7180a46faadee4016fb4e018c20642', 
-                            name = 'Michael Michaels', ), 
-                        current_owner = sailpoint.access_requests.models.manual_work_item_details_current_owner.ManualWorkItemDetails_currentOwner(
+                        original_owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
                             type = 'IDENTITY', 
                             id = '2c3780a46faadee4016fb4e018c20652', 
-                            name = 'Allen Albertson', ), 
+                            name = 'Allen Albertson', 
+                            email = 'allen.albertson@example.com', ), 
+                        current_owner = sailpoint.access_requests.models.identity_reference_with_email.Identity Reference With Email(
+                            type = 'IDENTITY', 
+                            id = '2c3780a46faadee4016fb4e018c20652', 
+                            name = 'Allen Albertson', 
+                            email = 'allen.albertson@example.com', ), 
                         modified = '2019-08-23T18:52:57.398Z', 
                         status = 'PENDING', 
                         forward_history = [
@@ -86,6 +148,24 @@ class TestRequestedItemStatus(unittest.TestCase):
                                 modified = '2019-08-23T18:52:57.398Z', 
                                 forwarder_name = 'William Wilson', 
                                 reassignment_type = 'AUTOMATIC_REASSIGNMENT', )
+                            ], 
+                        current_owners = [
+                            sailpoint.access_requests.models.approval_owner_group_reference.Approval Owner Group Reference(
+                                type = 'GOVERNANCE_GROUP', 
+                                id = '2c9180835d2e5168015d32f890ca1581', 
+                                name = 'Finance Approvers', 
+                                serial_order = 0, 
+                                members = [
+                                    
+                                    ], )
+                            ], 
+                        reviewed_by = , 
+                        reviewed_by_identities = [
+                            sailpoint.access_requests.models.approval_decision_reference.Approval Decision Reference(
+                                type = 'IDENTITY', 
+                                id = '2c3780a46faadee4016fb4e018c20652', 
+                                name = 'Allen Albertson', 
+                                decision = 'PENDING', )
                             ], )
                     ],
                 account_activity_item_id = '2c9180926cbfbddd016cbfc7c3b10010',
@@ -101,10 +181,51 @@ class TestRequestedItemStatus(unittest.TestCase):
                     id = '2c9180835d191a86015d28455b4b232a', 
                     name = 'William Wilson', ),
                 identity_type = 'HUMAN',
-                requester_comment = None,
-                sod_violation_context = None,
-                provisioning_details = None,
-                pre_approval_trigger_details = None,
+                requester_comment = sailpoint.access_requests.models.comment_dto.Comment Dto(
+                    comment = 'This is a comment.', 
+                    created = '2017-07-11T18:45:37.098Z', 
+                    author = sailpoint.access_requests.models.comment_dto_author.CommentDto_author(
+                        type = 'IDENTITY', 
+                        id = '2c9180847e25f377017e2ae8cae4650b', 
+                        name = 'john.doe', ), ),
+                sod_violation_context = sailpoint.access_requests.models.sod_violation_context_check_completed.Sod Violation Context Check Completed(
+                    state = 'SUCCESS', 
+                    uuid = 'f73d16e9-a038-46c5-b217-1246e15fdbdd', 
+                    violation_check_result = sailpoint.access_requests.models.sod_violation_check_result.Sod Violation Check Result(
+                        message = sailpoint.access_requests.models.error_message_dto.Error Message Dto(
+                            locale = 'en-US', 
+                            locale_origin = 'DEFAULT', 
+                            text = 'The request was syntactically correct but its content is semantically invalid.', ), 
+                        client_metadata = {"requestedAppName":"test-app","requestedAppId":"2c91808f7892918f0178b78da4a305a1"}, 
+                        violation_contexts = [
+                            sailpoint.access_requests.models.sod_violation_context.Sod Violation Context(
+                                policy = sailpoint.access_requests.models.sod_policy_dto.Sod Policy Dto(
+                                    type = 'SOD_POLICY', 
+                                    id = '0f11f2a4-7c94-4bf3-a2bd-742580fe3bde', 
+                                    name = 'Business SOD Policy', ), 
+                                conflicting_access_criteria = sailpoint.access_requests.models.sod_violation_context_conflicting_access_criteria.SodViolationContext_conflictingAccessCriteria(
+                                    left_criteria = sailpoint.access_requests.models.sod_violation_context_conflicting_access_criteria_left_criteria.SodViolationContext_conflictingAccessCriteria_leftCriteria(
+                                        criteria_list = [
+                                            sailpoint.access_requests.models.sod_exempt_criteria.Sod Exempt Criteria(
+                                                existing = True, 
+                                                type = 'IDENTITY', 
+                                                id = '2c918085771e9d3301773b3cb66f6398', 
+                                                name = 'My HR Entitlement', )
+                                            ], ), 
+                                    right_criteria = sailpoint.access_requests.models.sod_violation_context_conflicting_access_criteria_left_criteria.SodViolationContext_conflictingAccessCriteria_leftCriteria(), ), )
+                            ], 
+                        violated_policies = [
+                            sailpoint.access_requests.models.sod_policy_dto.Sod Policy Dto(
+                                id = '0f11f2a4-7c94-4bf3-a2bd-742580fe3bde', 
+                                name = 'Business SOD Policy', )
+                            ], ), ),
+                provisioning_details = sailpoint.access_requests.models.provisioning_details.Provisioning Details(
+                    ordered_sub_phase_references = 'manualWorkItemDetails', ),
+                pre_approval_trigger_details = sailpoint.access_requests.models.pre_approval_trigger_details.Pre Approval Trigger Details(
+                    comment = 'Access is Approved', 
+                    reviewer = 'John Doe', 
+                    decision = 'APPROVED', 
+                    date = '2023-04-11T17:42:25.613Z', ),
                 access_request_phases = [
                     sailpoint.access_requests.models.access_request_phases.Access Request Phases(
                         started = '2020-07-11T00:00Z', 
@@ -132,7 +253,21 @@ class TestRequestedItemStatus(unittest.TestCase):
                 jit_details = [
                     { }
                     ],
-                form = None
+                form = None,
+                sod_violation_id = '2c9180835d2e5168015d32f890ca1581',
+                sod_policies_violated = [
+                    { }
+                    ],
+                access_request_policy_check_details = sailpoint.access_requests.models.requested_item_status_access_request_policy_check_details.RequestedItemStatus_accessRequestPolicyCheckDetails(
+                    outcome = 'PASSED', ),
+                access_request_context = sailpoint.access_requests.models.access_request_context.Access Request Context(
+                    context_attributes = [
+                        sailpoint.access_requests.models.context_attribute_dto.Context Attribute Dto(
+                            attribute = 'location', 
+                            value = Austin, 
+                            derived = False, )
+                        ], ),
+                privileged = 'true'
             )
         else:
             return RequestedItemStatus(

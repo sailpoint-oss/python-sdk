@@ -20,6 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.identity_history.models.identity_compare_response_access_items_diff_value import IdentityCompareResponseAccessItemsDiffValue
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,8 +28,8 @@ class IdentityCompareResponse(BaseModel):
     """
     IdentityCompareResponse
     """ # noqa: E501
-    access_item_diff: Optional[Dict[str, Dict[str, Any]]] = Field(default=None, description="Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on completion of the violation check.", alias="accessItemDiff")
-    __properties: ClassVar[List[str]] = ["accessItemDiff"]
+    access_items_diff: Optional[Dict[str, IdentityCompareResponseAccessItemsDiffValue]] = Field(default=None, description="A map with the number of added and removed access items between the two snapshots, for each access item type (for example app, role, accessProfile, entitlement, account).", alias="accessItemsDiff")
+    __properties: ClassVar[List[str]] = ["accessItemsDiff"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -69,6 +70,13 @@ class IdentityCompareResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each value in access_items_diff (dict)
+        _field_dict = {}
+        if self.access_items_diff:
+            for _key_access_items_diff in self.access_items_diff:
+                if self.access_items_diff[_key_access_items_diff]:
+                    _field_dict[_key_access_items_diff] = self.access_items_diff[_key_access_items_diff].to_dict()
+            _dict['accessItemsDiff'] = _field_dict
         return _dict
 
     @classmethod
@@ -81,7 +89,12 @@ class IdentityCompareResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "accessItemDiff": obj.get("accessItemDiff")
+            "accessItemsDiff": dict(
+                (_k, IdentityCompareResponseAccessItemsDiffValue.from_dict(_v))
+                for _k, _v in obj["accessItemsDiff"].items()
+            )
+            if obj.get("accessItemsDiff") is not None
+            else None
         })
         return _obj
 

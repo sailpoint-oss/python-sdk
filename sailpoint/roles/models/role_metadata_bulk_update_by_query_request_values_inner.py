@@ -27,9 +27,9 @@ class RoleMetadataBulkUpdateByQueryRequestValuesInner(BaseModel):
     """
     RoleMetadataBulkUpdateByQueryRequestValuesInner
     """ # noqa: E501
-    attribute_key: Optional[StrictStr] = Field(default=None, description="the key of metadata attribute", alias="attributeKey")
-    attribute_value: Optional[List[StrictStr]] = Field(default=None, description="the values of attribute to be updated", alias="attributeValue")
-    __properties: ClassVar[List[str]] = ["attributeKey", "attributeValue"]
+    attribute: StrictStr = Field(description="the key of metadata attribute")
+    values: Optional[List[StrictStr]] = Field(description="the values of attribute to be updated")
+    __properties: ClassVar[List[str]] = ["attribute", "values"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -70,6 +70,11 @@ class RoleMetadataBulkUpdateByQueryRequestValuesInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if values (nullable) is None
+        # and model_fields_set contains the field
+        if self.values is None and "values" in self.model_fields_set:
+            _dict['values'] = None
+
         return _dict
 
     @classmethod
@@ -82,8 +87,8 @@ class RoleMetadataBulkUpdateByQueryRequestValuesInner(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "attributeKey": obj.get("attributeKey"),
-            "attributeValue": obj.get("attributeValue")
+            "attribute": obj.get("attribute"),
+            "values": obj.get("values")
         })
         return _obj
 

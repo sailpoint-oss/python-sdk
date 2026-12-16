@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.iai_recommendations.models.recommendation_response import RecommendationResponse
 from typing import Optional, Set
@@ -28,8 +28,8 @@ class RecommendationResponseDto(BaseModel):
     """
     RecommendationResponseDto
     """ # noqa: E501
-    response: Optional[List[RecommendationResponse]] = None
-    __properties: ClassVar[List[str]] = ["response"]
+    responses: Optional[List[RecommendationResponse]] = Field(default=None, description="The recommendations, one for each item of the request.")
+    __properties: ClassVar[List[str]] = ["responses"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -70,13 +70,13 @@ class RecommendationResponseDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in response (list)
+        # override the default output from pydantic by calling `to_dict()` of each item in responses (list)
         _items = []
-        if self.response:
-            for _item_response in self.response:
-                if _item_response:
-                    _items.append(_item_response.to_dict())
-            _dict['response'] = _items
+        if self.responses:
+            for _item_responses in self.responses:
+                if _item_responses:
+                    _items.append(_item_responses.to_dict())
+            _dict['responses'] = _items
         return _dict
 
     @classmethod
@@ -89,7 +89,7 @@ class RecommendationResponseDto(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "response": [RecommendationResponse.from_dict(_item) for _item in obj["response"]] if obj.get("response") is not None else None
+            "responses": [RecommendationResponse.from_dict(_item) for _item in obj["responses"]] if obj.get("responses") is not None else None
         })
         return _obj
 

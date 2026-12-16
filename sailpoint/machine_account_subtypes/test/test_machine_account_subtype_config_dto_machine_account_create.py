@@ -43,7 +43,8 @@ class TestMachineAccountSubtypeConfigDtoMachineAccountCreate(unittest.TestCase):
                 password_attribute = 'accountName',
                 approval_config = sailpoint.machine_account_subtypes.models.machine_subtype_approval_config_dto.Machine Subtype Approval Config Dto(
                     approvers = 'manager, workgroup:1419fc28-a8ed-4a07-9f5c-0cb5dfad6311', 
-                    comments = 'ALL', )
+                    comments = 'ALL', ),
+                policy = sailpoint.machine_account_subtypes.models.policy.policy()
             )
         else:
             return MachineAccountSubtypeConfigDtoMachineAccountCreate(

@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
+from pydantic import Field, StrictBool, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.workflows.models.create_external_execute_workflow_v1200_response import CreateExternalExecuteWorkflowV1200Response
@@ -394,7 +394,7 @@ class WorkflowsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateExternalExecuteWorkflowV1200Response",
             '400': "ErrorResponseDto",
-            '401': "ListWorkflowsV1401Response",
+            '401': "CreateExternalExecuteWorkflowV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
@@ -470,7 +470,7 @@ class WorkflowsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateExternalExecuteWorkflowV1200Response",
             '400': "ErrorResponseDto",
-            '401': "ListWorkflowsV1401Response",
+            '401': "CreateExternalExecuteWorkflowV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
@@ -546,7 +546,7 @@ class WorkflowsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateExternalExecuteWorkflowV1200Response",
             '400': "ErrorResponseDto",
-            '401': "ListWorkflowsV1401Response",
+            '401': "CreateExternalExecuteWorkflowV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
@@ -695,6 +695,7 @@ class WorkflowsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -767,6 +768,7 @@ class WorkflowsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -839,6 +841,7 @@ class WorkflowsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -967,7 +970,7 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
@@ -1039,7 +1042,7 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
@@ -1111,7 +1114,7 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
@@ -1258,6 +1261,7 @@ class WorkflowsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1330,6 +1334,7 @@ class WorkflowsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1402,6 +1407,7 @@ class WorkflowsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4134,6 +4140,7 @@ class WorkflowsApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
+        include_exec_count: Annotated[Optional[StrictBool], Field(description="Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4155,6 +4162,8 @@ class WorkflowsApi:
         :type limit: int
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
+        :param include_exec_count: Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.
+        :type include_exec_count: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4180,6 +4189,7 @@ class WorkflowsApi:
         _param = self._list_workflows_v1_serialize(
             limit=limit,
             offset=offset,
+            include_exec_count=include_exec_count,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4210,6 +4220,7 @@ class WorkflowsApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
+        include_exec_count: Annotated[Optional[StrictBool], Field(description="Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4231,6 +4242,8 @@ class WorkflowsApi:
         :type limit: int
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
+        :param include_exec_count: Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.
+        :type include_exec_count: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4256,6 +4269,7 @@ class WorkflowsApi:
         _param = self._list_workflows_v1_serialize(
             limit=limit,
             offset=offset,
+            include_exec_count=include_exec_count,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4286,6 +4300,7 @@ class WorkflowsApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
+        include_exec_count: Annotated[Optional[StrictBool], Field(description="Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4307,6 +4322,8 @@ class WorkflowsApi:
         :type limit: int
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
+        :param include_exec_count: Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.
+        :type include_exec_count: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4332,6 +4349,7 @@ class WorkflowsApi:
         _param = self._list_workflows_v1_serialize(
             limit=limit,
             offset=offset,
+            include_exec_count=include_exec_count,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4357,6 +4375,7 @@ class WorkflowsApi:
         self,
         limit,
         offset,
+        include_exec_count,
         _request_auth,
         _content_type,
         _headers,
@@ -4386,6 +4405,10 @@ class WorkflowsApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if include_exec_count is not None:
+            
+            _query_params.append(('includeExecCount', include_exec_count))
             
         # process the header parameters
         # process the form parameters
@@ -4482,9 +4505,10 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4558,9 +4582,10 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4634,9 +4659,10 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4786,9 +4812,10 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4862,9 +4889,10 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4938,9 +4966,10 @@ class WorkflowsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Workflow",
-            '400': "ErrorResponseDto",
+            '400': "CreateWorkflowV1400Response",
             '401': "ListWorkflowsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5090,7 +5119,7 @@ class WorkflowsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TestExternalExecuteWorkflowV1200Response",
             '400': "ErrorResponseDto",
-            '401': "ListWorkflowsV1401Response",
+            '401': "CreateExternalExecuteWorkflowV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
@@ -5166,7 +5195,7 @@ class WorkflowsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TestExternalExecuteWorkflowV1200Response",
             '400': "ErrorResponseDto",
-            '401': "ListWorkflowsV1401Response",
+            '401': "CreateExternalExecuteWorkflowV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",
@@ -5242,7 +5271,7 @@ class WorkflowsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TestExternalExecuteWorkflowV1200Response",
             '400': "ErrorResponseDto",
-            '401': "ListWorkflowsV1401Response",
+            '401': "CreateExternalExecuteWorkflowV1401Response",
             '403': "ErrorResponseDto",
             '429': "ListWorkflowsV1429Response",
             '500': "ErrorResponseDto",

@@ -30,7 +30,8 @@ class SourceSchemasInner(BaseModel):
     type: Optional[StrictStr] = Field(default=None, description="Type of object being referenced.")
     id: Optional[StrictStr] = Field(default=None, description="Schema ID.")
     name: Optional[StrictStr] = Field(default=None, description="Schema's human-readable display name.")
-    __properties: ClassVar[List[str]] = ["type", "id", "name"]
+    configuration: Optional[Dict[str, Any]] = Field(default=None, description="Extra configuration of the schema, for example the group member attribute of a group schema or the dataset and resource of a resource schema. This is an empty object when the schema has no extra configuration.")
+    __properties: ClassVar[List[str]] = ["type", "id", "name", "configuration"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -72,8 +73,10 @@ class SourceSchemasInner(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "configuration",
         ])
 
         _dict = self.model_dump(
@@ -95,7 +98,8 @@ class SourceSchemasInner(BaseModel):
         _obj = cls.model_validate({
             "type": obj.get("type"),
             "id": obj.get("id"),
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "configuration": obj.get("configuration")
         })
         return _obj
 

@@ -772,6 +772,14 @@ with ApiClient(configuration) as api_client:
           "type" : "OpenLDAP - Direct",
           "connectorClass" : "sailpoint.connector.LDAPConnector",
           "connectionType" : "file",
+          "accountsFile" : {
+            "bucket" : "bucket",
+            "expired" : false,
+            "name" : "employees.csv",
+            "expiry" : "2026-08-22T00:00Z",
+            "uploadTime" : "2025-12-11T15:54:48.272551Z",
+            "key" : "acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv"
+          },
           "features" : [ "PROVISIONING", "NO_PERMISSIONS_PROVISIONING", "GROUPS_HAVE_MEMBERS" ],
           "passwordPolicies" : [ {
             "type" : "PASSWORD_POLICY",
@@ -800,6 +808,16 @@ with ApiClient(configuration) as api_client:
             "id" : "2c91808568c529c60168cca6f90c2222",
             "type" : "GOVERNANCE_GROUP"
           },
+          "entitlementFiles" : {
+            "group" : {
+              "name" : "demo_source_entitlements.csv",
+              "key" : "gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv",
+              "uploadTime" : "2026-08-14T15:21:23.966313491Z",
+              "expiry" : "2026-08-22T00:00Z",
+              "expired" : true,
+              "bucket" : null
+            }
+          },
           "accountCorrelationRule" : {
             "name" : "Example Rule",
             "id" : "2c918085708c274401708c2a8a760001",
@@ -823,6 +841,21 @@ with ApiClient(configuration) as api_client:
           },
           "connector" : "active-directory",
           "healthy" : true,
+          "meta" : {
+            "skippedFields" : [ "managementWorkgroup" ],
+            "additionalFields" : [ "schemas", "connectorAttributes" ],
+            "warnings" : [ {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            }, {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            } ]
+          },
           "schemas" : [ {
             "type" : "CONNECTOR_SCHEMA",
             "id" : "2c9180835d191a86015d28455b4b232a",
@@ -927,7 +960,7 @@ with ApiClient(configuration) as api_client:
 
 ## delete-native-change-detection-config-v1
 Delete native change detection configuration
-Deletes the native change detection configuration for the source specified by the given ID.
+Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-native-change-detection-config-v-1)
 
@@ -947,7 +980,6 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -1608,7 +1640,7 @@ with ApiClient(configuration) as api_client:
 
 ## get-account-delete-approval-config-v1
 Human Account Deletion Approval Config
-The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object.
+The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration.
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-account-delete-approval-config-v-1)
@@ -1629,7 +1661,6 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -1903,7 +1934,7 @@ with ApiClient(configuration) as api_client:
 
 ## get-native-change-detection-config-v1
 Native change detection configuration
-This API returns the existing native change detection configuration for a source specified by the given ID.
+This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-native-change-detection-config-v-1)
 
@@ -1923,7 +1954,6 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -3406,8 +3436,6 @@ with ApiClient(configuration) as api_client:
 Upload connector file to source
 This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
-**This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/import-connector-file-v-1)
 
 ### Parameters 
@@ -3743,6 +3771,7 @@ with ApiClient(configuration) as api_client:
 Get Password Policy for source
 This API can be used to get Password Policy in IdentityNow for the specified Source.
 Source must support PASSWORD feature.
+If the source does not exist, the API returns an empty list.
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/list-password-policy-holders-on-source-v-1)
@@ -3766,7 +3795,6 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -4042,10 +4070,10 @@ Path   | source_id | **str** | True  | The ID of the Source
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | The result of pinging connection with the source connector. | StatusResponse |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid, for example when the source type does not support this operation. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
+404 | Not Found - Returned if the source does not exist. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -4127,6 +4155,7 @@ with ApiClient(configuration) as api_client:
     id = '2c9180835d191a86015d28455b4a2329' # str | The source id # str | The source id
     correlation_config = '''{
           "attributeAssignments" : [ {
+            "sequence" : 1,
             "filterString" : "first_name == \"John\"",
             "ignoreCase" : false,
             "complex" : false,
@@ -4135,6 +4164,7 @@ with ApiClient(configuration) as api_client:
             "operation" : "EQ",
             "matchMode" : "ANYWHERE"
           }, {
+            "sequence" : 1,
             "filterString" : "first_name == \"John\"",
             "ignoreCase" : false,
             "complex" : false,
@@ -4186,7 +4216,6 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -4210,6 +4239,7 @@ with ApiClient(configuration) as api_client:
           "selectedEntitlements" : [ "memberOf", "memberOfSharedMailbox" ],
           "operations" : [ "ACCOUNT_UPDATED", "ACCOUNT_DELETED" ],
           "selectedNonEntitlementAttributes" : [ "lastName", "phoneNumber", "objectType", "servicePrincipalName" ],
+          "caseSensitive" : true,
           "allNonEntitlementAttributes" : false,
           "allEntitlements" : false,
           "enabled" : true
@@ -4908,6 +4938,14 @@ with ApiClient(configuration) as api_client:
           "type" : "OpenLDAP - Direct",
           "connectorClass" : "sailpoint.connector.LDAPConnector",
           "connectionType" : "file",
+          "accountsFile" : {
+            "bucket" : "bucket",
+            "expired" : false,
+            "name" : "employees.csv",
+            "expiry" : "2026-08-22T00:00Z",
+            "uploadTime" : "2025-12-11T15:54:48.272551Z",
+            "key" : "acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv"
+          },
           "features" : [ "PROVISIONING", "NO_PERMISSIONS_PROVISIONING", "GROUPS_HAVE_MEMBERS" ],
           "passwordPolicies" : [ {
             "type" : "PASSWORD_POLICY",
@@ -4936,6 +4974,16 @@ with ApiClient(configuration) as api_client:
             "id" : "2c91808568c529c60168cca6f90c2222",
             "type" : "GOVERNANCE_GROUP"
           },
+          "entitlementFiles" : {
+            "group" : {
+              "name" : "demo_source_entitlements.csv",
+              "key" : "gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv",
+              "uploadTime" : "2026-08-14T15:21:23.966313491Z",
+              "expiry" : "2026-08-22T00:00Z",
+              "expired" : true,
+              "bucket" : null
+            }
+          },
           "accountCorrelationRule" : {
             "name" : "Example Rule",
             "id" : "2c918085708c274401708c2a8a760001",
@@ -4959,6 +5007,21 @@ with ApiClient(configuration) as api_client:
           },
           "connector" : "active-directory",
           "healthy" : true,
+          "meta" : {
+            "skippedFields" : [ "managementWorkgroup" ],
+            "additionalFields" : [ "schemas", "connectorAttributes" ],
+            "warnings" : [ {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            }, {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            } ]
+          },
           "schemas" : [ {
             "type" : "CONNECTOR_SCHEMA",
             "id" : "2c9180835d191a86015d28455b4b232a",
@@ -5016,10 +5079,10 @@ Path   | source_id | **str** | True  | The ID of the Source
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | List of resource objects that was fetched from the source connector. | ResourceObjectsResponse |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid, for example when the source type does not support this operation. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
+404 | Not Found - Returned if the source does not exist. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -5179,7 +5242,7 @@ Path   | id | **str** | True  | The Source id
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | A Source Sync job | SourceSyncJob |  -  |
+202 | The synchronization started. When the feature flag GOV_ARSENAL_ENABLE_SOURCE_ACCOUNTS_EVENT_UPDATES is on, the body is empty and the &#x60;X-Total-Count&#x60; header gives the number of accounts to synchronize (0 when the source has no accounts). When the flag is off, the body is the Source Sync job. | SourceSyncJob |  * X-Total-Count - The number of accounts that the synchronization processes. Returned only when the body is empty.  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -5241,10 +5304,10 @@ Path   | source_id | **str** | True  | The ID of the Source
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | The result of testing source connector configuration with response from it. | StatusResponse |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid, for example when the source type does not support this operation. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
+404 | Not Found - Returned if the source does not exist. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -5300,10 +5363,10 @@ Path   | source_id | **str** | True  | The ID of the Source.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | The result of checking connection to the source connector with response from it. | StatusResponse |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid, for example when the source type does not support this operation. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
+404 | Not Found - Returned if the source does not exist. The body is either the standard error response or a connector error response. | TestSourceConnectionV1400Response |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -5360,11 +5423,10 @@ Path   | source_id | **str** | True  | Human account source ID.
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | This response indicates the PATCH operation succeeded and the API returns the updated AccountDeleteConfigDto object. | AccountDeleteConfigDto |  -  |
+202 | This response indicates the PATCH operation was accepted and the API returns the updated AccountDeleteConfigDto object. | AccountDeleteConfigDto |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -5426,7 +5488,7 @@ Path   | source_id | **str** | True  | machine account source ID.
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | This response indicates the PATCH operation succeeded and the API returns the updated AccountDeleteConfigDto object. | AccountDeleteConfigDto |  -  |
+202 | This response indicates the PATCH operation was accepted and the API returns the updated AccountDeleteConfigDto object. | AccountDeleteConfigDto |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -5473,6 +5535,7 @@ with ApiClient(configuration) as api_client:
 Update password policy
 This API can be used to set up or update Password Policy in IdentityNow for the specified Source.
 Source must support PASSWORD feature.
+If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/update-password-policy-holders-v-1)
@@ -5494,7 +5557,6 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSourcesV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSourcesV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 

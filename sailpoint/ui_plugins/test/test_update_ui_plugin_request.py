@@ -45,9 +45,9 @@ class TestUpdateUIPluginRequest(unittest.TestCase):
                         required_capabilities = ["ORG_ADMIN"], 
                         restrict_to_users = ["2c9180867b5f4b3e8a1c2d3e4f5a6b7c"], )
                     ],
-                content_security_policies = {"default-src":["'self'"]},
-                permission_policy = {"default-src":["'self'"]},
-                iframe_allow = {"default-src":["'self'"]},
+                content_security_policies = {"style-src":["'unsafe-inline'"]},
+                permission_policy = {"style-src":["'unsafe-inline'"]},
+                iframe_allow = {"style-src":["'unsafe-inline'"]},
                 iframe_sandbox = ["allow-modals","allow-popups"],
                 state = 'ENABLED'
             )

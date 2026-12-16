@@ -83,6 +83,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AggregationFile](sailpoint/multi_host_integration/docs/AggregationFile.md)
  - [ArrayInner](sailpoint/multi_host_integration/docs/ArrayInner.md)
  - [ErrorMessageDto](sailpoint/multi_host_integration/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/multi_host_integration/docs/ErrorResponseDto.md)
@@ -107,14 +108,17 @@ Class | Method | HTTP request | Description
  - [MultiHostIntegrationsCreateOwner](sailpoint/multi_host_integration/docs/MultiHostIntegrationsCreateOwner.md)
  - [MultiHostIntegrationsCreateSources](sailpoint/multi_host_integration/docs/MultiHostIntegrationsCreateSources.md)
  - [MultiHostIntegrationsManagementWorkgroup](sailpoint/multi_host_integration/docs/MultiHostIntegrationsManagementWorkgroup.md)
- - [MultiHostIntegrationsManagerCorrelationMapping](sailpoint/multi_host_integration/docs/MultiHostIntegrationsManagerCorrelationMapping.md)
  - [MultiHostIntegrationsManagerCorrelationRule](sailpoint/multi_host_integration/docs/MultiHostIntegrationsManagerCorrelationRule.md)
+ - [MultiHostIntegrationsMeta](sailpoint/multi_host_integration/docs/MultiHostIntegrationsMeta.md)
  - [MultiHostIntegrationsOwner](sailpoint/multi_host_integration/docs/MultiHostIntegrationsOwner.md)
  - [MultiHostIntegrationsPasswordPoliciesInner](sailpoint/multi_host_integration/docs/MultiHostIntegrationsPasswordPoliciesInner.md)
  - [MultiHostIntegrationsSchemasInner](sailpoint/multi_host_integration/docs/MultiHostIntegrationsSchemasInner.md)
  - [MultiHostSources](sailpoint/multi_host_integration/docs/MultiHostSources.md)
  - [MultiHostSourcesBeforeProvisioningRule](sailpoint/multi_host_integration/docs/MultiHostSourcesBeforeProvisioningRule.md)
+ - [MultiHostSourcesSchemasInner](sailpoint/multi_host_integration/docs/MultiHostSourcesSchemasInner.md)
  - [SourceCreationErrors](sailpoint/multi_host_integration/docs/SourceCreationErrors.md)
+ - [SourceMeta](sailpoint/multi_host_integration/docs/SourceMeta.md)
+ - [SourceMetaWarningsInner](sailpoint/multi_host_integration/docs/SourceMetaWarningsInner.md)
  - [TestSourceConnectionMultihostV1200Response](sailpoint/multi_host_integration/docs/TestSourceConnectionMultihostV1200Response.md)
  - [UpdateMultiHostSourcesV1RequestInner](sailpoint/multi_host_integration/docs/UpdateMultiHostSourcesV1RequestInner.md)
  - [UpdateMultiHostSourcesV1RequestInnerValue](sailpoint/multi_host_integration/docs/UpdateMultiHostSourcesV1RequestInnerValue.md)

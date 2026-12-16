@@ -20,6 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.managed_clients.models.deployed_process import DeployedProcess
 from sailpoint.managed_clients.models.managed_client_health_indicators_body_health_indicators import ManagedClientHealthIndicatorsBodyHealthIndicators
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,13 +30,13 @@ class ManagedClientHealthIndicatorsBody(BaseModel):
     Health indicator details from the Managed Client
     """ # noqa: E501
     alert_key: Optional[StrictStr] = Field(default=None, description="Health indicator alert key", alias="alertKey")
-    id: StrictStr = Field(description="Unique identifier for the health report")
-    cluster_id: StrictStr = Field(description="Cluster ID the health report belongs to", alias="clusterId")
-    api_user: StrictStr = Field(description="API user ID sending the health data", alias="apiUser")
+    id: Optional[StrictStr] = Field(description="Unique identifier for the health report")
+    cluster_id: Optional[StrictStr] = Field(description="Cluster ID the health report belongs to", alias="clusterId")
+    api_user: Optional[StrictStr] = Field(description="API user ID sending the health data", alias="apiUser")
     ccg_etag: Optional[StrictStr] = Field(default=None, description="ETag value for CCG version control")
     ccg_pin: Optional[StrictStr] = Field(default=None, description="PIN value for CCG validation")
     cookbook_etag: Optional[StrictStr] = Field(default=None, description="ETag for cookbook version")
-    hostname: StrictStr = Field(description="Hostname of the Managed Client")
+    hostname: Optional[StrictStr] = Field(description="Hostname of the Managed Client")
     internal_ip: Optional[StrictStr] = Field(default=None, description="Internal IP address of the Managed Client")
     last_seen: Optional[StrictStr] = Field(default=None, description="Epoch timestamp (in millis) when last seen", alias="lastSeen")
     since_seen: Optional[StrictStr] = Field(default=None, description="Seconds since last seen", alias="sinceSeen")
@@ -45,30 +46,33 @@ class ManagedClientHealthIndicatorsBody(BaseModel):
     state: Optional[StrictStr] = Field(default=None, description="Optional state value from the client")
     status: StrictStr = Field(description="Status of the client at the time of report")
     uuid: Optional[StrictStr] = Field(default=None, description="Optional UUID from the client")
-    product: StrictStr = Field(description="Product type (e.g., idn)")
+    product: Optional[StrictStr] = Field(description="Product type (e.g., idn)")
     va_version: Optional[StrictStr] = Field(default=None, description="VA version installed on the client")
-    platform_version: StrictStr = Field(description="Version of the platform on which VA is running")
-    os_version: StrictStr = Field(description="Operating system version")
-    os_type: StrictStr = Field(description="Operating system type")
-    hypervisor: StrictStr = Field(description="Virtualization platform used")
-    consolidated_health_indicators_status: StrictStr = Field(description="Consolidated health indicator status", alias="consolidatedHealthIndicatorsStatus")
+    platform_version: Optional[StrictStr] = Field(description="Version of the platform on which VA is running")
+    os_version: Optional[StrictStr] = Field(description="Operating system version")
+    os_type: Optional[StrictStr] = Field(description="Operating system type")
+    hypervisor: Optional[StrictStr] = Field(description="Virtualization platform used")
+    consolidated_health_indicators_status: Optional[StrictStr] = Field(description="Consolidated health indicator status. Null when the client has reported no health indicators.", alias="consolidatedHealthIndicatorsStatus")
     last_notified_ccg_version: Optional[StrictStr] = Field(default=None, description="The last CCG version for which notification was sent", alias="lastNotifiedCcgVersion")
-    deployed_processes: Optional[StrictStr] = Field(default=None, description="Information about deployed processes")
-    health_indicators: ManagedClientHealthIndicatorsBodyHealthIndicators
-    __properties: ClassVar[List[str]] = ["alertKey", "id", "clusterId", "apiUser", "ccg_etag", "ccg_pin", "cookbook_etag", "hostname", "internal_ip", "lastSeen", "sinceSeen", "sinceSeenMillis", "localDev", "stacktrace", "state", "status", "uuid", "product", "va_version", "platform_version", "os_version", "os_type", "hypervisor", "consolidatedHealthIndicatorsStatus", "lastNotifiedCcgVersion", "deployed_processes", "health_indicators"]
+    deployed_processes: Optional[List[DeployedProcess]] = Field(default=None, description="Information about deployed processes. Null when the client has reported none.", alias="deployedProcesses")
+    health_indicators: Optional[ManagedClientHealthIndicatorsBodyHealthIndicators]
+    __properties: ClassVar[List[str]] = ["alertKey", "id", "clusterId", "apiUser", "ccg_etag", "ccg_pin", "cookbook_etag", "hostname", "internal_ip", "lastSeen", "sinceSeen", "sinceSeenMillis", "localDev", "stacktrace", "state", "status", "uuid", "product", "va_version", "platform_version", "os_version", "os_type", "hypervisor", "consolidatedHealthIndicatorsStatus", "lastNotifiedCcgVersion", "deployedProcesses", "health_indicators"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['NORMAL', 'UNDEFINED', 'WARNING', 'ERROR', 'FAILED']):
-            warnings.warn(f"must be one of enum values ('NORMAL', 'UNDEFINED', 'WARNING', 'ERROR', 'FAILED') unknown value: {value}")
+        if value not in set(['NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY']):
+            warnings.warn(f"must be one of enum values ('NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY') unknown value: {value}")
         return value
 
     @field_validator('consolidated_health_indicators_status')
     def consolidated_health_indicators_status_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['NORMAL', 'WARNING', 'ERROR']):
-            warnings.warn(f"must be one of enum values ('NORMAL', 'WARNING', 'ERROR') unknown value: {value}")
+        if value is None:
+            return value
+
+        if value not in set(['NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY']):
+            warnings.warn(f"must be one of enum values ('NORMAL', 'UNDEFINED', 'NOT_CONFIGURED', 'NO_CLIENTS', 'CONFIGURING', 'WARNING', 'ERROR', 'FAILED', 'BUSY') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -112,6 +116,13 @@ class ManagedClientHealthIndicatorsBody(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in deployed_processes (list)
+        _items = []
+        if self.deployed_processes:
+            for _item_deployed_processes in self.deployed_processes:
+                if _item_deployed_processes:
+                    _items.append(_item_deployed_processes.to_dict())
+            _dict['deployedProcesses'] = _items
         # override the default output from pydantic by calling `to_dict()` of health_indicators
         if self.health_indicators:
             _dict['health_indicators'] = self.health_indicators.to_dict()
@@ -119,6 +130,21 @@ class ManagedClientHealthIndicatorsBody(BaseModel):
         # and model_fields_set contains the field
         if self.alert_key is None and "alert_key" in self.model_fields_set:
             _dict['alertKey'] = None
+
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
+        # set to None if cluster_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.cluster_id is None and "cluster_id" in self.model_fields_set:
+            _dict['clusterId'] = None
+
+        # set to None if api_user (nullable) is None
+        # and model_fields_set contains the field
+        if self.api_user is None and "api_user" in self.model_fields_set:
+            _dict['apiUser'] = None
 
         # set to None if ccg_etag (nullable) is None
         # and model_fields_set contains the field
@@ -135,6 +161,31 @@ class ManagedClientHealthIndicatorsBody(BaseModel):
         if self.cookbook_etag is None and "cookbook_etag" in self.model_fields_set:
             _dict['cookbook_etag'] = None
 
+        # set to None if hostname (nullable) is None
+        # and model_fields_set contains the field
+        if self.hostname is None and "hostname" in self.model_fields_set:
+            _dict['hostname'] = None
+
+        # set to None if internal_ip (nullable) is None
+        # and model_fields_set contains the field
+        if self.internal_ip is None and "internal_ip" in self.model_fields_set:
+            _dict['internal_ip'] = None
+
+        # set to None if last_seen (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_seen is None and "last_seen" in self.model_fields_set:
+            _dict['lastSeen'] = None
+
+        # set to None if since_seen (nullable) is None
+        # and model_fields_set contains the field
+        if self.since_seen is None and "since_seen" in self.model_fields_set:
+            _dict['sinceSeen'] = None
+
+        # set to None if since_seen_millis (nullable) is None
+        # and model_fields_set contains the field
+        if self.since_seen_millis is None and "since_seen_millis" in self.model_fields_set:
+            _dict['sinceSeenMillis'] = None
+
         # set to None if stacktrace (nullable) is None
         # and model_fields_set contains the field
         if self.stacktrace is None and "stacktrace" in self.model_fields_set:
@@ -150,15 +201,55 @@ class ManagedClientHealthIndicatorsBody(BaseModel):
         if self.uuid is None and "uuid" in self.model_fields_set:
             _dict['uuid'] = None
 
+        # set to None if product (nullable) is None
+        # and model_fields_set contains the field
+        if self.product is None and "product" in self.model_fields_set:
+            _dict['product'] = None
+
         # set to None if va_version (nullable) is None
         # and model_fields_set contains the field
         if self.va_version is None and "va_version" in self.model_fields_set:
             _dict['va_version'] = None
 
+        # set to None if platform_version (nullable) is None
+        # and model_fields_set contains the field
+        if self.platform_version is None and "platform_version" in self.model_fields_set:
+            _dict['platform_version'] = None
+
+        # set to None if os_version (nullable) is None
+        # and model_fields_set contains the field
+        if self.os_version is None and "os_version" in self.model_fields_set:
+            _dict['os_version'] = None
+
+        # set to None if os_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.os_type is None and "os_type" in self.model_fields_set:
+            _dict['os_type'] = None
+
+        # set to None if hypervisor (nullable) is None
+        # and model_fields_set contains the field
+        if self.hypervisor is None and "hypervisor" in self.model_fields_set:
+            _dict['hypervisor'] = None
+
+        # set to None if consolidated_health_indicators_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.consolidated_health_indicators_status is None and "consolidated_health_indicators_status" in self.model_fields_set:
+            _dict['consolidatedHealthIndicatorsStatus'] = None
+
+        # set to None if last_notified_ccg_version (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_notified_ccg_version is None and "last_notified_ccg_version" in self.model_fields_set:
+            _dict['lastNotifiedCcgVersion'] = None
+
         # set to None if deployed_processes (nullable) is None
         # and model_fields_set contains the field
         if self.deployed_processes is None and "deployed_processes" in self.model_fields_set:
-            _dict['deployed_processes'] = None
+            _dict['deployedProcesses'] = None
+
+        # set to None if health_indicators (nullable) is None
+        # and model_fields_set contains the field
+        if self.health_indicators is None and "health_indicators" in self.model_fields_set:
+            _dict['health_indicators'] = None
 
         return _dict
 
@@ -197,7 +288,7 @@ class ManagedClientHealthIndicatorsBody(BaseModel):
             "hypervisor": obj.get("hypervisor"),
             "consolidatedHealthIndicatorsStatus": obj.get("consolidatedHealthIndicatorsStatus"),
             "lastNotifiedCcgVersion": obj.get("lastNotifiedCcgVersion"),
-            "deployed_processes": obj.get("deployed_processes"),
+            "deployedProcesses": [DeployedProcess.from_dict(_item) for _item in obj["deployedProcesses"]] if obj.get("deployedProcesses") is not None else None,
             "health_indicators": ManagedClientHealthIndicatorsBodyHealthIndicators.from_dict(obj["health_indicators"]) if obj.get("health_indicators") is not None else None
         })
         return _obj

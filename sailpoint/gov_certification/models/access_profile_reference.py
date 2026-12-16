@@ -29,7 +29,7 @@ class AccessProfileReference(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The id of the Access Profile")
     name: Optional[StrictStr] = Field(default=None, description="Name of the Access Profile")
-    description: Optional[StrictStr] = Field(default=None, description="Information about the Access Profile")
+    description: Optional[StrictStr] = Field(default=None, description="Information about the Access Profile. It is null when the Access Profile has no description.")
     __properties: ClassVar[List[str]] = ["id", "name", "description"]
 
     model_config = ConfigDict(
@@ -71,6 +71,11 @@ class AccessProfileReference(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
         return _dict
 
     @classmethod

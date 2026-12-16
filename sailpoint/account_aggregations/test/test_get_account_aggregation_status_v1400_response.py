@@ -35,7 +35,8 @@ class TestGetAccountAggregationStatusV1400Response(unittest.TestCase):
         model = GetAccountAggregationStatusV1400Response()
         if include_optional:
             return GetAccountAggregationStatusV1400Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetAccountAggregationStatusV1400Response(

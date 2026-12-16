@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -30,9 +30,10 @@ class RecommendationConfigDto(BaseModel):
     """ # noqa: E501
     recommender_features: Optional[List[StrictStr]] = Field(default=None, description="List of identity attributes to use for calculating certification recommendations", alias="recommenderFeatures")
     peer_group_percentage_threshold: Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]] = Field(default=None, description="The percent value that the recommendation calculation must surpass to produce a YES recommendation", alias="peerGroupPercentageThreshold")
+    revoke_over_days_not_used: Optional[StrictInt] = Field(default=None, description="The number of days that an entitlement can stay unused before the recommendation calculation recommends that it is revoked.", alias="revokeOverDaysNotUsed")
     run_auto_select_once: Optional[StrictBool] = Field(default=False, description="If true, rulesRecommenderConfig will be refreshed with new programatically selected attribute and threshold values on the next pipeline run", alias="runAutoSelectOnce")
     only_tune_threshold: Optional[StrictBool] = Field(default=False, description="If true, rulesRecommenderConfig will be refreshed with new programatically selected threshold values on the next pipeline run", alias="onlyTuneThreshold")
-    __properties: ClassVar[List[str]] = ["recommenderFeatures", "peerGroupPercentageThreshold", "runAutoSelectOnce", "onlyTuneThreshold"]
+    __properties: ClassVar[List[str]] = ["recommenderFeatures", "peerGroupPercentageThreshold", "revokeOverDaysNotUsed", "runAutoSelectOnce", "onlyTuneThreshold"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +74,11 @@ class RecommendationConfigDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if revoke_over_days_not_used (nullable) is None
+        # and model_fields_set contains the field
+        if self.revoke_over_days_not_used is None and "revoke_over_days_not_used" in self.model_fields_set:
+            _dict['revokeOverDaysNotUsed'] = None
+
         return _dict
 
     @classmethod
@@ -87,6 +93,7 @@ class RecommendationConfigDto(BaseModel):
         _obj = cls.model_validate({
             "recommenderFeatures": obj.get("recommenderFeatures"),
             "peerGroupPercentageThreshold": obj.get("peerGroupPercentageThreshold"),
+            "revokeOverDaysNotUsed": obj.get("revokeOverDaysNotUsed"),
             "runAutoSelectOnce": obj.get("runAutoSelectOnce") if obj.get("runAutoSelectOnce") is not None else False,
             "onlyTuneThreshold": obj.get("onlyTuneThreshold") if obj.get("onlyTuneThreshold") is not None else False
         })

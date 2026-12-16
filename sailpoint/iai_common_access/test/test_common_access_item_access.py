@@ -37,6 +37,7 @@ class TestCommonAccessItemAccess(unittest.TestCase):
             return CommonAccessItemAccess(
                 id = '',
                 type = 'ACCESS_PROFILE',
+                common_access_type = 'UNSET',
                 name = '',
                 description = '',
                 owner_name = '',

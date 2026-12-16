@@ -37,6 +37,7 @@ class TestSubscriptionPutRequest(unittest.TestCase):
             return SubscriptionPutRequest(
                 name = 'Access request subscription',
                 description = 'Access requested to site xyz',
+                trigger_id = 'idn:access-request-post-approval',
                 type = 'HTTP',
                 response_deadline = 'PT1H',
                 http_config = sailpoint.triggers.models.http_config.Http Config(
@@ -56,6 +57,8 @@ class TestSubscriptionPutRequest(unittest.TestCase):
             )
         else:
             return SubscriptionPutRequest(
+                trigger_id = 'idn:access-request-post-approval',
+                type = 'HTTP',
         )
         """
 

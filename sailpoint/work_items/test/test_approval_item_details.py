@@ -41,7 +41,9 @@ class TestApprovalItemDetails(unittest.TestCase):
                 name = 'emailAddress',
                 operation = 'update',
                 value = 'a@b.com',
-                state = None
+                state = None,
+                reviewer_comment = 'Approved for the Q3 project.',
+                reviewer_comment_date = '2024-03-07T05:00Z'
             )
         else:
             return ApprovalItemDetails(

@@ -42,7 +42,8 @@ class TemplateDtoDefault(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="The description of the default template")
     slack_template: Optional[TemplateSlack] = Field(default=None, alias="slackTemplate")
     teams_template: Optional[TemplateTeams] = Field(default=None, alias="teamsTemplate")
-    __properties: ClassVar[List[str]] = ["key", "name", "medium", "locale", "subject", "header", "body", "footer", "from", "replyTo", "description", "slackTemplate", "teamsTemplate"]
+    inbox_template: Optional[Dict[str, Any]] = Field(default=None, description="The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version.", alias="inboxTemplate")
+    __properties: ClassVar[List[str]] = ["key", "name", "medium", "locale", "subject", "header", "body", "footer", "from", "replyTo", "description", "slackTemplate", "teamsTemplate", "inboxTemplate"]
 
     @field_validator('medium')
     def medium_validate_enum(cls, value):
@@ -139,6 +140,11 @@ class TemplateDtoDefault(BaseModel):
         if self.teams_template is None and "teams_template" in self.model_fields_set:
             _dict['teamsTemplate'] = None
 
+        # set to None if inbox_template (nullable) is None
+        # and model_fields_set contains the field
+        if self.inbox_template is None and "inbox_template" in self.model_fields_set:
+            _dict['inboxTemplate'] = None
+
         return _dict
 
     @classmethod
@@ -163,7 +169,8 @@ class TemplateDtoDefault(BaseModel):
             "replyTo": obj.get("replyTo"),
             "description": obj.get("description"),
             "slackTemplate": TemplateSlack.from_dict(obj["slackTemplate"]) if obj.get("slackTemplate") is not None else None,
-            "teamsTemplate": TemplateTeams.from_dict(obj["teamsTemplate"]) if obj.get("teamsTemplate") is not None else None
+            "teamsTemplate": TemplateTeams.from_dict(obj["teamsTemplate"]) if obj.get("teamsTemplate") is not None else None,
+            "inboxTemplate": obj.get("inboxTemplate")
         })
         return _obj
 

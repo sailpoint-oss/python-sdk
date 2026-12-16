@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class WorkflowDefinition(BaseModel):
     """
-    The map of steps that the workflow will execute.
+    The map of steps that the workflow will execute. It can be null in responses for a workflow that has no definition yet.
     """ # noqa: E501
     start: Optional[StrictStr] = Field(default=None, description="The name of the starting step.")
     steps: Optional[Dict[str, Any]] = Field(default=None, description="One or more step objects that comprise this workflow.  Please see the Workflow documentation to see the JSON schema for each step type.")

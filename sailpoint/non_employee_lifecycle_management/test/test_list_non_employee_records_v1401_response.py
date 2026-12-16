@@ -35,7 +35,8 @@ class TestListNonEmployeeRecordsV1401Response(unittest.TestCase):
         model = ListNonEmployeeRecordsV1401Response()
         if include_optional:
             return ListNonEmployeeRecordsV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListNonEmployeeRecordsV1401Response(

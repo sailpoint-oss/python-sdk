@@ -35,9 +35,7 @@ class TestIdentityCompareResponse(unittest.TestCase):
         model = IdentityCompareResponse()
         if include_optional:
             return IdentityCompareResponse(
-                access_item_diff = {
-                    'key' : None
-                    }
+                access_items_diff = {"role":{"accessAdded":2,"accessRemoved":3},"entitlement":{"accessAdded":4,"accessRemoved":0},"accessProfile":{"accessAdded":0,"accessRemoved":1}}
             )
         else:
             return IdentityCompareResponse(

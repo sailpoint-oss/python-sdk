@@ -36,7 +36,8 @@ class TestLicense(unittest.TestCase):
         if include_optional:
             return License(
                 license_id = 'idn:access-request',
-                legacy_feature_name = 'ACCESS_REQUEST'
+                legacy_feature_name = 'ACCESS_REQUEST',
+                tier_id = 'idn:saas-workflows-atlasent'
             )
         else:
             return License(

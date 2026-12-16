@@ -155,7 +155,6 @@ Code | Description  | Data Type | Response headers |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -218,10 +217,9 @@ Path   | key | **str** | True  | Technical name of the Attribute.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | OK - Attribute deleted successfully | TrackerKeyDTO |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid. This API also returns 400 (not 404) with detail code \&quot;400.1.404 Referenced object not found\&quot; when the attribute key or the attribute value in the path does not exist. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 410 | Gone - returned if the requested operation is not yet available for your tenant because the underlying capability is still being rolled out. | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
@@ -280,10 +278,9 @@ Path   | value | **str** | True  | Technical name of the Attribute value.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | OK - Attribute value deleted successfully | TrackerValueDTO |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid. This API also returns 400 (not 404) with detail code \&quot;400.1.404 Referenced object not found\&quot; when the attribute key or the attribute value in the path does not exist. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 410 | Gone - returned if the requested operation is not yet available for your tenant because the underlying capability is still being rolled out. | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
@@ -341,10 +338,9 @@ Path   | key | **str** | True  | Technical name of the Attribute.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | OK | AttributeDTO |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid. This API also returns 400 (not 404) with detail code \&quot;400.1.404 Referenced object not found\&quot; when the attribute key or the attribute value in the path does not exist. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -401,10 +397,9 @@ Path   | value | **str** | True  | Technical name of the Attribute value.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | OK | AttributeValueDTO |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid. This API also returns 400 (not 404) with detail code \&quot;400.1.404 Referenced object not found\&quot; when the attribute key or the attribute value in the path does not exist. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -534,10 +529,9 @@ Path   | key | **str** | True  | Technical name of the Attribute.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | OK | List[AttributeValueDTO] |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid. This API also returns 400 (not 404) with detail code \&quot;400.1.404 Referenced object not found\&quot; when the attribute key or the attribute value in the path does not exist. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -602,10 +596,9 @@ Path   | key | **str** | True  | Technical name of the Attribute.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | OK - Attribute updated successfully | AttributeDTO |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid. This API also returns 400 (not 404) with detail code \&quot;400.1.404 Referenced object not found\&quot; when the attribute key or the attribute value in the path does not exist. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -667,10 +660,9 @@ Path   | value | **str** | True  | Technical name of the Attribute value.
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | OK - Attribute value updated successfully | AttributeValueDTO |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned if the request is invalid. This API also returns 400 (not 404) with detail code \&quot;400.1.404 Referenced object not found\&quot; when the attribute key or the attribute value in the path does not exist. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListAccessModelMetadataAttributeV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListAccessModelMetadataAttributeV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 
@@ -906,7 +898,7 @@ with ApiClient(configuration) as api_client:
             "query" : {
               "query" : "name:a*",
               "timeZone" : "America/Chicago",
-              "fields" : "[\"firstName,lastName,email\"]",
+              "fields" : [ "firstName", "lastName", "email" ],
               "innerHit" : {
                 "query" : "source.name:\\\"Active Directory\\\"",
                 "type" : "access"

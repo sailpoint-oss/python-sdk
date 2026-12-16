@@ -21,10 +21,13 @@ import warnings
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.approvals.models.approval_config_cron_timezone import ApprovalConfigCronTimezone
+from sailpoint.approvals.models.approval_config_email_config import ApprovalConfigEmailConfig
 from sailpoint.approvals.models.approval_config_escalation_config import ApprovalConfigEscalationConfig
 from sailpoint.approvals.models.approval_config_fallback_approver import ApprovalConfigFallbackApprover
 from sailpoint.approvals.models.approval_config_reminder_config import ApprovalConfigReminderConfig
 from sailpoint.approvals.models.approval_config_serial_chain_inner import ApprovalConfigSerialChainInner
+from sailpoint.approvals.models.approval_config_slack_config import ApprovalConfigSlackConfig
+from sailpoint.approvals.models.approval_config_teams_config import ApprovalConfigTeamsConfig
 from sailpoint.approvals.models.approval_config_timeout_config import ApprovalConfigTimeoutConfig
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,6 +36,8 @@ class ApprovalConfig(BaseModel):
     """
     Approval config Object
     """ # noqa: E501
+    id: Optional[StrictStr] = Field(default=None, description="ID of the object that this configuration applies to. It depends on `scope`: the approval ID, the domain object ID (role, access profile, entitlement or other object), the approval type, or the tenant ID. Returned in lower case.")
+    scope: Optional[StrictStr] = Field(default=None, description="Level that this configuration applies to. Configurations put with scope ROLE, ACCESS_PROFILE or ENTITLEMENT are stored and returned as DOMAIN_OBJECT.")
     reminder_config: Optional[ApprovalConfigReminderConfig] = Field(default=None, alias="reminderConfig")
     escalation_config: Optional[ApprovalConfigEscalationConfig] = Field(default=None, alias="escalationConfig")
     timeout_config: Optional[ApprovalConfigTimeoutConfig] = Field(default=None, alias="timeoutConfig")
@@ -40,10 +45,23 @@ class ApprovalConfig(BaseModel):
     serial_chain: Optional[List[ApprovalConfigSerialChainInner]] = Field(default=None, description="If the approval request has an approvalCriteria of SERIAL this chain will be used to determine the assignment order.", alias="serialChain")
     requires_comment: Optional[StrictStr] = Field(default=None, description="Determines whether a comment is required when approving or rejecting the approval request.", alias="requiresComment")
     fallback_approver: Optional[ApprovalConfigFallbackApprover] = Field(default=None, alias="fallbackApprover")
-    machine_identity_manager_assignment: Optional[StrictStr] = Field(default='MANAGER_OF_REQUESTER', description="Specifies how to treat the identity type \"MANAGER_OF\" when the requestee is a machine identity.", alias="machineIdentityManagerAssignment")
+    machine_identity_manager_assignment: Optional[StrictStr] = Field(default=None, description="Specifies how to treat the identity type \"MANAGER_OF\" when the requestee is a machine identity. If it is not set, the default is MANAGER_OF_REQUESTER.", alias="machineIdentityManagerAssignment")
     circumvent_approval_process: Optional[StrictBool] = Field(default=False, description="When true, all approvals will be created with the status \"PASSED\" effectively skipping the approval process. Note this field should only be used for Machine Account or Machine related approvals.", alias="circumventApprovalProcess")
     auto_approve: Optional[StrictStr] = Field(default=None, description="OFF will prevent the approval request from being assigned to the requester or requestee by assigning it to their manager instead. DIRECT when the requester != requestee this will cause steps assigned directly to the requester to be auto-approved. INDIRECT when the requester != requestee this will cause steps assigned to the requester or a group containing the requester to be auto-approved. SELF_REQUEST will cause steps assigned to the requester or a group containing the requester to be auto-approved whether or not the requester is the same as the requestee. This field will only be effective if requestedTarget.reauthRequired is set to false, otherwise the approval will have to be manually approved.", alias="autoApprove")
-    __properties: ClassVar[List[str]] = ["reminderConfig", "escalationConfig", "timeoutConfig", "cronTimezone", "serialChain", "requiresComment", "fallbackApprover", "machineIdentityManagerAssignment", "circumventApprovalProcess", "autoApprove"]
+    email_config: Optional[ApprovalConfigEmailConfig] = Field(default=None, alias="emailConfig")
+    teams_config: Optional[ApprovalConfigTeamsConfig] = Field(default=None, alias="teamsConfig")
+    slack_config: Optional[ApprovalConfigSlackConfig] = Field(default=None, alias="slackConfig")
+    __properties: ClassVar[List[str]] = ["id", "scope", "reminderConfig", "escalationConfig", "timeoutConfig", "cronTimezone", "serialChain", "requiresComment", "fallbackApprover", "machineIdentityManagerAssignment", "circumventApprovalProcess", "autoApprove", "emailConfig", "teamsConfig", "slackConfig"]
+
+    @field_validator('scope')
+    def scope_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['APPROVAL_REQUEST', 'DOMAIN_OBJECT', 'APPROVAL_TYPE', 'TENANT']):
+            warnings.warn(f"must be one of enum values ('APPROVAL_REQUEST', 'DOMAIN_OBJECT', 'APPROVAL_TYPE', 'TENANT') unknown value: {value}")
+        return value
 
     @field_validator('requires_comment')
     def requires_comment_validate_enum(cls, value):
@@ -136,6 +154,80 @@ class ApprovalConfig(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of fallback_approver
         if self.fallback_approver:
             _dict['fallbackApprover'] = self.fallback_approver.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of email_config
+        if self.email_config:
+            _dict['emailConfig'] = self.email_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of teams_config
+        if self.teams_config:
+            _dict['teamsConfig'] = self.teams_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of slack_config
+        if self.slack_config:
+            _dict['slackConfig'] = self.slack_config.to_dict()
+        # set to None if reminder_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.reminder_config is None and "reminder_config" in self.model_fields_set:
+            _dict['reminderConfig'] = None
+
+        # set to None if escalation_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.escalation_config is None and "escalation_config" in self.model_fields_set:
+            _dict['escalationConfig'] = None
+
+        # set to None if timeout_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.timeout_config is None and "timeout_config" in self.model_fields_set:
+            _dict['timeoutConfig'] = None
+
+        # set to None if cron_timezone (nullable) is None
+        # and model_fields_set contains the field
+        if self.cron_timezone is None and "cron_timezone" in self.model_fields_set:
+            _dict['cronTimezone'] = None
+
+        # set to None if serial_chain (nullable) is None
+        # and model_fields_set contains the field
+        if self.serial_chain is None and "serial_chain" in self.model_fields_set:
+            _dict['serialChain'] = None
+
+        # set to None if requires_comment (nullable) is None
+        # and model_fields_set contains the field
+        if self.requires_comment is None and "requires_comment" in self.model_fields_set:
+            _dict['requiresComment'] = None
+
+        # set to None if fallback_approver (nullable) is None
+        # and model_fields_set contains the field
+        if self.fallback_approver is None and "fallback_approver" in self.model_fields_set:
+            _dict['fallbackApprover'] = None
+
+        # set to None if machine_identity_manager_assignment (nullable) is None
+        # and model_fields_set contains the field
+        if self.machine_identity_manager_assignment is None and "machine_identity_manager_assignment" in self.model_fields_set:
+            _dict['machineIdentityManagerAssignment'] = None
+
+        # set to None if circumvent_approval_process (nullable) is None
+        # and model_fields_set contains the field
+        if self.circumvent_approval_process is None and "circumvent_approval_process" in self.model_fields_set:
+            _dict['circumventApprovalProcess'] = None
+
+        # set to None if auto_approve (nullable) is None
+        # and model_fields_set contains the field
+        if self.auto_approve is None and "auto_approve" in self.model_fields_set:
+            _dict['autoApprove'] = None
+
+        # set to None if email_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.email_config is None and "email_config" in self.model_fields_set:
+            _dict['emailConfig'] = None
+
+        # set to None if teams_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.teams_config is None and "teams_config" in self.model_fields_set:
+            _dict['teamsConfig'] = None
+
+        # set to None if slack_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.slack_config is None and "slack_config" in self.model_fields_set:
+            _dict['slackConfig'] = None
+
         return _dict
 
     @classmethod
@@ -148,6 +240,8 @@ class ApprovalConfig(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "id": obj.get("id"),
+            "scope": obj.get("scope"),
             "reminderConfig": ApprovalConfigReminderConfig.from_dict(obj["reminderConfig"]) if obj.get("reminderConfig") is not None else None,
             "escalationConfig": ApprovalConfigEscalationConfig.from_dict(obj["escalationConfig"]) if obj.get("escalationConfig") is not None else None,
             "timeoutConfig": ApprovalConfigTimeoutConfig.from_dict(obj["timeoutConfig"]) if obj.get("timeoutConfig") is not None else None,
@@ -155,9 +249,12 @@ class ApprovalConfig(BaseModel):
             "serialChain": [ApprovalConfigSerialChainInner.from_dict(_item) for _item in obj["serialChain"]] if obj.get("serialChain") is not None else None,
             "requiresComment": obj.get("requiresComment"),
             "fallbackApprover": ApprovalConfigFallbackApprover.from_dict(obj["fallbackApprover"]) if obj.get("fallbackApprover") is not None else None,
-            "machineIdentityManagerAssignment": obj.get("machineIdentityManagerAssignment") if obj.get("machineIdentityManagerAssignment") is not None else 'MANAGER_OF_REQUESTER',
+            "machineIdentityManagerAssignment": obj.get("machineIdentityManagerAssignment"),
             "circumventApprovalProcess": obj.get("circumventApprovalProcess") if obj.get("circumventApprovalProcess") is not None else False,
-            "autoApprove": obj.get("autoApprove")
+            "autoApprove": obj.get("autoApprove"),
+            "emailConfig": ApprovalConfigEmailConfig.from_dict(obj["emailConfig"]) if obj.get("emailConfig") is not None else None,
+            "teamsConfig": ApprovalConfigTeamsConfig.from_dict(obj["teamsConfig"]) if obj.get("teamsConfig") is not None else None,
+            "slackConfig": ApprovalConfigSlackConfig.from_dict(obj["slackConfig"]) if obj.get("slackConfig") is not None else None
         })
         return _obj
 

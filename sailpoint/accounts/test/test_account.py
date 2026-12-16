@@ -68,7 +68,9 @@ class TestAccount(unittest.TestCase):
                     name = 'Adam Kennedy', ),
                 features = 'ENABLE',
                 origin = 'AGGREGATED',
-                owner_identity = None
+                owner_identity = None,
+                owner_group = None,
+                type = ''
             )
         else:
             return Account(
@@ -76,12 +78,9 @@ class TestAccount(unittest.TestCase):
                 source_id = '2c9180835d2e5168015d32f890ca1581',
                 source_name = 'Employees',
                 attributes = {"firstName":"SailPoint","lastName":"Support","displayName":"SailPoint Support"},
-                authoritative = False,
                 disabled = False,
                 locked = False,
                 native_identity = '552775',
-                system_account = False,
-                uncorrelated = False,
                 manually_correlated = False,
                 has_entitlements = True,
         )

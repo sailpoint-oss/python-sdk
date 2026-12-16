@@ -39,6 +39,7 @@ class TestRoleMiningPotentialRole(unittest.TestCase):
                 density = 75,
                 description = 'Potential Role for Accounting dept',
                 entitlement_count = 25,
+                exclude_popularity = 0,
                 excluded_entitlements = ["07a0b4e2","13b4e2a0"],
                 freshness = 75,
                 identity_count = 25,
@@ -54,6 +55,7 @@ class TestRoleMiningPotentialRole(unittest.TestCase):
                 identity_ids = ["07a0b4e2","13b4e2a0"],
                 identity_group_status = 'OBTAINED',
                 name = 'Saved Potential Role - 07/10',
+                nested_louvain_layer = 1,
                 potential_role_ref = sailpoint.iai_role_mining.models.role_mining_potential_role_potential_role_ref.RoleMiningPotentialRole_potentialRoleRef(
                     id = 'e0cc5d7d-bf7f-4f81-b2af-8885b09d9923', 
                     name = 'Saved Potential Role - 07/10', ),

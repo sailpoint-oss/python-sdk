@@ -23,7 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from sailpoint.saved_search.models.column import Column
 from sailpoint.saved_search.models.index import Index
-from sailpoint.saved_search.models.saved_search_detail_filters import SavedSearchDetailFilters
+from sailpoint.saved_search.models.savedsearchfilter import Savedsearchfilter
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -41,7 +41,7 @@ class CreateSavedSearchV1Request(BaseModel):
     fields: Optional[List[StrictStr]] = Field(default=None, description="The fields to be searched against in a multi-field query. ")
     order_by: Optional[Dict[str, List[StrictStr]]] = Field(default=None, description="Sort by index. This takes precedence over the `sort` property. ", alias="orderBy")
     sort: Optional[List[StrictStr]] = Field(default=None, description="The fields to be used to sort the search results. ")
-    filters: Optional[SavedSearchDetailFilters] = None
+    filters: Optional[Dict[str, Savedsearchfilter]] = Field(default=None, description="The filters to be applied for each filtered field name. The key is the field name.")
     __properties: ClassVar[List[str]] = ["name", "description", "created", "modified", "indices", "columns", "query", "fields", "orderBy", "sort", "filters"]
 
     model_config = ConfigDict(
@@ -92,9 +92,13 @@ class CreateSavedSearchV1Request(BaseModel):
                         _item.to_dict() for _item in self.columns[_key_columns]
                     ]
             _dict['columns'] = _field_dict_of_array
-        # override the default output from pydantic by calling `to_dict()` of filters
+        # override the default output from pydantic by calling `to_dict()` of each value in filters (dict)
+        _field_dict = {}
         if self.filters:
-            _dict['filters'] = self.filters.to_dict()
+            for _key_filters in self.filters:
+                if self.filters[_key_filters]:
+                    _field_dict[_key_filters] = self.filters[_key_filters].to_dict()
+            _dict['filters'] = _field_dict
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -159,7 +163,12 @@ class CreateSavedSearchV1Request(BaseModel):
             "fields": obj.get("fields"),
             "orderBy": obj.get("orderBy"),
             "sort": obj.get("sort"),
-            "filters": SavedSearchDetailFilters.from_dict(obj["filters"]) if obj.get("filters") is not None else None
+            "filters": dict(
+                (_k, Savedsearchfilter.from_dict(_v))
+                for _k, _v in obj["filters"].items()
+            )
+            if obj.get("filters") is not None
+            else None
         })
         return _obj
 

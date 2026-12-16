@@ -45,8 +45,11 @@ class Workflow(BaseModel):
     created: Optional[datetime] = Field(default=None, description="The date and time the workflow was created.")
     modified: Optional[datetime] = Field(default=None, description="The date and time the workflow was modified.")
     modified_by: Optional[WorkflowModifiedBy] = Field(default=None, alias="modifiedBy")
+    daily_execution_count: Optional[StrictInt] = Field(default=None, description="The number of times this workflow has been executed today. Only returned by the list endpoint, unless `includeExecCount` is `false`.", alias="dailyExecutionCount")
+    daily_execution_count_warning_threshold: Optional[StrictInt] = Field(default=None, description="The daily execution count at which a runaway-workflow warning is raised. Only returned by the list endpoint, unless `includeExecCount` is `false`.", alias="dailyExecutionCountWarningThreshold")
+    daily_execution_count_limit_threshold: Optional[StrictInt] = Field(default=None, description="The daily execution count at which the workflow is stopped. Only returned by the list endpoint, unless `includeExecCount` is `false`.", alias="dailyExecutionCountLimitThreshold")
     creator: Optional[WorkflowAllOfCreator] = None
-    __properties: ClassVar[List[str]] = ["name", "owner", "description", "definition", "enabled", "trigger", "id", "executionCount", "failureCount", "created", "modified", "modifiedBy", "creator"]
+    __properties: ClassVar[List[str]] = ["name", "owner", "description", "definition", "enabled", "trigger", "id", "executionCount", "failureCount", "created", "modified", "modifiedBy", "dailyExecutionCount", "dailyExecutionCountWarningThreshold", "dailyExecutionCountLimitThreshold", "creator"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -102,6 +105,16 @@ class Workflow(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of creator
         if self.creator:
             _dict['creator'] = self.creator.to_dict()
+        # set to None if definition (nullable) is None
+        # and model_fields_set contains the field
+        if self.definition is None and "definition" in self.model_fields_set:
+            _dict['definition'] = None
+
+        # set to None if trigger (nullable) is None
+        # and model_fields_set contains the field
+        if self.trigger is None and "trigger" in self.model_fields_set:
+            _dict['trigger'] = None
+
         return _dict
 
     @classmethod
@@ -126,6 +139,9 @@ class Workflow(BaseModel):
             "created": obj.get("created"),
             "modified": obj.get("modified"),
             "modifiedBy": WorkflowModifiedBy.from_dict(obj["modifiedBy"]) if obj.get("modifiedBy") is not None else None,
+            "dailyExecutionCount": obj.get("dailyExecutionCount"),
+            "dailyExecutionCountWarningThreshold": obj.get("dailyExecutionCountWarningThreshold"),
+            "dailyExecutionCountLimitThreshold": obj.get("dailyExecutionCountLimitThreshold"),
             "creator": WorkflowAllOfCreator.from_dict(obj["creator"]) if obj.get("creator") is not None else None
         })
         return _obj

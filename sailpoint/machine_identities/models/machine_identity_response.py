@@ -19,10 +19,13 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
+from sailpoint.machine_identities.models.business_application_ref import BusinessApplicationRef
 from sailpoint.machine_identities.models.machine_identity_dto_owners import MachineIdentityDtoOwners
 from sailpoint.machine_identities.models.machine_identity_response_user_entitlements import MachineIdentityResponseUserEntitlements
+from sailpoint.machine_identities.models.sanctioned_status import SanctionedStatus
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -40,13 +43,27 @@ class MachineIdentityResponse(BaseModel):
     subtype: StrictStr = Field(description="The subtype value associated to the machine identity")
     owners: Optional[MachineIdentityDtoOwners] = None
     source_id: Optional[StrictStr] = Field(default=None, description="The source id associated to the machine identity", alias="sourceId")
-    uuid: Optional[StrictStr] = Field(default=None, description="The UUID associated to the machine identity directly aggregated from a source")
+    uuid: Optional[StrictStr] = Field(default=None, description="The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.")
     manually_edited: Optional[StrictBool] = Field(default=False, description="Indicates if the machine identity has been manually edited", alias="manuallyEdited")
     manually_created: Optional[StrictBool] = Field(default=False, description="Indicates if the machine identity has been manually created", alias="manuallyCreated")
     source: Optional[Dict[str, Any]] = Field(default=None, description="The source of the machine identity")
-    dataset_id: Optional[StrictStr] = Field(default=None, description="The dataset id associated to the source in which the identity was retrieved from", alias="datasetId")
+    dataset_id: Optional[StrictStr] = Field(default=None, description="The dataset id associated to the source in which the identity was retrieved from. Null for machine identities that were created manually.", alias="datasetId")
     user_entitlements: Optional[List[MachineIdentityResponseUserEntitlements]] = Field(default=None, description="The user entitlements associated to the machine identity", alias="userEntitlements")
-    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "nativeIdentity", "description", "attributes", "subtype", "owners", "sourceId", "uuid", "manuallyEdited", "manuallyCreated", "source", "datasetId", "userEntitlements"]
+    exists_on_source: Optional[StrictStr] = Field(default=None, description="Indicates whether the machine identity still exists on its source. Manually created machine identities return `FALSE`.", alias="existsOnSource")
+    business_application_refs: Optional[Annotated[List[BusinessApplicationRef], Field(max_length=1)]] = Field(default=None, description="Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant; null when it is not enabled. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation.", alias="businessApplicationRefs")
+    effective_sanctioned_status: Optional[Union[SanctionedStatus, str]] = Field(default=None, description="Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled.", alias="effectiveSanctionedStatus")
+    privilege_level: Optional[StrictStr] = Field(default=None, description="Privilege level of the machine identity. Null when no privilege level is known.", alias="privilegeLevel")
+    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "nativeIdentity", "description", "attributes", "subtype", "owners", "sourceId", "uuid", "manuallyEdited", "manuallyCreated", "source", "datasetId", "userEntitlements", "existsOnSource", "businessApplicationRefs", "effectiveSanctionedStatus", "privilegeLevel"]
+
+    @field_validator('exists_on_source')
+    def exists_on_source_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['TRUE', 'FALSE', 'NOT_APPLICABLE']):
+            warnings.warn(f"must be one of enum values ('TRUE', 'FALSE', 'NOT_APPLICABLE') unknown value: {value}")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,11 +98,17 @@ class MachineIdentityResponse(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "created",
             "modified",
+            "exists_on_source",
+            "effective_sanctioned_status",
+            "privilege_level",
         ])
 
         _dict = self.model_dump(
@@ -103,6 +126,13 @@ class MachineIdentityResponse(BaseModel):
                 if _item_user_entitlements:
                     _items.append(_item_user_entitlements.to_dict())
             _dict['userEntitlements'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in business_application_refs (list)
+        _items = []
+        if self.business_application_refs:
+            for _item_business_application_refs in self.business_application_refs:
+                if _item_business_application_refs:
+                    _items.append(_item_business_application_refs.to_dict())
+            _dict['businessApplicationRefs'] = _items
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -112,6 +142,36 @@ class MachineIdentityResponse(BaseModel):
         # and model_fields_set contains the field
         if self.owners is None and "owners" in self.model_fields_set:
             _dict['owners'] = None
+
+        # set to None if uuid (nullable) is None
+        # and model_fields_set contains the field
+        if self.uuid is None and "uuid" in self.model_fields_set:
+            _dict['uuid'] = None
+
+        # set to None if dataset_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.dataset_id is None and "dataset_id" in self.model_fields_set:
+            _dict['datasetId'] = None
+
+        # set to None if exists_on_source (nullable) is None
+        # and model_fields_set contains the field
+        if self.exists_on_source is None and "exists_on_source" in self.model_fields_set:
+            _dict['existsOnSource'] = None
+
+        # set to None if business_application_refs (nullable) is None
+        # and model_fields_set contains the field
+        if self.business_application_refs is None and "business_application_refs" in self.model_fields_set:
+            _dict['businessApplicationRefs'] = None
+
+        # set to None if effective_sanctioned_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.effective_sanctioned_status is None and "effective_sanctioned_status" in self.model_fields_set:
+            _dict['effectiveSanctionedStatus'] = None
+
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
 
         return _dict
 
@@ -140,7 +200,11 @@ class MachineIdentityResponse(BaseModel):
             "manuallyCreated": obj.get("manuallyCreated") if obj.get("manuallyCreated") is not None else False,
             "source": obj.get("source"),
             "datasetId": obj.get("datasetId"),
-            "userEntitlements": [MachineIdentityResponseUserEntitlements.from_dict(_item) for _item in obj["userEntitlements"]] if obj.get("userEntitlements") is not None else None
+            "userEntitlements": [MachineIdentityResponseUserEntitlements.from_dict(_item) for _item in obj["userEntitlements"]] if obj.get("userEntitlements") is not None else None,
+            "existsOnSource": obj.get("existsOnSource"),
+            "businessApplicationRefs": [BusinessApplicationRef.from_dict(_item) for _item in obj["businessApplicationRefs"]] if obj.get("businessApplicationRefs") is not None else None,
+            "effectiveSanctionedStatus": obj.get("effectiveSanctionedStatus"),
+            "privilegeLevel": obj.get("privilegeLevel")
         })
         return _obj
 

@@ -30,7 +30,7 @@ class ProvisioningPolicyDto(BaseModel):
     ProvisioningPolicyDto
     """ # noqa: E501
     name: Optional[StrictStr] = Field(description="the provisioning policy name")
-    description: Optional[StrictStr] = Field(default=None, description="the description of the provisioning policy")
+    description: Optional[StrictStr] = Field(default=None, description="the description of the provisioning policy. This is null when the policy has no description.")
     usage_type: Optional[Union[UsageType, str]] = Field(default=None, alias="usageType")
     fields: Optional[List[FieldDetailsDto]] = None
     __properties: ClassVar[List[str]] = ["name", "description", "usageType", "fields"]
@@ -85,6 +85,11 @@ class ProvisioningPolicyDto(BaseModel):
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
+
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
 
         return _dict
 

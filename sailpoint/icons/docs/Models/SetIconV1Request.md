@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 from sailpoint.icons.models.set_icon_v1_request import SetIconV1Request
 
 set_icon_v1_request = SetIconV1Request(
-image='[B@6f0628de'
+image='[B@2c22a348'
 )
 
 ```

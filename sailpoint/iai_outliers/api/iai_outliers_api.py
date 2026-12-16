@@ -1434,7 +1434,7 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1511,7 +1511,7 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1588,7 +1588,7 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1747,7 +1747,6 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1844,7 +1843,6 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1941,7 +1939,6 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2102,7 +2099,7 @@ class IAIOutliersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
@@ -2178,7 +2175,7 @@ class IAIOutliersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
@@ -2254,7 +2251,7 @@ class IAIOutliersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
@@ -2433,7 +2430,7 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "ListOutliersContributingFeatureAccessItemsV1404Response",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2534,7 +2531,7 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "ListOutliersContributingFeatureAccessItemsV1404Response",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2635,7 +2632,7 @@ class IAIOutliersApi:
             '400': "ErrorResponseDto",
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "ListOutliersContributingFeatureAccessItemsV1404Response",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2799,7 +2796,7 @@ class IAIOutliersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
@@ -2875,7 +2872,7 @@ class IAIOutliersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",
@@ -2951,7 +2948,7 @@ class IAIOutliersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
-            '400': "ErrorResponseDto",
+            '400': None,
             '401': "GetIdentityOutlierSnapshotsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetIdentityOutlierSnapshotsV1429Response",

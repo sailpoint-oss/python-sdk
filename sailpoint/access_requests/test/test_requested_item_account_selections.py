@@ -36,7 +36,7 @@ class TestRequestedItemAccountSelections(unittest.TestCase):
         if include_optional:
             return RequestedItemAccountSelections(
                 description = 'An access profile for the admins',
-                accounts_selection_blocked = False,
+                accounts_selection_blocked_for_item = False,
                 accounts_selection_blocked_reason = 'ACCESS_PROFILE_ALREADY_ASSIGNED_TO_AN_ACCOUNT',
                 type = 'ACCESS_PROFILE',
                 id = '720fd239701344aea76c93ba91376aec',

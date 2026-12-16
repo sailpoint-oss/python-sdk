@@ -16,10 +16,11 @@ tags: ['SDK', 'Software Development Kit', 'MachineClassificationConfig', 'Machin
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**source_id** | **str** | ID of the source the config belongs to. Null when no config is saved for the source yet and the API returns the default config. | [optional] [readonly] 
 **enabled** | **bool** | Indicates whether Classification is enabled for a Source | [optional] [default to False]
 **classification_method** |  **Enum** [  'SOURCE',    'CRITERIA' ] | Classification Method | [optional] 
 **criteria** | [**MachineClassificationCriteriaLevel1**](machine-classification-criteria-level1) |  | [optional] 
-**created** | **datetime** | Date the config was created | [optional] 
+**created** | **datetime** | Date the config was created. Null when no config is saved for the source yet. | [optional] 
 **modified** | **datetime** | Date the config was last updated | [optional] 
 }
 
@@ -29,6 +30,7 @@ Name | Type | Description | Notes
 from sailpoint.machine_classification_config.models.machine_classification_config import MachineClassificationConfig
 
 machine_classification_config = MachineClassificationConfig(
+source_id='2c9180835d191a86015d28455b4a2329',
 enabled=True,
 classification_method='SOURCE',
 criteria=sailpoint.machine_classification_config.models.machine_classification_criteria_level1.MachineClassificationCriteriaLevel1(

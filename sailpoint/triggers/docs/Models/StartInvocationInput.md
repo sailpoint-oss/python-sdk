@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 from sailpoint.triggers.models.start_invocation_input import StartInvocationInput
 
 start_invocation_input = StartInvocationInput(
-trigger_id='idn:access-requested',
+trigger_id='idn:access-request-post-approval',
 input={"identityId":"201327fda1c44704ac01181e963d463c"},
 content_json={"workflowId":1234}
 )

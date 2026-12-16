@@ -397,7 +397,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -474,7 +473,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -551,7 +549,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -699,7 +696,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '410': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
@@ -773,7 +769,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '410': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
@@ -847,7 +842,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '410': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
@@ -984,7 +978,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '410': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
@@ -1062,7 +1055,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '410': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
@@ -1140,7 +1132,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '410': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
@@ -1276,7 +1267,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1349,7 +1339,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1422,7 +1411,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1558,7 +1546,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1635,7 +1622,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1712,7 +1698,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2215,7 +2200,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2308,7 +2292,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2401,7 +2384,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2562,7 +2544,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2639,7 +2620,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2716,7 +2696,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2873,7 +2852,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2954,7 +2932,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3035,7 +3012,6 @@ class AccessModelMetadataApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessModelMetadataAttributeV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListAccessModelMetadataAttributeV1429Response",
             '500': "ErrorResponseDto",
         }

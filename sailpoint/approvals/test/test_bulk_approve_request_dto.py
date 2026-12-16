@@ -41,6 +41,8 @@ class TestBulkApproveRequestDTO(unittest.TestCase):
             )
         else:
             return BulkApproveRequestDTO(
+                approval_ids = ["38453251-6be2-5f8f-df93-5ce19e295837","38453251-6be2-5f8f-df93-5ce19e295838"],
+                comment = 'Bulk approved by admin for monthly review',
         )
         """
 

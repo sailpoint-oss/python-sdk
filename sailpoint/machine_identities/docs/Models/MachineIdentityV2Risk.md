@@ -11,14 +11,14 @@ tags: ['SDK', 'Software Development Kit', 'MachineIdentityV2Risk', 'MachineIdent
 
 # MachineIdentityV2Risk
 
-Risk data for the machine identity; null when no risk data has landed yet.
+Risk data for the machine identity; null when no risk data has landed yet. A machine identity that is not classified yet returns `severity` `UNKNOWN` with a null `score`.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**score** | **float** | Normalised risk score 0.0-100.0. | [optional] 
-**severity** |  **Enum** [  'CRITICAL',    'HIGH',    'MEDIUM',    'LOW' ] | Risk severity bucket. | [optional] 
+**score** | **float** | Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet. | [optional] 
+**severity** |  **Enum** [  'CRITICAL',    'HIGH',    'MEDIUM',    'LOW',    'UNKNOWN' ] | Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet. | [optional] 
 }
 
 ## Example

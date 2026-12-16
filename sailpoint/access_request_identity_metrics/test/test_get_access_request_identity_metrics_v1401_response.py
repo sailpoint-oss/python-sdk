@@ -35,7 +35,8 @@ class TestGetAccessRequestIdentityMetricsV1401Response(unittest.TestCase):
         model = GetAccessRequestIdentityMetricsV1401Response()
         if include_optional:
             return GetAccessRequestIdentityMetricsV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetAccessRequestIdentityMetricsV1401Response(

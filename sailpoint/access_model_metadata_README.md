@@ -47,7 +47,7 @@ configuration = sailpoint.access_model_metadata.Configuration(
 with sailpoint.access_model_metadata.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.access_model_metadata.AccessModelMetadataApi(api_client)
-    attribute_dto = {"key":"iscPrivacy","name":"Privacy","multiselect":false,"isAdhoc":true,"type":"custom","objectTypes":["all"],"description":"Specifies the level of privacy associated with an access item.","values":[{"value":"public","name":"Public","status":"active","type":"static"}]} # AttributeDTO | Attribute to create
+    attribute_dto = {"key":"iscPrivacy","name":"Privacy","multiselect":false,"isAdhoc":true,"type":"custom","objectTypes":["general"],"description":"Specifies the level of privacy associated with an access item.","values":[{"value":"public","name":"Public","status":"active","type":"static"}]} # AttributeDTO | Attribute to create
 
     try:
         # Create access model metadata attribute

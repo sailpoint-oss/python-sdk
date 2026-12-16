@@ -29,7 +29,8 @@ class License(BaseModel):
     """ # noqa: E501
     license_id: Optional[StrictStr] = Field(default=None, description="Name of the license", alias="licenseId")
     legacy_feature_name: Optional[StrictStr] = Field(default=None, description="Legacy name of the license", alias="legacyFeatureName")
-    __properties: ClassVar[List[str]] = ["licenseId", "legacyFeatureName"]
+    tier_id: Optional[StrictStr] = Field(default=None, description="Identifier of the license tier. Present only for licenses that have a tier.", alias="tierId")
+    __properties: ClassVar[List[str]] = ["licenseId", "legacyFeatureName", "tierId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,7 +84,8 @@ class License(BaseModel):
 
         _obj = cls.model_validate({
             "licenseId": obj.get("licenseId"),
-            "legacyFeatureName": obj.get("legacyFeatureName")
+            "legacyFeatureName": obj.get("legacyFeatureName"),
+            "tierId": obj.get("tierId")
         })
         return _obj
 

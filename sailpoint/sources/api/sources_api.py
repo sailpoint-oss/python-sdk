@@ -2563,7 +2563,7 @@ class SourcesApi:
     ) -> None:
         """Delete native change detection configuration
 
-        Deletes the native change detection configuration for the source specified by the given ID.
+        Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
         :param source_id: The source id (required)
         :type source_id: str
@@ -2602,7 +2602,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2636,7 +2635,7 @@ class SourcesApi:
     ) -> ApiResponse[None]:
         """Delete native change detection configuration
 
-        Deletes the native change detection configuration for the source specified by the given ID.
+        Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
         :param source_id: The source id (required)
         :type source_id: str
@@ -2675,7 +2674,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2709,7 +2707,7 @@ class SourcesApi:
     ) -> RESTResponseType:
         """Delete native change detection configuration
 
-        Deletes the native change detection configuration for the source specified by the given ID.
+        Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
         :param source_id: The source id (required)
         :type source_id: str
@@ -2748,7 +2746,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5545,7 +5542,7 @@ class SourcesApi:
     ) -> AccountDeleteConfigDto:
         """Human Account Deletion Approval Config
 
-        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. 
+        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration. 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -5584,7 +5581,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5618,7 +5614,7 @@ class SourcesApi:
     ) -> ApiResponse[AccountDeleteConfigDto]:
         """Human Account Deletion Approval Config
 
-        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. 
+        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration. 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -5657,7 +5653,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5691,7 +5686,7 @@ class SourcesApi:
     ) -> RESTResponseType:
         """Human Account Deletion Approval Config
 
-        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. 
+        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration. 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -5730,7 +5725,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6954,7 +6948,7 @@ class SourcesApi:
     ) -> NativeChangeDetectionConfig:
         """Native change detection configuration
 
-        This API returns the existing native change detection configuration for a source specified by the given ID.
+        This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
         :param source_id: The source id (required)
         :type source_id: str
@@ -6993,7 +6987,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7027,7 +7020,7 @@ class SourcesApi:
     ) -> ApiResponse[NativeChangeDetectionConfig]:
         """Native change detection configuration
 
-        This API returns the existing native change detection configuration for a source specified by the given ID.
+        This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
         :param source_id: The source id (required)
         :type source_id: str
@@ -7066,7 +7059,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7100,7 +7092,7 @@ class SourcesApi:
     ) -> RESTResponseType:
         """Native change detection configuration
 
-        This API returns the existing native change detection configuration for a source specified by the given ID.
+        This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
         :param source_id: The source id (required)
         :type source_id: str
@@ -7139,7 +7131,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -13562,7 +13553,7 @@ class SourcesApi:
     ) -> Source:
         """Upload connector file to source
 
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
         :param source_id: The Source id. (required)
         :type source_id: str
@@ -13638,7 +13629,7 @@ class SourcesApi:
     ) -> ApiResponse[Source]:
         """Upload connector file to source
 
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
         :param source_id: The Source id. (required)
         :type source_id: str
@@ -13714,7 +13705,7 @@ class SourcesApi:
     ) -> RESTResponseType:
         """Upload connector file to source
 
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
         :param source_id: The Source id. (required)
         :type source_id: str
@@ -15129,7 +15120,7 @@ class SourcesApi:
     ) -> List[PasswordPolicyHoldersDtoInner]:
         """Get Password Policy for source
 
-        This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+        This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns an empty list. 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -15177,7 +15168,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -15214,7 +15204,7 @@ class SourcesApi:
     ) -> ApiResponse[List[PasswordPolicyHoldersDtoInner]]:
         """Get Password Policy for source
 
-        This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+        This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns an empty list. 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -15262,7 +15252,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -15299,7 +15288,7 @@ class SourcesApi:
     ) -> RESTResponseType:
         """Get Password Policy for source
 
-        This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+        This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns an empty list. 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -15347,7 +15336,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -16529,10 +16517,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -16602,10 +16590,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -16675,10 +16663,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -17120,7 +17108,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -17197,7 +17184,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -17274,7 +17260,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -19700,10 +19685,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResourceObjectsResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -19777,10 +19762,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResourceObjectsResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -19854,10 +19839,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResourceObjectsResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -20620,10 +20605,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -20693,10 +20678,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -20766,10 +20751,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -20898,10 +20883,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -20971,10 +20956,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -21044,10 +21029,10 @@ class SourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StatusResponse",
-            '400': "ErrorResponseDto",
+            '400': "TestSourceConnectionV1400Response",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "TestSourceConnectionV1400Response",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -21179,11 +21164,10 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AccountDeleteConfigDto",
+            '202': "AccountDeleteConfigDto",
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -21256,11 +21240,10 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AccountDeleteConfigDto",
+            '202': "AccountDeleteConfigDto",
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -21333,11 +21316,10 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AccountDeleteConfigDto",
+            '202': "AccountDeleteConfigDto",
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -21486,7 +21468,7 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AccountDeleteConfigDto",
+            '202': "AccountDeleteConfigDto",
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
@@ -21563,7 +21545,7 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AccountDeleteConfigDto",
+            '202': "AccountDeleteConfigDto",
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
@@ -21640,7 +21622,7 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "AccountDeleteConfigDto",
+            '202': "AccountDeleteConfigDto",
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
@@ -21755,7 +21737,7 @@ class SourcesApi:
     ) -> List[PasswordPolicyHoldersDtoInner]:
         """Update password policy
 
-        This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+        This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found). 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -21797,7 +21779,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -21832,7 +21813,7 @@ class SourcesApi:
     ) -> ApiResponse[List[PasswordPolicyHoldersDtoInner]]:
         """Update password policy
 
-        This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+        This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found). 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -21874,7 +21855,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -21909,7 +21889,7 @@ class SourcesApi:
     ) -> RESTResponseType:
         """Update password policy
 
-        This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+        This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found). 
 
         :param source_id: The Source id (required)
         :type source_id: str
@@ -21951,7 +21931,6 @@ class SourcesApi:
             '400': "ErrorResponseDto",
             '401': "ListSourcesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
             '429': "ListSourcesV1429Response",
             '500': "ErrorResponseDto",
         }

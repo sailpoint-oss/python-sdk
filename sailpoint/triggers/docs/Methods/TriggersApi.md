@@ -179,7 +179,7 @@ with ApiClient(configuration) as api_client:
             },
             "url" : "https://www.example.com"
           },
-          "triggerId" : "idn:access-requested",
+          "triggerId" : "idn:access-request-post-approval",
           "name" : "Access request subscription",
           "description" : "Access requested to site xyz",
           "eventBridgeConfig" : {
@@ -548,8 +548,7 @@ Param Type | Name | Data Type | Required  | Description
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | Test trigger invocations that have been started for specified subscription(s). | List[Invocation] |  -  |
-204 | No content - indicates the request was successful but there is no content to be returned in the response. |  |  -  |
+200 | Test trigger invocations that have been started for specified subscription(s). The list is empty when no subscription in the tenant matches the trigger (and the optional subscription IDs). | List[Invocation] |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListTriggersV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -676,7 +675,8 @@ This API updates a trigger subscription in IdentityNow, using a full object repr
   * triggerId
 
 
-  Attempts to modify these fields result in 400.
+  The request body must include the subscription's current `triggerId` and its `type`. If the `triggerId` is
+  missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
 
 [API Spec](https://developer.sailpoint.com/docs/api/update-subscription-v-1)
 
@@ -732,6 +732,7 @@ with ApiClient(configuration) as api_client:
             },
             "url" : "https://www.example.com"
           },
+          "triggerId" : "idn:access-request-post-approval",
           "name" : "Access request subscription",
           "description" : "Access requested to site xyz",
           "eventBridgeConfig" : {

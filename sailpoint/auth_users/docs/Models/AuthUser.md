@@ -34,6 +34,8 @@ Name | Type | Description | Notes
 **current_login_timestamp** | **int** | Timestamp of the current login (long type value). | [optional] 
 **last_unlock_timestamp** | **datetime** | The date and time when the user was last unlocked. | [optional] 
 **capabilities** | **[]str** | Array of the auth user's capabilities. | [optional] 
+**capability_details** | [**[]AuthUserCapabilityDetailsInner**](auth-user-capability-details-inner) | Details of the auth user's capabilities, sorted by capability ID. The API returns this list only when the request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is null. | [optional] 
+**enabled** | **bool** | Indicates whether the auth user is enabled. | [optional] [default to False]
 }
 
 ## Example
@@ -61,7 +63,15 @@ current_login_timestamp=1656327185832,
 last_unlock_timestamp='2021-03-08T22:37:33.901Z',
 capabilities=[
                     'ORG_ADMIN'
-                    ]
+                    ],
+capability_details=[
+                    sailpoint.auth_users.models.auth_user_capability_details_inner.AuthUser_capabilityDetails_inner(
+                        id = 'ORG_ADMIN', 
+                        legacy_id = 'ORG_ADMIN', 
+                        name = 'Admin', 
+                        description = 'Full access to all of Identity Security Cloud.', )
+                    ],
+enabled=True
 )
 
 ```

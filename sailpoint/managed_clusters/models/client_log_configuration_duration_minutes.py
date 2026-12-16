@@ -29,7 +29,7 @@ class ClientLogConfigurationDurationMinutes(BaseModel):
     """
     Client Runtime Logging Configuration
     """ # noqa: E501
-    client_id: Optional[StrictStr] = Field(default=None, description="Log configuration's client ID", alias="clientId")
+    client_id: Optional[StrictStr] = Field(default=None, description="Log configuration's client ID. Null when the log configuration applies to all clients of the cluster.", alias="clientId")
     duration_minutes: Optional[Annotated[int, Field(le=1440, strict=True, ge=5)]] = Field(default=240, description="Duration in minutes for log configuration to remain in effect before resetting to defaults.", alias="durationMinutes")
     root_level: Union[StandardLevel, str] = Field(alias="rootLevel")
     log_levels: Optional[Dict[str, Union[StandardLevel, str]]] = Field(default=None, description="Mapping of identifiers to Standard Log Level values", alias="logLevels")
@@ -74,6 +74,11 @@ class ClientLogConfigurationDurationMinutes(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.client_id is None and "client_id" in self.model_fields_set:
+            _dict['clientId'] = None
+
         return _dict
 
     @classmethod

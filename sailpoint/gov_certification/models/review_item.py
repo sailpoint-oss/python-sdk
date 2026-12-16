@@ -43,10 +43,11 @@ class ReviewItem(BaseModel):
     review_data: Optional[ReviewData] = Field(default=None, alias="reviewData")
     certification_subject_summary: Optional[CertificationSubjectSummary] = Field(default=None, alias="certificationSubjectSummary")
     actor: Optional[IdentityReference] = None
-    account_name: Optional[StrictStr] = Field(default=None, description="The name of the account to which this access profile belongs", alias="accountName")
-    source_name: Optional[StrictStr] = Field(default=None, description="The name of the source for which this access profile belongs", alias="sourceName")
+    account_name: Optional[StrictStr] = Field(default=None, description="The name of the account to which this access profile belongs. It can be null.", alias="accountName")
+    source_name: Optional[StrictStr] = Field(default=None, description="The name of the source for which this access profile belongs. It can be null.", alias="sourceName")
     reauth_required: Optional[StrictBool] = Field(default=False, description="Indicates whether the review item requires a reauthentication for the approver", alias="reauthRequired")
-    __properties: ClassVar[List[str]] = ["id", "type", "completed", "newAccess", "decision", "proposedEndDate", "comments", "reviewData", "certificationSubjectSummary", "actor", "accountName", "sourceName", "reauthRequired"]
+    effective_privilege: Optional[StrictStr] = Field(default=None, description="The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known.", alias="effectivePrivilege")
+    __properties: ClassVar[List[str]] = ["id", "type", "completed", "newAccess", "decision", "proposedEndDate", "comments", "reviewData", "certificationSubjectSummary", "actor", "accountName", "sourceName", "reauthRequired", "effectivePrivilege"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,6 +97,36 @@ class ReviewItem(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of actor
         if self.actor:
             _dict['actor'] = self.actor.to_dict()
+        # set to None if proposed_end_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.proposed_end_date is None and "proposed_end_date" in self.model_fields_set:
+            _dict['proposedEndDate'] = None
+
+        # set to None if comments (nullable) is None
+        # and model_fields_set contains the field
+        if self.comments is None and "comments" in self.model_fields_set:
+            _dict['comments'] = None
+
+        # set to None if actor (nullable) is None
+        # and model_fields_set contains the field
+        if self.actor is None and "actor" in self.model_fields_set:
+            _dict['actor'] = None
+
+        # set to None if account_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.account_name is None and "account_name" in self.model_fields_set:
+            _dict['accountName'] = None
+
+        # set to None if source_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_name is None and "source_name" in self.model_fields_set:
+            _dict['sourceName'] = None
+
+        # set to None if effective_privilege (nullable) is None
+        # and model_fields_set contains the field
+        if self.effective_privilege is None and "effective_privilege" in self.model_fields_set:
+            _dict['effectivePrivilege'] = None
+
         return _dict
 
     @classmethod
@@ -120,7 +151,8 @@ class ReviewItem(BaseModel):
             "actor": IdentityReference.from_dict(obj["actor"]) if obj.get("actor") is not None else None,
             "accountName": obj.get("accountName"),
             "sourceName": obj.get("sourceName"),
-            "reauthRequired": obj.get("reauthRequired") if obj.get("reauthRequired") is not None else False
+            "reauthRequired": obj.get("reauthRequired") if obj.get("reauthRequired") is not None else False,
+            "effectivePrivilege": obj.get("effectivePrivilege")
         })
         return _obj
 

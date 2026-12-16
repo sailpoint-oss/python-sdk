@@ -2315,7 +2315,6 @@ class TriggersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Invocation]",
-            '204': None,
             '400': "ErrorResponseDto",
             '401': "ListTriggersV1401Response",
             '403': "ErrorResponseDto",
@@ -2388,7 +2387,6 @@ class TriggersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Invocation]",
-            '204': None,
             '400': "ErrorResponseDto",
             '401': "ListTriggersV1401Response",
             '403': "ErrorResponseDto",
@@ -2461,7 +2459,6 @@ class TriggersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Invocation]",
-            '204': None,
             '400': "ErrorResponseDto",
             '401': "ListTriggersV1401Response",
             '403': "ErrorResponseDto",
@@ -2859,7 +2856,7 @@ class TriggersApi:
     ) -> Subscription:
         """Update a subscription
 
-        This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     Attempts to modify these fields result in 400.
+        This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     The request body must include the subscription's current `triggerId` and its `type`. If the `triggerId` is   missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
 
         :param id: Subscription ID (required)
         :type id: str
@@ -2936,7 +2933,7 @@ class TriggersApi:
     ) -> ApiResponse[Subscription]:
         """Update a subscription
 
-        This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     Attempts to modify these fields result in 400.
+        This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     The request body must include the subscription's current `triggerId` and its `type`. If the `triggerId` is   missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
 
         :param id: Subscription ID (required)
         :type id: str
@@ -3013,7 +3010,7 @@ class TriggersApi:
     ) -> RESTResponseType:
         """Update a subscription
 
-        This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     Attempts to modify these fields result in 400.
+        This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     The request body must include the subscription's current `triggerId` and its `type`. If the `triggerId` is   missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
 
         :param id: Subscription ID (required)
         :type id: str

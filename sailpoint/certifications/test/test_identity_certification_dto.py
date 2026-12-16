@@ -73,7 +73,8 @@ class TestIdentityCertificationDto(unittest.TestCase):
                             type = 'IDENTITY', 
                             created = '2018-06-25T20:22:28.104Z', 
                             modified = '2018-06-25T20:22:28.104Z', ), ), 
-                    comment = 'Reassigned for a reason', ),
+                    comment = 'Reassigned for a reason', 
+                    reassignment_trail_dtos = {"previousOwner":"ef38f94347e94562b5bb8424a56397d8","newOwner":"ef38f94347e94562b5bb8424a56397a3","reassignmentType":"AUTOMATIC_REASSIGNMENT"}, ),
                 has_errors = False,
                 error_message = 'The certification has an error',
                 phase = 'ACTIVE'

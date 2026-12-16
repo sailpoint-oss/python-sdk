@@ -37,6 +37,7 @@ class TestNativeChangeDetectionConfig(unittest.TestCase):
             return NativeChangeDetectionConfig(
                 enabled = True,
                 operations = ["ACCOUNT_UPDATED","ACCOUNT_DELETED"],
+                case_sensitive = True,
                 all_entitlements = False,
                 all_non_entitlement_attributes = False,
                 selected_entitlements = ["memberOf","memberOfSharedMailbox"],

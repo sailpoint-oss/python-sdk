@@ -91,7 +91,7 @@ class TestPendingApproval(unittest.TestCase):
                 remove_date_update_requested = True,
                 current_remove_date = '2020-07-11T00:00Z',
                 start_date = '2020-07-11T00:00Z',
-                start_update_requested = True,
+                start_date_update_requested = True,
                 current_start_date = '2020-07-11T00:00Z',
                 sod_violation_context = sailpoint.access_request_approvals.models.sod_violation_context_check_completed.Sod Violation Context Check Completed(
                     state = 'SUCCESS', 
@@ -140,7 +140,20 @@ class TestPendingApproval(unittest.TestCase):
                 jit_details = [
                     { }
                     ],
-                form = None
+                form = None,
+                privileged = 'true',
+                assignment_context = sailpoint.access_request_approvals.models.pending_approval_assignment_context.PendingApproval_assignmentContext(
+                    requested = sailpoint.access_request_approvals.models.access_request_context.Access Request Context(
+                        context_attributes = [
+                            sailpoint.access_request_approvals.models.context_attribute_dto.Context Attribute Dto(
+                                attribute = 'location', 
+                                value = Austin, 
+                                derived = False, )
+                            ], ), 
+                    matched = [
+                        { }
+                        ], 
+                    computed_date = 'Wed Feb 14 10:58:42', )
             )
         else:
             return PendingApproval(

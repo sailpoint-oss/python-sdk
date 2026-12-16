@@ -389,7 +389,7 @@ class PersonalAccessTokensApi:
             '400': "ErrorResponseDto",
             '401': "ListPersonalAccessTokensV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListPersonalAccessTokensV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -462,7 +462,7 @@ class PersonalAccessTokensApi:
             '400': "ErrorResponseDto",
             '401': "ListPersonalAccessTokensV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListPersonalAccessTokensV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -535,7 +535,7 @@ class PersonalAccessTokensApi:
             '400': "ErrorResponseDto",
             '401': "ListPersonalAccessTokensV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "ListPersonalAccessTokensV1429Response",
             '500': "ErrorResponseDto",
         }

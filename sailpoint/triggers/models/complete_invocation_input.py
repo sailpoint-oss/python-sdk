@@ -20,7 +20,7 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.triggers.models.localized_message import LocalizedMessage
+from sailpoint.triggers.models.complete_invocation_input_localized_error import CompleteInvocationInputLocalizedError
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,7 +28,7 @@ class CompleteInvocationInput(BaseModel):
     """
     CompleteInvocationInput
     """ # noqa: E501
-    localized_error: Optional[LocalizedMessage] = Field(default=None, alias="localizedError")
+    localized_error: Optional[CompleteInvocationInputLocalizedError] = Field(default=None, alias="localizedError")
     output: Optional[Dict[str, Any]] = Field(default=None, description="Trigger output that completed the invocation. Its schema is defined in the trigger definition.")
     __properties: ClassVar[List[str]] = ["localizedError", "output"]
 
@@ -96,7 +96,7 @@ class CompleteInvocationInput(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "localizedError": LocalizedMessage.from_dict(obj["localizedError"]) if obj.get("localizedError") is not None else None,
+            "localizedError": CompleteInvocationInputLocalizedError.from_dict(obj["localizedError"]) if obj.get("localizedError") is not None else None,
             "output": obj.get("output")
         })
         return _obj

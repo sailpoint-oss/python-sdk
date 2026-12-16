@@ -50,7 +50,8 @@ class TestTemplateDto(unittest.TestCase):
                 created = '2020-01-01T00:00Z',
                 modified = '2020-01-01T00:00Z',
                 slack_template = None,
-                teams_template = None
+                teams_template = None,
+                inbox_template = { }
             )
         else:
             return TemplateDto(

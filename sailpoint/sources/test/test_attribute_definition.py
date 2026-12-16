@@ -45,7 +45,8 @@ class TestAttributeDefinition(unittest.TestCase):
                 description = 'SAM Account Name',
                 is_multi = False,
                 is_entitlement = False,
-                is_group = False
+                is_group = False,
+                is_managed = False
             )
         else:
             return AttributeDefinition(

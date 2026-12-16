@@ -76,6 +76,7 @@
           body = '''{
           "owner" : {
             "name" : "Grant Smith",
+            "fullName" : "Grant Smith",
             "id" : "2c9180867624cbd7017642d8c8c81f67",
             "type" : "IDENTITY"
           },
@@ -257,11 +258,9 @@
           try:
               # Deletes a form definition.
               
-              results = CustomFormsApi(api_client).delete_form_definition_v1(form_definition_id=form_definition_id)
+              CustomFormsApi(api_client).delete_form_definition_v1(form_definition_id=form_definition_id)
               # Below is a request that includes all optional parameters
-              # results = CustomFormsApi(api_client).delete_form_definition_v1(form_definition_id)
-              print("The response of CustomFormsApi->delete_form_definition_v1:\n")
-              print(results.model_dump_json(by_alias=True, indent=4))
+              # CustomFormsApi(api_client).delete_form_definition_v1(form_definition_id)
           except Exception as e:
               print("Exception when calling CustomFormsApi->delete_form_definition_v1: %s\n" % e)
 - path: /form-definitions/v1/export
@@ -402,14 +401,14 @@
       source: |
         from sailpoint.custom_forms.api.custom_forms_api import CustomFormsApi
         from sailpoint.custom_forms.api_client import ApiClient
+        from sailpoint.custom_forms.models.export_form_definitions_by_tenant_v1200_response_inner import ExportFormDefinitionsByTenantV1200ResponseInner
         from sailpoint.custom_forms.models.import_form_definitions_v1202_response import ImportFormDefinitionsV1202Response
-        from sailpoint.custom_forms.models.import_form_definitions_v1_request_inner import ImportFormDefinitionsV1RequestInner
         from sailpoint.configuration import Configuration
         configuration = Configuration()
 
 
         with ApiClient(configuration) as api_client:
-          body = '''[{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]''' # List[ImportFormDefinitionsV1RequestInner] | Body is the request payload to import form definitions (optional)
+          body = '''[{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]''' # List[ExportFormDefinitionsByTenantV1200ResponseInner] | Body is the request payload to import form definitions (optional)
           try:
               # Import form definitions from export.
               
@@ -429,13 +428,14 @@
         from sailpoint.custom_forms.api.custom_forms_api import CustomFormsApi
         from sailpoint.custom_forms.api_client import ApiClient
         from sailpoint.custom_forms.models.form_definition_response import FormDefinitionResponse
+        from sailpoint.custom_forms.models.operation2 import Operation2
         from sailpoint.configuration import Configuration
         configuration = Configuration()
 
 
         with ApiClient(configuration) as api_client:
           form_definition_id = '00000000-0000-0000-0000-000000000000' # str | Form definition ID # str | Form definition ID
-          body = '''[{"op":"replace","path":"/description","value":"test-description"}]''' # List[Dict[str, object]] | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
+          body = '''[{"op":"replace","path":"/description","value":"test-description"}]''' # List[Operation2] | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
           try:
               # Patch a form definition.
               
@@ -455,13 +455,14 @@
         from sailpoint.custom_forms.api.custom_forms_api import CustomFormsApi
         from sailpoint.custom_forms.api_client import ApiClient
         from sailpoint.custom_forms.models.form_instance_response import FormInstanceResponse
+        from sailpoint.custom_forms.models.operation2 import Operation2
         from sailpoint.configuration import Configuration
         configuration = Configuration()
 
 
         with ApiClient(configuration) as api_client:
           form_instance_id = '00000000-0000-0000-0000-000000000000' # str | Form instance ID # str | Form instance ID
-          body = '''[{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]''' # List[Dict[str, object]] | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
+          body = '''[{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]''' # List[Operation2] | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
           try:
               # Patch a form instance.
               

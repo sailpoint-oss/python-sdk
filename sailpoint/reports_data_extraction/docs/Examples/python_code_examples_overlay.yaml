@@ -60,13 +60,13 @@
 
         with ApiClient(configuration) as api_client:
           task_result_id = 'ef38f94347e94562b5bb8424a56397d8' # str | Unique identifier of the task result which handled report # str | Unique identifier of the task result which handled report
-          file_format = 'csv' # str | Output format of the requested report file # str | Output format of the requested report file
+          file_format = csv # str | Output format of the requested report file. The default is `csv`. (optional) (default to csv) # str | Output format of the requested report file. The default is `csv`. (optional) (default to csv)
           name = 'Identities Details Report' # str | preferred Report file name, by default will be used report name from task result. (optional) # str | preferred Report file name, by default will be used report name from task result. (optional)
           auditable = False # bool | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional) (default to False) # bool | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional) (default to False)
           try:
               # Get report file
               
-              results = ReportsDataExtractionApi(api_client).get_report_v1(task_result_id=task_result_id, file_format=file_format)
+              results = ReportsDataExtractionApi(api_client).get_report_v1(task_result_id=task_result_id)
               # Below is a request that includes all optional parameters
               # results = ReportsDataExtractionApi(api_client).get_report_v1(task_result_id, file_format, name, auditable)
               print("The response of ReportsDataExtractionApi->get_report_v1:\n")

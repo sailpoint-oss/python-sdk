@@ -80,6 +80,11 @@ class ActivityInsights(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if usage_days (nullable) is None
+        # and model_fields_set contains the field
+        if self.usage_days is None and "usage_days" in self.model_fields_set:
+            _dict['usageDays'] = None
+
         return _dict
 
     @classmethod

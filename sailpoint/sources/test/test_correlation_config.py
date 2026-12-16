@@ -45,7 +45,8 @@ class TestCorrelationConfig(unittest.TestCase):
                         complex = False, 
                         ignore_case = False, 
                         match_mode = 'ANYWHERE', 
-                        filter_string = 'first_name == "John"', )
+                        filter_string = 'first_name == "John"', 
+                        sequence = 1, )
                     ]
             )
         else:

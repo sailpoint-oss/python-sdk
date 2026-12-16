@@ -46,7 +46,13 @@ class TestMachineAccount(unittest.TestCase):
                 machine_identity = {"id":"1540e5a4-6c2e-4bf1-b88e-c08cae0696e9","type":"MACHINE_IDENTITY","name":"SVC_ADService"},
                 owner_identity = {"id":"2c918084660f45d6016617daa9210584","type":"IDENTITY","name":"Adam Kennedy"},
                 access_type = 'direct',
-                subtype = '',
+                owners = sailpoint.machine_identities.models.machine_account_all_of_owners.MachineAccount_allOf_owners(
+                    primary = {"id":"2c918084660f45d6016617daa9210584","type":"IDENTITY","name":"Adam Kennedy"}, 
+                    secondary = [{"id":"2c9180858082150f0180893dbaf44202","type":"IDENTITY","name":"Jane Doe"}], ),
+                subtype = sailpoint.machine_identities.models.machine_account_all_of_subtype.MachineAccount_allOf_subtype(
+                    id = '43bdd144-4b17-4fce-a744-17c7fd3e717b', 
+                    technical_name = 'serviceAccount', 
+                    display_name = 'Service Account', ),
                 environment = 'TEST',
                 attributes = {"firstName":"SailPoint","lastName":"Support","displayName":"SailPoint Support"},
                 connector_attributes = {"mail":"machine-178@sailpoint.com","givenName":"Support","displayName":"SailPoint Support"},
@@ -64,7 +70,15 @@ class TestMachineAccount(unittest.TestCase):
                     sailpoint.machine_identities.models.machine_account_all_of_compliance.MachineAccount_allOf_compliance(
                         id = 'SOC2-CC6.1', )
                     ],
-                last_used_at = '2026-03-10T21:38:25Z'
+                last_used_at = '2026-03-10T21:38:25Z',
+                resource = sailpoint.machine_identities.models.machine_account_all_of_resource.MachineAccount_allOf_resource(
+                    id = '8886e5e3-63d0-462f-a195-d98da885b8dc', 
+                    type = 'aws:iam-role', 
+                    name = 'nightly-batch-role', 
+                    features = ["PROVISIONING","AUTHENTICATION"], ),
+                dataset_id = 'aws-iam-roles',
+                type = 'MACHINE',
+                account_type = 'MACHINE'
             )
         else:
             return MachineAccount(

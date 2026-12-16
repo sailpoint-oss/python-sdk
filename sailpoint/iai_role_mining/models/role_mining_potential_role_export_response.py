@@ -31,8 +31,9 @@ class RoleMiningPotentialRoleExportResponse(BaseModel):
     min_entitlement_popularity: Optional[StrictInt] = Field(default=None, description="The minimum popularity among identities in the role which an entitlement must have to be included in the report", alias="minEntitlementPopularity")
     include_common_access: Optional[StrictBool] = Field(default=None, description="If false, do not include entitlements that are highly popular among the entire orginization", alias="includeCommonAccess")
     export_id: Optional[StrictStr] = Field(default=None, description="ID used to reference this export", alias="exportId")
+    progress: Optional[StrictInt] = Field(default=None, description="The progress of this export, in percent.")
     status: Optional[Union[RoleMiningPotentialRoleExportState, str]] = None
-    __properties: ClassVar[List[str]] = ["minEntitlementPopularity", "includeCommonAccess", "exportId", "status"]
+    __properties: ClassVar[List[str]] = ["minEntitlementPopularity", "includeCommonAccess", "exportId", "progress", "status"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +89,7 @@ class RoleMiningPotentialRoleExportResponse(BaseModel):
             "minEntitlementPopularity": obj.get("minEntitlementPopularity"),
             "includeCommonAccess": obj.get("includeCommonAccess"),
             "exportId": obj.get("exportId"),
+            "progress": obj.get("progress"),
             "status": obj.get("status")
         })
         return _obj

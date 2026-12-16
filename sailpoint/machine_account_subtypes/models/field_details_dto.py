@@ -28,7 +28,7 @@ class FieldDetailsDto(BaseModel):
     FieldDetailsDto
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default='', description="The name of the attribute.")
-    transform: Optional[Dict[str, Any]] = Field(default=None, description="The transform to apply to the field.")
+    transform: Optional[Dict[str, Any]] = Field(default=None, description="The transform to apply to the field. Null when the field has no transform.")
     attributes: Optional[Dict[str, Any]] = Field(default=None, description="Attributes required for the transform.")
     is_required: Optional[StrictBool] = Field(default=False, description="Flag indicating whether or not the attribute is required.", alias="isRequired")
     type: Optional[StrictStr] = Field(default='string', description="The type of the attribute.")
@@ -74,6 +74,11 @@ class FieldDetailsDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if transform (nullable) is None
+        # and model_fields_set contains the field
+        if self.transform is None and "transform" in self.model_fields_set:
+            _dict['transform'] = None
+
         return _dict
 
     @classmethod

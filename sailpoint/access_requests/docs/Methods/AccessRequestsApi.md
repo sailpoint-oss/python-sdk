@@ -22,7 +22,7 @@ Method | HTTP request | Description
 [**create-access-request-v1**](#create-access-request-v1) | **POST** `/access-requests/v1` | Submit access request
 [**get-access-request-config-v1**](#get-access-request-config-v1) | **GET** `/access-request-config/v1` | Get access request configuration
 [**get-access-request-config-v2**](#get-access-request-config-v2) | **GET** `/access-request-config/v2` | Get access request configuration
-[**get-entitlement-details-for-identity-v1**](#get-entitlement-details-for-identity-v1) | **GET** `/revocable-objects/v1` | Identity entitlement details
+[**get-entitlement-details-for-identity-v1**](#get-entitlement-details-for-identity-v1) | **GET** `/revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}` | Identity entitlement details
 [**list-access-request-status-v1**](#list-access-request-status-v1) | **GET** `/access-request-status/v1` | Access request status
 [**list-administrators-access-request-status-v1**](#list-administrators-access-request-status-v1) | **GET** `/access-request-administration/v1` | Access request status for administrators
 [**load-account-selections-v1**](#load-account-selections-v1) | **POST** `/access-requests/v1/accounts-selection` | Get accounts selections for identity
@@ -43,12 +43,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | bulk_approve_access_request | [**BulkApproveAccessRequest**](../models/bulk-approve-access-request) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted. The request is processed asynchronously. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAccessRequestConfigV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -79,11 +79,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Bulk approve access request
         new_bulk_approve_access_request = BulkApproveAccessRequest.from_json(bulk_approve_access_request)
-        results = AccessRequestsApi(api_client).approve_bulk_access_request_v1(bulk_approve_access_request=new_bulk_approve_access_request)
+        AccessRequestsApi(api_client).approve_bulk_access_request_v1(bulk_approve_access_request=new_bulk_approve_access_request)
         # Below is a request that includes all optional parameters
-        # results = AccessRequestsApi(api_client).approve_bulk_access_request_v1(new_bulk_approve_access_request)
-        print("The response of AccessRequestsApi->approve_bulk_access_request_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # AccessRequestsApi(api_client).approve_bulk_access_request_v1(new_bulk_approve_access_request)
     except Exception as e:
         print("Exception when calling AccessRequestsApi->approve_bulk_access_request_v1: %s\n" % e)
 ```
@@ -106,12 +104,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | bulk_cancel_access_request | [**BulkCancelAccessRequest**](../models/bulk-cancel-access-request) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted. The request is processed asynchronously. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAccessRequestConfigV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -142,11 +140,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Bulk cancel access request
         new_bulk_cancel_access_request = BulkCancelAccessRequest.from_json(bulk_cancel_access_request)
-        results = AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(bulk_cancel_access_request=new_bulk_cancel_access_request)
+        AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(bulk_cancel_access_request=new_bulk_cancel_access_request)
         # Below is a request that includes all optional parameters
-        # results = AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(new_bulk_cancel_access_request)
-        print("The response of AccessRequestsApi->cancel_access_request_in_bulk_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # AccessRequestsApi(api_client).cancel_access_request_in_bulk_v1(new_bulk_cancel_access_request)
     except Exception as e:
         print("Exception when calling AccessRequestsApi->cancel_access_request_in_bulk_v1: %s\n" % e)
 ```
@@ -169,12 +165,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | cancel_access_request | [**CancelAccessRequest**](../models/cancel-access-request) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted. The cancellation is processed asynchronously. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAccessRequestConfigV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -205,11 +201,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Cancel access request
         new_cancel_access_request = CancelAccessRequest.from_json(cancel_access_request)
-        results = AccessRequestsApi(api_client).cancel_access_request_v1(cancel_access_request=new_cancel_access_request)
+        AccessRequestsApi(api_client).cancel_access_request_v1(cancel_access_request=new_cancel_access_request)
         # Below is a request that includes all optional parameters
-        # results = AccessRequestsApi(api_client).cancel_access_request_v1(new_cancel_access_request)
-        print("The response of AccessRequestsApi->cancel_access_request_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # AccessRequestsApi(api_client).cancel_access_request_v1(new_cancel_access_request)
     except Exception as e:
         print("Exception when calling AccessRequestsApi->cancel_access_request_v1: %s\n" % e)
 ```
@@ -974,7 +968,7 @@ __Machine identities__
 values when submitting the access request; invalid or mismatched account details are rejected on create.
 
 * If the machine has no account on a requested source, the item may be returned with
-`accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
+`accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
 response in that blocked case is expected).
 
 * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request
@@ -1296,6 +1290,8 @@ configuration = Configuration()
 
 with ApiClient(configuration) as api_client:
     access_request_config = '''{
+          "govGroupVisibilityEnabled" : true,
+          "fallbackAccessDurationInDays" : 30,
           "requestOnBehalfOfConfig" : {
             "allowRequestOnBehalfOfEmployeeByManager" : true,
             "allowRequestOnBehalfOfForMachineIdentity" : true,
@@ -1315,33 +1311,11 @@ with ApiClient(configuration) as api_client:
           },
           "autoApprovalEnabled" : true,
           "entitlementRequestConfig" : {
-            "accessRequestConfig" : {
-              "denialCommentRequired" : false,
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ],
-              "reauthorizationRequired" : false,
-              "formDefinitionId" : "78258e80-e9e2-4e1a-a11f-ce0b7c62f25d",
-              "requestCommentRequired" : true,
-              "requireEndDate" : true,
-              "maxPermittedAccessDuration" : {
-                "value" : 5,
-                "timeUnit" : "DAYS"
-              }
-            },
-            "revocationRequestConfig" : {
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ]
-            }
+            "requestCommentsRequired" : false,
+            "deniedCommentsRequired" : false,
+            "revokeRequestApprovalSchemes" : "sourceOwner",
+            "allowEntitlementRequest" : true,
+            "grantRequestApprovalSchemes" : "sourceOwner"
           },
           "reauthorizationEnabled" : true,
           "approvalsMustBeExternal" : true

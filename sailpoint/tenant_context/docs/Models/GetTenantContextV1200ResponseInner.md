@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'GetTenantContextV1200ResponseInner', 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **str** |  | [optional] 
-**value** | **str** |  | [optional] 
+**key** | **str** | The name of the context key. | [optional] 
+**value** | **str** | The value of the context key. | [optional] 
 }
 
 ## Example
@@ -26,8 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.tenant_context.models.get_tenant_context_v1200_response_inner import GetTenantContextV1200ResponseInner
 
 get_tenant_context_v1200_response_inner = GetTenantContextV1200ResponseInner(
-key='',
-value=''
+key='IAS',
+value='International Accounting Standards'
 )
 
 ```

@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictBytes, StrictInt, StrictStr
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from sailpoint.custom_forms.models.create_form_definition_request import CreateFormDefinitionRequest
 from sailpoint.custom_forms.models.create_form_instance_request import CreateFormInstanceRequest
@@ -29,11 +29,11 @@ from sailpoint.custom_forms.models.form_definition_response import FormDefinitio
 from sailpoint.custom_forms.models.form_element_preview_request import FormElementPreviewRequest
 from sailpoint.custom_forms.models.form_instance_response import FormInstanceResponse
 from sailpoint.custom_forms.models.import_form_definitions_v1202_response import ImportFormDefinitionsV1202Response
-from sailpoint.custom_forms.models.import_form_definitions_v1_request_inner import ImportFormDefinitionsV1RequestInner
 from sailpoint.custom_forms.models.list_form_definitions_by_tenant_response import ListFormDefinitionsByTenantResponse
 from sailpoint.custom_forms.models.list_form_element_data_by_element_id_response import ListFormElementDataByElementIDResponse
 from sailpoint.custom_forms.models.list_form_instances_by_tenant_response import ListFormInstancesByTenantResponse
 from sailpoint.custom_forms.models.list_predefined_select_options_response import ListPredefinedSelectOptionsResponse
+from sailpoint.custom_forms.models.operation2 import Operation2
 from sailpoint.custom_forms.models.preview_data_source_response import PreviewDataSourceResponse
 
 from sailpoint.custom_forms.api_client import ApiClient, RequestSerialized
@@ -109,7 +109,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionDynamicSchemaResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -181,7 +181,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionDynamicSchemaResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -253,7 +253,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionDynamicSchemaResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -402,7 +402,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormDefinitionFileUploadResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '413': "SearchFormDefinitionsByTenantV1400Response",
@@ -482,7 +482,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormDefinitionFileUploadResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '413': "SearchFormDefinitionsByTenantV1400Response",
@@ -562,7 +562,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormDefinitionFileUploadResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '413': "SearchFormDefinitionsByTenantV1400Response",
@@ -712,7 +712,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -783,7 +783,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -854,7 +854,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -997,7 +997,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -1068,7 +1068,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -1139,7 +1139,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -1243,7 +1243,7 @@ class CustomFormsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Deletes a form definition.
 
         Parameter `{formDefinitionID}` should match a form definition ID.
@@ -1281,9 +1281,9 @@ class CustomFormsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': "object",
+            '204': None,
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -1316,7 +1316,7 @@ class CustomFormsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Deletes a form definition.
 
         Parameter `{formDefinitionID}` should match a form definition ID.
@@ -1354,9 +1354,9 @@ class CustomFormsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': "object",
+            '204': None,
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -1427,9 +1427,9 @@ class CustomFormsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': "object",
+            '204': None,
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -1577,7 +1577,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ExportFormDefinitionsByTenantV1200ResponseInner]",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -1665,7 +1665,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ExportFormDefinitionsByTenantV1200ResponseInner]",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -1753,7 +1753,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ExportFormDefinitionsByTenantV1200ResponseInner]",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -1909,7 +1909,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -1986,7 +1986,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2063,7 +2063,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2202,7 +2202,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2275,7 +2275,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2348,7 +2348,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2480,7 +2480,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2553,7 +2553,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2626,7 +2626,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2761,7 +2761,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2838,7 +2838,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -2915,7 +2915,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -3001,7 +3001,7 @@ class CustomFormsApi:
     @validate_call
     def import_form_definitions_v1(
         self,
-        body: Annotated[Optional[List[ImportFormDefinitionsV1RequestInner]], Field(description="Body is the request payload to import form definitions")] = None,
+        body: Annotated[Optional[List[ExportFormDefinitionsByTenantV1200ResponseInner]], Field(description="Body is the request payload to import form definitions")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3019,7 +3019,7 @@ class CustomFormsApi:
 
 
         :param body: Body is the request payload to import form definitions
-        :type body: List[ImportFormDefinitionsV1RequestInner]
+        :type body: List[ExportFormDefinitionsByTenantV1200ResponseInner]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3053,7 +3053,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "ImportFormDefinitionsV1202Response",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -3072,7 +3072,7 @@ class CustomFormsApi:
     @validate_call
     def import_form_definitions_v1_with_http_info(
         self,
-        body: Annotated[Optional[List[ImportFormDefinitionsV1RequestInner]], Field(description="Body is the request payload to import form definitions")] = None,
+        body: Annotated[Optional[List[ExportFormDefinitionsByTenantV1200ResponseInner]], Field(description="Body is the request payload to import form definitions")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3090,7 +3090,7 @@ class CustomFormsApi:
 
 
         :param body: Body is the request payload to import form definitions
-        :type body: List[ImportFormDefinitionsV1RequestInner]
+        :type body: List[ExportFormDefinitionsByTenantV1200ResponseInner]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3124,7 +3124,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "ImportFormDefinitionsV1202Response",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -3143,7 +3143,7 @@ class CustomFormsApi:
     @validate_call
     def import_form_definitions_v1_without_preload_content(
         self,
-        body: Annotated[Optional[List[ImportFormDefinitionsV1RequestInner]], Field(description="Body is the request payload to import form definitions")] = None,
+        body: Annotated[Optional[List[ExportFormDefinitionsByTenantV1200ResponseInner]], Field(description="Body is the request payload to import form definitions")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3161,7 +3161,7 @@ class CustomFormsApi:
 
 
         :param body: Body is the request payload to import form definitions
-        :type body: List[ImportFormDefinitionsV1RequestInner]
+        :type body: List[ExportFormDefinitionsByTenantV1200ResponseInner]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3195,7 +3195,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "ImportFormDefinitionsV1202Response",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -3288,7 +3288,7 @@ class CustomFormsApi:
     def patch_form_definition_v1(
         self,
         form_definition_id: Annotated[StrictStr, Field(description="Form definition ID")],
-        body: Annotated[Optional[List[Dict[str, Dict[str, Any]]]], Field(description="Body is the request payload to patch a form definition, check: https://jsonpatch.com")] = None,
+        body: Annotated[Optional[List[Operation2]], Field(description="Body is the request payload to patch a form definition, check: https://jsonpatch.com")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3309,7 +3309,7 @@ class CustomFormsApi:
         :param form_definition_id: Form definition ID (required)
         :type form_definition_id: str
         :param body: Body is the request payload to patch a form definition, check: https://jsonpatch.com
-        :type body: List[Dict[str, object]]
+        :type body: List[Operation2]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3344,7 +3344,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -3365,7 +3365,7 @@ class CustomFormsApi:
     def patch_form_definition_v1_with_http_info(
         self,
         form_definition_id: Annotated[StrictStr, Field(description="Form definition ID")],
-        body: Annotated[Optional[List[Dict[str, Dict[str, Any]]]], Field(description="Body is the request payload to patch a form definition, check: https://jsonpatch.com")] = None,
+        body: Annotated[Optional[List[Operation2]], Field(description="Body is the request payload to patch a form definition, check: https://jsonpatch.com")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3386,7 +3386,7 @@ class CustomFormsApi:
         :param form_definition_id: Form definition ID (required)
         :type form_definition_id: str
         :param body: Body is the request payload to patch a form definition, check: https://jsonpatch.com
-        :type body: List[Dict[str, object]]
+        :type body: List[Operation2]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3421,7 +3421,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -3442,7 +3442,7 @@ class CustomFormsApi:
     def patch_form_definition_v1_without_preload_content(
         self,
         form_definition_id: Annotated[StrictStr, Field(description="Form definition ID")],
-        body: Annotated[Optional[List[Dict[str, Dict[str, Any]]]], Field(description="Body is the request payload to patch a form definition, check: https://jsonpatch.com")] = None,
+        body: Annotated[Optional[List[Operation2]], Field(description="Body is the request payload to patch a form definition, check: https://jsonpatch.com")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3463,7 +3463,7 @@ class CustomFormsApi:
         :param form_definition_id: Form definition ID (required)
         :type form_definition_id: str
         :param body: Body is the request payload to patch a form definition, check: https://jsonpatch.com
-        :type body: List[Dict[str, object]]
+        :type body: List[Operation2]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3498,7 +3498,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormDefinitionResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -3595,7 +3595,7 @@ class CustomFormsApi:
     def patch_form_instance_v1(
         self,
         form_instance_id: Annotated[StrictStr, Field(description="Form instance ID")],
-        body: Annotated[Optional[List[Dict[str, Dict[str, Any]]]], Field(description="Body is the request payload to patch a form instance, check: https://jsonpatch.com")] = None,
+        body: Annotated[Optional[List[Operation2]], Field(description="Body is the request payload to patch a form instance, check: https://jsonpatch.com")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3616,7 +3616,7 @@ class CustomFormsApi:
         :param form_instance_id: Form instance ID (required)
         :type form_instance_id: str
         :param body: Body is the request payload to patch a form instance, check: https://jsonpatch.com
-        :type body: List[Dict[str, object]]
+        :type body: List[Operation2]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3651,7 +3651,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '409': "SearchFormDefinitionsByTenantV1400Response",
@@ -3673,7 +3673,7 @@ class CustomFormsApi:
     def patch_form_instance_v1_with_http_info(
         self,
         form_instance_id: Annotated[StrictStr, Field(description="Form instance ID")],
-        body: Annotated[Optional[List[Dict[str, Dict[str, Any]]]], Field(description="Body is the request payload to patch a form instance, check: https://jsonpatch.com")] = None,
+        body: Annotated[Optional[List[Operation2]], Field(description="Body is the request payload to patch a form instance, check: https://jsonpatch.com")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3694,7 +3694,7 @@ class CustomFormsApi:
         :param form_instance_id: Form instance ID (required)
         :type form_instance_id: str
         :param body: Body is the request payload to patch a form instance, check: https://jsonpatch.com
-        :type body: List[Dict[str, object]]
+        :type body: List[Operation2]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3729,7 +3729,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '409': "SearchFormDefinitionsByTenantV1400Response",
@@ -3751,7 +3751,7 @@ class CustomFormsApi:
     def patch_form_instance_v1_without_preload_content(
         self,
         form_instance_id: Annotated[StrictStr, Field(description="Form instance ID")],
-        body: Annotated[Optional[List[Dict[str, Dict[str, Any]]]], Field(description="Body is the request payload to patch a form instance, check: https://jsonpatch.com")] = None,
+        body: Annotated[Optional[List[Operation2]], Field(description="Body is the request payload to patch a form instance, check: https://jsonpatch.com")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3772,7 +3772,7 @@ class CustomFormsApi:
         :param form_instance_id: Form instance ID (required)
         :type form_instance_id: str
         :param body: Body is the request payload to patch a form instance, check: https://jsonpatch.com
-        :type body: List[Dict[str, object]]
+        :type body: List[Operation2]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3807,7 +3807,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FormInstanceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '409': "SearchFormDefinitionsByTenantV1400Response",
@@ -3970,7 +3970,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListFormDefinitionsByTenantResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -4055,7 +4055,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListFormDefinitionsByTenantResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -4140,7 +4140,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListFormDefinitionsByTenantResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -4304,7 +4304,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListFormElementDataByElementIDResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -4393,7 +4393,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListFormElementDataByElementIDResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -4482,7 +4482,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListFormElementDataByElementIDResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -4636,7 +4636,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ListFormInstancesByTenantResponse]",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -4712,7 +4712,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ListFormInstancesByTenantResponse]",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -4788,7 +4788,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ListFormInstancesByTenantResponse]",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -4922,7 +4922,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPredefinedSelectOptionsResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -4990,7 +4990,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPredefinedSelectOptionsResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -5058,7 +5058,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPredefinedSelectOptionsResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
             '500': "SearchFormDefinitionsByTenantV1400Response",
@@ -5201,7 +5201,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PreviewDataSourceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -5289,7 +5289,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PreviewDataSourceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",
@@ -5377,7 +5377,7 @@ class CustomFormsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PreviewDataSourceResponse",
             '400': "SearchFormDefinitionsByTenantV1400Response",
-            '401': "SearchFormDefinitionsByTenantV1400Response",
+            '401': "SearchFormDefinitionsByTenantV1401Response",
             '403': "SearchFormDefinitionsByTenantV1400Response",
             '404': "SearchFormDefinitionsByTenantV1400Response",
             '429': "Error",

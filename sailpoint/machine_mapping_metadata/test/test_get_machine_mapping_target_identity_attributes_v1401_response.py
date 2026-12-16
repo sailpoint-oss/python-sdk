@@ -35,7 +35,8 @@ class TestGetMachineMappingTargetIdentityAttributesV1401Response(unittest.TestCa
         model = GetMachineMappingTargetIdentityAttributesV1401Response()
         if include_optional:
             return GetMachineMappingTargetIdentityAttributesV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetMachineMappingTargetIdentityAttributesV1401Response(

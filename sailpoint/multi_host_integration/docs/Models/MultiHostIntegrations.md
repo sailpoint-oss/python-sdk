@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **cluster** | [**MultiHostIntegrationsCluster**](multi-host-integrations-cluster) |  | [optional] 
 **account_correlation_config** | [**MultiHostIntegrationsAccountCorrelationConfig**](multi-host-integrations-account-correlation-config) |  | [optional] 
 **account_correlation_rule** | [**MultiHostIntegrationsAccountCorrelationRule**](multi-host-integrations-account-correlation-rule) |  | [optional] 
-**manager_correlation_mapping** | [**MultiHostIntegrationsManagerCorrelationMapping**](multi-host-integrations-manager-correlation-mapping) |  | [optional] 
+**manager_correlation_mapping** | [**ManagerCorrelationMapping**](manager-correlation-mapping) | Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. Null when no manager correlation is configured. | [optional] 
 **manager_correlation_rule** | [**MultiHostIntegrationsManagerCorrelationRule**](multi-host-integrations-manager-correlation-rule) |  | [optional] 
 **before_provisioning_rule** | [**MultiHostIntegrationsBeforeProvisioningRule**](multi-host-integrations-before-provisioning-rule) |  | [optional] 
 **schemas** | [**[]MultiHostIntegrationsSchemasInner**](multi-host-integrations-schemas-inner) | List of references to schema objects. | [optional] 
@@ -37,7 +37,7 @@ Name | Type | Description | Notes
 **authoritative** | **bool** | When this is true, it indicates that the source is referenced by an identity profile. | [optional] [default to False]
 **management_workgroup** | [**MultiHostIntegrationsManagementWorkgroup**](multi-host-integrations-management-workgroup) |  | [optional] 
 **healthy** | **bool** | When this is true, it indicates that the source is healthy. | [optional] [default to False]
-**status** |  **Enum** [  'SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT',    'SOURCE_STATE_ERROR_CLUSTER',    'SOURCE_STATE_ERROR_SOURCE',    'SOURCE_STATE_ERROR_VA',    'SOURCE_STATE_FAILURE_CLUSTER',    'SOURCE_STATE_FAILURE_SOURCE',    'SOURCE_STATE_HEALTHY',    'SOURCE_STATE_UNCHECKED_CLUSTER',    'SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES',    'SOURCE_STATE_UNCHECKED_SOURCE',    'SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS' ] | Status identifier that gives specific information about why a source is or isn't healthy. | [optional] 
+**status** |  **Enum** [  'READY',    'PROCESSING',    'FILE_UPLOAD_IN_PROCESS',    'SOURCE_CREATION_IN_PROCESS',    'AGGREGATION_GROUPING_IN_PROCESS',    'AGGREGATION_SCHEDULE_IN_PROCESS',    'DELETE_IN_PROGRESS',    'DELETE_FAILED',    'ACCOUNT_CORRELATION_UPDATE_IN_PROCESS',    'ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS',    'ACCOUNT_SCHEMA_UPDATE_IN_PROCESS',    'OPERATION_FAILED',    'DELETE_SOURCES_IN_PROGRESS',    'CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS',    'DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS',    'SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT',    'SOURCE_STATE_ERROR_CLUSTER',    'SOURCE_STATE_ERROR_SOURCE',    'SOURCE_STATE_ERROR_VA',    'SOURCE_STATE_FAILURE_CLUSTER',    'SOURCE_STATE_FAILURE_SOURCE',    'SOURCE_STATE_HEALTHY',    'SOURCE_STATE_UNCHECKED_CLUSTER',    'SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES',    'SOURCE_STATE_UNCHECKED_SOURCE',    'SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS' ] | Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers. | [optional] 
 **since** | **datetime** | Timestamp that shows when a source health check was last performed. | [optional] 
 **connector_id** | **str** | Connector ID | [optional] 
 **connector_name** | **str** | Name of the connector that was chosen during source creation. | [optional] 
@@ -48,6 +48,8 @@ Name | Type | Description | Notes
 **credential_provider_enabled** | **bool** | If this is true, it enables a credential provider for the source. If credentialProvider is turned on,  then the source can use credential provider(s) to fetch credentials. | [optional] [default to False]
 **category** | **str** | Source category (e.g. null, CredentialProvider). | [optional] 
 **accounts_file** | [**MultiHostIntegrationsAccountsFile**](multi-host-integrations-accounts-file) |  | [optional] 
+**entitlement_files** | [**map[string]AggregationFile**](aggregation-file) | The last entitlements files that were uploaded for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded. | [optional] [readonly] 
+**meta** | [**MultiHostIntegrationsMeta**](multi-host-integrations-meta) |  | [optional] 
 }
 
 ## Example
@@ -75,7 +77,9 @@ account_correlation_rule=sailpoint.multi_host_integration.models.multi_host_inte
                     type = 'RULE', 
                     id = '2c918085708c274401708c2a8a760001', 
                     name = 'Example Rule', ),
-manager_correlation_mapping=,
+manager_correlation_mapping=sailpoint.multi_host_integration.models.manager_correlation_mapping.Manager Correlation Mapping(
+                    account_attribute_name = 'manager', 
+                    identity_attribute_name = 'manager', ),
 manager_correlation_rule=sailpoint.multi_host_integration.models.multi_host_integrations_manager_correlation_rule.MultiHostIntegrations_managerCorrelationRule(
                     type = 'RULE', 
                     id = '2c918085708c274401708c2a8a760001', 
@@ -90,7 +94,7 @@ features=["PROVISIONING","NO_PERMISSIONS_PROVISIONING","GROUPS_HAVE_MEMBERS"],
 type='Multi-Host - Microsoft SQL Server',
 connector='multihost-microsoft-sql-server',
 connector_class='sailpoint.connector.OpenConnectorAdapter',
-connector_attributes={"multiHostAttributes":{"password":"Password","user":"Username","connector_files":"mssql-jdbc-8.4.1.jre8.jar","authType":"SQLAuthentication"},"connectorFileUploadHistory":{"connectorFileNameUploadedDate":"2024-08-29T10:20:38.896479Z"},"maxAllowedSources":30,"lastSourceUploadCount":50,"showEntitlementSchema":true,"showAccountSchema":true,"multihost_status":"ready"},
+connector_attributes={"multiHostAttributes":{"password":"Password","user":"Username","connector_files":"mssql-jdbc-8.4.1.jre8.jar","authType":"SQLAuthentication"},"connectorFileUploadHistory":{"connectorFileNameUploadedDate":"2024-08-29T10:20:38.896479Z"},"maxAllowedSources":"250","lastSourceUploadCount":50,"showEntitlementSchema":"true","showAccountSchema":"true","multihost_status":"ready"},
 delete_threshold=10,
 authoritative=False,
 management_workgroup=sailpoint.multi_host_integration.models.multi_host_integrations_management_workgroup.MultiHostIntegrations_managementWorkgroup(
@@ -98,7 +102,7 @@ management_workgroup=sailpoint.multi_host_integration.models.multi_host_integrat
                     id = '2c91808568c529c60168cca6f90c2222', 
                     name = 'My Management Workgroup', ),
 healthy=True,
-status='SOURCE_STATE_HEALTHY',
+status='READY',
 since=datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
 connector_id='multihost-microsoft-sql-server',
 connector_name='Multi-Host Microsoft SQL Server',
@@ -113,7 +117,17 @@ accounts_file=sailpoint.multi_host_integration.models.multi_host_integrations_ac
                     key = '2c91808568c529c60168cca6f90c2222', 
                     upload_time = '2022-02-08T14:50:03.827Z', 
                     expiry = '2022-02-08T14:50:03.827Z', 
-                    expired = False, )
+                    expired = False, ),
+entitlement_files={
+                    'key' : sailpoint.multi_host_integration.models.aggregation_file.Aggregation File(
+                        name = 'employees.csv', 
+                        key = 'acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv', 
+                        upload_time = '2025-12-11T15:54:48.272551Z', 
+                        expiry = '2026-08-22T00:00Z', 
+                        expired = False, 
+                        bucket = '', )
+                    },
+meta=
 )
 
 ```

@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **operation** |  **Enum** [  'Add',    'Remove' ] | The action to perform on the access item. | [required]
 **comment** | **str** | A comment from the identity requesting the access. | [optional] 
 **client_metadata** | **map[string]object** | Additional customer defined metadata about the access item. | [optional] 
-**form** | [**AccessRequestDynamicApproverRequestedItemsInnerForm**](access-request-dynamic-approver-requested-items-inner-form) |  | [optional] 
+**form** | [**AccessRequestPostApprovalRequestedItemsStatusInnerForm**](access-request-post-approval-requested-items-status-inner-form) |  | [optional] 
 **approval_info** | [**[]AccessRequestPostApprovalRequestedItemsStatusInnerApprovalInfoInner**](access-request-post-approval-requested-items-status-inner-approval-info-inner) | A list of one or more approvers for the access request. | [required]
 }
 

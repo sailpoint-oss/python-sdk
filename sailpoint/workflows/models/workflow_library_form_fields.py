@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,18 +32,15 @@ class WorkflowLibraryFormFields(BaseModel):
     label: Optional[StrictStr] = Field(default=None, description="A human readable name for this form field in the UI")
     name: Optional[StrictStr] = Field(default=None, description="The name of the input attribute")
     required: Optional[StrictBool] = Field(default=False, description="Denotes if this field is a required attribute")
-    type: Optional[StrictStr] = Field(default=None, description="The type of the form field")
-    __properties: ClassVar[List[str]] = ["description", "helpText", "label", "name", "required", "type"]
-
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['text', 'textarea', 'boolean', 'email', 'url', 'number', 'json', 'checkbox', 'jsonpath', 'select', 'multiType', 'duration', 'toggle', 'formPicker', 'identityPicker', 'governanceGroupPicker', 'string', 'object', 'array', 'secret', 'keyValuePairs', 'emailPicker', 'advancedToggle', 'variableCreator', 'htmlEditor']):
-            warnings.warn(f"must be one of enum values ('text', 'textarea', 'boolean', 'email', 'url', 'number', 'json', 'checkbox', 'jsonpath', 'select', 'multiType', 'duration', 'toggle', 'formPicker', 'identityPicker', 'governanceGroupPicker', 'string', 'object', 'array', 'secret', 'keyValuePairs', 'emailPicker', 'advancedToggle', 'variableCreator', 'htmlEditor') unknown value: {value}")
-        return value
+    type: Optional[StrictStr] = Field(default=None, description="The type of the form field. The list of types is defined by the workflow library data and grows over time. Known values include `text`, `textarea`, `boolean`, `email`, `url`, `number`, `json`, `checkbox`, `jsonpath`, `select`, `multiType`, `duration`, `toggle`, `formPicker`, `identityPicker`, `governanceGroupPicker`, `string`, `object`, `array`, `secret`, `keyValuePairs`, `sensitiveKeyValuePairs`, `emailPicker`, `advancedToggle`, `variableCreator`, `variableUpdater`, `htmlEditor`, `conditionBuilder`, `resultSelector`, `date`, `pagInstancePicker` and `pagCommandPicker`.")
+    placeholder: Optional[StrictStr] = Field(default=None, description="Placeholder text that the UI shows in the empty form field.")
+    default: Optional[Any] = Field(default=None, description="Default value of the form field. Its type depends on the form field type.")
+    value_only: Optional[StrictBool] = Field(default=False, description="Whether the field only accepts a literal value (and not a JSONPath expression).", alias="valueOnly")
+    checkbox_label: Optional[StrictStr] = Field(default=None, description="Label that the UI shows next to a `checkbox` form field.", alias="checkboxLabel")
+    options: Optional[List[Dict[str, Any]]] = Field(default=None, description="The choices of a `select` or `multiType` form field. Each choice has a `label` and a `value` (or a `name` and `subfields` for `multiType`).")
+    config: Optional[Dict[str, Any]] = Field(default=None, description="Extra UI configuration of the form field, such as the subfields of an `advancedToggle` field.")
+    dynamic_config: Optional[Dict[str, Any]] = Field(default=None, description="Configuration that the UI uses to load the choices of the form field from an API, such as the service, method and path of the request.", alias="dynamicConfig")
+    __properties: ClassVar[List[str]] = ["description", "helpText", "label", "name", "required", "type", "placeholder", "default", "valueOnly", "checkboxLabel", "options", "config", "dynamicConfig"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,6 +86,11 @@ class WorkflowLibraryFormFields(BaseModel):
         if self.type is None and "type" in self.model_fields_set:
             _dict['type'] = None
 
+        # set to None if default (nullable) is None
+        # and model_fields_set contains the field
+        if self.default is None and "default" in self.model_fields_set:
+            _dict['default'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +108,14 @@ class WorkflowLibraryFormFields(BaseModel):
             "label": obj.get("label"),
             "name": obj.get("name"),
             "required": obj.get("required") if obj.get("required") is not None else False,
-            "type": obj.get("type")
+            "type": obj.get("type"),
+            "placeholder": obj.get("placeholder"),
+            "default": obj.get("default"),
+            "valueOnly": obj.get("valueOnly") if obj.get("valueOnly") is not None else False,
+            "checkboxLabel": obj.get("checkboxLabel"),
+            "options": obj.get("options"),
+            "config": obj.get("config"),
+            "dynamicConfig": obj.get("dynamicConfig")
         })
         return _obj
 

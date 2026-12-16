@@ -87,6 +87,11 @@ class PublicMachineIdentity(BaseModel):
         if self.subtype is None and "subtype" in self.model_fields_set:
             _dict['subtype'] = None
 
+        # set to None if owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.owner is None and "owner" in self.model_fields_set:
+            _dict['owner'] = None
+
         return _dict
 
     @classmethod

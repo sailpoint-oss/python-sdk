@@ -29,10 +29,10 @@ from sailpoint.access_request_approvals.models.comment_dto import CommentDto
 from sailpoint.access_request_approvals.models.completed_approval_pre_approval_trigger_result import CompletedApprovalPreApprovalTriggerResult
 from sailpoint.access_request_approvals.models.completed_approval_requested_for import CompletedApprovalRequestedFor
 from sailpoint.access_request_approvals.models.completed_approval_requester_comment import CompletedApprovalRequesterComment
-from sailpoint.access_request_approvals.models.completed_approval_reviewer_comment import CompletedApprovalReviewerComment
 from sailpoint.access_request_approvals.models.completed_approval_state import CompletedApprovalState
 from sailpoint.access_request_approvals.models.entitlement_state_snapshot_jit_detail import EntitlementStateSnapshotJitDetail
 from sailpoint.access_request_approvals.models.owner_dto import OwnerDto
+from sailpoint.access_request_approvals.models.pending_approval_assignment_context import PendingApprovalAssignmentContext
 from sailpoint.access_request_approvals.models.pending_approval_form import PendingApprovalForm
 from sailpoint.access_request_approvals.models.pending_approval_max_permitted_access_duration import PendingApprovalMaxPermittedAccessDuration
 from sailpoint.access_request_approvals.models.requestable_object_reference import RequestableObjectReference
@@ -58,7 +58,7 @@ class CompletedApproval(BaseModel):
     owner: Optional[OwnerDto] = None
     requested_object: Optional[RequestableObjectReference] = Field(default=None, alias="requestedObject")
     requester_comment: Optional[CompletedApprovalRequesterComment] = Field(default=None, alias="requesterComment")
-    reviewer_comment: Optional[CompletedApprovalReviewerComment] = Field(default=None, alias="reviewerComment")
+    reviewer_comment: Optional[CommentDto] = Field(default=None, alias="reviewerComment")
     previous_reviewers_comments: Optional[List[CommentDto]] = Field(default=None, description="The history of the previous reviewers comments.", alias="previousReviewersComments")
     forward_history: Optional[List[ApprovalForwardHistory]] = Field(default=None, description="The history of approval forward action.", alias="forwardHistory")
     comment_required_when_rejected: Optional[StrictBool] = Field(default=False, description="When true the rejector has to provide comments when rejecting", alias="commentRequiredWhenRejected")
@@ -67,7 +67,7 @@ class CompletedApproval(BaseModel):
     remove_date_update_requested: Optional[StrictBool] = Field(default=False, description="If true, then the request was to change the remove date or sunset date.", alias="removeDateUpdateRequested")
     current_remove_date: Optional[datetime] = Field(default=None, description="The remove date or sunset date that was assigned at the time of the request.", alias="currentRemoveDate")
     start_date: Optional[datetime] = Field(default=None, description="The date the role or access profile or entitlement is/will assigned to the specified identity.", alias="startDate")
-    start_update_requested: Optional[StrictBool] = Field(default=False, description="If true, then the request is to change the start date or sunrise date.", alias="startUpdateRequested")
+    start_date_update_requested: Optional[StrictBool] = Field(default=False, description="If true, then the request is to change the start date or sunrise date.", alias="startDateUpdateRequested")
     current_start_date: Optional[datetime] = Field(default=None, description="The start date or sunrise date that was assigned at the time of the request.", alias="currentStartDate")
     sod_violation_context: Optional[SodViolationContextCheckCompleted] = Field(default=None, alias="sodViolationContext")
     pre_approval_trigger_result: Optional[CompletedApprovalPreApprovalTriggerResult] = Field(default=None, alias="preApprovalTriggerResult")
@@ -77,7 +77,9 @@ class CompletedApproval(BaseModel):
     max_permitted_access_duration: Optional[PendingApprovalMaxPermittedAccessDuration] = Field(default=None, alias="maxPermittedAccessDuration")
     jit_details: Optional[List[EntitlementStateSnapshotJitDetail]] = Field(default=None, description="JIT (Just-In-Time) details for the requested access item, if applicable.", alias="jitDetails")
     form: Optional[PendingApprovalForm] = None
-    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "requestCreated", "requestType", "identityType", "requester", "requestedFor", "reviewedBy", "owner", "requestedObject", "requesterComment", "reviewerComment", "previousReviewersComments", "forwardHistory", "commentRequiredWhenRejected", "state", "removeDate", "removeDateUpdateRequested", "currentRemoveDate", "startDate", "startUpdateRequested", "currentStartDate", "sodViolationContext", "preApprovalTriggerResult", "clientMetadata", "requestedAccounts", "privilegeLevel", "maxPermittedAccessDuration", "jitDetails", "form"]
+    privileged: Optional[StrictStr] = Field(default=None, description="Indicates whether the requested access item is privileged, if known.")
+    assignment_context: Optional[PendingApprovalAssignmentContext] = Field(default=None, alias="assignmentContext")
+    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "requestCreated", "requestType", "identityType", "requester", "requestedFor", "reviewedBy", "owner", "requestedObject", "requesterComment", "reviewerComment", "previousReviewersComments", "forwardHistory", "commentRequiredWhenRejected", "state", "removeDate", "removeDateUpdateRequested", "currentRemoveDate", "startDate", "startDateUpdateRequested", "currentStartDate", "sodViolationContext", "preApprovalTriggerResult", "clientMetadata", "requestedAccounts", "privilegeLevel", "maxPermittedAccessDuration", "jitDetails", "form", "privileged", "assignmentContext"]
 
     @field_validator('identity_type')
     def identity_type_validate_enum(cls, value):
@@ -189,10 +191,18 @@ class CompletedApproval(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of form
         if self.form:
             _dict['form'] = self.form.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of assignment_context
+        if self.assignment_context:
+            _dict['assignmentContext'] = self.assignment_context.to_dict()
         # set to None if request_type (nullable) is None
         # and model_fields_set contains the field
         if self.request_type is None and "request_type" in self.model_fields_set:
             _dict['requestType'] = None
+
+        # set to None if reviewer_comment (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewer_comment is None and "reviewer_comment" in self.model_fields_set:
+            _dict['reviewerComment'] = None
 
         # set to None if remove_date (nullable) is None
         # and model_fields_set contains the field
@@ -203,6 +213,16 @@ class CompletedApproval(BaseModel):
         # and model_fields_set contains the field
         if self.current_remove_date is None and "current_remove_date" in self.model_fields_set:
             _dict['currentRemoveDate'] = None
+
+        # set to None if start_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.start_date is None and "start_date" in self.model_fields_set:
+            _dict['startDate'] = None
+
+        # set to None if current_start_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.current_start_date is None and "current_start_date" in self.model_fields_set:
+            _dict['currentStartDate'] = None
 
         # set to None if sod_violation_context (nullable) is None
         # and model_fields_set contains the field
@@ -234,6 +254,16 @@ class CompletedApproval(BaseModel):
         if self.jit_details is None and "jit_details" in self.model_fields_set:
             _dict['jitDetails'] = None
 
+        # set to None if privileged (nullable) is None
+        # and model_fields_set contains the field
+        if self.privileged is None and "privileged" in self.model_fields_set:
+            _dict['privileged'] = None
+
+        # set to None if assignment_context (nullable) is None
+        # and model_fields_set contains the field
+        if self.assignment_context is None and "assignment_context" in self.model_fields_set:
+            _dict['assignmentContext'] = None
+
         return _dict
 
     @classmethod
@@ -259,7 +289,7 @@ class CompletedApproval(BaseModel):
             "owner": OwnerDto.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "requestedObject": RequestableObjectReference.from_dict(obj["requestedObject"]) if obj.get("requestedObject") is not None else None,
             "requesterComment": CompletedApprovalRequesterComment.from_dict(obj["requesterComment"]) if obj.get("requesterComment") is not None else None,
-            "reviewerComment": CompletedApprovalReviewerComment.from_dict(obj["reviewerComment"]) if obj.get("reviewerComment") is not None else None,
+            "reviewerComment": CommentDto.from_dict(obj["reviewerComment"]) if obj.get("reviewerComment") is not None else None,
             "previousReviewersComments": [CommentDto.from_dict(_item) for _item in obj["previousReviewersComments"]] if obj.get("previousReviewersComments") is not None else None,
             "forwardHistory": [ApprovalForwardHistory.from_dict(_item) for _item in obj["forwardHistory"]] if obj.get("forwardHistory") is not None else None,
             "commentRequiredWhenRejected": obj.get("commentRequiredWhenRejected") if obj.get("commentRequiredWhenRejected") is not None else False,
@@ -268,7 +298,7 @@ class CompletedApproval(BaseModel):
             "removeDateUpdateRequested": obj.get("removeDateUpdateRequested") if obj.get("removeDateUpdateRequested") is not None else False,
             "currentRemoveDate": obj.get("currentRemoveDate"),
             "startDate": obj.get("startDate"),
-            "startUpdateRequested": obj.get("startUpdateRequested") if obj.get("startUpdateRequested") is not None else False,
+            "startDateUpdateRequested": obj.get("startDateUpdateRequested") if obj.get("startDateUpdateRequested") is not None else False,
             "currentStartDate": obj.get("currentStartDate"),
             "sodViolationContext": SodViolationContextCheckCompleted.from_dict(obj["sodViolationContext"]) if obj.get("sodViolationContext") is not None else None,
             "preApprovalTriggerResult": CompletedApprovalPreApprovalTriggerResult.from_dict(obj["preApprovalTriggerResult"]) if obj.get("preApprovalTriggerResult") is not None else None,
@@ -277,7 +307,9 @@ class CompletedApproval(BaseModel):
             "privilegeLevel": obj.get("privilegeLevel"),
             "maxPermittedAccessDuration": PendingApprovalMaxPermittedAccessDuration.from_dict(obj["maxPermittedAccessDuration"]) if obj.get("maxPermittedAccessDuration") is not None else None,
             "jitDetails": [EntitlementStateSnapshotJitDetail.from_dict(_item) for _item in obj["jitDetails"]] if obj.get("jitDetails") is not None else None,
-            "form": PendingApprovalForm.from_dict(obj["form"]) if obj.get("form") is not None else None
+            "form": PendingApprovalForm.from_dict(obj["form"]) if obj.get("form") is not None else None,
+            "privileged": obj.get("privileged"),
+            "assignmentContext": PendingApprovalAssignmentContext.from_dict(obj["assignmentContext"]) if obj.get("assignmentContext") is not None else None
         })
         return _obj
 

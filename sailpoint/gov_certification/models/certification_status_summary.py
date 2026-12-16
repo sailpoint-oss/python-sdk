@@ -74,6 +74,16 @@ class CertificationStatusSummary(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if maximum_days_overdue (nullable) is None
+        # and model_fields_set contains the field
+        if self.maximum_days_overdue is None and "maximum_days_overdue" in self.model_fields_set:
+            _dict['maximumDaysOverdue'] = None
+
+        # set to None if minimum_days_left_to_complete (nullable) is None
+        # and model_fields_set contains the field
+        if self.minimum_days_left_to_complete is None and "minimum_days_left_to_complete" in self.model_fields_set:
+            _dict['minimumDaysLeftToComplete'] = None
+
         return _dict
 
     @classmethod

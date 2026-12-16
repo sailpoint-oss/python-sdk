@@ -35,11 +35,11 @@ class TestTestWorkflowV1Request(unittest.TestCase):
         model = TestWorkflowV1Request()
         if include_optional:
             return TestWorkflowV1Request(
-                input = None
+                input = None,
+                options = {"simulated":{"Send Email":{"output":{}}}}
             )
         else:
             return TestWorkflowV1Request(
-                input = None,
         )
         """
 

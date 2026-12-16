@@ -61,9 +61,11 @@ class TestManagedClientHealthIndicators(unittest.TestCase):
                     hypervisor = 'vmware', 
                     consolidated_health_indicators_status = 'ERROR', 
                     last_notified_ccg_version = '1068', 
-                    deployed_processes = '', 
-                    health_indicators = sailpoint.managed_clients.models.managed_client_health_indicators_body_health_indicators.ManagedClientHealthIndicators_body_health_indicators(
-                        container = sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(
+                    deployed_processes = [
+                        { }
+                        ], 
+                    health_indicators = {
+                        'key' : sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(
                             errors = [
                                 sailpoint.managed_clients.models.health_event.HealthEvent(
                                     detailed_message = 'CPU utilization is high', 
@@ -83,9 +85,8 @@ class TestManagedClientHealthIndicators(unittest.TestCase):
                                     last_notified_time_stamp = '2025-08-06T06:53:22.206956Z', 
                                     cpu_utilization_percentage = 80, 
                                     free_space_percentage = 8, )
-                                ], ), 
-                        memory = sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(), 
-                        cpu = , ), ),
+                                ], )
+                        }, ),
                 status = 'NORMAL',
                 type = 'VA',
                 timestamp = '2025-08-06T07:35:28.722300Z'
@@ -118,9 +119,11 @@ class TestManagedClientHealthIndicators(unittest.TestCase):
                     hypervisor = 'vmware', 
                     consolidated_health_indicators_status = 'ERROR', 
                     last_notified_ccg_version = '1068', 
-                    deployed_processes = '', 
-                    health_indicators = sailpoint.managed_clients.models.managed_client_health_indicators_body_health_indicators.ManagedClientHealthIndicators_body_health_indicators(
-                        container = sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(
+                    deployed_processes = [
+                        { }
+                        ], 
+                    health_indicators = {
+                        'key' : sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(
                             errors = [
                                 sailpoint.managed_clients.models.health_event.HealthEvent(
                                     detailed_message = 'CPU utilization is high', 
@@ -140,9 +143,8 @@ class TestManagedClientHealthIndicators(unittest.TestCase):
                                     last_notified_time_stamp = '2025-08-06T06:53:22.206956Z', 
                                     cpu_utilization_percentage = 80, 
                                     free_space_percentage = 8, )
-                                ], ), 
-                        memory = sailpoint.managed_clients.models.health_indicator_category.HealthIndicatorCategory(), 
-                        cpu = , ), ),
+                                ], )
+                        }, ),
                 status = 'NORMAL',
                 type = 'VA',
                 timestamp = '2025-08-06T07:35:28.722300Z',

@@ -29,8 +29,9 @@ class FormOwner(BaseModel):
     """ # noqa: E501
     type: Optional[StrictStr] = Field(default=None, description="FormOwnerType value. IDENTITY FormOwnerTypeIdentity")
     id: Optional[StrictStr] = Field(default=None, description="Unique identifier of the form's owner.")
-    name: Optional[StrictStr] = Field(default=None, description="Name of the form's owner.")
-    __properties: ClassVar[List[str]] = ["type", "id", "name"]
+    name: Optional[StrictStr] = Field(default=None, description="Name of the form's owner. Only used by the export and import endpoints, where the owner is a reference with type, id and name.")
+    full_name: Optional[StrictStr] = Field(default=None, description="Name of the form's owner, read from the identity service. It is returned in responses and ignored in requests.", alias="fullName")
+    __properties: ClassVar[List[str]] = ["type", "id", "name", "fullName"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -72,8 +73,10 @@ class FormOwner(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "full_name",
         ])
 
         _dict = self.model_dump(
@@ -95,7 +98,8 @@ class FormOwner(BaseModel):
         _obj = cls.model_validate({
             "type": obj.get("type"),
             "id": obj.get("id"),
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "fullName": obj.get("fullName")
         })
         return _obj
 

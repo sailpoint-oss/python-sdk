@@ -73,7 +73,7 @@ Class | Method | HTTP request | Description
 *DataSegmentationApi* | [**get_data_segmentation_enabled_for_user_v1**](sailpoint/data_segmentation/docs/DataSegmentationApi.md#get_data_segmentation_enabled_for_user_v1) | **GET** /data-segments/v1/user-enabled/{identityId} | Is segmentation enabled by identity
 *DataSegmentationApi* | [**list_data_segments_v1**](sailpoint/data_segmentation/docs/DataSegmentationApi.md#list_data_segments_v1) | **GET** /data-segments/v1 | Get segments
 *DataSegmentationApi* | [**patch_data_segment_v1**](sailpoint/data_segmentation/docs/DataSegmentationApi.md#patch_data_segment_v1) | **PATCH** /data-segments/v1/{segmentId} | Update segment
-*DataSegmentationApi* | [**publish_data_segment_v1**](sailpoint/data_segmentation/docs/DataSegmentationApi.md#publish_data_segment_v1) | **POST** /data-segments/v1/{segmentId} | Publish segment by id
+*DataSegmentationApi* | [**publish_data_segment_v1**](sailpoint/data_segmentation/docs/DataSegmentationApi.md#publish_data_segment_v1) | **POST** /data-segments/v1/publish | Publish segments
 
 
 ## Documentation For Models
@@ -84,6 +84,7 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](sailpoint/data_segmentation/docs/ErrorResponseDto.md)
  - [Expression](sailpoint/data_segmentation/docs/Expression.md)
  - [ExpressionChildrenInner](sailpoint/data_segmentation/docs/ExpressionChildrenInner.md)
+ - [ExpressionMetadata](sailpoint/data_segmentation/docs/ExpressionMetadata.md)
  - [GetDataSegmentIdentityMembershipV1401Response](sailpoint/data_segmentation/docs/GetDataSegmentIdentityMembershipV1401Response.md)
  - [GetDataSegmentIdentityMembershipV1429Response](sailpoint/data_segmentation/docs/GetDataSegmentIdentityMembershipV1429Response.md)
  - [LocaleOrigin](sailpoint/data_segmentation/docs/LocaleOrigin.md)

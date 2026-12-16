@@ -17,13 +17,13 @@ tags: ['SDK', 'Software Development Kit', 'Product', 'Product']
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **product_name** | **str** | Name of the Product | [optional] 
-**url** | **str** | URL of the Product | [optional] 
+**url** | **str** | URL of the Product. Null for products that have no user interface URL. | [optional] 
 **product_tenant_id** | **str** | An identifier for a specific product-tenant combination | [optional] 
 **product_region** | **str** | Product region | [optional] 
 **product_right** | **str** | Right needed for the Product | [optional] 
 **api_url** | **str** | API URL of the Product | [optional] 
 **licenses** | [**[]License**](license) |  | [optional] 
-**attributes** | **map[string]object** | Additional attributes for a product | [optional] 
+**attributes** | **map[string]object** | Additional attributes for a product. Null when the product has no attributes. | [optional] 
 **zone** | **str** | Zone | [optional] 
 **status** | **str** | Status of the product | [optional] 
 **status_date_time** | **datetime** | Status datetime | [optional] 
@@ -49,7 +49,8 @@ api_url='https://tenant-name.api.identitynow.com',
 licenses=[
                     sailpoint.tenant.models.license.License(
                         license_id = 'idn:access-request', 
-                        legacy_feature_name = 'ACCESS_REQUEST', )
+                        legacy_feature_name = 'ACCESS_REQUEST', 
+                        tier_id = 'idn:saas-workflows-atlasent', )
                     ],
 attributes={"domain":"https://tenant-name.identitynow.com","maxRegisteredUsers":250},
 zone='Deployment zone for the Product',

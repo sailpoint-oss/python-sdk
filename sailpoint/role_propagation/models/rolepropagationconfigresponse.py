@@ -29,7 +29,7 @@ class Rolepropagationconfigresponse(BaseModel):
     Role Change Propagation Config Response
     """ # noqa: E501
     enabled: Optional[StrictBool] = Field(default=False, description="Indicates if the Role Change Propagation process is enabled for the tenant")
-    enabled_date: Optional[datetime] = Field(default=None, description="The time when Role Change Propagation Process was last enabled on the tenant", alias="enabledDate")
+    enabled_date: Optional[datetime] = Field(default=None, description="The time when Role Change Propagation Process was last enabled on the tenant. It is null when the process has never been enabled.", alias="enabledDate")
     created_date: Optional[datetime] = Field(default=None, description="The time when Role Change Propagation Configuration was first created for the tenant", alias="createdDate")
     modified_date: Optional[datetime] = Field(default=None, description="The time when Role Change Propagation Config was updated on the tenant", alias="modifiedDate")
     __properties: ClassVar[List[str]] = ["enabled", "enabledDate", "createdDate", "modifiedDate"]
@@ -73,6 +73,11 @@ class Rolepropagationconfigresponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if enabled_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.enabled_date is None and "enabled_date" in self.model_fields_set:
+            _dict['enabledDate'] = None
+
         return _dict
 
     @classmethod

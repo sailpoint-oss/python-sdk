@@ -81,8 +81,8 @@ Class | Method | HTTP request | Description
 *IAIRoleMiningApi* | [**get_entitlements_potential_role_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_entitlements_potential_role_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlement-popularities | Retrieves entitlements for a potential role in a role mining session
 *IAIRoleMiningApi* | [**get_excluded_entitlements_potential_role_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_excluded_entitlements_potential_role_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/excluded-entitlements | Retrieves excluded entitlements for a potential role in a role mining session
 *IAIRoleMiningApi* | [**get_identities_potential_role_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_identities_potential_role_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/identities | Retrieves identities for a potential role in a role mining session
-*IAIRoleMiningApi* | [**get_potential_role_applications_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_potential_role_applications_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications | Retrieves the applications of a potential role for a role mining session
-*IAIRoleMiningApi* | [**get_potential_role_entitlements_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_potential_role_entitlements_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements | Retrieves the entitlements of a potential role for a role mining session
+*IAIRoleMiningApi* | [**get_potential_role_applications_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_potential_role_applications_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications | Retrieves the applications of a potential role for a role mining session
+*IAIRoleMiningApi* | [**get_potential_role_entitlements_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_potential_role_entitlements_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements | Retrieves the entitlements of a potential role for a role mining session
 *IAIRoleMiningApi* | [**get_potential_role_source_identity_usage_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_potential_role_source_identity_usage_v1) | **GET** /role-mining-potential-roles/v1/{potentialRoleId}/sources/{sourceId}/identityUsage | Retrieves potential role source usage
 *IAIRoleMiningApi* | [**get_potential_role_summaries_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_potential_role_summaries_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-role-summaries | Retrieves all potential role summaries
 *IAIRoleMiningApi* | [**get_potential_role_v1**](sailpoint/iai_role_mining/docs/IAIRoleMiningApi.md#get_potential_role_v1) | **GET** /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId} | Retrieves a specific potential role
@@ -101,11 +101,13 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](sailpoint/iai_role_mining/docs/ArrayInner.md)
  - [ArrayInner1](sailpoint/iai_role_mining/docs/ArrayInner1.md)
+ - [CreatePotentialRoleProvisionRequestV1409Response](sailpoint/iai_role_mining/docs/CreatePotentialRoleProvisionRequestV1409Response.md)
  - [EntityCreatedByDTO](sailpoint/iai_role_mining/docs/EntityCreatedByDTO.md)
  - [ErrorMessageDto](sailpoint/iai_role_mining/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/iai_role_mining/docs/ErrorResponseDto.md)
  - [GetRoleMiningSessionsV1401Response](sailpoint/iai_role_mining/docs/GetRoleMiningSessionsV1401Response.md)
  - [GetRoleMiningSessionsV1429Response](sailpoint/iai_role_mining/docs/GetRoleMiningSessionsV1429Response.md)
+ - [IAIErrorResponseDto](sailpoint/iai_role_mining/docs/IAIErrorResponseDto.md)
  - [JsonPatchOperation](sailpoint/iai_role_mining/docs/JsonPatchOperation.md)
  - [JsonPatchOperationRoleMining](sailpoint/iai_role_mining/docs/JsonPatchOperationRoleMining.md)
  - [JsonPatchOperationRoleMiningValue](sailpoint/iai_role_mining/docs/JsonPatchOperationRoleMiningValue.md)

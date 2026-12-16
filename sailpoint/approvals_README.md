@@ -51,9 +51,7 @@ with sailpoint.approvals.ApiClient(configuration) as api_client:
 
     try:
         # Post Bulk Approve Approvals
-        api_response = api_instance.approve_approval_in_bulk_v1(bulk_approve_request_dto)
-        print("The response of ApprovalsApi->approve_approval_in_bulk_v1:\n")
-        pprint(api_response)
+        api_instance.approve_approval_in_bulk_v1(bulk_approve_request_dto)
     except ApiException as e:
         print("Exception when calling ApprovalsApi->approve_approval_in_bulk_v1: %s\n" % e)
 
@@ -96,11 +94,14 @@ Class | Method | HTTP request | Description
  - [ApprovalCommentsRequest](sailpoint/approvals/docs/ApprovalCommentsRequest.md)
  - [ApprovalConfig](sailpoint/approvals/docs/ApprovalConfig.md)
  - [ApprovalConfigCronTimezone](sailpoint/approvals/docs/ApprovalConfigCronTimezone.md)
+ - [ApprovalConfigEmailConfig](sailpoint/approvals/docs/ApprovalConfigEmailConfig.md)
  - [ApprovalConfigEscalationConfig](sailpoint/approvals/docs/ApprovalConfigEscalationConfig.md)
  - [ApprovalConfigEscalationConfigEscalationChainInner](sailpoint/approvals/docs/ApprovalConfigEscalationConfigEscalationChainInner.md)
  - [ApprovalConfigFallbackApprover](sailpoint/approvals/docs/ApprovalConfigFallbackApprover.md)
  - [ApprovalConfigReminderConfig](sailpoint/approvals/docs/ApprovalConfigReminderConfig.md)
  - [ApprovalConfigSerialChainInner](sailpoint/approvals/docs/ApprovalConfigSerialChainInner.md)
+ - [ApprovalConfigSlackConfig](sailpoint/approvals/docs/ApprovalConfigSlackConfig.md)
+ - [ApprovalConfigTeamsConfig](sailpoint/approvals/docs/ApprovalConfigTeamsConfig.md)
  - [ApprovalConfigTimeoutConfig](sailpoint/approvals/docs/ApprovalConfigTimeoutConfig.md)
  - [ApprovalDescription](sailpoint/approvals/docs/ApprovalDescription.md)
  - [ApprovalIdentity](sailpoint/approvals/docs/ApprovalIdentity.md)

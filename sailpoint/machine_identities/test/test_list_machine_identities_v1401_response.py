@@ -35,7 +35,8 @@ class TestListMachineIdentitiesV1401Response(unittest.TestCase):
         model = ListMachineIdentitiesV1401Response()
         if include_optional:
             return ListMachineIdentitiesV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListMachineIdentitiesV1401Response(

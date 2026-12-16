@@ -2039,7 +2039,7 @@ class JITActivationsApi:
     ) -> JitActivationActivateResponse:
         """Start JIT activation workflow
 
-        Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. 
+        Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. The service returns 404 when the entitlement connection does not exist. 
 
         :param jit_activation_activate_request: (required)
         :type jit_activation_activate_request: JitActivationActivateRequest
@@ -2081,6 +2081,7 @@ class JITActivationsApi:
             '400': "ErrorResponseDto",
             '401': "StartActivateWorkflowV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "StartActivateWorkflowV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2115,7 +2116,7 @@ class JITActivationsApi:
     ) -> ApiResponse[JitActivationActivateResponse]:
         """Start JIT activation workflow
 
-        Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. 
+        Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. The service returns 404 when the entitlement connection does not exist. 
 
         :param jit_activation_activate_request: (required)
         :type jit_activation_activate_request: JitActivationActivateRequest
@@ -2157,6 +2158,7 @@ class JITActivationsApi:
             '400': "ErrorResponseDto",
             '401': "StartActivateWorkflowV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "StartActivateWorkflowV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2191,7 +2193,7 @@ class JITActivationsApi:
     ) -> RESTResponseType:
         """Start JIT activation workflow
 
-        Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. 
+        Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. The service returns 404 when the entitlement connection does not exist. 
 
         :param jit_activation_activate_request: (required)
         :type jit_activation_activate_request: JitActivationActivateRequest
@@ -2233,6 +2235,7 @@ class JITActivationsApi:
             '400': "ErrorResponseDto",
             '401': "StartActivateWorkflowV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "StartActivateWorkflowV1429Response",
             '500': "ErrorResponseDto",
         }

@@ -23,6 +23,8 @@ from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.sources.models.dependant_app_connections import DependantAppConnections
 from sailpoint.sources.models.dependant_connections_missing_dto import DependantConnectionsMissingDto
 from sailpoint.sources.models.identity_profiles_connections import IdentityProfilesConnections
+from sailpoint.sources.models.source_connections_dto_access_profiles_inner import SourceConnectionsDtoAccessProfilesInner
+from sailpoint.sources.models.source_connections_dto_provisioning_policies_inner import SourceConnectionsDtoProvisioningPoliciesInner
 from sailpoint.sources.models.transform_read import TransformRead
 from typing import Optional, Set
 from typing_extensions import Self
@@ -37,8 +39,12 @@ class SourceConnectionsDto(BaseModel):
     mapping_profiles: Optional[List[StrictStr]] = Field(default=None, description="The profiles attached to this source", alias="mappingProfiles")
     dependent_custom_transforms: Optional[List[TransformRead]] = Field(default=None, description="A list of custom transforms associated with this source. A transform will be considered associated with a source if any attributes of the transform specify the source as the sourceName.", alias="dependentCustomTransforms")
     dependent_apps: Optional[List[DependantAppConnections]] = Field(default=None, alias="dependentApps")
-    missing_dependents: Optional[List[DependantConnectionsMissingDto]] = Field(default=None, alias="missingDependents")
-    __properties: ClassVar[List[str]] = ["identityProfiles", "credentialProfiles", "sourceAttributes", "mappingProfiles", "dependentCustomTransforms", "dependentApps", "missingDependents"]
+    missing_dependents: Optional[List[DependantConnectionsMissingDto]] = Field(default=None, description="Dependencies that could not be checked, with the reason. This is null when every dependency was checked.", alias="missingDependents")
+    access_profiles: Optional[List[SourceConnectionsDtoAccessProfilesInner]] = Field(default=None, description="Access profiles that use entitlements of this source.", alias="accessProfiles")
+    pending_cis_tasks: Optional[List[StrictStr]] = Field(default=None, description="Pending tasks in the identity cube store (CIS) that use this source. This is null when the pending tasks were not checked.", alias="pendingCisTasks")
+    provisioning_policies: Optional[List[SourceConnectionsDtoProvisioningPoliciesInner]] = Field(default=None, description="Provisioning policies of other sources that refer to this source.", alias="provisioningPolicies")
+    active_certifications: Optional[List[StrictStr]] = Field(default=None, description="IDs of active certifications that contain items of this source. This is null when the active certifications were not checked; missingDependents then tells why.", alias="activeCertifications")
+    __properties: ClassVar[List[str]] = ["identityProfiles", "credentialProfiles", "sourceAttributes", "mappingProfiles", "dependentCustomTransforms", "dependentApps", "missingDependents", "accessProfiles", "pendingCisTasks", "provisioningPolicies", "activeCertifications"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -107,6 +113,45 @@ class SourceConnectionsDto(BaseModel):
                 if _item_missing_dependents:
                     _items.append(_item_missing_dependents.to_dict())
             _dict['missingDependents'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in access_profiles (list)
+        _items = []
+        if self.access_profiles:
+            for _item_access_profiles in self.access_profiles:
+                if _item_access_profiles:
+                    _items.append(_item_access_profiles.to_dict())
+            _dict['accessProfiles'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in provisioning_policies (list)
+        _items = []
+        if self.provisioning_policies:
+            for _item_provisioning_policies in self.provisioning_policies:
+                if _item_provisioning_policies:
+                    _items.append(_item_provisioning_policies.to_dict())
+            _dict['provisioningPolicies'] = _items
+        # set to None if missing_dependents (nullable) is None
+        # and model_fields_set contains the field
+        if self.missing_dependents is None and "missing_dependents" in self.model_fields_set:
+            _dict['missingDependents'] = None
+
+        # set to None if access_profiles (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_profiles is None and "access_profiles" in self.model_fields_set:
+            _dict['accessProfiles'] = None
+
+        # set to None if pending_cis_tasks (nullable) is None
+        # and model_fields_set contains the field
+        if self.pending_cis_tasks is None and "pending_cis_tasks" in self.model_fields_set:
+            _dict['pendingCisTasks'] = None
+
+        # set to None if provisioning_policies (nullable) is None
+        # and model_fields_set contains the field
+        if self.provisioning_policies is None and "provisioning_policies" in self.model_fields_set:
+            _dict['provisioningPolicies'] = None
+
+        # set to None if active_certifications (nullable) is None
+        # and model_fields_set contains the field
+        if self.active_certifications is None and "active_certifications" in self.model_fields_set:
+            _dict['activeCertifications'] = None
+
         return _dict
 
     @classmethod
@@ -125,7 +170,11 @@ class SourceConnectionsDto(BaseModel):
             "mappingProfiles": obj.get("mappingProfiles"),
             "dependentCustomTransforms": [TransformRead.from_dict(_item) for _item in obj["dependentCustomTransforms"]] if obj.get("dependentCustomTransforms") is not None else None,
             "dependentApps": [DependantAppConnections.from_dict(_item) for _item in obj["dependentApps"]] if obj.get("dependentApps") is not None else None,
-            "missingDependents": [DependantConnectionsMissingDto.from_dict(_item) for _item in obj["missingDependents"]] if obj.get("missingDependents") is not None else None
+            "missingDependents": [DependantConnectionsMissingDto.from_dict(_item) for _item in obj["missingDependents"]] if obj.get("missingDependents") is not None else None,
+            "accessProfiles": [SourceConnectionsDtoAccessProfilesInner.from_dict(_item) for _item in obj["accessProfiles"]] if obj.get("accessProfiles") is not None else None,
+            "pendingCisTasks": obj.get("pendingCisTasks"),
+            "provisioningPolicies": [SourceConnectionsDtoProvisioningPoliciesInner.from_dict(_item) for _item in obj["provisioningPolicies"]] if obj.get("provisioningPolicies") is not None else None,
+            "activeCertifications": obj.get("activeCertifications")
         })
         return _obj
 

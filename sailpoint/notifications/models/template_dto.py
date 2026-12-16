@@ -46,7 +46,8 @@ class TemplateDto(BaseModel):
     modified: Optional[datetime] = Field(default=None, description="The time when this template was last modified. This is auto-generated.")
     slack_template: Optional[TemplateDtoSlackTemplate] = Field(default=None, alias="slackTemplate")
     teams_template: Optional[TemplateDtoTeamsTemplate] = Field(default=None, alias="teamsTemplate")
-    __properties: ClassVar[List[str]] = ["key", "name", "medium", "locale", "subject", "header", "body", "footer", "from", "replyTo", "description", "id", "created", "modified", "slackTemplate", "teamsTemplate"]
+    inbox_template: Optional[Dict[str, Any]] = Field(default=None, description="The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version.", alias="inboxTemplate")
+    __properties: ClassVar[List[str]] = ["key", "name", "medium", "locale", "subject", "header", "body", "footer", "from", "replyTo", "description", "id", "created", "modified", "slackTemplate", "teamsTemplate", "inboxTemplate"]
 
     @field_validator('medium')
     def medium_validate_enum(cls, value):
@@ -110,6 +111,11 @@ class TemplateDto(BaseModel):
         if self.footer is None and "footer" in self.model_fields_set:
             _dict['footer'] = None
 
+        # set to None if inbox_template (nullable) is None
+        # and model_fields_set contains the field
+        if self.inbox_template is None and "inbox_template" in self.model_fields_set:
+            _dict['inboxTemplate'] = None
+
         return _dict
 
     @classmethod
@@ -137,7 +143,8 @@ class TemplateDto(BaseModel):
             "created": obj.get("created"),
             "modified": obj.get("modified"),
             "slackTemplate": TemplateDtoSlackTemplate.from_dict(obj["slackTemplate"]) if obj.get("slackTemplate") is not None else None,
-            "teamsTemplate": TemplateDtoTeamsTemplate.from_dict(obj["teamsTemplate"]) if obj.get("teamsTemplate") is not None else None
+            "teamsTemplate": TemplateDtoTeamsTemplate.from_dict(obj["teamsTemplate"]) if obj.get("teamsTemplate") is not None else None,
+            "inboxTemplate": obj.get("inboxTemplate")
         })
         return _obj
 

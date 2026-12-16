@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **response_deadline** | **str** | Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format. | [optional] [default to 'PT1H']
 **http_config** | [**HttpConfig**](http-config) |  | [optional] 
 **event_bridge_config** | [**EventBridgeConfig**](event-bridge-config) |  | [optional] 
+**workflow_config** | [**SubscriptionWorkflowConfig**](subscription-workflow-config) |  | [optional] 
 **enabled** | **bool** | Whether subscription should receive real-time trigger invocations or not. Test trigger invocations are always enabled regardless of this option. | [required][default to True]
 **filter** | **str** | JSONPath filter to conditionally invoke trigger when expression evaluates to true. | [optional] 
 }
@@ -39,7 +40,7 @@ id='0f11f2a4-7c94-4bf3-a2bd-742580fe3bde',
 name='Access request subscription',
 description='Access requested to site xyz',
 trigger_id='idn:access-request-post-approval',
-trigger_name='Access Requested',
+trigger_name='Access Request Decision',
 type='HTTP',
 response_deadline='PT1H',
 http_config=sailpoint.triggers.models.http_config.Http Config(
@@ -54,6 +55,8 @@ http_config=sailpoint.triggers.models.http_config.Http Config(
 event_bridge_config=sailpoint.triggers.models.event_bridge_config.Event Bridge Config(
                     aws_account = '123456789012', 
                     aws_region = 'us-west-1', ),
+workflow_config=sailpoint.triggers.models.subscription_workflow_config.Subscription_workflowConfig(
+                    workflow_id = '0e6a1e3a-6b8d-4f4b-9b7c-2c4e8a3f1d2a', ),
 enabled=True,
 filter='$[?($.identityId == "201327fda1c44704ac01181e963d463c")]'
 )

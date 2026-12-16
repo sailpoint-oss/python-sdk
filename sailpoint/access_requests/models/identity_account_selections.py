@@ -30,11 +30,12 @@ class IdentityAccountSelections(BaseModel):
     IdentityAccountSelections
     """ # noqa: E501
     requested_items: Optional[List[RequestedItemAccountSelections]] = Field(default=None, description="Available account selections for the identity, per requested item", alias="requestedItems")
-    accounts_selection_required: Optional[StrictBool] = Field(default=False, description="A boolean indicating whether any account selections will be required for the user to raise an access request", alias="accountsSelectionRequired")
+    accounts_selection_required_for_user: Optional[StrictBool] = Field(default=False, description="A boolean indicating whether any account selections will be required for the user to raise an access request", alias="accountsSelectionRequiredForUser")
+    access_request_blocked: Optional[StrictBool] = Field(default=False, description="True when at least one requested item is blocked for this identity with reason `NO_ACCOUNT_ON_SOURCE` (machine identities only). An access request for this identity and these items cannot be submitted. ", alias="accessRequestBlocked")
     type: Optional[Union[DtoType, str]] = None
     id: Optional[StrictStr] = Field(default=None, description="The identity id for the requested-for identity. * `IDENTITY`: the human identity id. * `MACHINE_IDENTITY`: the machine identity id (not the correlated human identity). ")
     name: Optional[StrictStr] = Field(default=None, description="The name of the identity")
-    __properties: ClassVar[List[str]] = ["requestedItems", "accountsSelectionRequired", "type", "id", "name"]
+    __properties: ClassVar[List[str]] = ["requestedItems", "accountsSelectionRequiredForUser", "accessRequestBlocked", "type", "id", "name"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,6 +83,11 @@ class IdentityAccountSelections(BaseModel):
                 if _item_requested_items:
                     _items.append(_item_requested_items.to_dict())
             _dict['requestedItems'] = _items
+        # set to None if access_request_blocked (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_request_blocked is None and "access_request_blocked" in self.model_fields_set:
+            _dict['accessRequestBlocked'] = None
+
         return _dict
 
     @classmethod
@@ -95,7 +101,8 @@ class IdentityAccountSelections(BaseModel):
 
         _obj = cls.model_validate({
             "requestedItems": [RequestedItemAccountSelections.from_dict(_item) for _item in obj["requestedItems"]] if obj.get("requestedItems") is not None else None,
-            "accountsSelectionRequired": obj.get("accountsSelectionRequired") if obj.get("accountsSelectionRequired") is not None else False,
+            "accountsSelectionRequiredForUser": obj.get("accountsSelectionRequiredForUser") if obj.get("accountsSelectionRequiredForUser") is not None else False,
+            "accessRequestBlocked": obj.get("accessRequestBlocked") if obj.get("accessRequestBlocked") is not None else False,
             "type": obj.get("type"),
             "id": obj.get("id"),
             "name": obj.get("name")

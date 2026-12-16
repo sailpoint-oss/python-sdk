@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **right_set_ids** | **[]str** | List of unique identifiers for related RightSets, current RightSet contains rights from these RightSets. | [optional] 
 **ui_assignable_child_right_set_ids** | **[]str** | List of unique identifiers for UI-assignable child RightSets, used to build UI components. | [optional] 
 **ui_assignable** | **bool** | Indicates whether the RightSet is UI-assignable. | [optional] [default to False]
+**deprecate** | **bool** | Indicates whether the RightSet is deprecated. A deprecated RightSet should not be assigned to new user levels. | [optional] [default to False]
 **translated_name** | **str** | The translated name of the RightSet. | [optional] 
 **translated_description** | **str** | The translated description of the RightSet. | [optional] 
 **parent_id** | **str** | The unique identifier of the parent RightSet for UI Assignable RightSet. | [optional] 
@@ -44,6 +45,7 @@ rights=["idn:ui-right-set-example:read","idn:ui-right-set-example:write"],
 right_set_ids=["idn:ui-right-set-example-update","idn:ui-right-set-example-delete"],
 ui_assignable_child_right_set_ids=["idn:ui-right-set-example-detail","idn:ui-right-set-example-management"],
 ui_assignable=True,
+deprecate=False,
 translated_name='Translated Right Set Name',
 translated_description='This is a translated description of the RightSet.',
 parent_id='idn:ui-parent-example'

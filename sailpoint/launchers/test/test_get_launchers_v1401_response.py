@@ -35,7 +35,8 @@ class TestGetLaunchersV1401Response(unittest.TestCase):
         model = GetLaunchersV1401Response()
         if include_optional:
             return GetLaunchersV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetLaunchersV1401Response(

@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import List, Optional
+from pydantic import Field, StrictBytes, StrictStr
+from typing import List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from sailpoint.connector_customizers.models.connector_customizer_create_request import ConnectorCustomizerCreateRequest
 from sailpoint.connector_customizers.models.connector_customizer_create_response import ConnectorCustomizerCreateResponse
@@ -98,7 +98,7 @@ class ConnectorCustomizersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "ConnectorCustomizerCreateResponse",
+            '200': "ConnectorCustomizerCreateResponse",
             '400': "ErrorResponseDto",
             '401': "ListConnectorCustomizersV1401Response",
             '403': "ErrorResponseDto",
@@ -170,7 +170,7 @@ class ConnectorCustomizersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "ConnectorCustomizerCreateResponse",
+            '200': "ConnectorCustomizerCreateResponse",
             '400': "ErrorResponseDto",
             '401': "ListConnectorCustomizersV1401Response",
             '403': "ErrorResponseDto",
@@ -242,7 +242,7 @@ class ConnectorCustomizersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "ConnectorCustomizerCreateResponse",
+            '200': "ConnectorCustomizerCreateResponse",
             '400': "ErrorResponseDto",
             '401': "ListConnectorCustomizersV1401Response",
             '403': "ErrorResponseDto",
@@ -336,6 +336,7 @@ class ConnectorCustomizersApi:
     def create_connector_customizer_version_v1(
         self,
         id: Annotated[StrictStr, Field(description="The id of the connector customizer.")],
+        body: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -351,10 +352,12 @@ class ConnectorCustomizersApi:
     ) -> ConnectorCustomizerVersionCreateResponse:
         """Creates a connector customizer version
 
-        Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+        Creates a new version for the customizer.
 
         :param id: The id of the connector customizer. (required)
         :type id: str
+        :param body: A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. (required)
+        :type body: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -379,6 +382,7 @@ class ConnectorCustomizersApi:
 
         _param = self._create_connector_customizer_version_v1_serialize(
             id=id,
+            body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -409,6 +413,7 @@ class ConnectorCustomizersApi:
     def create_connector_customizer_version_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="The id of the connector customizer.")],
+        body: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -424,10 +429,12 @@ class ConnectorCustomizersApi:
     ) -> ApiResponse[ConnectorCustomizerVersionCreateResponse]:
         """Creates a connector customizer version
 
-        Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+        Creates a new version for the customizer.
 
         :param id: The id of the connector customizer. (required)
         :type id: str
+        :param body: A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. (required)
+        :type body: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -452,6 +459,7 @@ class ConnectorCustomizersApi:
 
         _param = self._create_connector_customizer_version_v1_serialize(
             id=id,
+            body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -482,6 +490,7 @@ class ConnectorCustomizersApi:
     def create_connector_customizer_version_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="The id of the connector customizer.")],
+        body: Annotated[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]], Field(description="A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -497,10 +506,12 @@ class ConnectorCustomizersApi:
     ) -> RESTResponseType:
         """Creates a connector customizer version
 
-        Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+        Creates a new version for the customizer.
 
         :param id: The id of the connector customizer. (required)
         :type id: str
+        :param body: A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. (required)
+        :type body: bytearray
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -525,6 +536,7 @@ class ConnectorCustomizersApi:
 
         _param = self._create_connector_customizer_version_v1_serialize(
             id=id,
+            body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -550,6 +562,7 @@ class ConnectorCustomizersApi:
     def _create_connector_customizer_version_v1_serialize(
         self,
         id,
+        body,
         _request_auth,
         _content_type,
         _headers,
@@ -577,6 +590,16 @@ class ConnectorCustomizersApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if body is not None:
+            # convert to byte array if the input is a file name (str)
+            if isinstance(body, str):
+                with open(body, "rb") as _fp:
+                    _body_params = _fp.read()
+            elif isinstance(body, tuple):
+                # drop the filename from the tuple
+                _body_params = body[1]
+            else:
+                _body_params = body
 
 
         # set the HTTP header `Accept`
@@ -587,6 +610,19 @@ class ConnectorCustomizersApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/zip'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [

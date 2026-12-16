@@ -114,6 +114,7 @@ Class | Method | HTTP request | Description
  - [GetHistoricalIdentityEventsV1200ResponseInner](sailpoint/identity_history/docs/GetHistoricalIdentityEventsV1200ResponseInner.md)
  - [IdentityCertified](sailpoint/identity_history/docs/IdentityCertified.md)
  - [IdentityCompareResponse](sailpoint/identity_history/docs/IdentityCompareResponse.md)
+ - [IdentityCompareResponseAccessItemsDiffValue](sailpoint/identity_history/docs/IdentityCompareResponseAccessItemsDiffValue.md)
  - [IdentityHistoryResponse](sailpoint/identity_history/docs/IdentityHistoryResponse.md)
  - [IdentityListItem](sailpoint/identity_history/docs/IdentityListItem.md)
  - [IdentitySnapshotSummaryResponse](sailpoint/identity_history/docs/IdentitySnapshotSummaryResponse.md)

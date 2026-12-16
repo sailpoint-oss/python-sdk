@@ -53,6 +53,7 @@ Method | HTTP request | Description
 [**get-intel-identity-accounts-v1**](#get-intel-identity-accounts-v1) | **GET** `/intelligence/v1/identities/{id}/accounts` | List identity accounts
 [**get-intel-identity-capabilities-v1**](#get-intel-identity-capabilities-v1) | **GET** `/intelligence/v1/identities/{id}/capabilities` | List NHI capabilities
 [**get-intel-identity-certification-history-v1**](#get-intel-identity-certification-history-v1) | **GET** `/intelligence/v1/identities/{id}/access-history/certifications` | List identity certification history
+[**get-intel-identity-change-history-v1**](#get-intel-identity-change-history-v1) | **GET** `/intelligence/v1/identities/{id}/change-history` | List non-human identity audit events
 [**get-intel-identity-non-human-identity-ownership-v1**](#get-intel-identity-non-human-identity-ownership-v1) | **GET** `/intelligence/v1/identities/{id}/non-human-identity-ownership/{category}` | List owned NHI identities
 [**get-intel-identity-rare-access-v1**](#get-intel-identity-rare-access-v1) | **GET** `/intelligence/v1/identities/{id}/outliers/rare-access` | List identity rare access
 [**get-intel-identity-risk-signals-v1**](#get-intel-identity-risk-signals-v1) | **GET** `/intelligence/v1/identities/{id}/risk-signals` | List non-human identity risk factors
@@ -307,7 +308,7 @@ Path   | id | **str** | True  | Non-empty identity id path segment for Intellige
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | Human path returns an accounts slice object. NHI path (&#x60;isNHI&#x3D;true&#x60;) returns a bare array. | GetIntelIdentityAccountsV1200Response |  * X-Total-Count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
+200 | Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path (&#x60;isNHI&#x3D;true&#x60;) returns machine account wire objects. | GetIntelIdentityAccountsV1200Response |  * X-Total-Count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
 400 | Invalid path or query parameters. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Unauthorized access | ErrorResponseDto |  -  |
@@ -384,7 +385,7 @@ Path   | id | **str** | True  | Non-empty identity id path segment for Intellige
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | One page of linked capabilities for the requested kind. | List[Intelnhicapabilitywire] |  * x-total-count - Total number of risk factors. Present when `count=true` was sent (including `0` on empty pages).  |
+200 | One page of linked capabilities for the requested kind. | List[Intelnhicapabilitywire] |  * x-total-count - Total number of audit events. Present when `count=true` was sent (including `0` on empty pages).  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -496,6 +497,86 @@ with ApiClient(configuration) as api_client:
             print(item.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
         print("Exception when calling IntelligenceApi->get_intel_identity_certification_history_v1: %s\n" % e)
+```
+
+
+
+[[Back to top]](#) 
+
+## get-intel-identity-change-history-v1
+List non-human identity audit events
+Requires tenant license idn:response-and-remediation.
+
+Applies to non-human identities (NHI) only. Human identities are not supported.
+
+Lists audit events for one non-human identity, such as its creation, updates, owner changes,
+deletion, and requested response actions. Do not send `isNHI`.
+
+Returns one page of events as a JSON array, newest first. Each element has the same shape as
+`changeHistory.items` on the identity lookup. Values an event does not carry are `null`. An empty
+array is a valid page.
+
+Send `count=true` to receive the `x-total-count` response header (including `0` on empty pages).
+
+Returns **404** when the identity is unknown or is a human identity.
+
+
+[API Spec](https://developer.sailpoint.com/docs/api/get-intel-identity-change-history-v-1)
+
+### Parameters 
+
+Param Type | Name | Data Type | Required  | Description
+------------- | ------------- | ------------- | ------------- | ------------- 
+Path   | id | **str** | True  | Non-empty identity id path segment for Intelligence sub-resources.
+  Query | limit | **int** |   (optional) (default to 250) | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+  Query | offset | **int** |   (optional) (default to 0) | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+  Query | count | **bool** |   (optional) (default to False) | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+
+### Return type
+[**List[Intelnhichangehistoryeventwire]**](../models/intelnhichangehistoryeventwire)
+
+### Responses
+Code | Description  | Data Type | Response headers |
+------------- | ------------- | ------------- |------------------|
+200 | One page of audit events. | List[Intelnhichangehistoryeventwire] |  * x-total-count - Total number of audit events. Present when `count=true` was sent (including `0` on empty pages).  |
+400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
+403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
+429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetIdentityIntelligenceV1429Response |  -  |
+500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
+
+### HTTP request headers
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### Example
+
+```python
+from sailpoint.intelligence.api.intelligence_api import IntelligenceApi
+from sailpoint.intelligence.api_client import ApiClient
+from sailpoint.intelligence.models.intelnhichangehistoryeventwire import Intelnhichangehistoryeventwire
+from sailpoint.configuration import Configuration
+configuration = Configuration()
+
+
+with ApiClient(configuration) as api_client:
+    id = 'ef38f94347e94562b5bb8424a56397d8' # str | Non-empty identity id path segment for Intelligence sub-resources. # str | Non-empty identity id path segment for Intelligence sub-resources.
+    limit = 250 # int | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250) # int | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
+    offset = 0 # int | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0) # int | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
+    count = False # bool | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to False) # bool | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to False)
+
+    try:
+        # List non-human identity audit events
+        
+        results = IntelligenceApi(api_client).get_intel_identity_change_history_v1(id=id)
+        # Below is a request that includes all optional parameters
+        # results = IntelligenceApi(api_client).get_intel_identity_change_history_v1(id, limit, offset, count)
+        print("The response of IntelligenceApi->get_intel_identity_change_history_v1:\n")
+        for item in results:
+            print(item.model_dump_json(by_alias=True, indent=4))
+    except Exception as e:
+        print("Exception when calling IntelligenceApi->get_intel_identity_change_history_v1: %s\n" % e)
 ```
 
 
@@ -691,7 +772,7 @@ Path   | id | **str** | True  | Non-empty identity id path segment for Intellige
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | One page of risk factors. | List[Intelnhirisksignalwire] |  * x-total-count - Total number of risk factors. Present when `count=true` was sent (including `0` on empty pages).  |
+200 | One page of risk factors. | List[Intelnhirisksignalwire] |  * x-total-count - Total number of audit events. Present when `count=true` was sent (including `0` on empty pages).  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |

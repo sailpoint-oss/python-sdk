@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,10 +30,11 @@ class MfaDuoConfig(BaseModel):
     mfa_method: Optional[StrictStr] = Field(default=None, description="Mfa method name", alias="mfaMethod")
     enabled: Optional[StrictBool] = Field(default=False, description="If MFA method is enabled.")
     host: Optional[StrictStr] = Field(default=None, description="The server host name or IP address of the MFA provider.")
-    access_key: Optional[StrictStr] = Field(default=None, description="The secret key for authenticating requests to the MFA provider.", alias="accessKey")
+    access_key: Optional[SecretStr] = Field(default=None, description="**Secret.** The secret key for authenticating requests to the MFA provider. Responses always mask this value: they show only its first and last character, for example `q******y`. In a PUT request, a masked value keeps the access key that is stored already. If the value is missing, the service generates one.", alias="accessKey")
     identity_attribute: Optional[StrictStr] = Field(default=None, description="Optional. The name of the attribute for mapping IdentityNow identity to the MFA provider.", alias="identityAttribute")
-    config_properties: Optional[Dict[str, Any]] = Field(default=None, description="A map with additional config properties for the given MFA method - duo-web.", alias="configProperties")
-    __properties: ClassVar[List[str]] = ["mfaMethod", "enabled", "host", "accessKey", "identityAttribute", "configProperties"]
+    secret_key: Optional[SecretStr] = Field(default=None, description="**Secret.** The Duo secret key (skey) of the Duo Web SDK application. Required in a PUT request. Responses always mask this value: they show only its first and last character, for example `1******B`. In a PUT request, a masked value keeps the secret key that is stored already.", alias="secretKey")
+    integration_key: Optional[StrictStr] = Field(default=None, description="The Duo integration key (ikey) of the Duo Web SDK application. Required in a PUT request.", alias="integrationKey")
+    __properties: ClassVar[List[str]] = ["mfaMethod", "enabled", "host", "accessKey", "identityAttribute", "secretKey", "integrationKey"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,10 +95,15 @@ class MfaDuoConfig(BaseModel):
         if self.identity_attribute is None and "identity_attribute" in self.model_fields_set:
             _dict['identityAttribute'] = None
 
-        # set to None if config_properties (nullable) is None
+        # set to None if secret_key (nullable) is None
         # and model_fields_set contains the field
-        if self.config_properties is None and "config_properties" in self.model_fields_set:
-            _dict['configProperties'] = None
+        if self.secret_key is None and "secret_key" in self.model_fields_set:
+            _dict['secretKey'] = None
+
+        # set to None if integration_key (nullable) is None
+        # and model_fields_set contains the field
+        if self.integration_key is None and "integration_key" in self.model_fields_set:
+            _dict['integrationKey'] = None
 
         return _dict
 
@@ -116,7 +122,8 @@ class MfaDuoConfig(BaseModel):
             "host": obj.get("host"),
             "accessKey": obj.get("accessKey"),
             "identityAttribute": obj.get("identityAttribute"),
-            "configProperties": obj.get("configProperties")
+            "secretKey": obj.get("secretKey"),
+            "integrationKey": obj.get("integrationKey")
         })
         return _obj
 

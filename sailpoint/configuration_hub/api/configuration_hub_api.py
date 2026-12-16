@@ -23,7 +23,7 @@ from sailpoint.configuration_hub.models.backup_response import BackupResponse
 from sailpoint.configuration_hub.models.deploy_request import DeployRequest
 from sailpoint.configuration_hub.models.deploy_response import DeployResponse
 from sailpoint.configuration_hub.models.draft_response import DraftResponse
-from sailpoint.configuration_hub.models.json_patch import JsonPatch
+from sailpoint.configuration_hub.models.json_patch_operation import JsonPatchOperation
 from sailpoint.configuration_hub.models.list_deploys_v1200_response import ListDeploysV1200Response
 from sailpoint.configuration_hub.models.object_mapping_bulk_create_request import ObjectMappingBulkCreateRequest
 from sailpoint.configuration_hub.models.object_mapping_bulk_create_response import ObjectMappingBulkCreateResponse
@@ -71,7 +71,7 @@ class ConfigurationHubApi:
     ) -> DeployResponse:
         """Create a deploy
 
-        This API performs a deploy based on an existing daft.  **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
+        This API performs a deploy based on an existing daft.
 
         :param deploy_request: The deploy request body. (required)
         :type deploy_request: DeployRequest
@@ -110,6 +110,7 @@ class ConfigurationHubApi:
             '400': "ErrorResponseDto",
             '401': "GetObjectMappingsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetObjectMappingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -143,7 +144,7 @@ class ConfigurationHubApi:
     ) -> ApiResponse[DeployResponse]:
         """Create a deploy
 
-        This API performs a deploy based on an existing daft.  **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
+        This API performs a deploy based on an existing daft.
 
         :param deploy_request: The deploy request body. (required)
         :type deploy_request: DeployRequest
@@ -182,6 +183,7 @@ class ConfigurationHubApi:
             '400': "ErrorResponseDto",
             '401': "GetObjectMappingsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetObjectMappingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -215,7 +217,7 @@ class ConfigurationHubApi:
     ) -> RESTResponseType:
         """Create a deploy
 
-        This API performs a deploy based on an existing daft.  **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
+        This API performs a deploy based on an existing daft.
 
         :param deploy_request: The deploy request body. (required)
         :type deploy_request: DeployRequest
@@ -254,6 +256,7 @@ class ConfigurationHubApi:
             '400': "ErrorResponseDto",
             '401': "GetObjectMappingsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetObjectMappingsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1260,7 +1263,7 @@ class ConfigurationHubApi:
     ) -> BackupResponse:
         """Upload a configuration
 
-        This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+        This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
         :param data: JSON file containing the objects to be imported. (required)
         :type data: bytearray
@@ -1336,7 +1339,7 @@ class ConfigurationHubApi:
     ) -> ApiResponse[BackupResponse]:
         """Upload a configuration
 
-        This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+        This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
         :param data: JSON file containing the objects to be imported. (required)
         :type data: bytearray
@@ -1412,7 +1415,7 @@ class ConfigurationHubApi:
     ) -> RESTResponseType:
         """Upload a configuration
 
-        This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+        This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
         :param data: JSON file containing the objects to be imported. (required)
         :type data: bytearray
@@ -2119,7 +2122,7 @@ class ConfigurationHubApi:
     ) -> None:
         """Deletes an object mapping
 
-        This deletes an existing object mapping. Source org should be \"default\" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage
+        This deletes an existing object mapping. Source org should be \"default\" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage  If no object mapping with the given ID exists, the API returns 400 with detail code \"400.1.409 Reference conflict\" (not 404). The API returns 404 when no connection to the source org exists.
 
         :param source_org: The name of the source org. (required)
         :type source_org: str
@@ -2196,7 +2199,7 @@ class ConfigurationHubApi:
     ) -> ApiResponse[None]:
         """Deletes an object mapping
 
-        This deletes an existing object mapping. Source org should be \"default\" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage
+        This deletes an existing object mapping. Source org should be \"default\" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage  If no object mapping with the given ID exists, the API returns 400 with detail code \"400.1.409 Reference conflict\" (not 404). The API returns 404 when no connection to the source org exists.
 
         :param source_org: The name of the source org. (required)
         :type source_org: str
@@ -2273,7 +2276,7 @@ class ConfigurationHubApi:
     ) -> RESTResponseType:
         """Deletes an object mapping
 
-        This deletes an existing object mapping. Source org should be \"default\" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage
+        This deletes an existing object mapping. Source org should be \"default\" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage  If no object mapping with the given ID exists, the API returns 400 with detail code \"400.1.409 Reference conflict\" (not 404). The API returns 404 when no connection to the source org exists.
 
         :param source_org: The name of the source org. (required)
         :type source_org: str
@@ -5446,7 +5449,7 @@ class ConfigurationHubApi:
     def update_scheduled_action_v1(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the scheduled action.")],
-        json_patch: Annotated[JsonPatch, Field(description="The JSON Patch document containing the changes to apply to the scheduled action.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JSON Patch document containing the changes to apply to the scheduled action.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5466,8 +5469,8 @@ class ConfigurationHubApi:
 
         :param id: The ID of the scheduled action. (required)
         :type id: str
-        :param json_patch: The JSON Patch document containing the changes to apply to the scheduled action. (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JSON Patch document containing the changes to apply to the scheduled action. (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5492,7 +5495,7 @@ class ConfigurationHubApi:
 
         _param = self._update_scheduled_action_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5523,7 +5526,7 @@ class ConfigurationHubApi:
     def update_scheduled_action_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the scheduled action.")],
-        json_patch: Annotated[JsonPatch, Field(description="The JSON Patch document containing the changes to apply to the scheduled action.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JSON Patch document containing the changes to apply to the scheduled action.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5543,8 +5546,8 @@ class ConfigurationHubApi:
 
         :param id: The ID of the scheduled action. (required)
         :type id: str
-        :param json_patch: The JSON Patch document containing the changes to apply to the scheduled action. (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JSON Patch document containing the changes to apply to the scheduled action. (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5569,7 +5572,7 @@ class ConfigurationHubApi:
 
         _param = self._update_scheduled_action_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5600,7 +5603,7 @@ class ConfigurationHubApi:
     def update_scheduled_action_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the scheduled action.")],
-        json_patch: Annotated[JsonPatch, Field(description="The JSON Patch document containing the changes to apply to the scheduled action.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="The JSON Patch document containing the changes to apply to the scheduled action.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5620,8 +5623,8 @@ class ConfigurationHubApi:
 
         :param id: The ID of the scheduled action. (required)
         :type id: str
-        :param json_patch: The JSON Patch document containing the changes to apply to the scheduled action. (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: The JSON Patch document containing the changes to apply to the scheduled action. (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5646,7 +5649,7 @@ class ConfigurationHubApi:
 
         _param = self._update_scheduled_action_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5672,7 +5675,7 @@ class ConfigurationHubApi:
     def _update_scheduled_action_v1_serialize(
         self,
         id,
-        json_patch,
+        json_patch_operation,
         _request_auth,
         _content_type,
         _headers,
@@ -5682,6 +5685,7 @@ class ConfigurationHubApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'JsonPatchOperation': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -5700,8 +5704,8 @@ class ConfigurationHubApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if json_patch is not None:
-            _body_params = json_patch
+        if json_patch_operation is not None:
+            _body_params = json_patch_operation
 
 
         # set the HTTP header `Accept`
@@ -5719,7 +5723,7 @@ class ConfigurationHubApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json-patch+json'
+                        'application/json'
                     ]
                 )
             )

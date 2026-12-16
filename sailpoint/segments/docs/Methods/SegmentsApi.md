@@ -87,17 +87,7 @@ with ApiClient(configuration) as api_client:
             "type" : "IDENTITY"
           },
           "created" : "2020-01-01T00:00:00Z",
-          "visibilityCriteria" : {
-            "expression" : {
-              "children" : [ ],
-              "attribute" : "location",
-              "value" : {
-                "type" : "STRING",
-                "value" : "Austin"
-              },
-              "operator" : "EQUALS"
-            }
-          },
+          "visibilityCriteria" : "",
           "name" : "segment-xyz",
           "modified" : "2020-01-01T00:00:00Z",
           "description" : "This segment represents xyz",

@@ -36,7 +36,8 @@ class TestCreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner(unittest.T
         if include_optional:
             return CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner(
                 target_type = 'group',
-                operator = 'displayName',
+                operator = 'EQUALS',
+                var_property = 'displayName',
                 values = ["admin","superuser"],
                 ignore_case = True
             )

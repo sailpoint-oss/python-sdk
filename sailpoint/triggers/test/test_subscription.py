@@ -39,7 +39,7 @@ class TestSubscription(unittest.TestCase):
                 name = 'Access request subscription',
                 description = 'Access requested to site xyz',
                 trigger_id = 'idn:access-request-post-approval',
-                trigger_name = 'Access Requested',
+                trigger_name = 'Access Request Decision',
                 type = 'HTTP',
                 response_deadline = 'PT1H',
                 http_config = sailpoint.triggers.models.http_config.Http Config(
@@ -54,6 +54,8 @@ class TestSubscription(unittest.TestCase):
                 event_bridge_config = sailpoint.triggers.models.event_bridge_config.Event Bridge Config(
                     aws_account = '123456789012', 
                     aws_region = 'us-west-1', ),
+                workflow_config = sailpoint.triggers.models.subscription_workflow_config.Subscription_workflowConfig(
+                    workflow_id = '0e6a1e3a-6b8d-4f4b-9b7c-2c4e8a3f1d2a', ),
                 enabled = True,
                 filter = '$[?($.identityId == "201327fda1c44704ac01181e963d463c")]'
             )
@@ -62,7 +64,7 @@ class TestSubscription(unittest.TestCase):
                 id = '0f11f2a4-7c94-4bf3-a2bd-742580fe3bde',
                 name = 'Access request subscription',
                 trigger_id = 'idn:access-request-post-approval',
-                trigger_name = 'Access Requested',
+                trigger_name = 'Access Request Decision',
                 type = 'HTTP',
                 enabled = True,
         )

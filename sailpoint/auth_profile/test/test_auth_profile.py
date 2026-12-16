@@ -35,13 +35,16 @@ class TestAuthProfile(unittest.TestCase):
         model = AuthProfile()
         if include_optional:
             return AuthProfile(
+                tenant = 'test-tenant',
+                id = '2c91808458ae7a4f0158b1bbf8af0628',
                 name = 'EndToEnd-Profile',
                 off_network = True,
                 untrusted_geography = True,
                 application_id = '2c91808458ae7a4f0158b1bbf8af0628',
                 application_name = 'EndToEnd-Source',
                 type = 'PTA',
-                strong_auth_login = True
+                strong_auth_login = True,
+                auth_configs = [{"type":"PTA","applicationId":"2c91808458ae7a4f0158b1bbf8af0628","applicationName":"EndToEnd-Source"}]
             )
         else:
             return AuthProfile(

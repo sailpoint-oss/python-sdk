@@ -35,6 +35,7 @@ class TestMachineClassificationConfig(unittest.TestCase):
         model = MachineClassificationConfig()
         if include_optional:
             return MachineClassificationConfig(
+                source_id = '2c9180835d191a86015d28455b4a2329',
                 enabled = True,
                 classification_method = 'SOURCE',
                 criteria = sailpoint.machine_classification_config.models.machine_classification_criteria_level1.MachineClassificationCriteriaLevel1(

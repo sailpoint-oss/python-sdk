@@ -47,7 +47,9 @@ class TestGetPersonalAccessTokenResponse(unittest.TestCase):
                 managed = False,
                 access_token_validity_seconds = 36900,
                 expiration_date = '2026-12-31T23:59:59.999Z',
-                user_aware_token_never_expires = False
+                user_aware_token_never_expires = False,
+                integration_id = '',
+                send_notifications = False
             )
         else:
             return GetPersonalAccessTokenResponse(

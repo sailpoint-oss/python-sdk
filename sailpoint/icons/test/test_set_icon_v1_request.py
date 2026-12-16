@@ -35,11 +35,11 @@ class TestSetIconV1Request(unittest.TestCase):
         model = SetIconV1Request()
         if include_optional:
             return SetIconV1Request(
-                image = '[B@6f0628de'
+                image = '[B@2c22a348'
             )
         else:
             return SetIconV1Request(
-                image = '[B@6f0628de',
+                image = '[B@2c22a348',
         )
         """
 

@@ -396,7 +396,7 @@ class NotificationsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TemplateDto",
+            '201': "TemplateDto",
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
@@ -468,7 +468,7 @@ class NotificationsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TemplateDto",
+            '201': "TemplateDto",
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
@@ -540,7 +540,7 @@ class NotificationsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TemplateDto",
+            '201': "TemplateDto",
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
@@ -2407,6 +2407,7 @@ class NotificationsApi:
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '429': "GetNotificationTemplateVariablesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2479,6 +2480,7 @@ class NotificationsApi:
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '429': "GetNotificationTemplateVariablesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2551,6 +2553,7 @@ class NotificationsApi:
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '429': "GetNotificationTemplateVariablesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2690,7 +2693,7 @@ class NotificationsApi:
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetNotificationTemplateVariablesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2771,7 +2774,7 @@ class NotificationsApi:
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetNotificationTemplateVariablesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2852,7 +2855,7 @@ class NotificationsApi:
             '400': "ErrorResponseDto",
             '401': "GetNotificationTemplateVariablesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetNotificationTemplateVariablesV1429Response",
             '500': "ErrorResponseDto",
         }

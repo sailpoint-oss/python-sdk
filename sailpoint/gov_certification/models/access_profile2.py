@@ -111,6 +111,11 @@ class AccessProfile2(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of provisioning_criteria
         if self.provisioning_criteria:
             _dict['provisioningCriteria'] = self.provisioning_criteria.to_dict()
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
         # set to None if provisioning_criteria (nullable) is None
         # and model_fields_set contains the field
         if self.provisioning_criteria is None and "provisioning_criteria" in self.model_fields_set:

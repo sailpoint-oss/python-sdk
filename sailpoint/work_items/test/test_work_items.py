@@ -65,12 +65,22 @@ class TestWorkItems(unittest.TestCase):
                         name = 'emailAddress', 
                         operation = 'update', 
                         value = 'a@b.com', 
-                        state = null, )
+                        state = null, 
+                        reviewer_comment = 'Approved for the Q3 project.', 
+                        reviewer_comment_date = '2024-03-07T05:00Z', )
                     ],
                 name = 'Account Create',
                 completed = '2018-10-19T13:49:37.385Z',
                 num_items = 19,
-                form = None,
+                form = sailpoint.work_items.models.form_details.Form Details(
+                    id = '2c9180835d2e5168015d32f890ca1581', 
+                    name = 'AccountSelection Form', 
+                    title = 'Account Selection for John.Doe', 
+                    subtitle = 'Please select from the following', 
+                    target_user = 'Jane.Doe', 
+                    sections = [
+                        sailpoint.work_items.models.section_details.Section Details()
+                        ], ),
                 errors = ["The work item ID that was specified was not found."]
             )
         else:

@@ -129,11 +129,12 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "RoleMiningPotentialRoleSummary",
-            '400': "ErrorResponseDto",
+            '201': "RoleMiningPotentialRoleSummary",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
+            '409': "CreatePotentialRoleProvisionRequestV1409Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -221,11 +222,12 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "RoleMiningPotentialRoleSummary",
-            '400': "ErrorResponseDto",
+            '201': "RoleMiningPotentialRoleSummary",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
+            '409': "CreatePotentialRoleProvisionRequestV1409Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -313,11 +315,12 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "RoleMiningPotentialRoleSummary",
-            '400': "ErrorResponseDto",
+            '201': "RoleMiningPotentialRoleSummary",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
+            '409': "CreatePotentialRoleProvisionRequestV1409Response",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -481,7 +484,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "RoleMiningSessionResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -557,7 +560,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "RoleMiningSessionResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -633,7 +636,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "RoleMiningSessionResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -792,7 +795,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -875,7 +878,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -958,7 +961,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1110,7 +1113,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "RoleMiningPotentialRoleExportResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1193,7 +1196,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "RoleMiningPotentialRoleExportResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1276,7 +1279,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "RoleMiningPotentialRoleExportResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1440,7 +1443,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRoleExportResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1523,7 +1526,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRoleExportResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1606,7 +1609,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRoleExportResponse",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1753,7 +1756,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1832,7 +1835,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1911,7 +1914,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytearray",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -1997,7 +2000,7 @@ class IAIRoleMiningApi:
     def get_all_potential_role_summaries_v1(
         self,
         sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality**")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -2021,7 +2024,7 @@ class IAIRoleMiningApi:
 
         :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality**
         :type sorters: str
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
         :type filters: str
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
@@ -2068,7 +2071,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSummary]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -2089,7 +2092,7 @@ class IAIRoleMiningApi:
     def get_all_potential_role_summaries_v1_with_http_info(
         self,
         sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality**")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -2113,7 +2116,7 @@ class IAIRoleMiningApi:
 
         :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality**
         :type sorters: str
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
         :type filters: str
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
@@ -2160,7 +2163,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSummary]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -2181,7 +2184,7 @@ class IAIRoleMiningApi:
     def get_all_potential_role_summaries_v1_without_preload_content(
         self,
         sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality**")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -2205,7 +2208,7 @@ class IAIRoleMiningApi:
 
         :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality**
         :type sorters: str
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
         :type filters: str
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
@@ -2252,7 +2255,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSummary]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -2420,7 +2423,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, int]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2503,7 +2506,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, int]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2586,7 +2589,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, int]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -2759,7 +2762,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -2863,7 +2866,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -2967,7 +2970,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -3162,7 +3165,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -3261,7 +3264,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -3360,7 +3363,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningEntitlement]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -3549,7 +3552,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningIdentity]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -3648,7 +3651,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningIdentity]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -3747,7 +3750,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningIdentity]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -3932,7 +3935,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleApplication]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4028,7 +4031,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleApplication]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4124,7 +4127,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleApplication]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4210,7 +4213,7 @@ class IAIRoleMiningApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications',
+            resource_path='/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4305,7 +4308,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleEntitlements]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4401,7 +4404,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleEntitlements]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4497,7 +4500,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleEntitlements]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4583,7 +4586,7 @@ class IAIRoleMiningApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements',
+            resource_path='/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4678,7 +4681,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSourceUsage]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4774,7 +4777,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSourceUsage]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4870,7 +4873,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSourceUsage]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -4977,7 +4980,7 @@ class IAIRoleMiningApi:
         self,
         session_id: Annotated[StrictStr, Field(description="The role mining session id")],
         sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate**")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -5003,7 +5006,7 @@ class IAIRoleMiningApi:
         :type session_id: str
         :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate**
         :type sorters: str
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
         :type filters: str
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
@@ -5051,7 +5054,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSummary]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -5073,7 +5076,7 @@ class IAIRoleMiningApi:
         self,
         session_id: Annotated[StrictStr, Field(description="The role mining session id")],
         sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate**")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -5099,7 +5102,7 @@ class IAIRoleMiningApi:
         :type session_id: str
         :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate**
         :type sorters: str
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
         :type filters: str
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
@@ -5147,7 +5150,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSummary]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -5169,7 +5172,7 @@ class IAIRoleMiningApi:
         self,
         session_id: Annotated[StrictStr, Field(description="The role mining session id")],
         sorters: Annotated[Optional[StrictStr], Field(description="Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate**")] = None,
-        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*")] = None,
+        filters: Annotated[Optional[StrictStr], Field(description="Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=250, strict=True, ge=0)]], Field(description="Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
         count: Annotated[Optional[StrictBool], Field(description="If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -5195,7 +5198,7 @@ class IAIRoleMiningApi:
         :type session_id: str
         :param sorters: Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate**
         :type sorters: str
-        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*
+        :param filters: Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
         :type filters: str
         :param offset: Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type offset: int
@@ -5243,7 +5246,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningPotentialRoleSummary]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -5410,9 +5413,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5490,9 +5494,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5570,9 +5575,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5711,9 +5717,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5787,9 +5794,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5863,9 +5871,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6001,7 +6010,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningSessionStatus",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -6076,7 +6085,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningSessionStatus",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -6151,7 +6160,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningSessionStatus",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '500': "ErrorResponseDto",
@@ -6288,10 +6297,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningSessionResponse",
-            '400': "ErrorResponseDto",
-            '401': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
+            '401': "IAIErrorResponseDto",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6365,10 +6374,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningSessionResponse",
-            '400': "ErrorResponseDto",
-            '401': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
+            '401': "IAIErrorResponseDto",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6442,10 +6451,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoleMiningSessionResponse",
-            '400': "ErrorResponseDto",
-            '401': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
+            '401': "IAIErrorResponseDto",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -6543,7 +6552,7 @@ class IAIRoleMiningApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[RoleMiningSessionDto]:
+    ) -> List[RoleMiningSessionResponse]:
         """Retrieves all role mining sessions
 
         Returns all role mining sessions that match the query parameters
@@ -6596,8 +6605,8 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[RoleMiningSessionDto]",
-            '400': "ErrorResponseDto",
+            '200': "List[RoleMiningSessionResponse]",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -6635,7 +6644,7 @@ class IAIRoleMiningApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[RoleMiningSessionDto]]:
+    ) -> ApiResponse[List[RoleMiningSessionResponse]]:
         """Retrieves all role mining sessions
 
         Returns all role mining sessions that match the query parameters
@@ -6688,8 +6697,8 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[RoleMiningSessionDto]",
-            '400': "ErrorResponseDto",
+            '200': "List[RoleMiningSessionResponse]",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -6780,8 +6789,8 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[RoleMiningSessionDto]",
-            '400': "ErrorResponseDto",
+            '200': "List[RoleMiningSessionResponse]",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -6953,7 +6962,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningSessionDraftRoleDto]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -7041,7 +7050,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningSessionDraftRoleDto]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -7129,7 +7138,7 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[RoleMiningSessionDraftRoleDto]",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
@@ -7292,10 +7301,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7377,10 +7386,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7462,10 +7471,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7565,7 +7574,6 @@ class IAIRoleMiningApi:
     @validate_call
     def patch_potential_role_v1(
         self,
-        session_id: Annotated[StrictStr, Field(description="The role mining session id")],
         potential_role_id: Annotated[StrictStr, Field(description="The potential role summary id")],
         json_patch_operation_role_mining: List[JsonPatchOperationRoleMining],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
@@ -7586,8 +7594,6 @@ class IAIRoleMiningApi:
 
         The method updates an existing potential role using.  The following fields can be modified:  * `description`  * `name`  * `saved`   >**NOTE: All other fields cannot be modified.** 
 
-        :param session_id: The role mining session id (required)
-        :type session_id: str
         :param potential_role_id: The potential role summary id (required)
         :type potential_role_id: str
         :param json_patch_operation_role_mining: (required)
@@ -7617,7 +7623,6 @@ class IAIRoleMiningApi:
         """ # noqa: E501
 
         _param = self._patch_potential_role_v1_serialize(
-            session_id=session_id,
             potential_role_id=potential_role_id,
             json_patch_operation_role_mining=json_patch_operation_role_mining,
             x_sail_point_experimental=x_sail_point_experimental,
@@ -7629,10 +7634,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7650,7 +7655,6 @@ class IAIRoleMiningApi:
     @validate_call
     def patch_potential_role_v1_with_http_info(
         self,
-        session_id: Annotated[StrictStr, Field(description="The role mining session id")],
         potential_role_id: Annotated[StrictStr, Field(description="The potential role summary id")],
         json_patch_operation_role_mining: List[JsonPatchOperationRoleMining],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
@@ -7671,8 +7675,6 @@ class IAIRoleMiningApi:
 
         The method updates an existing potential role using.  The following fields can be modified:  * `description`  * `name`  * `saved`   >**NOTE: All other fields cannot be modified.** 
 
-        :param session_id: The role mining session id (required)
-        :type session_id: str
         :param potential_role_id: The potential role summary id (required)
         :type potential_role_id: str
         :param json_patch_operation_role_mining: (required)
@@ -7702,7 +7704,6 @@ class IAIRoleMiningApi:
         """ # noqa: E501
 
         _param = self._patch_potential_role_v1_serialize(
-            session_id=session_id,
             potential_role_id=potential_role_id,
             json_patch_operation_role_mining=json_patch_operation_role_mining,
             x_sail_point_experimental=x_sail_point_experimental,
@@ -7714,10 +7715,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7735,7 +7736,6 @@ class IAIRoleMiningApi:
     @validate_call
     def patch_potential_role_v1_without_preload_content(
         self,
-        session_id: Annotated[StrictStr, Field(description="The role mining session id")],
         potential_role_id: Annotated[StrictStr, Field(description="The potential role summary id")],
         json_patch_operation_role_mining: List[JsonPatchOperationRoleMining],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
@@ -7756,8 +7756,6 @@ class IAIRoleMiningApi:
 
         The method updates an existing potential role using.  The following fields can be modified:  * `description`  * `name`  * `saved`   >**NOTE: All other fields cannot be modified.** 
 
-        :param session_id: The role mining session id (required)
-        :type session_id: str
         :param potential_role_id: The potential role summary id (required)
         :type potential_role_id: str
         :param json_patch_operation_role_mining: (required)
@@ -7787,7 +7785,6 @@ class IAIRoleMiningApi:
         """ # noqa: E501
 
         _param = self._patch_potential_role_v1_serialize(
-            session_id=session_id,
             potential_role_id=potential_role_id,
             json_patch_operation_role_mining=json_patch_operation_role_mining,
             x_sail_point_experimental=x_sail_point_experimental,
@@ -7799,10 +7796,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -7815,7 +7812,6 @@ class IAIRoleMiningApi:
 
     def _patch_potential_role_v1_serialize(
         self,
-        session_id,
         potential_role_id,
         json_patch_operation_role_mining,
         x_sail_point_experimental,
@@ -7841,8 +7837,6 @@ class IAIRoleMiningApi:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
-        if session_id is not None:
-            _path_params['sessionId'] = session_id
         if potential_role_id is not None:
             _path_params['potentialRoleId'] = potential_role_id
         # process the query parameters
@@ -7962,10 +7956,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -8043,10 +8037,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -8124,10 +8118,10 @@ class IAIRoleMiningApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "object",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '429': "GetRoleMiningSessionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -8287,10 +8281,11 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '200': "RoleMiningPotentialRole",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -8370,10 +8365,11 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '200': "RoleMiningPotentialRole",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -8453,10 +8449,11 @@ class IAIRoleMiningApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "RoleMiningPotentialRole",
-            '400': "ErrorResponseDto",
+            '200': "RoleMiningPotentialRole",
+            '400': "IAIErrorResponseDto",
             '401': "GetRoleMiningSessionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "IAIErrorResponseDto",
             '500': "ErrorResponseDto",
         }
         response_data = self.api_client.call_api(

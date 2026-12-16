@@ -45,7 +45,10 @@ class TestCreatePersonalAccessTokenResponse(unittest.TestCase):
                     name = 'Support', ),
                 created = '2017-07-11T18:45:37.098Z',
                 access_token_validity_seconds = 36900,
-                expiration_date = '2018-01-11T18:45:37.098Z'
+                expiration_date = '2018-01-11T18:45:37.098Z',
+                user_aware_token_never_expires = False,
+                integration_id = '',
+                send_notifications = False
             )
         else:
             return CreatePersonalAccessTokenResponse(

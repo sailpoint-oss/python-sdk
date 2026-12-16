@@ -29,9 +29,11 @@ class LookupStep(BaseModel):
     The definition of an Identity according to the Reassignment Configuration service
     """ # noqa: E501
     reassigned_to_id: Optional[StrictStr] = Field(default=None, description="The ID of the Identity who work is reassigned to", alias="reassignedToId")
+    reassigned_to_name: Optional[StrictStr] = Field(default=None, description="The name of the Identity who work is reassigned to. Empty when the name is not known.", alias="reassignedToName")
     reassigned_from_id: Optional[StrictStr] = Field(default=None, description="The ID of the Identity who work is reassigned from", alias="reassignedFromId")
+    reassigned_from_name: Optional[StrictStr] = Field(default=None, description="The name of the Identity who work is reassigned from. Empty when the name is not known.", alias="reassignedFromName")
     reassignment_type: Optional[Union[ReassignmentTypeEnum, str]] = Field(default=None, alias="reassignmentType")
-    __properties: ClassVar[List[str]] = ["reassignedToId", "reassignedFromId", "reassignmentType"]
+    __properties: ClassVar[List[str]] = ["reassignedToId", "reassignedToName", "reassignedFromId", "reassignedFromName", "reassignmentType"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +87,9 @@ class LookupStep(BaseModel):
 
         _obj = cls.model_validate({
             "reassignedToId": obj.get("reassignedToId"),
+            "reassignedToName": obj.get("reassignedToName"),
             "reassignedFromId": obj.get("reassignedFromId"),
+            "reassignedFromName": obj.get("reassignedFromName"),
             "reassignmentType": obj.get("reassignmentType")
         })
         return _obj

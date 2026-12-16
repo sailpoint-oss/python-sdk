@@ -23,11 +23,9 @@
           try:
               # Create extended search attributes
               new_search_attribute_config = SearchAttributeConfig.from_json(search_attribute_config)
-              results = SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(search_attribute_config=new_search_attribute_config)
+              SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(search_attribute_config=new_search_attribute_config)
               # Below is a request that includes all optional parameters
-              # results = SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(new_search_attribute_config)
-              print("The response of SearchAttributeConfigurationApi->create_search_attribute_config_v1:\n")
-              print(results.model_dump_json(by_alias=True, indent=4))
+              # SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(new_search_attribute_config)
           except Exception as e:
               print("Exception when calling SearchAttributeConfigurationApi->create_search_attribute_config_v1: %s\n" % e)
 - path: /accounts/v1/search-attribute-config/{name}

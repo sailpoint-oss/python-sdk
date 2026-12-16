@@ -53,6 +53,11 @@ class TestCreateOAuthClientResponse(unittest.TestCase):
                 claims_supported = False,
                 created = '2017-07-11T18:45:37.098Z',
                 modified = '2018-06-25T20:22:28.104Z',
+                last_used = '2017-07-11T18:45:37.098Z',
+                metadata = {"clusterId":"76c8c576b729480d8b4c638224b6d20d"},
+                consent_required = False,
+                consent_notification = None,
+                integration_id = '',
                 scope = ["demo:api-client-scope:first","demo:api-client-scope:second"]
             )
         else:

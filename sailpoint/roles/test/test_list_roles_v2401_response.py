@@ -35,7 +35,8 @@ class TestListRolesV2401Response(unittest.TestCase):
         model = ListRolesV2401Response()
         if include_optional:
             return ListRolesV2401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListRolesV2401Response(

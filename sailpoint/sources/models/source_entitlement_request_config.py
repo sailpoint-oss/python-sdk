@@ -21,7 +21,7 @@ import warnings
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.sources.models.source_entitlement_access_request_config import SourceEntitlementAccessRequestConfig
-from sailpoint.sources.models.source_entitlement_revocation_request_config import SourceEntitlementRevocationRequestConfig
+from sailpoint.sources.models.source_entitlement_request_config_revocation_request_config import SourceEntitlementRequestConfigRevocationRequestConfig
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,7 +30,7 @@ class SourceEntitlementRequestConfig(BaseModel):
     Entitlement Request Configuration
     """ # noqa: E501
     access_request_config: Optional[SourceEntitlementAccessRequestConfig] = Field(default=None, alias="accessRequestConfig")
-    revocation_request_config: Optional[SourceEntitlementRevocationRequestConfig] = Field(default=None, alias="revocationRequestConfig")
+    revocation_request_config: Optional[SourceEntitlementRequestConfigRevocationRequestConfig] = Field(default=None, alias="revocationRequestConfig")
     __properties: ClassVar[List[str]] = ["accessRequestConfig", "revocationRequestConfig"]
 
     model_config = ConfigDict(
@@ -78,6 +78,11 @@ class SourceEntitlementRequestConfig(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of revocation_request_config
         if self.revocation_request_config:
             _dict['revocationRequestConfig'] = self.revocation_request_config.to_dict()
+        # set to None if revocation_request_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.revocation_request_config is None and "revocation_request_config" in self.model_fields_set:
+            _dict['revocationRequestConfig'] = None
+
         return _dict
 
     @classmethod
@@ -91,7 +96,7 @@ class SourceEntitlementRequestConfig(BaseModel):
 
         _obj = cls.model_validate({
             "accessRequestConfig": SourceEntitlementAccessRequestConfig.from_dict(obj["accessRequestConfig"]) if obj.get("accessRequestConfig") is not None else None,
-            "revocationRequestConfig": SourceEntitlementRevocationRequestConfig.from_dict(obj["revocationRequestConfig"]) if obj.get("revocationRequestConfig") is not None else None
+            "revocationRequestConfig": SourceEntitlementRequestConfigRevocationRequestConfig.from_dict(obj["revocationRequestConfig"]) if obj.get("revocationRequestConfig") is not None else None
         })
         return _obj
 

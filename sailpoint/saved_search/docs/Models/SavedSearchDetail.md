@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 **fields** | **[]str** | The fields to be searched against in a multi-field query.  | [optional] 
 **order_by** | **map[string]List[str]** | Sort by index. This takes precedence over the `sort` property.  | [optional] 
 **sort** | **[]str** | The fields to be used to sort the search results.  | [optional] 
-**filters** | [**SavedSearchDetailFilters**](saved-search-detail-filters) |  | [optional] 
+**filters** | [**map[string]Savedsearchfilter**](savedsearchfilter) | The filters to be applied for each filtered field name. The key is the field name. | [optional] 
 }
 
 ## Example
@@ -41,7 +41,7 @@ query='@accounts(disabled:true)',
 fields=["disabled"],
 order_by={"identity":["lastName","firstName"],"role":["name"]},
 sort=["displayName"],
-filters=
+filters={"attributes.cloudAuthoritativeSource":{"type":"EXISTS","exclude":true},"accessCount":{"type":"RANGE","range":{"lower":{"value":"3"}}},"created":{"type":"RANGE","range":{"lower":{"value":"2019-12-01","inclusive":true},"upper":{"value":"2020-01-01"}}},"source.name":{"type":"TERMS","terms":["HR Employees","Corporate Active Directory"],"exclude":true},"protected":{"type":"TERMS","terms":["true"]}}
 )
 
 ```

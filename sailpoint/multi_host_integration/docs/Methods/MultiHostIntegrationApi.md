@@ -776,7 +776,7 @@ Path   | multihost_id | **str** | True  | ID of the Multi-Host Integration
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | OK. Returned if the request was successfully accepted into the system. |  |  -  |
+204 | No content - indicates the request was successful but there is no content to be returned in the response. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetMultiHostIntegrationsListV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -893,12 +893,12 @@ Path   | multihost_id | **str** | True  | ID of the Multi-Host Integration to up
  Body  | update_multi_host_sources_v1_request_inner | [**[]UpdateMultiHostSourcesV1RequestInner**](../models/update-multi-host-sources-v1-request-inner) | True  | This endpoint allows you to update a Multi-Host Integration. 
 
 ### Return type
- (empty response body)
+[**MultiHostIntegrations**](../models/multi-host-integrations)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | OK. Returned if the request was successfully accepted into the system. |  |  -  |
+200 | OK. Returned if the request was successfully accepted into the system. When the Multi-Host Integration has no sources, or when the update of the integration fails, the body is the updated Multi-Host Integration (on failure with status &#x60;OPERATION_FAILED&#x60;). When the integration has sources, the sources are updated asynchronously and the body is empty. | MultiHostIntegrations |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetMultiHostIntegrationsListV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -915,6 +915,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.multi_host_integration.api.multi_host_integration_api import MultiHostIntegrationApi
 from sailpoint.multi_host_integration.api_client import ApiClient
+from sailpoint.multi_host_integration.models.multi_host_integrations import MultiHostIntegrations
 from sailpoint.multi_host_integration.models.update_multi_host_sources_v1_request_inner import UpdateMultiHostSourcesV1RequestInner
 from sailpoint.configuration import Configuration
 configuration = Configuration()
@@ -927,9 +928,11 @@ with ApiClient(configuration) as api_client:
     try:
         # Update multi-host integration
         new_update_multi_host_sources_v1_request_inner = UpdateMultiHostSourcesV1RequestInner.from_json(update_multi_host_sources_v1_request_inner)
-        MultiHostIntegrationApi(api_client).update_multi_host_sources_v1(multihost_id=multihost_id, update_multi_host_sources_v1_request_inner=new_update_multi_host_sources_v1_request_inner)
+        results = MultiHostIntegrationApi(api_client).update_multi_host_sources_v1(multihost_id=multihost_id, update_multi_host_sources_v1_request_inner=new_update_multi_host_sources_v1_request_inner)
         # Below is a request that includes all optional parameters
-        # MultiHostIntegrationApi(api_client).update_multi_host_sources_v1(multihost_id, new_update_multi_host_sources_v1_request_inner)
+        # results = MultiHostIntegrationApi(api_client).update_multi_host_sources_v1(multihost_id, new_update_multi_host_sources_v1_request_inner)
+        print("The response of MultiHostIntegrationApi->update_multi_host_sources_v1:\n")
+        print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
         print("Exception when calling MultiHostIntegrationApi->update_multi_host_sources_v1: %s\n" % e)
 ```

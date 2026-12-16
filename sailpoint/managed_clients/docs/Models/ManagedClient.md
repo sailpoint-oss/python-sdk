@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **name** | **str** | ManagedClient name | [optional] [default to 'VA-$clientId']
 **since_last_seen** | **str** | Milliseconds since the ManagedClient has polled the server | [optional] [readonly] 
 **status** |  **Enum** [  'NORMAL',    'UNDEFINED',    'NOT_CONFIGURED',    'CONFIGURING',    'WARNING',    'ERROR',    'FAILED' ] | Status of the ManagedClient | [optional] [readonly] 
-**type** | **str** | Type of the ManagedClient (VA, CCG) | [required]
+**type** | **str** | Type of the ManagedClient (VA, CCG). Null when the client was created without a type. | [required]
 **cluster_type** |  **Enum** [  'idn',    'iai',    'spConnectCluster',    'sqsCluster',    'das-rc',    'das-pc',    'das-dc' ] | Cluster Type of the ManagedClient | [optional] [readonly] 
 **va_download_url** | **str** | ManagedClient VA download URL | [optional] [readonly] 
 **va_version** | **str** | Version that the ManagedClient's VA is running | [optional] [readonly] 
@@ -38,6 +38,10 @@ Name | Type | Description | Notes
 **created_at** | **datetime** | The date/time this ManagedClient was created | [optional] 
 **updated_at** | **datetime** | The date/time this ManagedClient was last updated | [optional] 
 **provision_status** |  **Enum** [  'PROVISIONED',    'DRAFT' ] | The provisioning status of the ManagedClient | [optional] [readonly] 
+**health_indicators** | [**map[string]HealthIndicatorCategory**](health-indicator-category) | Health indicators reported by the Managed Client, grouped by category (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators. | [optional] [readonly] 
+**consolidated_health_indicators_status** |  **Enum** [  'NORMAL',    'UNDEFINED',    'NOT_CONFIGURED',    'NO_CLIENTS',    'CONFIGURING',    'WARNING',    'ERROR',    'FAILED',    'BUSY' ] | The consolidated status of all health indicators of the Managed Client. Null when there are no health indicators. | [optional] [readonly] 
+**cpos** | **bool** | Indicates whether the Managed Client runs CPOS (the containerized platform). | [optional] [readonly] [default to False]
+**deployed_processes** | **[]DeployedProcess** | The processes deployed on the Managed Client. Null when the client has reported none. | [optional] [readonly] 
 }
 
 ## Example
@@ -66,7 +70,13 @@ va_version='va-megapod-useast1-610-1621372012',
 secret='ef878e15eaa8c8d3e2fa52f41125e2a0eeadadc6a14f931a33ad3e1b62d56381',
 created_at='2023-08-04T20:48:01.865Z',
 updated_at='2023-08-04T20:48:01.865Z',
-provision_status='PROVISIONED'
+provision_status='PROVISIONED',
+health_indicators={"cpu":{"errors":[],"warnings":[{"uuid":"5","detailedMessage":"CPU utilization is high","timestamp":"2025-03-25T14:46:58.605Z"}]}},
+consolidated_health_indicators_status='NORMAL',
+cpos=False,
+deployed_processes=[
+                    { }
+                    ]
 )
 
 ```

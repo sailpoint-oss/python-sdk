@@ -22,9 +22,9 @@ Name | Type | Description | Notes
 **modified** | **datetime** | The time when the requestable object was last modified | [optional] 
 **description** | **str** | Description of the requestable object. | [optional] 
 **type** | **RequestableObjectType** |  | [optional] 
-**request_status** | [**RequestableObjectRequestStatus**](requestable-object-request-status) |  | [optional] 
+**request_status** | **RequestableObjectRequestStatus** |  | [optional] 
 **identity_request_id** | **str** | If *requestStatus* is *PENDING*, indicates the id of the associated account activity. | [optional] 
-**owner_ref** | [**IdentityReferenceWithNameAndEmail**](identity-reference-with-name-and-email) |  | [optional] 
+**owner_ref** | [**RequestableObjectOwner**](requestable-object-owner) |  | [optional] 
 **request_comments_required** | **bool** | Whether the requester must provide comments when requesting the object. | [optional] 
 }
 
@@ -40,9 +40,9 @@ created='2017-07-11T18:45:37.098Z',
 modified='2018-06-25T20:22:28.104Z',
 description='Access to research information, lab results, and schematics.',
 type='ACCESS_PROFILE',
-request_status=,
+request_status='AVAILABLE',
 identity_request_id='',
-owner_ref=sailpoint.requestable_objects.models.identity_reference_with_name_and_email.Identity Reference With Name And Email(
+owner_ref=sailpoint.requestable_objects.models.requestable_object_owner.Requestable Object Owner(
                     type = 'IDENTITY', 
                     id = '5168015d32f890ca15812c9180835d2e', 
                     name = 'Alison Ferguso', 

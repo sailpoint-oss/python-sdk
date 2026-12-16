@@ -84,6 +84,7 @@ Class | Method | HTTP request | Description
  - [GetIdentityOutlierSnapshotsV1401Response](sailpoint/iai_outliers/docs/GetIdentityOutlierSnapshotsV1401Response.md)
  - [GetIdentityOutlierSnapshotsV1429Response](sailpoint/iai_outliers/docs/GetIdentityOutlierSnapshotsV1429Response.md)
  - [LatestOutlierSummary](sailpoint/iai_outliers/docs/LatestOutlierSummary.md)
+ - [ListOutliersContributingFeatureAccessItemsV1404Response](sailpoint/iai_outliers/docs/ListOutliersContributingFeatureAccessItemsV1404Response.md)
  - [LocaleOrigin](sailpoint/iai_outliers/docs/LocaleOrigin.md)
  - [Outlier](sailpoint/iai_outliers/docs/Outlier.md)
  - [OutlierContributingFeature](sailpoint/iai_outliers/docs/OutlierContributingFeature.md)

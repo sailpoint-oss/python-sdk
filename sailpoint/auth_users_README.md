@@ -48,10 +48,11 @@ with sailpoint.auth_users.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.auth_users.AuthUsersApi(api_client)
     id = 'ef38f94347e94562b5bb8424a56397d8' # str | Identity ID
+    detail_level = 'full' # str | Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored. (optional)
 
     try:
         # Auth user details
-        api_response = api_instance.get_auth_user_v1(id)
+        api_response = api_instance.get_auth_user_v1(id, detail_level=detail_level)
         print("The response of AuthUsersApi->get_auth_user_v1:\n")
         pprint(api_response)
     except ApiException as e:
@@ -73,6 +74,7 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](sailpoint/auth_users/docs/ArrayInner.md)
  - [AuthUser](sailpoint/auth_users/docs/AuthUser.md)
+ - [AuthUserCapabilityDetailsInner](sailpoint/auth_users/docs/AuthUserCapabilityDetailsInner.md)
  - [ErrorMessageDto](sailpoint/auth_users/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/auth_users/docs/ErrorResponseDto.md)
  - [GetAuthUserV1401Response](sailpoint/auth_users/docs/GetAuthUserV1401Response.md)

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,9 +27,10 @@ class ApprovalConfigEscalationConfigEscalationChainInner(BaseModel):
     """
     ApprovalConfigEscalationConfigEscalationChainInner
     """ # noqa: E501
+    tier: Optional[StrictInt] = Field(default=None, description="Position of this entry in the chain, starting at 1. Entries are assigned in this order.")
     identity_id: Optional[StrictStr] = Field(default=None, description="Optional Identity ID of the type of identity defined in the 'identityType' field.", alias="identityId")
     identity_type: Optional[StrictStr] = Field(default=None, description="Type of identityId in the escalation chain.", alias="identityType")
-    __properties: ClassVar[List[str]] = ["identityId", "identityType"]
+    __properties: ClassVar[List[str]] = ["tier", "identityId", "identityType"]
 
     @field_validator('identity_type')
     def identity_type_validate_enum(cls, value):
@@ -92,6 +93,7 @@ class ApprovalConfigEscalationConfigEscalationChainInner(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "tier": obj.get("tier"),
             "identityId": obj.get("identityId"),
             "identityType": obj.get("identityType")
         })

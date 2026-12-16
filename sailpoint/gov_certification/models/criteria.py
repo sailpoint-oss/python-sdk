@@ -83,6 +83,16 @@ class Criteria(BaseModel):
                 if _item_children:
                     _items.append(_item_children.to_dict())
             _dict['children'] = _items
+        # set to None if criteria_property (nullable) is None
+        # and model_fields_set contains the field
+        if self.criteria_property is None and "criteria_property" in self.model_fields_set:
+            _dict['criteriaProperty'] = None
+
+        # set to None if criteria_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.criteria_value is None and "criteria_value" in self.model_fields_set:
+            _dict['criteriaValue'] = None
+
         return _dict
 
     @classmethod

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **reauthorization_required** | **bool** | Indicates whether reauthorization is required for the request. | [optional] [default to False]
 **require_end_date** | **bool** | Indicates whether the requester of the containing object must provide access end date. | [optional] [default to False]
 **max_permitted_access_duration** | [**AccessDuration**](access-duration) |  | [optional] 
-**approval_schemes** | [**[]ApprovalSchemeForRole**](approval-scheme-for-role) | List describing the steps in approving the request | [optional] 
+**approval_schemes** | [**[]ApprovalSchemeForRole**](approval-scheme-for-role) | List describing the steps in approving the request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes. | [optional] 
 **dimension_schema** | [**DimensionSchema**](dimension-schema) |  | [optional] 
 **form_definition_id** | **str** | The ID of the form definition used for the access request. If specified, the form is presented to the requester during the access request process. | [optional] 
 }

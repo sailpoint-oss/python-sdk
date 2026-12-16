@@ -90,6 +90,11 @@ class CampaignSearchBasedParams(BaseModel):
                 if _item_access_constraints:
                     _items.append(_item_access_constraints.to_dict())
             _dict['accessConstraints'] = _items
+        # set to None if query (nullable) is None
+        # and model_fields_set contains the field
+        if self.query is None and "query" in self.model_fields_set:
+            _dict['query'] = None
+
         return _dict
 
     @classmethod

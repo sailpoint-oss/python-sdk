@@ -19,7 +19,7 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from sailpoint.iai_outliers.models.outlier_value_type import OutlierValueType
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,7 @@ class OutlierFeatureSummaryOutlierFeatureDisplayValuesInner(BaseModel):
     """ # noqa: E501
     display_name: Optional[StrictStr] = Field(default=None, description="display name", alias="displayName")
     value: Optional[StrictStr] = Field(default=None, description="value")
-    value_type: Optional[OutlierValueType] = Field(default=None, alias="valueType")
+    value_type: Optional[Union[OutlierValueType, str]] = Field(default=None, alias="valueType")
     __properties: ClassVar[List[str]] = ["displayName", "value", "valueType"]
 
     model_config = ConfigDict(
@@ -72,9 +72,6 @@ class OutlierFeatureSummaryOutlierFeatureDisplayValuesInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of value_type
-        if self.value_type:
-            _dict['valueType'] = self.value_type.to_dict()
         return _dict
 
     @classmethod
@@ -89,7 +86,7 @@ class OutlierFeatureSummaryOutlierFeatureDisplayValuesInner(BaseModel):
         _obj = cls.model_validate({
             "displayName": obj.get("displayName"),
             "value": obj.get("value"),
-            "valueType": OutlierValueType.from_dict(obj["valueType"]) if obj.get("valueType") is not None else None
+            "valueType": obj.get("valueType")
         })
         return _obj
 

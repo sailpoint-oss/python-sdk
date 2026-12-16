@@ -42,7 +42,7 @@ class SourceAppPatchDto(BaseModel):
     app_center_enabled: Optional[StrictBool] = Field(default=True, description="True if the app is visible in the request center", alias="appCenterEnabled")
     access_profiles: Optional[List[StrictStr]] = Field(default=None, description="List of IDs of access profiles", alias="accessProfiles")
     account_source: Optional[SourceAppAccountSource] = Field(default=None, alias="accountSource")
-    owner: Optional[BaseReferenceDto] = Field(default=None, description="The owner of source app")
+    owner: Optional[BaseReferenceDto] = None
     __properties: ClassVar[List[str]] = ["id", "cloudAppId", "name", "created", "modified", "enabled", "provisionRequestEnabled", "description", "matchAllAccounts", "appCenterEnabled", "accessProfiles", "accountSource", "owner"]
 
     model_config = ConfigDict(

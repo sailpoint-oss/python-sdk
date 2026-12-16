@@ -37,7 +37,7 @@ Name | Type | Description | Notes
 **remove_date_update_requested** | **bool** | If true, then the request is to change the remove date or sunset date. | [optional] [default to False]
 **current_remove_date** | **datetime** | The remove date or sunset date that was assigned at the time of the request. | [optional] 
 **start_date** | **datetime** | The date the role or access profile or entitlement is/will assigned to the specified identity. | [optional] 
-**start_update_requested** | **bool** | If true, then the request is to change the start date or sunrise date. | [optional] [default to False]
+**start_date_update_requested** | **bool** | If true, then the request is to change the start date or sunrise date. | [optional] [default to False]
 **current_start_date** | **datetime** | The start date or sunrise date that was assigned at the time of the request. | [optional] 
 **sod_violation_context** | [**SodViolationContextCheckCompleted**](sod-violation-context-check-completed) |  | [optional] 
 **client_metadata** | **map[string]str** | Arbitrary key-value pairs, if any were included in the corresponding access request item | [optional] 
@@ -46,6 +46,8 @@ Name | Type | Description | Notes
 **max_permitted_access_duration** | [**PendingApprovalMaxPermittedAccessDuration**](pending-approval-max-permitted-access-duration) |  | [optional] 
 **jit_details** | **[]EntitlementStateSnapshotJitDetail** | JIT (Just-In-Time) details for the requested access item, if applicable. | [optional] 
 **form** | [**PendingApprovalForm**](pending-approval-form) |  | [optional] 
+**privileged** | **str** | Indicates whether the requested access item is privileged, if known. | [optional] 
+**assignment_context** | [**PendingApprovalAssignmentContext**](pending-approval-assignment-context) |  | [optional] 
 }
 
 ## Example
@@ -110,7 +112,7 @@ remove_date='2020-07-11T00:00Z',
 remove_date_update_requested=True,
 current_remove_date='2020-07-11T00:00Z',
 start_date='2020-07-11T00:00Z',
-start_update_requested=True,
+start_date_update_requested=True,
 current_start_date='2020-07-11T00:00Z',
 sod_violation_context=sailpoint.access_request_approvals.models.sod_violation_context_check_completed.Sod Violation Context Check Completed(
                     state = 'SUCCESS', 
@@ -159,7 +161,20 @@ max_permitted_access_duration=sailpoint.access_request_approvals.models.pending_
 jit_details=[
                     { }
                     ],
-form=
+form=,
+privileged='true',
+assignment_context=sailpoint.access_request_approvals.models.pending_approval_assignment_context.PendingApproval_assignmentContext(
+                    requested = sailpoint.access_request_approvals.models.access_request_context.Access Request Context(
+                        context_attributes = [
+                            sailpoint.access_request_approvals.models.context_attribute_dto.Context Attribute Dto(
+                                attribute = 'location', 
+                                value = Austin, 
+                                derived = False, )
+                            ], ), 
+                    matched = [
+                        { }
+                        ], 
+                    computed_date = 'Wed Feb 14 10:58:42', )
 )
 
 ```

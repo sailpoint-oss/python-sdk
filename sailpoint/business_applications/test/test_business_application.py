@@ -44,13 +44,19 @@ class TestBusinessApplication(unittest.TestCase):
                         type = 'AI Agent', 
                         name = 'cursor', )
                     ],
-                owner = sailpoint.business_applications.models.business_application_owner.BusinessApplication_owner(),
+                owner = sailpoint.business_applications.models.base_reference_dto.Base Reference Dto(
+                    type = 'IDENTITY', 
+                    id = '2c91808568c529c60168cca6f90c1313', 
+                    name = 'William Wilson', ),
                 additional_owners = [
                     null
                     ],
                 sanctioned_status = 'SANCTIONED',
                 origin = 'CUSTOM',
-                source = sailpoint.business_applications.models.business_application_source.BusinessApplication_source(),
+                source = sailpoint.business_applications.models.base_reference_dto.Base Reference Dto(
+                    type = 'IDENTITY', 
+                    id = '2c91808568c529c60168cca6f90c1313', 
+                    name = 'William Wilson', ),
                 created = '2026-01-15T13:45:12.312Z',
                 modified = '2026-02-20T09:31:47.882Z'
             )

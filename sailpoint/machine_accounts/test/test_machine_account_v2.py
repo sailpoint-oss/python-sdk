@@ -47,10 +47,10 @@ class TestMachineAccountV2(unittest.TestCase):
                     type = 'IDENTITY', 
                     id = '2c91808568c529c60168cca6f90c1313', 
                     name = 'William Wilson', ),
-                owners = sailpoint.machine_accounts.models.machine_account_v2_all_of_owners.MachineAccountV2_allOf_owners(
+                owners = sailpoint.machine_accounts.models.machine_account_all_of_owners.MachineAccount_allOf_owners(
                     primary = {"id":"2c918084660f45d6016617daa9210584","type":"IDENTITY","name":"Adam Kennedy"}, 
                     secondary = [{"id":"2c9180858082150f0180893dbaf44202","type":"IDENTITY","name":"Jane Doe"}], ),
-                subtype = sailpoint.machine_accounts.models.machine_account_v2_all_of_subtype.MachineAccountV2_allOf_subtype(
+                subtype = sailpoint.machine_accounts.models.machine_account_all_of_subtype.MachineAccount_allOf_subtype(
                     id = '43bdd144-4b17-4fce-a744-17c7fd3e717b', 
                     technical_name = 'serviceAccount', 
                     display_name = 'Service Account', ),
@@ -68,7 +68,7 @@ class TestMachineAccountV2(unittest.TestCase):
                     type = 'IDENTITY', 
                     id = '2c91808568c529c60168cca6f90c1313', 
                     name = 'William Wilson', ),
-                resource = sailpoint.machine_accounts.models.machine_account_v2_all_of_resource.MachineAccountV2_allOf_resource(
+                resource = sailpoint.machine_accounts.models.machine_account_all_of_resource.MachineAccount_allOf_resource(
                     id = '8886e5e3-63d0-462f-a195-d98da885b8dc', 
                     type = 'aws:iam-role', 
                     name = 'nightly-batch-role', 

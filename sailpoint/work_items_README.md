@@ -84,6 +84,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [ApprovalItemDetails](sailpoint/work_items/docs/ApprovalItemDetails.md)
+ - [ApprovalItemsPayload](sailpoint/work_items/docs/ApprovalItemsPayload.md)
  - [ErrorMessageDto](sailpoint/work_items/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/work_items/docs/ErrorResponseDto.md)
  - [FormDetails](sailpoint/work_items/docs/FormDetails.md)
@@ -99,7 +100,6 @@ Class | Method | HTTP request | Description
  - [WorkItemTypeManualWorkItems](sailpoint/work_items/docs/WorkItemTypeManualWorkItems.md)
  - [WorkItems](sailpoint/work_items/docs/WorkItems.md)
  - [WorkItemsCount](sailpoint/work_items/docs/WorkItemsCount.md)
- - [WorkItemsForm](sailpoint/work_items/docs/WorkItemsForm.md)
  - [WorkItemsSummary](sailpoint/work_items/docs/WorkItemsSummary.md)
 
 

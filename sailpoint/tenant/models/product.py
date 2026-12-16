@@ -30,13 +30,13 @@ class Product(BaseModel):
     Product
     """ # noqa: E501
     product_name: Optional[StrictStr] = Field(default=None, description="Name of the Product", alias="productName")
-    url: Optional[StrictStr] = Field(default=None, description="URL of the Product")
+    url: Optional[StrictStr] = Field(default=None, description="URL of the Product. Null for products that have no user interface URL.")
     product_tenant_id: Optional[StrictStr] = Field(default=None, description="An identifier for a specific product-tenant combination", alias="productTenantId")
     product_region: Optional[StrictStr] = Field(default=None, description="Product region", alias="productRegion")
     product_right: Optional[StrictStr] = Field(default=None, description="Right needed for the Product", alias="productRight")
     api_url: Optional[StrictStr] = Field(default=None, description="API URL of the Product", alias="apiUrl")
     licenses: Optional[List[License]] = None
-    attributes: Optional[Dict[str, Any]] = Field(default=None, description="Additional attributes for a product")
+    attributes: Optional[Dict[str, Any]] = Field(default=None, description="Additional attributes for a product. Null when the product has no attributes.")
     zone: Optional[StrictStr] = Field(default=None, description="Zone")
     status: Optional[StrictStr] = Field(default=None, description="Status of the product")
     status_date_time: Optional[datetime] = Field(default=None, description="Status datetime", alias="statusDateTime")
@@ -103,10 +103,25 @@ class Product(BaseModel):
                 if _item_licenses:
                     _items.append(_item_licenses.to_dict())
             _dict['licenses'] = _items
+        # set to None if url (nullable) is None
+        # and model_fields_set contains the field
+        if self.url is None and "url" in self.model_fields_set:
+            _dict['url'] = None
+
+        # set to None if product_right (nullable) is None
+        # and model_fields_set contains the field
+        if self.product_right is None and "product_right" in self.model_fields_set:
+            _dict['productRight'] = None
+
         # set to None if api_url (nullable) is None
         # and model_fields_set contains the field
         if self.api_url is None and "api_url" in self.model_fields_set:
             _dict['apiUrl'] = None
+
+        # set to None if attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.attributes is None and "attributes" in self.model_fields_set:
+            _dict['attributes'] = None
 
         # set to None if date_created (nullable) is None
         # and model_fields_set contains the field

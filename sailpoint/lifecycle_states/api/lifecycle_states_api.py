@@ -105,6 +105,7 @@ class LifecycleStatesApi:
             '400': "ErrorResponseDto",
             '401': "SetLifecycleStateV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SetLifecycleStateV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -181,6 +182,7 @@ class LifecycleStatesApi:
             '400': "ErrorResponseDto",
             '401': "SetLifecycleStateV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SetLifecycleStateV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -257,6 +259,7 @@ class LifecycleStatesApi:
             '400': "ErrorResponseDto",
             '401': "SetLifecycleStateV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SetLifecycleStateV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1006,6 +1009,7 @@ class LifecycleStatesApi:
             '400': "ErrorResponseDto",
             '401': "SetLifecycleStateV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SetLifecycleStateV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1094,6 +1098,7 @@ class LifecycleStatesApi:
             '400': "ErrorResponseDto",
             '401': "SetLifecycleStateV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SetLifecycleStateV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1182,6 +1187,7 @@ class LifecycleStatesApi:
             '400': "ErrorResponseDto",
             '401': "SetLifecycleStateV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "SetLifecycleStateV1429Response",
             '500': "ErrorResponseDto",
         }

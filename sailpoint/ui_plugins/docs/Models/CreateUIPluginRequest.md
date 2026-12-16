@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'CreateUIPluginRequest', 'CreateUIPlug
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**alias** | **str** | Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write. | [required]
+**alias** | **str** | Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400. | [required]
 **name** | **map[string]str** | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | [required]
 **description** | **map[string]str** | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | [required]
 **api_scopes** | **[]str** | OAuth scopes the plugin requests at registration. Defaults to `[]`. | [optional] [default to []]
@@ -43,9 +43,9 @@ slots=[
                         required_capabilities = ["ORG_ADMIN"], 
                         restrict_to_users = ["2c9180867b5f4b3e8a1c2d3e4f5a6b7c"], )
                     ],
-content_security_policies={"default-src":["'self'"]},
-permission_policy={"default-src":["'self'"]},
-iframe_allow={"default-src":["'self'"]},
+content_security_policies={"style-src":["'unsafe-inline'"]},
+permission_policy={"style-src":["'unsafe-inline'"]},
+iframe_allow={"style-src":["'unsafe-inline'"]},
 iframe_sandbox=["allow-modals","allow-popups"]
 )
 

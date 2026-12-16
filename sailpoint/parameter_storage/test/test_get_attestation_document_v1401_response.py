@@ -35,7 +35,8 @@ class TestGetAttestationDocumentV1401Response(unittest.TestCase):
         model = GetAttestationDocumentV1401Response()
         if include_optional:
             return GetAttestationDocumentV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetAttestationDocumentV1401Response(

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,8 @@ class IdentityAttributeNames(BaseModel):
     Identity attribute IDs.
     """ # noqa: E501
     ids: Optional[List[StrictStr]] = Field(default=None, description="List of identity attributes' technical names.")
-    __properties: ClassVar[List[str]] = ["ids"]
+    ensure_not_used_in_correlation: Optional[StrictBool] = Field(default=False, description="If true, the service checks that no identity attribute in the list is used in a correlation configuration before it deletes them.", alias="ensureNotUsedInCorrelation")
+    __properties: ClassVar[List[str]] = ["ids", "ensureNotUsedInCorrelation"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,7 +82,8 @@ class IdentityAttributeNames(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "ids": obj.get("ids")
+            "ids": obj.get("ids"),
+            "ensureNotUsedInCorrelation": obj.get("ensureNotUsedInCorrelation") if obj.get("ensureNotUsedInCorrelation") is not None else False
         })
         return _obj
 

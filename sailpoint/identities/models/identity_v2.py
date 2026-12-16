@@ -19,11 +19,13 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.identities.models.identity_v2_lifecycle_state import IdentityV2LifecycleState
+from sailpoint.identities.models.identity_v2_identity_profile import IdentityV2IdentityProfile
 from sailpoint.identities.models.identity_v2_manager import IdentityV2Manager
 from sailpoint.identities.models.identity_v2_privilege_level import IdentityV2PrivilegeLevel
+from sailpoint.identities.models.identity_v2_source import IdentityV2Source
+from sailpoint.identities.models.lifecycle_state_dto import LifecycleStateDto
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -45,13 +47,37 @@ class IdentityV2(BaseModel):
     locked: Optional[StrictBool] = Field(default=False, description="Whether the identity is locked.")
     disabled: Optional[StrictBool] = Field(default=False, description="Whether the identity is disabled.")
     manager: Optional[IdentityV2Manager] = None
-    lifecycle_state: Optional[IdentityV2LifecycleState] = Field(default=None, alias="lifecycleState")
+    lifecycle_state: Optional[LifecycleStateDto] = Field(default=None, description="Lifecycle state name and whether that state was set manually.", alias="lifecycleState")
     created: Optional[datetime] = Field(default=None, description="Creation date of the identity.")
     modified: Optional[datetime] = Field(default=None, description="Last modification date of the identity.")
     synced: Optional[datetime] = Field(default=None, description="Last time the identity was synchronized to search.")
     last_refresh: Optional[datetime] = Field(default=None, description="The last time the identity was refreshed by the system.", alias="lastRefresh")
     privilege_level: Optional[IdentityV2PrivilegeLevel] = Field(default=None, alias="privilegeLevel")
-    __properties: ClassVar[List[str]] = ["id", "name", "alias", "type", "emailAddress", "identityStatus", "processingState", "protected", "correlated", "inactive", "isManager", "locked", "disabled", "manager", "lifecycleState", "created", "modified", "synced", "lastRefresh", "privilegeLevel"]
+    first_name: Optional[StrictStr] = Field(default=None, description="First name of the identity.", alias="firstName")
+    last_name: Optional[StrictStr] = Field(default=None, description="Last name of the identity.", alias="lastName")
+    display_name: Optional[StrictStr] = Field(default=None, description="Display name of the identity.", alias="displayName")
+    email: Optional[StrictStr] = Field(default=None, description="Primary email address of the identity.")
+    phone: Optional[StrictStr] = Field(default=None, description="Phone number of the identity.")
+    status: Optional[StrictStr] = Field(default=None, description="Status of the identity in SailPoint.")
+    employee_number: Optional[StrictStr] = Field(default=None, description="Employee number of the identity.", alias="employeeNumber")
+    access_count: Optional[StrictInt] = Field(default=None, description="Number of access items assigned to the identity.", alias="accessCount")
+    entitlement_count: Optional[StrictInt] = Field(default=None, description="Number of entitlements assigned to the identity.", alias="entitlementCount")
+    tags_count: Optional[StrictInt] = Field(default=None, description="Number of tags on the identity.", alias="tagsCount")
+    role_count: Optional[StrictInt] = Field(default=None, description="Number of roles assigned to the identity.", alias="roleCount")
+    account_count: Optional[StrictInt] = Field(default=None, description="Number of accounts of the identity.", alias="accountCount")
+    access_profile_count: Optional[StrictInt] = Field(default=None, description="Number of access profiles assigned to the identity.", alias="accessProfileCount")
+    identity_profile: Optional[IdentityV2IdentityProfile] = Field(default=None, alias="identityProfile")
+    source: Optional[IdentityV2Source] = None
+    owns: Optional[Dict[str, Any]] = Field(default=None, description="Objects that the identity owns, grouped by object type (for example sources, entitlements, accessProfiles, roles, apps, governanceGroups). Each group is a list of references.")
+    attributes: Optional[Dict[str, Any]] = Field(default=None, description="Map of the identity attributes of the identity.")
+    tags: Optional[List[StrictStr]] = Field(default=None, description="Tags on the identity.")
+    pod: Optional[StrictStr] = Field(default=None, description="Name of the pod of the tenant.")
+    org: Optional[StrictStr] = Field(default=None, description="Name of the tenant.")
+    visible_segments: Optional[List[StrictStr]] = Field(default=None, description="IDs of the segments that the identity is in.", alias="visibleSegments")
+    access: Optional[List[Dict[str, Any]]] = Field(default=None, description="Access items (roles, access profiles, entitlements) assigned to the identity.")
+    accounts: Optional[List[Dict[str, Any]]] = Field(default=None, description="Accounts of the identity.")
+    apps: Optional[List[Dict[str, Any]]] = Field(default=None, description="Applications that the identity has access to.")
+    __properties: ClassVar[List[str]] = ["id", "name", "alias", "type", "emailAddress", "identityStatus", "processingState", "protected", "correlated", "inactive", "isManager", "locked", "disabled", "manager", "lifecycleState", "created", "modified", "synced", "lastRefresh", "privilegeLevel", "firstName", "lastName", "displayName", "email", "phone", "status", "employeeNumber", "accessCount", "entitlementCount", "tagsCount", "roleCount", "accountCount", "accessProfileCount", "identityProfile", "source", "owns", "attributes", "tags", "pod", "org", "visibleSegments", "access", "accounts", "apps"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +127,12 @@ class IdentityV2(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of privilege_level
         if self.privilege_level:
             _dict['privilegeLevel'] = self.privilege_level.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of identity_profile
+        if self.identity_profile:
+            _dict['identityProfile'] = self.identity_profile.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of source
+        if self.source:
+            _dict['source'] = self.source.to_dict()
         # set to None if id (nullable) is None
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
@@ -141,6 +173,11 @@ class IdentityV2(BaseModel):
         if self.manager is None and "manager" in self.model_fields_set:
             _dict['manager'] = None
 
+        # set to None if lifecycle_state (nullable) is None
+        # and model_fields_set contains the field
+        if self.lifecycle_state is None and "lifecycle_state" in self.model_fields_set:
+            _dict['lifecycleState'] = None
+
         # set to None if created (nullable) is None
         # and model_fields_set contains the field
         if self.created is None and "created" in self.model_fields_set:
@@ -165,6 +202,126 @@ class IdentityV2(BaseModel):
         # and model_fields_set contains the field
         if self.privilege_level is None and "privilege_level" in self.model_fields_set:
             _dict['privilegeLevel'] = None
+
+        # set to None if first_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.first_name is None and "first_name" in self.model_fields_set:
+            _dict['firstName'] = None
+
+        # set to None if last_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_name is None and "last_name" in self.model_fields_set:
+            _dict['lastName'] = None
+
+        # set to None if display_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.display_name is None and "display_name" in self.model_fields_set:
+            _dict['displayName'] = None
+
+        # set to None if email (nullable) is None
+        # and model_fields_set contains the field
+        if self.email is None and "email" in self.model_fields_set:
+            _dict['email'] = None
+
+        # set to None if phone (nullable) is None
+        # and model_fields_set contains the field
+        if self.phone is None and "phone" in self.model_fields_set:
+            _dict['phone'] = None
+
+        # set to None if status (nullable) is None
+        # and model_fields_set contains the field
+        if self.status is None and "status" in self.model_fields_set:
+            _dict['status'] = None
+
+        # set to None if employee_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.employee_number is None and "employee_number" in self.model_fields_set:
+            _dict['employeeNumber'] = None
+
+        # set to None if access_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_count is None and "access_count" in self.model_fields_set:
+            _dict['accessCount'] = None
+
+        # set to None if entitlement_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.entitlement_count is None and "entitlement_count" in self.model_fields_set:
+            _dict['entitlementCount'] = None
+
+        # set to None if tags_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.tags_count is None and "tags_count" in self.model_fields_set:
+            _dict['tagsCount'] = None
+
+        # set to None if role_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.role_count is None and "role_count" in self.model_fields_set:
+            _dict['roleCount'] = None
+
+        # set to None if account_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.account_count is None and "account_count" in self.model_fields_set:
+            _dict['accountCount'] = None
+
+        # set to None if access_profile_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_profile_count is None and "access_profile_count" in self.model_fields_set:
+            _dict['accessProfileCount'] = None
+
+        # set to None if identity_profile (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_profile is None and "identity_profile" in self.model_fields_set:
+            _dict['identityProfile'] = None
+
+        # set to None if source (nullable) is None
+        # and model_fields_set contains the field
+        if self.source is None and "source" in self.model_fields_set:
+            _dict['source'] = None
+
+        # set to None if owns (nullable) is None
+        # and model_fields_set contains the field
+        if self.owns is None and "owns" in self.model_fields_set:
+            _dict['owns'] = None
+
+        # set to None if attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.attributes is None and "attributes" in self.model_fields_set:
+            _dict['attributes'] = None
+
+        # set to None if tags (nullable) is None
+        # and model_fields_set contains the field
+        if self.tags is None and "tags" in self.model_fields_set:
+            _dict['tags'] = None
+
+        # set to None if pod (nullable) is None
+        # and model_fields_set contains the field
+        if self.pod is None and "pod" in self.model_fields_set:
+            _dict['pod'] = None
+
+        # set to None if org (nullable) is None
+        # and model_fields_set contains the field
+        if self.org is None and "org" in self.model_fields_set:
+            _dict['org'] = None
+
+        # set to None if visible_segments (nullable) is None
+        # and model_fields_set contains the field
+        if self.visible_segments is None and "visible_segments" in self.model_fields_set:
+            _dict['visibleSegments'] = None
+
+        # set to None if access (nullable) is None
+        # and model_fields_set contains the field
+        if self.access is None and "access" in self.model_fields_set:
+            _dict['access'] = None
+
+        # set to None if accounts (nullable) is None
+        # and model_fields_set contains the field
+        if self.accounts is None and "accounts" in self.model_fields_set:
+            _dict['accounts'] = None
+
+        # set to None if apps (nullable) is None
+        # and model_fields_set contains the field
+        if self.apps is None and "apps" in self.model_fields_set:
+            _dict['apps'] = None
 
         return _dict
 
@@ -192,12 +349,36 @@ class IdentityV2(BaseModel):
             "locked": obj.get("locked") if obj.get("locked") is not None else False,
             "disabled": obj.get("disabled") if obj.get("disabled") is not None else False,
             "manager": IdentityV2Manager.from_dict(obj["manager"]) if obj.get("manager") is not None else None,
-            "lifecycleState": IdentityV2LifecycleState.from_dict(obj["lifecycleState"]) if obj.get("lifecycleState") is not None else None,
+            "lifecycleState": LifecycleStateDto.from_dict(obj["lifecycleState"]) if obj.get("lifecycleState") is not None else None,
             "created": obj.get("created"),
             "modified": obj.get("modified"),
             "synced": obj.get("synced"),
             "lastRefresh": obj.get("lastRefresh"),
-            "privilegeLevel": IdentityV2PrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None
+            "privilegeLevel": IdentityV2PrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None,
+            "firstName": obj.get("firstName"),
+            "lastName": obj.get("lastName"),
+            "displayName": obj.get("displayName"),
+            "email": obj.get("email"),
+            "phone": obj.get("phone"),
+            "status": obj.get("status"),
+            "employeeNumber": obj.get("employeeNumber"),
+            "accessCount": obj.get("accessCount"),
+            "entitlementCount": obj.get("entitlementCount"),
+            "tagsCount": obj.get("tagsCount"),
+            "roleCount": obj.get("roleCount"),
+            "accountCount": obj.get("accountCount"),
+            "accessProfileCount": obj.get("accessProfileCount"),
+            "identityProfile": IdentityV2IdentityProfile.from_dict(obj["identityProfile"]) if obj.get("identityProfile") is not None else None,
+            "source": IdentityV2Source.from_dict(obj["source"]) if obj.get("source") is not None else None,
+            "owns": obj.get("owns"),
+            "attributes": obj.get("attributes"),
+            "tags": obj.get("tags"),
+            "pod": obj.get("pod"),
+            "org": obj.get("org"),
+            "visibleSegments": obj.get("visibleSegments"),
+            "access": obj.get("access"),
+            "accounts": obj.get("accounts"),
+            "apps": obj.get("apps")
         })
         return _obj
 

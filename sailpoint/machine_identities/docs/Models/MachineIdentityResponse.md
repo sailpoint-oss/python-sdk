@@ -26,12 +26,16 @@ Name | Type | Description | Notes
 **subtype** | **str** | The subtype value associated to the machine identity | [required]
 **owners** | [**MachineIdentityDtoOwners**](machine-identity-dto-owners) |  | [optional] 
 **source_id** | **str** | The source id associated to the machine identity | [optional] 
-**uuid** | **str** | The UUID associated to the machine identity directly aggregated from a source | [optional] 
+**uuid** | **str** | The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually. | [optional] 
 **manually_edited** | **bool** | Indicates if the machine identity has been manually edited | [optional] [default to False]
 **manually_created** | **bool** | Indicates if the machine identity has been manually created | [optional] [default to False]
 **source** | **object** | The source of the machine identity | [optional] 
-**dataset_id** | **str** | The dataset id associated to the source in which the identity was retrieved from | [optional] 
+**dataset_id** | **str** | The dataset id associated to the source in which the identity was retrieved from. Null for machine identities that were created manually. | [optional] 
 **user_entitlements** | [**[]MachineIdentityResponseUserEntitlements**](machine-identity-response-user-entitlements) | The user entitlements associated to the machine identity | [optional] 
+**exists_on_source** |  **Enum** [  'TRUE',    'FALSE',    'NOT_APPLICABLE' ] | Indicates whether the machine identity still exists on its source. Manually created machine identities return `FALSE`. | [optional] [readonly] 
+**business_application_refs** | [**[]BusinessApplicationRef**](business-application-ref) | Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant; null when it is not enabled. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation. | [optional] 
+**effective_sanctioned_status** | **SanctionedStatus** | Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled. | [optional] [readonly] 
+**privilege_level** | **str** | Privilege level of the machine identity. Null when no privilege level is known. | [optional] [readonly] 
 }
 
 ## Example
@@ -70,7 +74,18 @@ user_entitlements=[
                         entitlement_id = '6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa', 
                         display_name = 'Entitlement Name', 
                         source = sailpoint.machine_identities.models.machine_identity_response_source_1.Machine_Identity_Response_source_1(), )
-                    ]
+                    ],
+exists_on_source='FALSE',
+business_application_refs=[
+                    sailpoint.machine_identities.models.business_application_ref.Business Application Ref(
+                        type = 'BUSINESS_APPLICATION', 
+                        id = '2ee5e239-e68c-4d69-93fb-6c7ce4576190', 
+                        name = 'Cursor', 
+                        sanctioned_status = SANCTIONED, 
+                        correlation_type = MANUAL, )
+                    ],
+effective_sanctioned_status='SANCTIONED',
+privilege_level='HIGH'
 )
 
 ```

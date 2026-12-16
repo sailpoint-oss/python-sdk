@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ProvisioningPolicyDto', 'Provisioning
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | the provisioning policy name | [required]
-**description** | **str** | the description of the provisioning policy | [optional] 
+**description** | **str** | the description of the provisioning policy. This is null when the policy has no description. | [optional] 
 **usage_type** | **UsageType** |  | [optional] 
 **fields** | [**[]FieldDetailsDto**](field-details-dto) |  | [optional] 
 }

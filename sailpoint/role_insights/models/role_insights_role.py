@@ -32,7 +32,8 @@ class RoleInsightsRole(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Role description")
     owner_name: Optional[StrictStr] = Field(default=None, description="Role owner name", alias="ownerName")
     owner_id: Optional[StrictStr] = Field(default=None, description="Role owner id", alias="ownerId")
-    __properties: ClassVar[List[str]] = ["name", "id", "description", "ownerName", "ownerId"]
+    privilege_level: Optional[StrictStr] = Field(default=None, description="The privilege level of the role.", alias="privilegeLevel")
+    __properties: ClassVar[List[str]] = ["name", "id", "description", "ownerName", "ownerId", "privilegeLevel"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +74,16 @@ class RoleInsightsRole(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
+
         return _dict
 
     @classmethod
@@ -89,7 +100,8 @@ class RoleInsightsRole(BaseModel):
             "id": obj.get("id"),
             "description": obj.get("description"),
             "ownerName": obj.get("ownerName"),
-            "ownerId": obj.get("ownerId")
+            "ownerId": obj.get("ownerId"),
+            "privilegeLevel": obj.get("privilegeLevel")
         })
         return _obj
 

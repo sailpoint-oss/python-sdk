@@ -89,6 +89,11 @@ class BackupOptions(BaseModel):
                 if self.object_options[_key_object_options]:
                     _field_dict[_key_object_options] = self.object_options[_key_object_options].to_dict()
             _dict['objectOptions'] = _field_dict
+        # set to None if object_options (nullable) is None
+        # and model_fields_set contains the field
+        if self.object_options is None and "object_options" in self.model_fields_set:
+            _dict['objectOptions'] = None
+
         return _dict
 
     @classmethod

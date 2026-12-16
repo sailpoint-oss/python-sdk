@@ -157,6 +157,7 @@ class TestAccessSummary(unittest.TestCase):
                         name = 'Alison Ferguso', 
                         email = 'alison.ferguso@identitysoon.com', ), 
                     revocable = False, 
+                    requestable = True, 
                     end_date = '2021-12-25T00:00Z', 
                     access_profiles = [
                         sailpoint.certifications.models.reviewable_access_profile.ReviewableAccessProfile(

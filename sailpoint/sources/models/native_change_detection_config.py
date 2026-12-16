@@ -29,11 +29,12 @@ class NativeChangeDetectionConfig(BaseModel):
     """ # noqa: E501
     enabled: Optional[StrictBool] = Field(default=False, description="A flag indicating if Native Change Detection is enabled for a source.")
     operations: Optional[List[StrictStr]] = Field(default=None, description="Operation types for which Native Change Detection is enabled for a source.")
+    case_sensitive: Optional[StrictBool] = Field(default=True, description="A flag indicating that attribute values are compared case-sensitively when Native Change Detection looks for changes.", alias="caseSensitive")
     all_entitlements: Optional[StrictBool] = Field(default=False, description="A flag indicating that all entitlements participate in Native Change Detection.", alias="allEntitlements")
     all_non_entitlement_attributes: Optional[StrictBool] = Field(default=False, description="A flag indicating that all non-entitlement account attributes participate in Native Change Detection.", alias="allNonEntitlementAttributes")
     selected_entitlements: Optional[List[StrictStr]] = Field(default=None, description="If allEntitlements flag is off this field lists entitlements that participate in Native Change Detection.", alias="selectedEntitlements")
     selected_non_entitlement_attributes: Optional[List[StrictStr]] = Field(default=None, description="If allNonEntitlementAttributes flag is off this field lists non-entitlement account attributes that participate in Native Change Detection.", alias="selectedNonEntitlementAttributes")
-    __properties: ClassVar[List[str]] = ["enabled", "operations", "allEntitlements", "allNonEntitlementAttributes", "selectedEntitlements", "selectedNonEntitlementAttributes"]
+    __properties: ClassVar[List[str]] = ["enabled", "operations", "caseSensitive", "allEntitlements", "allNonEntitlementAttributes", "selectedEntitlements", "selectedNonEntitlementAttributes"]
 
     @field_validator('operations')
     def operations_validate_enum(cls, value):
@@ -99,6 +100,7 @@ class NativeChangeDetectionConfig(BaseModel):
         _obj = cls.model_validate({
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
             "operations": obj.get("operations"),
+            "caseSensitive": obj.get("caseSensitive") if obj.get("caseSensitive") is not None else True,
             "allEntitlements": obj.get("allEntitlements") if obj.get("allEntitlements") is not None else False,
             "allNonEntitlementAttributes": obj.get("allNonEntitlementAttributes") if obj.get("allNonEntitlementAttributes") is not None else False,
             "selectedEntitlements": obj.get("selectedEntitlements"),

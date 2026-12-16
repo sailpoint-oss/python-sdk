@@ -22,6 +22,8 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from sailpoint.multi_host_integration.models.aggregation_file import AggregationFile
+from sailpoint.multi_host_integration.models.manager_correlation_mapping import ManagerCorrelationMapping
 from sailpoint.multi_host_integration.models.multi_host_integrations_account_correlation_config import MultiHostIntegrationsAccountCorrelationConfig
 from sailpoint.multi_host_integration.models.multi_host_integrations_account_correlation_rule import MultiHostIntegrationsAccountCorrelationRule
 from sailpoint.multi_host_integration.models.multi_host_integrations_accounts_file import MultiHostIntegrationsAccountsFile
@@ -29,8 +31,8 @@ from sailpoint.multi_host_integration.models.multi_host_integrations_before_prov
 from sailpoint.multi_host_integration.models.multi_host_integrations_cluster import MultiHostIntegrationsCluster
 from sailpoint.multi_host_integration.models.multi_host_integrations_connector_attributes import MultiHostIntegrationsConnectorAttributes
 from sailpoint.multi_host_integration.models.multi_host_integrations_management_workgroup import MultiHostIntegrationsManagementWorkgroup
-from sailpoint.multi_host_integration.models.multi_host_integrations_manager_correlation_mapping import MultiHostIntegrationsManagerCorrelationMapping
 from sailpoint.multi_host_integration.models.multi_host_integrations_manager_correlation_rule import MultiHostIntegrationsManagerCorrelationRule
+from sailpoint.multi_host_integration.models.multi_host_integrations_meta import MultiHostIntegrationsMeta
 from sailpoint.multi_host_integration.models.multi_host_integrations_owner import MultiHostIntegrationsOwner
 from sailpoint.multi_host_integration.models.multi_host_integrations_password_policies_inner import MultiHostIntegrationsPasswordPoliciesInner
 from sailpoint.multi_host_integration.models.multi_host_integrations_schemas_inner import MultiHostIntegrationsSchemasInner
@@ -48,7 +50,7 @@ class MultiHostIntegrations(BaseModel):
     cluster: Optional[MultiHostIntegrationsCluster] = None
     account_correlation_config: Optional[MultiHostIntegrationsAccountCorrelationConfig] = Field(default=None, alias="accountCorrelationConfig")
     account_correlation_rule: Optional[MultiHostIntegrationsAccountCorrelationRule] = Field(default=None, alias="accountCorrelationRule")
-    manager_correlation_mapping: Optional[MultiHostIntegrationsManagerCorrelationMapping] = Field(default=None, alias="managerCorrelationMapping")
+    manager_correlation_mapping: Optional[ManagerCorrelationMapping] = Field(default=None, description="Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. Null when no manager correlation is configured.", alias="managerCorrelationMapping")
     manager_correlation_rule: Optional[MultiHostIntegrationsManagerCorrelationRule] = Field(default=None, alias="managerCorrelationRule")
     before_provisioning_rule: Optional[MultiHostIntegrationsBeforeProvisioningRule] = Field(default=None, alias="beforeProvisioningRule")
     schemas: Optional[List[MultiHostIntegrationsSchemasInner]] = Field(default=None, description="List of references to schema objects.")
@@ -62,7 +64,7 @@ class MultiHostIntegrations(BaseModel):
     authoritative: Optional[StrictBool] = Field(default=False, description="When this is true, it indicates that the source is referenced by an identity profile.")
     management_workgroup: Optional[MultiHostIntegrationsManagementWorkgroup] = Field(default=None, alias="managementWorkgroup")
     healthy: Optional[StrictBool] = Field(default=False, description="When this is true, it indicates that the source is healthy.")
-    status: Optional[StrictStr] = Field(default=None, description="Status identifier that gives specific information about why a source is or isn't healthy.")
+    status: Optional[StrictStr] = Field(default=None, description="Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers.")
     since: Optional[datetime] = Field(default=None, description="Timestamp that shows when a source health check was last performed.")
     connector_id: Optional[StrictStr] = Field(default=None, description="Connector ID", alias="connectorId")
     connector_name: Optional[StrictStr] = Field(default=None, description="Name of the connector that was chosen during source creation.", alias="connectorName")
@@ -73,7 +75,9 @@ class MultiHostIntegrations(BaseModel):
     credential_provider_enabled: Optional[StrictBool] = Field(default=False, description="If this is true, it enables a credential provider for the source. If credentialProvider is turned on,  then the source can use credential provider(s) to fetch credentials.", alias="credentialProviderEnabled")
     category: Optional[StrictStr] = Field(default=None, description="Source category (e.g. null, CredentialProvider).")
     accounts_file: Optional[MultiHostIntegrationsAccountsFile] = Field(default=None, alias="accountsFile")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "owner", "cluster", "accountCorrelationConfig", "accountCorrelationRule", "managerCorrelationMapping", "managerCorrelationRule", "beforeProvisioningRule", "schemas", "passwordPolicies", "features", "type", "connector", "connectorClass", "connectorAttributes", "deleteThreshold", "authoritative", "managementWorkgroup", "healthy", "status", "since", "connectorId", "connectorName", "connectionType", "connectorImplementationId", "created", "modified", "credentialProviderEnabled", "category", "accountsFile"]
+    entitlement_files: Optional[Dict[str, AggregationFile]] = Field(default=None, description="The last entitlements files that were uploaded for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded.", alias="entitlementFiles")
+    meta: Optional[MultiHostIntegrationsMeta] = None
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "owner", "cluster", "accountCorrelationConfig", "accountCorrelationRule", "managerCorrelationMapping", "managerCorrelationRule", "beforeProvisioningRule", "schemas", "passwordPolicies", "features", "type", "connector", "connectorClass", "connectorAttributes", "deleteThreshold", "authoritative", "managementWorkgroup", "healthy", "status", "since", "connectorId", "connectorName", "connectionType", "connectorImplementationId", "created", "modified", "credentialProviderEnabled", "category", "accountsFile", "entitlementFiles", "meta"]
 
     @field_validator('features')
     def features_validate_enum(cls, value):
@@ -92,8 +96,8 @@ class MultiHostIntegrations(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT', 'SOURCE_STATE_ERROR_CLUSTER', 'SOURCE_STATE_ERROR_SOURCE', 'SOURCE_STATE_ERROR_VA', 'SOURCE_STATE_FAILURE_CLUSTER', 'SOURCE_STATE_FAILURE_SOURCE', 'SOURCE_STATE_HEALTHY', 'SOURCE_STATE_UNCHECKED_CLUSTER', 'SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES', 'SOURCE_STATE_UNCHECKED_SOURCE', 'SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS']):
-            warnings.warn(f"must be one of enum values ('SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT', 'SOURCE_STATE_ERROR_CLUSTER', 'SOURCE_STATE_ERROR_SOURCE', 'SOURCE_STATE_ERROR_VA', 'SOURCE_STATE_FAILURE_CLUSTER', 'SOURCE_STATE_FAILURE_SOURCE', 'SOURCE_STATE_HEALTHY', 'SOURCE_STATE_UNCHECKED_CLUSTER', 'SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES', 'SOURCE_STATE_UNCHECKED_SOURCE', 'SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS') unknown value: {value}")
+        if value not in set(['READY', 'PROCESSING', 'FILE_UPLOAD_IN_PROCESS', 'SOURCE_CREATION_IN_PROCESS', 'AGGREGATION_GROUPING_IN_PROCESS', 'AGGREGATION_SCHEDULE_IN_PROCESS', 'DELETE_IN_PROGRESS', 'DELETE_FAILED', 'ACCOUNT_CORRELATION_UPDATE_IN_PROCESS', 'ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS', 'ACCOUNT_SCHEMA_UPDATE_IN_PROCESS', 'OPERATION_FAILED', 'DELETE_SOURCES_IN_PROGRESS', 'CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS', 'DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS', 'SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT', 'SOURCE_STATE_ERROR_CLUSTER', 'SOURCE_STATE_ERROR_SOURCE', 'SOURCE_STATE_ERROR_VA', 'SOURCE_STATE_FAILURE_CLUSTER', 'SOURCE_STATE_FAILURE_SOURCE', 'SOURCE_STATE_HEALTHY', 'SOURCE_STATE_UNCHECKED_CLUSTER', 'SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES', 'SOURCE_STATE_UNCHECKED_SOURCE', 'SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS']):
+            warnings.warn(f"must be one of enum values ('READY', 'PROCESSING', 'FILE_UPLOAD_IN_PROCESS', 'SOURCE_CREATION_IN_PROCESS', 'AGGREGATION_GROUPING_IN_PROCESS', 'AGGREGATION_SCHEDULE_IN_PROCESS', 'DELETE_IN_PROGRESS', 'DELETE_FAILED', 'ACCOUNT_CORRELATION_UPDATE_IN_PROCESS', 'ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS', 'ACCOUNT_SCHEMA_UPDATE_IN_PROCESS', 'OPERATION_FAILED', 'DELETE_SOURCES_IN_PROGRESS', 'CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS', 'DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS', 'SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT', 'SOURCE_STATE_ERROR_CLUSTER', 'SOURCE_STATE_ERROR_SOURCE', 'SOURCE_STATE_ERROR_VA', 'SOURCE_STATE_FAILURE_CLUSTER', 'SOURCE_STATE_FAILURE_SOURCE', 'SOURCE_STATE_HEALTHY', 'SOURCE_STATE_UNCHECKED_CLUSTER', 'SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES', 'SOURCE_STATE_UNCHECKED_SOURCE', 'SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS') unknown value: {value}")
         return value
 
     @field_validator('connection_type')
@@ -137,9 +141,11 @@ class MultiHostIntegrations(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
+            "entitlement_files",
         ])
 
         _dict = self.model_dump(
@@ -191,6 +197,16 @@ class MultiHostIntegrations(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of accounts_file
         if self.accounts_file:
             _dict['accountsFile'] = self.accounts_file.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each value in entitlement_files (dict)
+        _field_dict = {}
+        if self.entitlement_files:
+            for _key_entitlement_files in self.entitlement_files:
+                if self.entitlement_files[_key_entitlement_files]:
+                    _field_dict[_key_entitlement_files] = self.entitlement_files[_key_entitlement_files].to_dict()
+            _dict['entitlementFiles'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of meta
+        if self.meta:
+            _dict['meta'] = self.meta.to_dict()
         # set to None if cluster (nullable) is None
         # and model_fields_set contains the field
         if self.cluster is None and "cluster" in self.model_fields_set:
@@ -205,6 +221,11 @@ class MultiHostIntegrations(BaseModel):
         # and model_fields_set contains the field
         if self.account_correlation_rule is None and "account_correlation_rule" in self.model_fields_set:
             _dict['accountCorrelationRule'] = None
+
+        # set to None if manager_correlation_mapping (nullable) is None
+        # and model_fields_set contains the field
+        if self.manager_correlation_mapping is None and "manager_correlation_mapping" in self.model_fields_set:
+            _dict['managerCorrelationMapping'] = None
 
         # set to None if manager_correlation_rule (nullable) is None
         # and model_fields_set contains the field
@@ -226,6 +247,11 @@ class MultiHostIntegrations(BaseModel):
         if self.management_workgroup is None and "management_workgroup" in self.model_fields_set:
             _dict['managementWorkgroup'] = None
 
+        # set to None if healthy (nullable) is None
+        # and model_fields_set contains the field
+        if self.healthy is None and "healthy" in self.model_fields_set:
+            _dict['healthy'] = None
+
         # set to None if category (nullable) is None
         # and model_fields_set contains the field
         if self.category is None and "category" in self.model_fields_set:
@@ -235,6 +261,16 @@ class MultiHostIntegrations(BaseModel):
         # and model_fields_set contains the field
         if self.accounts_file is None and "accounts_file" in self.model_fields_set:
             _dict['accountsFile'] = None
+
+        # set to None if entitlement_files (nullable) is None
+        # and model_fields_set contains the field
+        if self.entitlement_files is None and "entitlement_files" in self.model_fields_set:
+            _dict['entitlementFiles'] = None
+
+        # set to None if meta (nullable) is None
+        # and model_fields_set contains the field
+        if self.meta is None and "meta" in self.model_fields_set:
+            _dict['meta'] = None
 
         return _dict
 
@@ -255,7 +291,7 @@ class MultiHostIntegrations(BaseModel):
             "cluster": MultiHostIntegrationsCluster.from_dict(obj["cluster"]) if obj.get("cluster") is not None else None,
             "accountCorrelationConfig": MultiHostIntegrationsAccountCorrelationConfig.from_dict(obj["accountCorrelationConfig"]) if obj.get("accountCorrelationConfig") is not None else None,
             "accountCorrelationRule": MultiHostIntegrationsAccountCorrelationRule.from_dict(obj["accountCorrelationRule"]) if obj.get("accountCorrelationRule") is not None else None,
-            "managerCorrelationMapping": MultiHostIntegrationsManagerCorrelationMapping.from_dict(obj["managerCorrelationMapping"]) if obj.get("managerCorrelationMapping") is not None else None,
+            "managerCorrelationMapping": ManagerCorrelationMapping.from_dict(obj["managerCorrelationMapping"]) if obj.get("managerCorrelationMapping") is not None else None,
             "managerCorrelationRule": MultiHostIntegrationsManagerCorrelationRule.from_dict(obj["managerCorrelationRule"]) if obj.get("managerCorrelationRule") is not None else None,
             "beforeProvisioningRule": MultiHostIntegrationsBeforeProvisioningRule.from_dict(obj["beforeProvisioningRule"]) if obj.get("beforeProvisioningRule") is not None else None,
             "schemas": [MultiHostIntegrationsSchemasInner.from_dict(_item) for _item in obj["schemas"]] if obj.get("schemas") is not None else None,
@@ -279,7 +315,14 @@ class MultiHostIntegrations(BaseModel):
             "modified": obj.get("modified"),
             "credentialProviderEnabled": obj.get("credentialProviderEnabled") if obj.get("credentialProviderEnabled") is not None else False,
             "category": obj.get("category"),
-            "accountsFile": MultiHostIntegrationsAccountsFile.from_dict(obj["accountsFile"]) if obj.get("accountsFile") is not None else None
+            "accountsFile": MultiHostIntegrationsAccountsFile.from_dict(obj["accountsFile"]) if obj.get("accountsFile") is not None else None,
+            "entitlementFiles": dict(
+                (_k, AggregationFile.from_dict(_v))
+                for _k, _v in obj["entitlementFiles"].items()
+            )
+            if obj.get("entitlementFiles") is not None
+            else None,
+            "meta": MultiHostIntegrationsMeta.from_dict(obj["meta"]) if obj.get("meta") is not None else None
         })
         return _obj
 

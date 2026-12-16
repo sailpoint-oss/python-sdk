@@ -37,7 +37,9 @@ class TestServiceDeskIntegrationTemplateType(unittest.TestCase):
             return ServiceDeskIntegrationTemplateType(
                 name = 'aName',
                 type = 'aType',
-                script_name = 'aScriptName'
+                script_name = 'aScriptName',
+                licenses = [{"integrations":"CONN_SERVICE_NOW_SDIM"}],
+                connector_metadata = {"encrypted":"client_secret,refresh_token,oauth_token_info","scope":"*:*","category":"ServiceDeskIntegration","supportedUI":"ANGULAR","platform":"ccg"}
             )
         else:
             return ServiceDeskIntegrationTemplateType(

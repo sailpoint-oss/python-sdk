@@ -35,41 +35,9 @@ class TestGetIntelIdentityAccountsV1200Response(unittest.TestCase):
         model = GetIntelIdentityAccountsV1200Response()
         if include_optional:
             return GetIntelIdentityAccountsV1200Response(
-                items = [
-                    sailpoint.intelligence.models.intel_access_account_wire.IntelAccessAccountWire(
-                        id = '2c91808874ff91550175097daaec161c', 
-                        name = 'jdoe', 
-                        source = sailpoint.intelligence.models.source.source(), 
-                        disabled = False, 
-                        locked = False, 
-                        authoritative = True, 
-                        system_account = False, 
-                        is_machine = False, 
-                        manually_correlated = False, 
-                        native_identity = 'CN=jdoe,OU=Users,DC=example,DC=com', 
-                        created = '2023-11-01T10:00Z', 
-                        modified = '2024-02-15T16:20Z', )
-                    ],
-                total_count = 42,
-                next = 'https://tenant.example.api.cloud.sailpoint.com/intelligence/identities/v1/ef38f94347e94562b5bb8424a56397d8/accounts?limit=10&offset=10&count=true'
             )
         else:
             return GetIntelIdentityAccountsV1200Response(
-                items = [
-                    sailpoint.intelligence.models.intel_access_account_wire.IntelAccessAccountWire(
-                        id = '2c91808874ff91550175097daaec161c', 
-                        name = 'jdoe', 
-                        source = sailpoint.intelligence.models.source.source(), 
-                        disabled = False, 
-                        locked = False, 
-                        authoritative = True, 
-                        system_account = False, 
-                        is_machine = False, 
-                        manually_correlated = False, 
-                        native_identity = 'CN=jdoe,OU=Users,DC=example,DC=com', 
-                        created = '2023-11-01T10:00Z', 
-                        modified = '2024-02-15T16:20Z', )
-                    ],
         )
         """
 

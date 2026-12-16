@@ -18,6 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -30,7 +31,8 @@ class PreApprovalTriggerDetails(BaseModel):
     comment: Optional[StrictStr] = Field(default=None, description="Comment left for the pre-approval decision")
     reviewer: Optional[StrictStr] = Field(default=None, description="The reviewer of the pre-approval decision")
     decision: Optional[StrictStr] = Field(default=None, description="The decision of the pre-approval trigger")
-    __properties: ClassVar[List[str]] = ["comment", "reviewer", "decision"]
+    var_date: Optional[datetime] = Field(default=None, description="When the pre-approval decision was made.", alias="date")
+    __properties: ClassVar[List[str]] = ["comment", "reviewer", "decision", "date"]
 
     @field_validator('decision')
     def decision_validate_enum(cls, value):
@@ -81,6 +83,11 @@ class PreApprovalTriggerDetails(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if var_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.var_date is None and "var_date" in self.model_fields_set:
+            _dict['date'] = None
+
         return _dict
 
     @classmethod
@@ -95,7 +102,8 @@ class PreApprovalTriggerDetails(BaseModel):
         _obj = cls.model_validate({
             "comment": obj.get("comment"),
             "reviewer": obj.get("reviewer"),
-            "decision": obj.get("decision")
+            "decision": obj.get("decision"),
+            "date": obj.get("date")
         })
         return _obj
 

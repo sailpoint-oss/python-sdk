@@ -79,6 +79,16 @@ class Requestability(BaseModel):
                 if _item_approval_schemes:
                     _items.append(_item_approval_schemes.to_dict())
             _dict['approvalSchemes'] = _items
+        # set to None if comments_required (nullable) is None
+        # and model_fields_set contains the field
+        if self.comments_required is None and "comments_required" in self.model_fields_set:
+            _dict['commentsRequired'] = None
+
+        # set to None if denial_comments_required (nullable) is None
+        # and model_fields_set contains the field
+        if self.denial_comments_required is None and "denial_comments_required" in self.model_fields_set:
+            _dict['denialCommentsRequired'] = None
+
         return _dict
 
     @classmethod

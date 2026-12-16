@@ -35,7 +35,7 @@ from sailpoint.triggers.models.subscription_post_request import SubscriptionPost
 subscription_post_request = SubscriptionPostRequest(
 name='Access request subscription',
 description='Access requested to site xyz',
-trigger_id='idn:access-requested',
+trigger_id='idn:access-request-post-approval',
 type='HTTP',
 response_deadline='PT1H',
 http_config=sailpoint.triggers.models.http_config.Http Config(

@@ -46,7 +46,7 @@
           except Exception as e:
               print("Exception when calling IdentityAttributesApi->delete_identity_attribute_v1: %s\n" % e)
 - path: /identity-attributes/v1/bulk-delete
-  method: DELETE
+  method: POST
   xCodeSample:
     - lang: Python
       label: SDK_tools/sdk/python/identity-attributes/methods/identity-attributes#delete-identity-attributes-in-bulk-v1
@@ -60,7 +60,8 @@
 
         with ApiClient(configuration) as api_client:
           identity_attribute_names = '''{
-          "ids" : [ "name", "displayName" ]
+          "ids" : [ "name", "displayName" ],
+          "ensureNotUsedInCorrelation" : false
         }''' # IdentityAttributeNames | 
           try:
               # Bulk delete identity attributes

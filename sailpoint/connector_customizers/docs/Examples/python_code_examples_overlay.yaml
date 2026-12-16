@@ -41,12 +41,13 @@
 
         with ApiClient(configuration) as api_client:
           id = 'b07dc46a-1498-4de8-bfbb-259a68e70c8a' # str | The id of the connector customizer. # str | The id of the connector customizer.
+          body = None # bytearray | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. # bytearray | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
           try:
               # Creates a connector customizer version
-              
-              results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id=id)
+              new_body = Body.from_json(body)
+              results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id=id, body=new_body)
               # Below is a request that includes all optional parameters
-              # results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id)
+              # results = ConnectorCustomizersApi(api_client).create_connector_customizer_version_v1(id, new_body)
               print("The response of ConnectorCustomizersApi->create_connector_customizer_version_v1:\n")
               print(results.model_dump_json(by_alias=True, indent=4))
           except Exception as e:

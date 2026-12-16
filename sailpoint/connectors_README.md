@@ -84,6 +84,8 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](sailpoint/connectors/docs/ArrayInner.md)
  - [ConnectorDetail](sailpoint/connectors/docs/ConnectorDetail.md)
+ - [ConnectorDetailDatasetsInner](sailpoint/connectors/docs/ConnectorDetailDatasetsInner.md)
+ - [ConnectorDetailPrivilegeCriteriaInner](sailpoint/connectors/docs/ConnectorDetailPrivilegeCriteriaInner.md)
  - [ErrorMessageDto](sailpoint/connectors/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/connectors/docs/ErrorResponseDto.md)
  - [FieldDetailsDto](sailpoint/connectors/docs/FieldDetailsDto.md)

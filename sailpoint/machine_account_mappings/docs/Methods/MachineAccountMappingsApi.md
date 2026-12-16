@@ -44,7 +44,7 @@ A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | source_id | **str** | True  | Source ID.
- Body  | attribute_mappings | [**AttributeMappings**](../models/attribute-mappings) | True  | 
+ Body  | attribute_mappings | [**[]AttributeMappings**](../models/attribute-mappings) | True  | The list of machine account attribute mappings for the source.
    | x_sail_point_experimental | **str** |   (optional) (default to 'true') | Use this header to enable this experimental API.
 
 ### Return type
@@ -77,27 +77,7 @@ configuration.experimental = True
 
 with ApiClient(configuration) as api_client:
     source_id = 'ef38f94347e94562b5bb8424a56397d8' # str | Source ID. # str | Source ID.
-    attribute_mappings = '''{
-          "transformDefinition" : {
-            "attributes" : {
-              "input" : {
-                "attributes" : {
-                  "name" : "8d3e0094e99445de98eef6c75e25jc04",
-                  "attributeName" : "givenName",
-                  "sourceName" : "delimited-src"
-                },
-                "type" : "accountAttribute"
-              }
-            },
-            "id" : "ToUpper",
-            "type" : "reference"
-          },
-          "target" : {
-            "sourceId" : "2c9180835d2e5168015d32f890ca1581",
-            "attributeName" : "businessApplication",
-            "type" : "IDENTITY"
-          }
-        }''' # AttributeMappings | 
+    attribute_mappings = '''[sailpoint.machine_account_mappings.AttributeMappings()]''' # List[AttributeMappings] | The list of machine account attribute mappings for the source.
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:
@@ -148,7 +128,7 @@ Path   | source_id | **str** | True  | source ID.
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | No content - indicates the request was successful but there is no content to be returned in the response. |  |  -  |
+204 | No content - indicates the request was successful but there is no content to be returned in the response. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListMachineAccountMappingsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -288,7 +268,7 @@ Use this API to update Machine Account Attribute Mapping for a Source. A token w
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | source_id | **str** | True  | Source ID.
- Body  | attribute_mappings | [**AttributeMappings**](../models/attribute-mappings) | True  | 
+ Body  | attribute_mappings | [**[]AttributeMappings**](../models/attribute-mappings) | True  | The list of machine account attribute mappings for the source.
    | x_sail_point_experimental | **str** |   (optional) (default to 'true') | Use this header to enable this experimental API.
 
 ### Return type
@@ -322,27 +302,7 @@ configuration.experimental = True
 
 with ApiClient(configuration) as api_client:
     source_id = 'ef38f94347e94562b5bb8424a56397d8' # str | Source ID. # str | Source ID.
-    attribute_mappings = '''{
-          "transformDefinition" : {
-            "attributes" : {
-              "input" : {
-                "attributes" : {
-                  "name" : "8d3e0094e99445de98eef6c75e25jc04",
-                  "attributeName" : "givenName",
-                  "sourceName" : "delimited-src"
-                },
-                "type" : "accountAttribute"
-              }
-            },
-            "id" : "ToUpper",
-            "type" : "reference"
-          },
-          "target" : {
-            "sourceId" : "2c9180835d2e5168015d32f890ca1581",
-            "attributeName" : "businessApplication",
-            "type" : "IDENTITY"
-          }
-        }''' # AttributeMappings | 
+    attribute_mappings = '''[sailpoint.machine_account_mappings.AttributeMappings()]''' # List[AttributeMappings] | The list of machine account attribute mappings for the source.
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:

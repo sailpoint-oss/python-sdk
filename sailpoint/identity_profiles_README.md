@@ -86,6 +86,8 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](sailpoint/identity_profiles/docs/ErrorResponseDto.md)
  - [IdentityAttributeConfig](sailpoint/identity_profiles/docs/IdentityAttributeConfig.md)
  - [IdentityAttributePreview](sailpoint/identity_profiles/docs/IdentityAttributePreview.md)
+ - [IdentityAttributePreviewPreviousValue](sailpoint/identity_profiles/docs/IdentityAttributePreviewPreviousValue.md)
+ - [IdentityAttributePreviewValue](sailpoint/identity_profiles/docs/IdentityAttributePreviewValue.md)
  - [IdentityAttributeTransform](sailpoint/identity_profiles/docs/IdentityAttributeTransform.md)
  - [IdentityExceptionReportReference](sailpoint/identity_profiles/docs/IdentityExceptionReportReference.md)
  - [IdentityPreviewRequest](sailpoint/identity_profiles/docs/IdentityPreviewRequest.md)
@@ -104,7 +106,7 @@ Class | Method | HTTP request | Description
  - [LocaleOrigin](sailpoint/identity_profiles/docs/LocaleOrigin.md)
  - [ObjectImportResult](sailpoint/identity_profiles/docs/ObjectImportResult.md)
  - [SpConfigMessage](sailpoint/identity_profiles/docs/SpConfigMessage.md)
- - [TaskResultSimplified](sailpoint/identity_profiles/docs/TaskResultSimplified.md)
+ - [TaskResultReference](sailpoint/identity_profiles/docs/TaskResultReference.md)
  - [TransformDefinition](sailpoint/identity_profiles/docs/TransformDefinition.md)
 
 

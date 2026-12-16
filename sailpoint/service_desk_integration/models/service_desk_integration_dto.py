@@ -19,7 +19,7 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.service_desk_integration.models.before_provisioning_rule_dto import BeforeProvisioningRuleDto
 from sailpoint.service_desk_integration.models.owner_dto import OwnerDto
@@ -38,14 +38,15 @@ class ServiceDeskIntegrationDto(BaseModel):
     modified: Optional[datetime] = Field(default=None, description="The date and time the Service Desk integration was last modified")
     description: StrictStr = Field(description="Service Desk integration's description.")
     type: StrictStr = Field(description="Service Desk integration types:  - ServiceNowSDIM - ServiceNow ")
-    owner_ref: Optional[OwnerDto] = Field(default=None, alias="ownerRef")
+    owner_ref: Optional[OwnerDto] = Field(default=None, description="Owner of the Service Desk integration. This is null when the integration has no owner.", alias="ownerRef")
     cluster_ref: Optional[SourceClusterDto] = Field(default=None, alias="clusterRef")
     cluster: Optional[StrictStr] = Field(default=None, description="Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration.")
     managed_sources: Optional[List[StrictStr]] = Field(default=None, description="Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration.", alias="managedSources")
     provisioning_config: Optional[ProvisioningConfig] = Field(default=None, alias="provisioningConfig")
     attributes: Dict[str, Any] = Field(description="Service Desk integration's attributes. Validation constraints enforced by the implementation.")
     before_provisioning_rule: Optional[BeforeProvisioningRuleDto] = Field(default=None, alias="beforeProvisioningRule")
-    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "type", "ownerRef", "clusterRef", "cluster", "managedSources", "provisioningConfig", "attributes", "beforeProvisioningRule"]
+    credential_provider_enabled: Optional[StrictBool] = Field(default=False, description="Indicates whether a credential provider is used for this Service Desk integration.", alias="credentialProviderEnabled")
+    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "type", "ownerRef", "clusterRef", "cluster", "managedSources", "provisioningConfig", "attributes", "beforeProvisioningRule", "credentialProviderEnabled"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,6 +104,11 @@ class ServiceDeskIntegrationDto(BaseModel):
         if self.id is None and "id" in self.model_fields_set:
             _dict['id'] = None
 
+        # set to None if owner_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.owner_ref is None and "owner_ref" in self.model_fields_set:
+            _dict['ownerRef'] = None
+
         # set to None if cluster (nullable) is None
         # and model_fields_set contains the field
         if self.cluster is None and "cluster" in self.model_fields_set:
@@ -132,7 +138,8 @@ class ServiceDeskIntegrationDto(BaseModel):
             "managedSources": obj.get("managedSources"),
             "provisioningConfig": ProvisioningConfig.from_dict(obj["provisioningConfig"]) if obj.get("provisioningConfig") is not None else None,
             "attributes": obj.get("attributes"),
-            "beforeProvisioningRule": BeforeProvisioningRuleDto.from_dict(obj["beforeProvisioningRule"]) if obj.get("beforeProvisioningRule") is not None else None
+            "beforeProvisioningRule": BeforeProvisioningRuleDto.from_dict(obj["beforeProvisioningRule"]) if obj.get("beforeProvisioningRule") is not None else None,
+            "credentialProviderEnabled": obj.get("credentialProviderEnabled") if obj.get("credentialProviderEnabled") is not None else False
         })
         return _obj
 

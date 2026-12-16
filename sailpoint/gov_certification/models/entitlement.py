@@ -114,6 +114,36 @@ class Entitlement(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of activity_insights
         if self.activity_insights:
             _dict['activityInsights'] = self.activity_insights.to_dict()
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
+        # set to None if owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.owner is None and "owner" in self.model_fields_set:
+            _dict['owner'] = None
+
+        # set to None if source_schema_object_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_schema_object_type is None and "source_schema_object_type" in self.model_fields_set:
+            _dict['sourceSchemaObjectType'] = None
+
+        # set to None if data_access (nullable) is None
+        # and model_fields_set contains the field
+        if self.data_access is None and "data_access" in self.model_fields_set:
+            _dict['dataAccess'] = None
+
+        # set to None if activity_insights (nullable) is None
+        # and model_fields_set contains the field
+        if self.activity_insights is None and "activity_insights" in self.model_fields_set:
+            _dict['activityInsights'] = None
+
         return _dict
 
     @classmethod

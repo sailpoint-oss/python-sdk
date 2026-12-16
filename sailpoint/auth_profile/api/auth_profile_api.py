@@ -641,6 +641,7 @@ class AuthProfileApi:
             '400': "ErrorResponseDto",
             '401': "GetProfileConfigListV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetProfileConfigListV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -717,6 +718,7 @@ class AuthProfileApi:
             '400': "ErrorResponseDto",
             '401': "GetProfileConfigListV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetProfileConfigListV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -793,6 +795,7 @@ class AuthProfileApi:
             '400': "ErrorResponseDto",
             '401': "GetProfileConfigListV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetProfileConfigListV1429Response",
             '500': "ErrorResponseDto",
         }

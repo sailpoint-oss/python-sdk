@@ -29,7 +29,7 @@ class CreateUIPluginRequest(BaseModel):
     """
     CreateUIPluginRequest
     """ # noqa: E501
-    alias: Annotated[str, Field(min_length=3, strict=True, max_length=63)] = Field(description="Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write.")
+    alias: Annotated[str, Field(min_length=3, strict=True, max_length=63)] = Field(description="Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400.")
     name: Dict[str, StrictStr] = Field(description="Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`.")
     description: Dict[str, StrictStr] = Field(description="Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`.")
     api_scopes: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=128)]], Field(max_length=20)]] = Field(default=None, description="OAuth scopes the plugin requests at registration. Defaults to `[]`.", alias="apiScopes")
@@ -43,8 +43,8 @@ class CreateUIPluginRequest(BaseModel):
     @field_validator('alias')
     def alias_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$", value):
-            raise ValueError(r"must validate the regular expression /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/")
+        if not re.match(r"^[a-z0-9]+(?:-[a-z0-9]+)*$", value):
+            raise ValueError(r"must validate the regular expression /^[a-z0-9]+(?:-[a-z0-9]+)*$/")
         return value
 
     @field_validator('iframe_sandbox')

@@ -359,7 +359,7 @@ Patch a SIM beforeProvisioningRule attribute given a JsonPatch object.
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | id | **str** | True  | SIM integration id
- Body  | json_patch | [**JsonPatch**](../models/json-patch) | True  | The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
+ Body  | json_patch_operation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
    | x_sail_point_experimental | **str** |   (optional) (default to 'true') | Use this header to enable this experimental API.
 
 ### Return type
@@ -385,7 +385,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.sim_integrations.api.sim_integrations_api import SIMIntegrationsApi
 from sailpoint.sim_integrations.api_client import ApiClient
-from sailpoint.sim_integrations.models.json_patch import JsonPatch
+from sailpoint.sim_integrations.models.json_patch_operation import JsonPatchOperation
 from sailpoint.sim_integrations.models.service_desk_integration_dto import ServiceDeskIntegrationDto
 from sailpoint.configuration import Configuration
 configuration = Configuration()
@@ -394,25 +394,15 @@ configuration.experimental = True
 
 with ApiClient(configuration) as api_client:
     id = '12345' # str | SIM integration id # str | SIM integration id
-    json_patch = '''{
-          "operations" : [ {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          }, {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          } ]
-        }''' # JsonPatch | The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
+    json_patch_operation = '''[sailpoint.sim_integrations.JsonPatchOperation()]''' # List[JsonPatchOperation] | The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:
         # Patch a sim beforeprovisioningrule attribute.
-        new_json_patch = JsonPatch.from_json(json_patch)
-        results = SIMIntegrationsApi(api_client).patch_before_provisioning_rule_v1(id=id, json_patch=new_json_patch)
+        new_json_patch_operation = JsonPatchOperation.from_json(json_patch_operation)
+        results = SIMIntegrationsApi(api_client).patch_before_provisioning_rule_v1(id=id, json_patch_operation=new_json_patch_operation)
         # Below is a request that includes all optional parameters
-        # results = SIMIntegrationsApi(api_client).patch_before_provisioning_rule_v1(id, new_json_patch, x_sail_point_experimental)
+        # results = SIMIntegrationsApi(api_client).patch_before_provisioning_rule_v1(id, new_json_patch_operation, x_sail_point_experimental)
         print("The response of SIMIntegrationsApi->patch_before_provisioning_rule_v1:\n")
         print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
@@ -445,7 +435,7 @@ Patch a SIM attribute given a JsonPatch object.
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | id | **str** | True  | SIM integration id
- Body  | json_patch | [**JsonPatch**](../models/json-patch) | True  | The JsonPatch object that describes the changes of SIM
+ Body  | json_patch_operation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | The JsonPatch object that describes the changes of SIM
    | x_sail_point_experimental | **str** |   (optional) (default to 'true') | Use this header to enable this experimental API.
 
 ### Return type
@@ -471,7 +461,7 @@ Code | Description  | Data Type | Response headers |
 ```python
 from sailpoint.sim_integrations.api.sim_integrations_api import SIMIntegrationsApi
 from sailpoint.sim_integrations.api_client import ApiClient
-from sailpoint.sim_integrations.models.json_patch import JsonPatch
+from sailpoint.sim_integrations.models.json_patch_operation import JsonPatchOperation
 from sailpoint.sim_integrations.models.service_desk_integration_dto import ServiceDeskIntegrationDto
 from sailpoint.configuration import Configuration
 configuration = Configuration()
@@ -480,25 +470,15 @@ configuration.experimental = True
 
 with ApiClient(configuration) as api_client:
     id = '12345' # str | SIM integration id # str | SIM integration id
-    json_patch = '''{
-          "operations" : [ {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          }, {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          } ]
-        }''' # JsonPatch | The JsonPatch object that describes the changes of SIM
+    json_patch_operation = '''[sailpoint.sim_integrations.JsonPatchOperation()]''' # List[JsonPatchOperation] | The JsonPatch object that describes the changes of SIM
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true') # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:
         # Patch a sim attribute.
-        new_json_patch = JsonPatch.from_json(json_patch)
-        results = SIMIntegrationsApi(api_client).patch_sim_attributes_v1(id=id, json_patch=new_json_patch)
+        new_json_patch_operation = JsonPatchOperation.from_json(json_patch_operation)
+        results = SIMIntegrationsApi(api_client).patch_sim_attributes_v1(id=id, json_patch_operation=new_json_patch_operation)
         # Below is a request that includes all optional parameters
-        # results = SIMIntegrationsApi(api_client).patch_sim_attributes_v1(id, new_json_patch, x_sail_point_experimental)
+        # results = SIMIntegrationsApi(api_client).patch_sim_attributes_v1(id, new_json_patch_operation, x_sail_point_experimental)
         print("The response of SIMIntegrationsApi->patch_sim_attributes_v1:\n")
         print(results.model_dump_json(by_alias=True, indent=4))
     except Exception as e:

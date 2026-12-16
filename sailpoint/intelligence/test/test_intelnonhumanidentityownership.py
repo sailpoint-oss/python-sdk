@@ -44,6 +44,26 @@ class TestIntelnonhumanidentityownership(unittest.TestCase):
                     primary_owned = sailpoint.intelligence.models.primary_owned.primaryOwned(), 
                     secondary_owned = sailpoint.intelligence.models.secondary_owned.secondaryOwned(), 
                     message = 'Data temporarily unavailable. Please try again later.', 
+                    reason = 'UPSTREAM_UNAVAILABLE', ),
+                mcp_servers = sailpoint.intelligence.models.intelnonhumanidentityownershipcategory.Intelnonhumanidentityownershipcategory(
+                    primary_owned = sailpoint.intelligence.models.primary_owned.primaryOwned(), 
+                    secondary_owned = sailpoint.intelligence.models.secondary_owned.secondaryOwned(), 
+                    message = 'Data temporarily unavailable. Please try again later.', 
+                    reason = 'UPSTREAM_UNAVAILABLE', ),
+                credentials = sailpoint.intelligence.models.intelnonhumanidentityownershipcategory.Intelnonhumanidentityownershipcategory(
+                    primary_owned = sailpoint.intelligence.models.primary_owned.primaryOwned(), 
+                    secondary_owned = sailpoint.intelligence.models.secondary_owned.secondaryOwned(), 
+                    message = 'Data temporarily unavailable. Please try again later.', 
+                    reason = 'UPSTREAM_UNAVAILABLE', ),
+                machine_accounts = sailpoint.intelligence.models.intelnonhumanidentityownershipcategory.Intelnonhumanidentityownershipcategory(
+                    primary_owned = sailpoint.intelligence.models.primary_owned.primaryOwned(), 
+                    secondary_owned = sailpoint.intelligence.models.secondary_owned.secondaryOwned(), 
+                    message = 'Data temporarily unavailable. Please try again later.', 
+                    reason = 'UPSTREAM_UNAVAILABLE', ),
+                endpoints = sailpoint.intelligence.models.intelnonhumanidentityownershipcategory.Intelnonhumanidentityownershipcategory(
+                    primary_owned = sailpoint.intelligence.models.primary_owned.primaryOwned(), 
+                    secondary_owned = sailpoint.intelligence.models.secondary_owned.secondaryOwned(), 
+                    message = 'Data temporarily unavailable. Please try again later.', 
                     reason = 'UPSTREAM_UNAVAILABLE', )
             )
         else:

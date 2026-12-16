@@ -93,6 +93,16 @@ class NonEmployeeSourceWithNECount(BaseModel):
                 if _item_account_managers:
                     _items.append(_item_account_managers.to_dict())
             _dict['accountManagers'] = _items
+        # set to None if modified (nullable) is None
+        # and model_fields_set contains the field
+        if self.modified is None and "modified" in self.model_fields_set:
+            _dict['modified'] = None
+
+        # set to None if created (nullable) is None
+        # and model_fields_set contains the field
+        if self.created is None and "created" in self.model_fields_set:
+            _dict['created'] = None
+
         # set to None if non_employee_count (nullable) is None
         # and model_fields_set contains the field
         if self.non_employee_count is None and "non_employee_count" in self.model_fields_set:

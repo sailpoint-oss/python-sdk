@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **max_activation_period_extension_mins** | **int** | Maximum allowed extension of an active JIT activation, in minutes; null if unset. | [optional] 
 **default_max_activation_period_mins** | **int** | Default activation duration offered when a user requests JIT access, in minutes; null if unset. | [optional] 
 **default_max_activation_period_extension_mins** | **int** | Default extension duration offered for an active JIT activation, in minutes; null if unset. | [optional] 
-**notification_recipients** | **[]str** | Email addresses notified for JIT activation events (for example policy owners or a shared mailbox).  | [optional] 
+**notification_recipients** | **[]str** | Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email address (for example a shared mailbox).  | [optional] 
 **notification_template** | **str** | Name or key of the email template used for JIT activation notifications; null if unset. | [optional] 
 **apply_to_future_assignments** | **bool** | Whether the policy applies to future entitlement assignments. | [required]
 }
@@ -39,7 +39,7 @@ max_activation_period_mins=120,
 max_activation_period_extension_mins=30,
 default_max_activation_period_mins=60,
 default_max_activation_period_extension_mins=15,
-notification_recipients=["owner@example.com"],
+notification_recipients=["ADMIN"],
 notification_template='jit-activation-default',
 apply_to_future_assignments=True
 )

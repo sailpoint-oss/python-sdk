@@ -42,6 +42,7 @@ class UsageType(str, Enum):
     EDIT_GROUP = 'EDIT_GROUP'
     UNLOCK = 'UNLOCK'
     CHANGE_PASSWORD = 'CHANGE_PASSWORD'
+    CREATE_MACHINE_ACCOUNT = 'CREATE_MACHINE_ACCOUNT'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.access_requests.models.approval_reminder_and_escalation_config import ApprovalReminderAndEscalationConfig
 from sailpoint.access_requests.models.entitlement_request_config import EntitlementRequestConfig
@@ -36,7 +36,9 @@ class AccessRequestConfig(BaseModel):
     request_on_behalf_of_config: Optional[RequestOnBehalfOfConfig] = Field(default=None, alias="requestOnBehalfOfConfig")
     approval_reminder_and_escalation_config: Optional[ApprovalReminderAndEscalationConfig] = Field(default=None, alias="approvalReminderAndEscalationConfig")
     entitlement_request_config: Optional[EntitlementRequestConfig] = Field(default=None, alias="entitlementRequestConfig")
-    __properties: ClassVar[List[str]] = ["approvalsMustBeExternal", "autoApprovalEnabled", "reauthorizationEnabled", "requestOnBehalfOfConfig", "approvalReminderAndEscalationConfig", "entitlementRequestConfig"]
+    gov_group_visibility_enabled: Optional[StrictBool] = Field(default=False, description="If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed.", alias="govGroupVisibilityEnabled")
+    fallback_access_duration_in_days: Optional[StrictInt] = Field(default=None, description="Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.", alias="fallbackAccessDurationInDays")
+    __properties: ClassVar[List[str]] = ["approvalsMustBeExternal", "autoApprovalEnabled", "reauthorizationEnabled", "requestOnBehalfOfConfig", "approvalReminderAndEscalationConfig", "entitlementRequestConfig", "govGroupVisibilityEnabled", "fallbackAccessDurationInDays"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +88,11 @@ class AccessRequestConfig(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of entitlement_request_config
         if self.entitlement_request_config:
             _dict['entitlementRequestConfig'] = self.entitlement_request_config.to_dict()
+        # set to None if fallback_access_duration_in_days (nullable) is None
+        # and model_fields_set contains the field
+        if self.fallback_access_duration_in_days is None and "fallback_access_duration_in_days" in self.model_fields_set:
+            _dict['fallbackAccessDurationInDays'] = None
+
         return _dict
 
     @classmethod
@@ -103,7 +110,9 @@ class AccessRequestConfig(BaseModel):
             "reauthorizationEnabled": obj.get("reauthorizationEnabled") if obj.get("reauthorizationEnabled") is not None else False,
             "requestOnBehalfOfConfig": RequestOnBehalfOfConfig.from_dict(obj["requestOnBehalfOfConfig"]) if obj.get("requestOnBehalfOfConfig") is not None else None,
             "approvalReminderAndEscalationConfig": ApprovalReminderAndEscalationConfig.from_dict(obj["approvalReminderAndEscalationConfig"]) if obj.get("approvalReminderAndEscalationConfig") is not None else None,
-            "entitlementRequestConfig": EntitlementRequestConfig.from_dict(obj["entitlementRequestConfig"]) if obj.get("entitlementRequestConfig") is not None else None
+            "entitlementRequestConfig": EntitlementRequestConfig.from_dict(obj["entitlementRequestConfig"]) if obj.get("entitlementRequestConfig") is not None else None,
+            "govGroupVisibilityEnabled": obj.get("govGroupVisibilityEnabled") if obj.get("govGroupVisibilityEnabled") is not None else False,
+            "fallbackAccessDurationInDays": obj.get("fallbackAccessDurationInDays")
         })
         return _obj
 

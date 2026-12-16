@@ -35,6 +35,7 @@ from sailpoint.accounts.models.access_model_metadata import AccessModelMetadata
 from sailpoint.accounts.models.access_model_metadata_values_inner import AccessModelMetadataValuesInner
 from sailpoint.accounts.models.account import Account
 from sailpoint.accounts.models.account_all_of_identity import AccountAllOfIdentity
+from sailpoint.accounts.models.account_all_of_owner_group import AccountAllOfOwnerGroup
 from sailpoint.accounts.models.account_all_of_owner_identity import AccountAllOfOwnerIdentity
 from sailpoint.accounts.models.account_all_of_recommendation import AccountAllOfRecommendation
 from sailpoint.accounts.models.account_all_of_source_owner import AccountAllOfSourceOwner

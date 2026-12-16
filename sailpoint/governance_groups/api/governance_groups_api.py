@@ -697,6 +697,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -769,6 +770,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -841,6 +843,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1260,6 +1263,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1332,6 +1336,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1404,6 +1409,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1551,6 +1557,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1639,6 +1646,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1727,6 +1735,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1894,6 +1903,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1982,6 +1992,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2070,6 +2081,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2570,6 +2582,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2646,6 +2659,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2722,6 +2736,7 @@ class GovernanceGroupsApi:
             '400': "ErrorResponseDto",
             '401': "ListWorkgroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListWorkgroupsV1429Response",
             '500': "ErrorResponseDto",
         }

@@ -43,13 +43,14 @@ class TestInvocationStatus(unittest.TestCase):
                 created = '2020-03-27T20:40:10.738Z',
                 completed = '2020-03-27T20:42:14.738Z',
                 start_invocation_input = sailpoint.triggers.models.start_invocation_input.Start Invocation Input(
-                    trigger_id = 'idn:access-requested', 
+                    trigger_id = 'idn:access-request-post-approval', 
                     input = {"identityId":"201327fda1c44704ac01181e963d463c"}, 
                     content_json = {"workflowId":1234}, ),
                 complete_invocation_input = sailpoint.triggers.models.complete_invocation_input.Complete Invocation Input(
-                    localized_error = sailpoint.triggers.models.localized_message.Localized Message(
-                        locale = 'An error has occurred!', 
-                        message = 'Error has occurred!', ), 
+                    localized_error = sailpoint.triggers.models.complete_invocation_input_localized_error.CompleteInvocationInput_localizedError(
+                        locale = 'en-US', 
+                        locale_origin = 'DEFAULT', 
+                        text = 'request failed with status: 405', ), 
                     output = {"approved":false}, )
             )
         else:
@@ -61,7 +62,7 @@ class TestInvocationStatus(unittest.TestCase):
                 type = 'TEST',
                 created = '2020-03-27T20:40:10.738Z',
                 start_invocation_input = sailpoint.triggers.models.start_invocation_input.Start Invocation Input(
-                    trigger_id = 'idn:access-requested', 
+                    trigger_id = 'idn:access-request-post-approval', 
                     input = {"identityId":"201327fda1c44704ac01181e963d463c"}, 
                     content_json = {"workflowId":1234}, ),
         )

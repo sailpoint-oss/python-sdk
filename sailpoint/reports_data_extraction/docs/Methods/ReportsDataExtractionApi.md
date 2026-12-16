@@ -150,7 +150,7 @@ Gets a report in file format.
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | task_result_id | **str** | True  | Unique identifier of the task result which handled report
-  Query | file_format | **str** | True  | Output format of the requested report file
+  Query | file_format | **str** |   (optional) (default to csv) | Output format of the requested report file. The default is `csv`.
   Query | name | **str** |   (optional) | preferred Report file name, by default will be used report name from task result.
   Query | auditable | **bool** |   (optional) (default to False) | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId.
 
@@ -160,7 +160,7 @@ Path   | task_result_id | **str** | True  | Unique identifier of the task result
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | Report file in selected format. CSV by default. | bytearray |  * Content-disposition - The requested report's filename  |
+200 | Report file in selected format. CSV by default. Some reports are returned as a ZIP archive (&#x60;application/zip&#x60;) that contains the file. | bytearray |  * Content-disposition - The requested report's filename  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetReportResultV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -170,7 +170,7 @@ Code | Description  | Data Type | Response headers |
 
 ### HTTP request headers
  - **Content-Type**: Not defined
- - **Accept**: application/csv, application/pdf, application/json
+ - **Accept**: application/csv, application/pdf, application/zip, application/json
 
 ### Example
 
@@ -183,14 +183,14 @@ configuration = Configuration()
 
 with ApiClient(configuration) as api_client:
     task_result_id = 'ef38f94347e94562b5bb8424a56397d8' # str | Unique identifier of the task result which handled report # str | Unique identifier of the task result which handled report
-    file_format = 'csv' # str | Output format of the requested report file # str | Output format of the requested report file
+    file_format = csv # str | Output format of the requested report file. The default is `csv`. (optional) (default to csv) # str | Output format of the requested report file. The default is `csv`. (optional) (default to csv)
     name = 'Identities Details Report' # str | preferred Report file name, by default will be used report name from task result. (optional) # str | preferred Report file name, by default will be used report name from task result. (optional)
     auditable = False # bool | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional) (default to False) # bool | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional) (default to False)
 
     try:
         # Get report file
         
-        results = ReportsDataExtractionApi(api_client).get_report_v1(task_result_id=task_result_id, file_format=file_format)
+        results = ReportsDataExtractionApi(api_client).get_report_v1(task_result_id=task_result_id)
         # Below is a request that includes all optional parameters
         # results = ReportsDataExtractionApi(api_client).get_report_v1(task_result_id, file_format, name, auditable)
         print("The response of ReportsDataExtractionApi->get_report_v1:\n")
@@ -222,9 +222,10 @@ Param Type | Name | Data Type | Required  | Description
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | Details about running report task. | TaskResultDetails |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - Returned when &#x60;reportType&#x60; is missing. The response has no body. |  |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetReportResultV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
+404 | Not Found - Returned when &#x60;reportType&#x60; is not a known report type, because no task definition with that name exists. | ErrorResponseDto |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetReportResultV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 

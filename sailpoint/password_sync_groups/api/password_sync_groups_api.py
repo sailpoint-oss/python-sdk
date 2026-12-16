@@ -385,6 +385,7 @@ class PasswordSyncGroupsApi:
             '400': "ErrorResponseDto",
             '401': "GetPasswordSyncGroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetPasswordSyncGroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -457,6 +458,7 @@ class PasswordSyncGroupsApi:
             '400': "ErrorResponseDto",
             '401': "GetPasswordSyncGroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetPasswordSyncGroupsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -529,6 +531,7 @@ class PasswordSyncGroupsApi:
             '400': "ErrorResponseDto",
             '401': "GetPasswordSyncGroupsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetPasswordSyncGroupsV1429Response",
             '500': "ErrorResponseDto",
         }

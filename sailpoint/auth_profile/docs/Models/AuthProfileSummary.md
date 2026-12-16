@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'AuthProfileSummary', 'AuthProfileSumm
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **tenant** | **str** | Tenant name. | [optional] 
-**id** | **str** | Identity ID. | [optional] 
+**id** | **str** | ID of the Authentication Profile. | [optional] 
 }
 
 ## Example

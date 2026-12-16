@@ -38,7 +38,7 @@ class TestConnectorCustomizerCreateResponse(unittest.TestCase):
                 id = 'b07dc46a-1498-4de8-bfbb-259a68e70c8a',
                 name = 'connector-customizer-name',
                 tenant_id = '2c91808568c529c60168cca6f90c1324',
-                created = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                created = '2024-11-10T23:00:00.123Z'
             )
         else:
             return ConnectorCustomizerCreateResponse(

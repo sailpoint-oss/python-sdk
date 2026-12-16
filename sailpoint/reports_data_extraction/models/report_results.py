@@ -26,7 +26,7 @@ from typing_extensions import Self
 
 class ReportResults(BaseModel):
     """
-    Details about report result or current state.
+    Details about report result or current state. For an unknown task result ID, the API returns this object with every property null (and duration and rows 0).
     """ # noqa: E501
     report_type: Optional[StrictStr] = Field(default=None, description="Use this property to define what report should be processed in the RDE service.", alias="reportType")
     task_def_name: Optional[StrictStr] = Field(default=None, description="Name of the task definition which is started to process requesting report. Usually the same as report name", alias="taskDefName")
@@ -108,6 +108,36 @@ class ReportResults(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if report_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.report_type is None and "report_type" in self.model_fields_set:
+            _dict['reportType'] = None
+
+        # set to None if task_def_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.task_def_name is None and "task_def_name" in self.model_fields_set:
+            _dict['taskDefName'] = None
+
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
+        # set to None if created (nullable) is None
+        # and model_fields_set contains the field
+        if self.created is None and "created" in self.model_fields_set:
+            _dict['created'] = None
+
+        # set to None if status (nullable) is None
+        # and model_fields_set contains the field
+        if self.status is None and "status" in self.model_fields_set:
+            _dict['status'] = None
+
+        # set to None if available_formats (nullable) is None
+        # and model_fields_set contains the field
+        if self.available_formats is None and "available_formats" in self.model_fields_set:
+            _dict['availableFormats'] = None
+
         return _dict
 
     @classmethod

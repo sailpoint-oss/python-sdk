@@ -52,7 +52,10 @@ class TestEntitlementRecommendationRecord(unittest.TestCase):
                 approved_by = '2c91808a7f3b2e8a017f3c3e5f6d0099',
                 approved_type = 'direct',
                 approved_when = '2026-03-15T14:22Z',
-                llm_batch_created_at = '2026-03-01T00:00Z'
+                llm_batch_created_at = '2026-03-01T00:00Z',
+                org_count = 17,
+                recommendation_score = 0.9875,
+                is_privilege_level_edited = False
             )
         else:
             return EntitlementRecommendationRecord(

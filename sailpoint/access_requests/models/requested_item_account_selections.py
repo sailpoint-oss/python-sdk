@@ -28,14 +28,14 @@ class RequestedItemAccountSelections(BaseModel):
     """
     RequestedItemAccountSelections
     """ # noqa: E501
-    description: Optional[StrictStr] = Field(default=None, description="The description for this requested item")
-    accounts_selection_blocked: Optional[StrictBool] = Field(default=False, description="This field indicates if account selections are not allowed for this requested item. * If true, this field indicates that account selections will not be available for this item and identity combination. In this case, no account selections should be provided in the access request for this item and identity combination, irrespective of whether the identity has single or multiple accounts on a source. * An example is where a user is requesting an access profile that is already assigned to one of their accounts. * For machine identities, this can be true with reason `NO_ACCOUNT_ON_SOURCE` when the machine has no account on a requested source. Empty `sources[].accounts` on the accounts-selection response is valid in that blocked case; submitting empty accounts on create is not valid. ", alias="accountsSelectionBlocked")
+    description: Optional[StrictStr] = Field(default=None, description="The description for this requested item. Null when the item has no description.")
+    accounts_selection_blocked_for_item: Optional[StrictBool] = Field(default=False, description="This field indicates if account selections are not allowed for this requested item. * If true, this field indicates that account selections will not be available for this item and identity combination. In this case, no account selections should be provided in the access request for this item and identity combination, irrespective of whether the identity has single or multiple accounts on a source. * An example is where a user is requesting an access profile that is already assigned to one of their accounts. * For machine identities, this can be true with reason `NO_ACCOUNT_ON_SOURCE` when the machine has no account on a requested source. Empty `sources[].accounts` on the accounts-selection response is valid in that blocked case; submitting empty accounts on create is not valid. ", alias="accountsSelectionBlockedForItem")
     accounts_selection_blocked_reason: Optional[StrictStr] = Field(default=None, description="If account selections are not allowed for an item, this field will denote the reason. * `ACCESS_PROFILE_ALREADY_ASSIGNED_TO_AN_ACCOUNT` - access profile already assigned on an account. * `NO_ACCOUNT_ON_SOURCE` - no account found on at least one requested source (only for machine identities). ", alias="accountsSelectionBlockedReason")
     type: Optional[StrictStr] = Field(default=None, description="The type of the item being requested.")
     id: Optional[StrictStr] = Field(default=None, description="The id of the requested item")
     name: Optional[StrictStr] = Field(default=None, description="The name of the requested item")
     sources: Optional[List[SourceAccountSelections]] = Field(default=None, description="The details for the sources and accounts for the requested item and identity combination")
-    __properties: ClassVar[List[str]] = ["description", "accountsSelectionBlocked", "accountsSelectionBlockedReason", "type", "id", "name", "sources"]
+    __properties: ClassVar[List[str]] = ["description", "accountsSelectionBlockedForItem", "accountsSelectionBlockedReason", "type", "id", "name", "sources"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -93,6 +93,11 @@ class RequestedItemAccountSelections(BaseModel):
                 if _item_sources:
                     _items.append(_item_sources.to_dict())
             _dict['sources'] = _items
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
         # set to None if accounts_selection_blocked_reason (nullable) is None
         # and model_fields_set contains the field
         if self.accounts_selection_blocked_reason is None and "accounts_selection_blocked_reason" in self.model_fields_set:
@@ -111,7 +116,7 @@ class RequestedItemAccountSelections(BaseModel):
 
         _obj = cls.model_validate({
             "description": obj.get("description"),
-            "accountsSelectionBlocked": obj.get("accountsSelectionBlocked") if obj.get("accountsSelectionBlocked") is not None else False,
+            "accountsSelectionBlockedForItem": obj.get("accountsSelectionBlockedForItem") if obj.get("accountsSelectionBlockedForItem") is not None else False,
             "accountsSelectionBlockedReason": obj.get("accountsSelectionBlockedReason"),
             "type": obj.get("type"),
             "id": obj.get("id"),

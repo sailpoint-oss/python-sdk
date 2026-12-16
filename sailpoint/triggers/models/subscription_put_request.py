@@ -19,7 +19,7 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.triggers.models.event_bridge_config import EventBridgeConfig
 from sailpoint.triggers.models.http_config import HttpConfig
 from sailpoint.triggers.models.subscription_type import SubscriptionType
@@ -32,13 +32,14 @@ class SubscriptionPutRequest(BaseModel):
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="Subscription name.")
     description: Optional[StrictStr] = Field(default=None, description="Subscription description.")
-    type: Optional[Union[SubscriptionType, str]] = None
+    trigger_id: StrictStr = Field(description="ID of the trigger that the subscription is for. It is required, and it must be the same as the trigger ID of the existing subscription, because the trigger of a subscription cannot be changed.", alias="triggerId")
+    type: SubscriptionType
     response_deadline: Optional[StrictStr] = Field(default='PT1H', description="Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format.", alias="responseDeadline")
     http_config: Optional[HttpConfig] = Field(default=None, alias="httpConfig")
     event_bridge_config: Optional[EventBridgeConfig] = Field(default=None, alias="eventBridgeConfig")
     enabled: Optional[StrictBool] = Field(default=True, description="Whether subscription should receive real-time trigger invocations or not.  Test trigger invocations are always enabled regardless of this option.")
     filter: Optional[StrictStr] = Field(default=None, description="JSONPath filter to conditionally invoke trigger when expression evaluates to true.")
-    __properties: ClassVar[List[str]] = ["name", "description", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "enabled", "filter"]
+    __properties: ClassVar[List[str]] = ["name", "description", "triggerId", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "enabled", "filter"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +100,7 @@ class SubscriptionPutRequest(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "description": obj.get("description"),
+            "triggerId": obj.get("triggerId"),
             "type": obj.get("type"),
             "responseDeadline": obj.get("responseDeadline") if obj.get("responseDeadline") is not None else 'PT1H',
             "httpConfig": HttpConfig.from_dict(obj["httpConfig"]) if obj.get("httpConfig") is not None else None,

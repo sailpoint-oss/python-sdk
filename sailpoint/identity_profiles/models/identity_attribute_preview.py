@@ -21,6 +21,8 @@ import warnings
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.identity_profiles.models.error_message_dto import ErrorMessageDto
+from sailpoint.identity_profiles.models.identity_attribute_preview_previous_value import IdentityAttributePreviewPreviousValue
+from sailpoint.identity_profiles.models.identity_attribute_preview_value import IdentityAttributePreviewValue
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,9 +31,9 @@ class IdentityAttributePreview(BaseModel):
     IdentityAttributePreview
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="Name of the attribute that is being previewed.")
-    value: Optional[StrictStr] = Field(default=None, description="Value that was derived during the preview.")
-    previous_value: Optional[StrictStr] = Field(default=None, description="The value of the attribute before the preview.", alias="previousValue")
-    error_messages: Optional[List[ErrorMessageDto]] = Field(default=None, description="List of error messages", alias="errorMessages")
+    value: Optional[IdentityAttributePreviewValue] = None
+    previous_value: Optional[IdentityAttributePreviewPreviousValue] = Field(default=None, alias="previousValue")
+    error_messages: Optional[List[ErrorMessageDto]] = Field(default=None, description="A list of errors that may have been encountered. Null when there were no errors.", alias="errorMessages")
     __properties: ClassVar[List[str]] = ["name", "value", "previousValue", "errorMessages"]
 
     model_config = ConfigDict(
@@ -73,6 +75,12 @@ class IdentityAttributePreview(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of value
+        if self.value:
+            _dict['value'] = self.value.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of previous_value
+        if self.previous_value:
+            _dict['previousValue'] = self.previous_value.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in error_messages (list)
         _items = []
         if self.error_messages:
@@ -80,6 +88,21 @@ class IdentityAttributePreview(BaseModel):
                 if _item_error_messages:
                     _items.append(_item_error_messages.to_dict())
             _dict['errorMessages'] = _items
+        # set to None if value (nullable) is None
+        # and model_fields_set contains the field
+        if self.value is None and "value" in self.model_fields_set:
+            _dict['value'] = None
+
+        # set to None if previous_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.previous_value is None and "previous_value" in self.model_fields_set:
+            _dict['previousValue'] = None
+
+        # set to None if error_messages (nullable) is None
+        # and model_fields_set contains the field
+        if self.error_messages is None and "error_messages" in self.model_fields_set:
+            _dict['errorMessages'] = None
+
         return _dict
 
     @classmethod
@@ -93,8 +116,8 @@ class IdentityAttributePreview(BaseModel):
 
         _obj = cls.model_validate({
             "name": obj.get("name"),
-            "value": obj.get("value"),
-            "previousValue": obj.get("previousValue"),
+            "value": IdentityAttributePreviewValue.from_dict(obj["value"]) if obj.get("value") is not None else None,
+            "previousValue": IdentityAttributePreviewPreviousValue.from_dict(obj["previousValue"]) if obj.get("previousValue") is not None else None,
             "errorMessages": [ErrorMessageDto.from_dict(_item) for _item in obj["errorMessages"]] if obj.get("errorMessages") is not None else None
         })
         return _obj

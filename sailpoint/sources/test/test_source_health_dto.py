@@ -36,6 +36,7 @@ class TestSourceHealthDto(unittest.TestCase):
         if include_optional:
             return SourceHealthDto(
                 id = '2c91808568c529c60168cca6f90c1324',
+                external_id = '34340',
                 type = 'OpenLDAP - Direct',
                 name = 'Source1234',
                 org = 'denali-cjh',
@@ -44,7 +45,8 @@ class TestSourceHealthDto(unittest.TestCase):
                 hostname = 'megapod-useast1-secret-hostname.sailpoint.com',
                 pod = 'megapod-useast1',
                 iq_service_version = 'iqVersion123',
-                status = 'SOURCE_STATE_UNCHECKED_SOURCE'
+                status = 'SOURCE_STATE_UNCHECKED_SOURCE',
+                since = '2025-03-28T05:08:35.109Z'
             )
         else:
             return SourceHealthDto(

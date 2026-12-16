@@ -48,12 +48,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | bulk_approve_request_dto | [**BulkApproveRequestDTO**](../models/bulk-approve-request-dto) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted. The approvals are processed asynchronously. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -88,11 +88,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Post Bulk Approve Approvals
         new_bulk_approve_request_dto = BulkApproveRequestDto.from_json(bulk_approve_request_dto)
-        results = ApprovalsApi(api_client).approve_approval_in_bulk_v1(bulk_approve_request_dto=new_bulk_approve_request_dto)
+        ApprovalsApi(api_client).approve_approval_in_bulk_v1(bulk_approve_request_dto=new_bulk_approve_request_dto)
         # Below is a request that includes all optional parameters
-        # results = ApprovalsApi(api_client).approve_approval_in_bulk_v1(new_bulk_approve_request_dto)
-        print("The response of ApprovalsApi->approve_approval_in_bulk_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # ApprovalsApi(api_client).approve_approval_in_bulk_v1(new_bulk_approve_request_dto)
     except Exception as e:
         print("Exception when calling ApprovalsApi->approve_approval_in_bulk_v1: %s\n" % e)
 ```
@@ -249,12 +247,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | bulk_cancel_request_dto | [**BulkCancelRequestDTO**](../models/bulk-cancel-request-dto) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted. The approvals are processed asynchronously. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -285,11 +283,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Post Bulk Cancel Approvals
         new_bulk_cancel_request_dto = BulkCancelRequestDto.from_json(bulk_cancel_request_dto)
-        results = ApprovalsApi(api_client).cancel_approval_v1(bulk_cancel_request_dto=new_bulk_cancel_request_dto)
+        ApprovalsApi(api_client).cancel_approval_v1(bulk_cancel_request_dto=new_bulk_cancel_request_dto)
         # Below is a request that includes all optional parameters
-        # results = ApprovalsApi(api_client).cancel_approval_v1(new_bulk_cancel_request_dto)
-        print("The response of ApprovalsApi->cancel_approval_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # ApprovalsApi(api_client).cancel_approval_v1(new_bulk_cancel_request_dto)
     except Exception as e:
         print("Exception when calling ApprovalsApi->cancel_approval_v1: %s\n" % e)
 ```
@@ -581,12 +577,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | bulk_reassign_request_dto | [**BulkReassignRequestDTO**](../models/bulk-reassign-request-dto) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted. The approvals are processed asynchronously. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -619,11 +615,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Post Bulk Reassign Approvals
         new_bulk_reassign_request_dto = BulkReassignRequestDto.from_json(bulk_reassign_request_dto)
-        results = ApprovalsApi(api_client).move_approval_v1(bulk_reassign_request_dto=new_bulk_reassign_request_dto)
+        ApprovalsApi(api_client).move_approval_v1(bulk_reassign_request_dto=new_bulk_reassign_request_dto)
         # Below is a request that includes all optional parameters
-        # results = ApprovalsApi(api_client).move_approval_v1(new_bulk_reassign_request_dto)
-        print("The response of ApprovalsApi->move_approval_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # ApprovalsApi(api_client).move_approval_v1(new_bulk_reassign_request_dto)
     except Exception as e:
         print("Exception when calling ApprovalsApi->move_approval_v1: %s\n" % e)
 ```
@@ -684,7 +678,17 @@ with ApiClient(configuration) as api_client:
             "enabled" : true,
             "timeoutResult" : "EXPIRED"
           },
-          "requiresComment" : "ALL",
+          "teamsConfig" : {
+            "requesteeCompletedTemplateKey" : "DEFAULT",
+            "commentedTemplateKey" : "DEFAULT",
+            "reminderTemplateKey" : "DEFAULT",
+            "requesterEscalationTemplateKey" : "DEFAULT",
+            "timeoutTemplateKey" : "OFF",
+            "requesterCompletedTemplateKey" : "DEFAULT",
+            "approverEscalationTemplateKey" : "DEFAULT",
+            "reassignedTemplateKey" : "DEFAULT",
+            "assignedTemplateKey" : "DEFAULT"
+          },
           "cronTimezone" : {
             "offset" : "",
             "location" : "America/New_York"
@@ -699,28 +703,57 @@ with ApiClient(configuration) as api_client:
             "maxReminders" : 5,
             "enabled" : false
           },
+          "slackConfig" : {
+            "requesteeCompletedTemplateKey" : "DEFAULT",
+            "commentedTemplateKey" : "DEFAULT",
+            "reminderTemplateKey" : "DEFAULT",
+            "requesterEscalationTemplateKey" : "DEFAULT",
+            "timeoutTemplateKey" : "OFF",
+            "requesterCompletedTemplateKey" : "DEFAULT",
+            "approverEscalationTemplateKey" : "DEFAULT",
+            "reassignedTemplateKey" : "DEFAULT",
+            "assignedTemplateKey" : "DEFAULT"
+          },
+          "machineIdentityManagerAssignment" : "MACHINE_IDENTITY_OWNER",
+          "autoApprove" : "OFF",
+          "emailConfig" : {
+            "requesteeCompletedTemplateKey" : "DEFAULT",
+            "commentedTemplateKey" : "DEFAULT",
+            "reminderTemplateKey" : "DEFAULT",
+            "requesterEscalationTemplateKey" : "DEFAULT",
+            "timeoutTemplateKey" : "OFF",
+            "requesterCompletedTemplateKey" : "DEFAULT",
+            "approverEscalationTemplateKey" : "DEFAULT",
+            "reassignedTemplateKey" : "DEFAULT",
+            "assignedTemplateKey" : "DEFAULT"
+          },
+          "requiresComment" : "ALL",
+          "scope" : "DOMAIN_OBJECT",
           "circumventApprovalProcess" : false,
           "escalationConfig" : {
             "escalationCronSchedule" : "@every 72h",
             "escalationChain" : [ {
+              "tier" : 1,
               "identityType" : "IDENTITY",
               "identityId" : "fdfda352157d4cc79bb749953131b457"
             }, {
+              "tier" : 1,
               "identityType" : "IDENTITY",
               "identityId" : "fdfda352157d4cc79bb749953131b457"
             } ],
             "daysUntilFirstEscalation" : 2,
             "enabled" : true
           },
+          "id" : "2c91808568c529c60168cca6f90c1313",
           "serialChain" : [ {
+            "tier" : 1,
             "identityType" : "IDENTITY",
             "identityId" : "2c9180858090ea8801809a0465e829da"
           }, {
+            "tier" : 1,
             "identityType" : "IDENTITY",
             "identityId" : "2c9180858090ea8801809a0465e829da"
-          } ],
-          "machineIdentityManagerAssignment" : "MACHINE_IDENTITY_OWNER",
-          "autoApprove" : "OFF"
+          } ]
         }''' # ApprovalConfig | 
 
     try:
@@ -752,12 +785,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | bulk_reject_request_dto | [**BulkRejectRequestDTO**](../models/bulk-reject-request-dto) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted. The approvals are processed asynchronously. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -788,11 +821,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Post Bulk Reject Approvals
         new_bulk_reject_request_dto = BulkRejectRequestDto.from_json(bulk_reject_request_dto)
-        results = ApprovalsApi(api_client).reject_approval_in_bulk_v1(bulk_reject_request_dto=new_bulk_reject_request_dto)
+        ApprovalsApi(api_client).reject_approval_in_bulk_v1(bulk_reject_request_dto=new_bulk_reject_request_dto)
         # Below is a request that includes all optional parameters
-        # results = ApprovalsApi(api_client).reject_approval_in_bulk_v1(new_bulk_reject_request_dto)
-        print("The response of ApprovalsApi->reject_approval_in_bulk_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # ApprovalsApi(api_client).reject_approval_in_bulk_v1(new_bulk_reject_request_dto)
     except Exception as e:
         print("Exception when calling ApprovalsApi->reject_approval_in_bulk_v1: %s\n" % e)
 ```

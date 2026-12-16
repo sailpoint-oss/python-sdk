@@ -33,6 +33,7 @@ from sailpoint.auth_profile.exceptions import ApiException
 # import models into sdk package
 from sailpoint.auth_profile.models.array_inner import ArrayInner
 from sailpoint.auth_profile.models.auth_profile import AuthProfile
+from sailpoint.auth_profile.models.auth_profile_auth_configs_inner import AuthProfileAuthConfigsInner
 from sailpoint.auth_profile.models.auth_profile_summary import AuthProfileSummary
 from sailpoint.auth_profile.models.error_message_dto import ErrorMessageDto
 from sailpoint.auth_profile.models.error_response_dto import ErrorResponseDto

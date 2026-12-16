@@ -34,10 +34,11 @@ class RoleMiningEntitlement(BaseModel):
     identity_count: Optional[StrictInt] = Field(default=None, description="The number of identities with this entitlement in a role.", alias="identityCount")
     popularity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The % popularity of this entitlement in a role.")
     popularity_in_org: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The % popularity of this entitlement in the org.", alias="popularityInOrg")
+    privilege_level: Optional[StrictStr] = Field(default=None, description="The privilege level of the entitlement.", alias="privilegeLevel")
     source_id: Optional[StrictStr] = Field(default=None, description="The ID of the source/application.", alias="sourceId")
     activity_source_state: Optional[StrictStr] = Field(default=None, description="The status of activity data for the source.   Value is complete or notComplete.", alias="activitySourceState")
     source_usage_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The percentage of identities in the potential role that have usage of the source/application of this entitlement.", alias="sourceUsagePercent")
-    __properties: ClassVar[List[str]] = ["entitlementRef", "name", "applicationName", "identityCount", "popularity", "popularityInOrg", "sourceId", "activitySourceState", "sourceUsagePercent"]
+    __properties: ClassVar[List[str]] = ["entitlementRef", "name", "applicationName", "identityCount", "popularity", "popularityInOrg", "privilegeLevel", "sourceId", "activitySourceState", "sourceUsagePercent"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +82,11 @@ class RoleMiningEntitlement(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of entitlement_ref
         if self.entitlement_ref:
             _dict['entitlementRef'] = self.entitlement_ref.to_dict()
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
+
         # set to None if activity_source_state (nullable) is None
         # and model_fields_set contains the field
         if self.activity_source_state is None and "activity_source_state" in self.model_fields_set:
@@ -109,6 +115,7 @@ class RoleMiningEntitlement(BaseModel):
             "identityCount": obj.get("identityCount"),
             "popularity": obj.get("popularity"),
             "popularityInOrg": obj.get("popularityInOrg"),
+            "privilegeLevel": obj.get("privilegeLevel"),
             "sourceId": obj.get("sourceId"),
             "activitySourceState": obj.get("activitySourceState"),
             "sourceUsagePercent": obj.get("sourceUsagePercent")

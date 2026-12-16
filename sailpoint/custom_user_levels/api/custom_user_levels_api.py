@@ -22,7 +22,7 @@ from typing_extensions import Annotated
 from sailpoint.custom_user_levels.models.auth_user_levels_identity_count import AuthUserLevelsIdentityCount
 from sailpoint.custom_user_levels.models.auth_user_slim_response import AuthUserSlimResponse
 from sailpoint.custom_user_levels.models.hierarchical_right_set import HierarchicalRightSet
-from sailpoint.custom_user_levels.models.json_patch import JsonPatch
+from sailpoint.custom_user_levels.models.json_patch_operation import JsonPatchOperation
 from sailpoint.custom_user_levels.models.user_level_publish_summary import UserLevelPublishSummary
 from sailpoint.custom_user_levels.models.user_level_request import UserLevelRequest
 from sailpoint.custom_user_levels.models.user_level_summary_dto import UserLevelSummaryDTO
@@ -413,7 +413,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -490,7 +490,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -567,7 +567,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -706,7 +706,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -783,7 +783,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -860,7 +860,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2069,7 +2069,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2146,7 +2146,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2223,7 +2223,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2611,7 +2611,7 @@ class CustomUserLevelsApi:
     def update_user_level_v1(
         self,
         id: Annotated[StrictStr, Field(description="The unique identifier of the user level.")],
-        json_patch: Annotated[JsonPatch, Field(description="JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. ")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. ")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -2632,8 +2632,8 @@ class CustomUserLevelsApi:
 
         :param id: The unique identifier of the user level. (required)
         :type id: str
-        :param json_patch: JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2660,7 +2660,7 @@ class CustomUserLevelsApi:
 
         _param = self._update_user_level_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2673,7 +2673,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2692,7 +2692,7 @@ class CustomUserLevelsApi:
     def update_user_level_v1_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="The unique identifier of the user level.")],
-        json_patch: Annotated[JsonPatch, Field(description="JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. ")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. ")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -2713,8 +2713,8 @@ class CustomUserLevelsApi:
 
         :param id: The unique identifier of the user level. (required)
         :type id: str
-        :param json_patch: JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2741,7 +2741,7 @@ class CustomUserLevelsApi:
 
         _param = self._update_user_level_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2754,7 +2754,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2773,7 +2773,7 @@ class CustomUserLevelsApi:
     def update_user_level_v1_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="The unique identifier of the user level.")],
-        json_patch: Annotated[JsonPatch, Field(description="JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. ")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. ")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -2794,8 +2794,8 @@ class CustomUserLevelsApi:
 
         :param id: The unique identifier of the user level. (required)
         :type id: str
-        :param json_patch: JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  (required)
-        :type json_patch: JsonPatch
+        :param json_patch_operation: JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  (required)
+        :type json_patch_operation: List[JsonPatchOperation]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2822,7 +2822,7 @@ class CustomUserLevelsApi:
 
         _param = self._update_user_level_v1_serialize(
             id=id,
-            json_patch=json_patch,
+            json_patch_operation=json_patch_operation,
             x_sail_point_experimental=x_sail_point_experimental,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2835,7 +2835,7 @@ class CustomUserLevelsApi:
             '400': "ErrorResponseDto",
             '401': "ListUserLevelsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "PublishCustomUserLevelV1404Response",
             '429': "ListUserLevelsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2849,7 +2849,7 @@ class CustomUserLevelsApi:
     def _update_user_level_v1_serialize(
         self,
         id,
-        json_patch,
+        json_patch_operation,
         x_sail_point_experimental,
         _request_auth,
         _content_type,
@@ -2860,6 +2860,7 @@ class CustomUserLevelsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'JsonPatchOperation': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -2880,8 +2881,8 @@ class CustomUserLevelsApi:
             _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
         # process the form parameters
         # process the body parameter
-        if json_patch is not None:
-            _body_params = json_patch
+        if json_patch_operation is not None:
+            _body_params = json_patch_operation
 
 
         # set the HTTP header `Accept`

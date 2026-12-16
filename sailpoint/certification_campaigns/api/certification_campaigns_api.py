@@ -703,6 +703,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Campaign2",
             '202': "Campaign2",
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
@@ -775,6 +776,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Campaign2",
             '202': "Campaign2",
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
@@ -847,6 +849,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Campaign2",
             '202': "Campaign2",
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
@@ -1509,7 +1512,7 @@ class CertificationCampaignsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Delete campaigns
 
         Use this API to delete certification campaigns whose IDs are specified in the provided list of campaign IDs. 
@@ -1547,7 +1550,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
@@ -1582,7 +1585,7 @@ class CertificationCampaignsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Delete campaigns
 
         Use this API to delete certification campaigns whose IDs are specified in the provided list of campaign IDs. 
@@ -1620,7 +1623,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
@@ -1693,7 +1696,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
@@ -2216,7 +2219,7 @@ class CertificationCampaignsApi:
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetActiveCampaignsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2301,7 +2304,7 @@ class CertificationCampaignsApi:
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetActiveCampaignsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2386,7 +2389,7 @@ class CertificationCampaignsApi:
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetActiveCampaignsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -5705,7 +5708,7 @@ class CertificationCampaignsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Run campaign report
 
         Use this API to run a report for a certification campaign. 
@@ -5746,7 +5749,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
@@ -5782,7 +5785,7 @@ class CertificationCampaignsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Run campaign report
 
         Use this API to run a report for a certification campaign. 
@@ -5823,7 +5826,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",
@@ -5900,7 +5903,7 @@ class CertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetActiveCampaignsV1401Response",
             '403': "ErrorResponseDto",

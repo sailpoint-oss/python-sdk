@@ -32,7 +32,7 @@ class TemplateTeams(BaseModel):
     key: Optional[StrictStr] = Field(default=None, description="The template key")
     title: Optional[StrictStr] = Field(default=None, description="The title of the Teams message")
     text: Optional[StrictStr] = Field(default=None, description="The main text content of the Teams message")
-    message_json: Optional[StrictStr] = Field(default=None, description="JSON string of the Teams adaptive card", alias="messageJSON")
+    message_json: Optional[StrictStr] = Field(default=None, description="JSON string (a Velocity template) of the Teams adaptive card", alias="messageJson")
     is_subscription: Optional[StrictBool] = Field(default=False, description="Whether this is a subscription notification", alias="isSubscription")
     approval_id: Optional[StrictStr] = Field(default=None, description="The approval request ID", alias="approvalId")
     request_id: Optional[StrictStr] = Field(default=None, description="The request ID", alias="requestId")
@@ -40,7 +40,7 @@ class TemplateTeams(BaseModel):
     notification_type: Optional[StrictStr] = Field(default=None, description="The type of notification", alias="notificationType")
     auto_approval_data: Optional[TemplateSlackAutoApprovalData] = Field(default=None, alias="autoApprovalData")
     custom_fields: Optional[TemplateSlackCustomFields] = Field(default=None, alias="customFields")
-    __properties: ClassVar[List[str]] = ["key", "title", "text", "messageJSON", "isSubscription", "approvalId", "requestId", "requestedById", "notificationType", "autoApprovalData", "customFields"]
+    __properties: ClassVar[List[str]] = ["key", "title", "text", "messageJson", "isSubscription", "approvalId", "requestId", "requestedById", "notificationType", "autoApprovalData", "customFields"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,7 +100,7 @@ class TemplateTeams(BaseModel):
         # set to None if message_json (nullable) is None
         # and model_fields_set contains the field
         if self.message_json is None and "message_json" in self.model_fields_set:
-            _dict['messageJSON'] = None
+            _dict['messageJson'] = None
 
         # set to None if is_subscription (nullable) is None
         # and model_fields_set contains the field
@@ -152,7 +152,7 @@ class TemplateTeams(BaseModel):
             "key": obj.get("key"),
             "title": obj.get("title"),
             "text": obj.get("text"),
-            "messageJSON": obj.get("messageJSON"),
+            "messageJson": obj.get("messageJson"),
             "isSubscription": obj.get("isSubscription") if obj.get("isSubscription") is not None else False,
             "approvalId": obj.get("approvalId"),
             "requestId": obj.get("requestId"),

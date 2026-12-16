@@ -32,8 +32,9 @@ class Expression(BaseModel):
     operator: Optional[StrictStr] = Field(default=None, description="Operator for the expression")
     attribute: Optional[StrictStr] = Field(default=None, description="Name for the attribute")
     value: Optional[Value] = None
+    metadata: Optional[ExpressionMetadata] = None
     children: Optional[List[ExpressionChildrenInner]] = Field(default=None, description="List of expressions")
-    __properties: ClassVar[List[str]] = ["operator", "attribute", "value", "children"]
+    __properties: ClassVar[List[str]] = ["operator", "attribute", "value", "metadata", "children"]
 
     @field_validator('operator')
     def operator_validate_enum(cls, value):
@@ -87,6 +88,9 @@ class Expression(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of value
         if self.value:
             _dict['value'] = self.value.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of metadata
+        if self.metadata:
+            _dict['metadata'] = self.metadata.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
         if self.children:
@@ -103,6 +107,11 @@ class Expression(BaseModel):
         # and model_fields_set contains the field
         if self.value is None and "value" in self.model_fields_set:
             _dict['value'] = None
+
+        # set to None if metadata (nullable) is None
+        # and model_fields_set contains the field
+        if self.metadata is None and "metadata" in self.model_fields_set:
+            _dict['metadata'] = None
 
         # set to None if children (nullable) is None
         # and model_fields_set contains the field
@@ -124,8 +133,12 @@ class Expression(BaseModel):
             "operator": obj.get("operator"),
             "attribute": obj.get("attribute"),
             "value": Value.from_dict(obj["value"]) if obj.get("value") is not None else None,
+            "metadata": ExpressionMetadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
             "children": [ExpressionChildrenInner.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None
         })
         return _obj
 
+from sailpoint.data_segmentation.models.expression_metadata import ExpressionMetadata
+# TODO: Rewrite to not use raise_errors
+Expression.model_rebuild(raise_errors=False)
 

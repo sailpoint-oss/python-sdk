@@ -15,6 +15,7 @@
 
 # import models into model package
 from sailpoint.managed_clients.models.array_inner import ArrayInner
+from sailpoint.managed_clients.models.deployed_process import DeployedProcess
 from sailpoint.managed_clients.models.error_message_dto import ErrorMessageDto
 from sailpoint.managed_clients.models.error_response_dto import ErrorResponseDto
 from sailpoint.managed_clients.models.get_managed_clients_v1401_response import GetManagedClientsV1401Response

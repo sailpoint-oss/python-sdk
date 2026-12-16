@@ -35,7 +35,7 @@ class RequestabilityForRole(BaseModel):
     reauthorization_required: Optional[StrictBool] = Field(default=False, description="Indicates whether reauthorization is required for the request.", alias="reauthorizationRequired")
     require_end_date: Optional[StrictBool] = Field(default=False, description="Indicates whether the requester of the containing object must provide access end date.", alias="requireEndDate")
     max_permitted_access_duration: Optional[AccessDuration] = Field(default=None, alias="maxPermittedAccessDuration")
-    approval_schemes: Optional[List[ApprovalSchemeForRole]] = Field(default=None, description="List describing the steps in approving the request", alias="approvalSchemes")
+    approval_schemes: Optional[List[ApprovalSchemeForRole]] = Field(default=None, description="List describing the steps in approving the request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.", alias="approvalSchemes")
     dimension_schema: Optional[DimensionSchema] = Field(default=None, alias="dimensionSchema")
     form_definition_id: Optional[StrictStr] = Field(default=None, description="The ID of the form definition used for the access request. If specified, the form is presented to the requester during the access request process.", alias="formDefinitionId")
     __properties: ClassVar[List[str]] = ["commentsRequired", "denialCommentsRequired", "reauthorizationRequired", "requireEndDate", "maxPermittedAccessDuration", "approvalSchemes", "dimensionSchema", "formDefinitionId"]
@@ -111,6 +111,11 @@ class RequestabilityForRole(BaseModel):
         # and model_fields_set contains the field
         if self.max_permitted_access_duration is None and "max_permitted_access_duration" in self.model_fields_set:
             _dict['maxPermittedAccessDuration'] = None
+
+        # set to None if approval_schemes (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval_schemes is None and "approval_schemes" in self.model_fields_set:
+            _dict['approvalSchemes'] = None
 
         # set to None if form_definition_id (nullable) is None
         # and model_fields_set contains the field

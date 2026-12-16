@@ -36,7 +36,8 @@ Name | Type | Description | Notes
 **segments** | **[]str** | List of IDs of segments, if any, to which this Entitlement is assigned. | [optional] 
 **direct_permissions** | [**[]PermissionDTO**](permission-dto) |  | [optional] 
 **tags** | **[]str** | List of tags assigned to the entitlement | [optional] 
-**privilege_level** | [**AccessProfileEntitlementPrivilegeLevel**](access-profile-entitlement-privilege-level) |  | [optional] 
+**privilege_level** | [**EntitlementPrivilegeLevel**](entitlement-privilege-level) | Privilege level of the entitlement. Read-only. It is null when no privilege level is set. | [optional] [readonly] 
+**jit** | **bool** | Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available. | [optional] [default to False]
 }
 
 ## Example
@@ -96,7 +97,13 @@ direct_permissions=[
                         target = 'SYS.GV_$TRANSACTION', )
                     ],
 tags=["tag1","tag2"],
-privilege_level=
+privilege_level=sailpoint.access_profiles.models.entitlement_privilege_level.Entitlement Privilege Level(
+                    direct = 'HIGH', 
+                    set_by = 'SAILPOINT_MIGRATION', 
+                    set_by_type = 'OVERRIDE', 
+                    inherited = 'LOW', 
+                    effective = 'HIGH', ),
+jit=False
 )
 
 ```

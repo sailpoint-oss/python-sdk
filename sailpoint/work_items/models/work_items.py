@@ -22,10 +22,10 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from sailpoint.work_items.models.approval_item_details import ApprovalItemDetails
+from sailpoint.work_items.models.form_details import FormDetails
 from sailpoint.work_items.models.remediation_item_details import RemediationItemDetails
 from sailpoint.work_items.models.work_item_state_manual_work_items import WorkItemStateManualWorkItems
 from sailpoint.work_items.models.work_item_type_manual_work_items import WorkItemTypeManualWorkItems
-from sailpoint.work_items.models.work_items_form import WorkItemsForm
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -48,7 +48,7 @@ class WorkItems(BaseModel):
     name: Optional[StrictStr] = Field(default=None, description="The work item name")
     completed: Optional[datetime] = Field(default=None, description="The time at which the work item completed")
     num_items: Optional[StrictInt] = Field(default=None, description="The number of items in the work item", alias="numItems")
-    form: Optional[WorkItemsForm] = None
+    form: Optional[FormDetails] = None
     errors: Optional[List[StrictStr]] = Field(default=None, description="An array of errors that ocurred during the work item")
     __properties: ClassVar[List[str]] = ["id", "requesterId", "requesterDisplayName", "ownerId", "ownerName", "created", "modified", "description", "state", "type", "remediationItems", "approvalItems", "name", "completed", "numItems", "form", "errors"]
 
@@ -153,6 +153,11 @@ class WorkItems(BaseModel):
         if self.num_items is None and "num_items" in self.model_fields_set:
             _dict['numItems'] = None
 
+        # set to None if form (nullable) is None
+        # and model_fields_set contains the field
+        if self.form is None and "form" in self.model_fields_set:
+            _dict['form'] = None
+
         return _dict
 
     @classmethod
@@ -180,7 +185,7 @@ class WorkItems(BaseModel):
             "name": obj.get("name"),
             "completed": obj.get("completed"),
             "numItems": obj.get("numItems"),
-            "form": WorkItemsForm.from_dict(obj["form"]) if obj.get("form") is not None else None,
+            "form": FormDetails.from_dict(obj["form"]) if obj.get("form") is not None else None,
             "errors": obj.get("errors")
         })
         return _obj

@@ -43,9 +43,11 @@ class TestRoleMembershipSelector(unittest.TestCase):
                         property = 'attribute.email', 
                         source_id = '2c9180867427f3a301745aec18211519', ), 
                     string_value = 'carlee.cert1c9f9b6fd@mailinator.com', 
+                    values = ["Engineering","Product"], 
                     children = [
                         sailpoint.roles.models.role_criteria_level2.RoleCriteriaLevel2(
-                            string_value = 'carlee.cert1c9f9b6fd@mailinator.com', )
+                            string_value = 'carlee.cert1c9f9b6fd@mailinator.com', 
+                            values = ["Engineering","Product"], )
                         ], ),
                 identities = [
                     sailpoint.roles.models.role_membership_identity.RoleMembershipIdentity(

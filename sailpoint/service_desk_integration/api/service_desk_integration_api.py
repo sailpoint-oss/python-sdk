@@ -670,7 +670,7 @@ class ServiceDeskIntegrationApi:
             '400': "ErrorResponseDto",
             '401': "GetServiceDeskIntegrationsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetServiceDeskIntegrationsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -743,7 +743,7 @@ class ServiceDeskIntegrationApi:
             '400': "ErrorResponseDto",
             '401': "GetServiceDeskIntegrationsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetServiceDeskIntegrationsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -816,7 +816,7 @@ class ServiceDeskIntegrationApi:
             '400': "ErrorResponseDto",
             '401': "GetServiceDeskIntegrationsV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': None,
             '429': "GetServiceDeskIntegrationsV1429Response",
             '500': "ErrorResponseDto",
         }

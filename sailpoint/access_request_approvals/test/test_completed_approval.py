@@ -64,7 +64,13 @@ class TestCompletedApproval(unittest.TestCase):
                     description = 'Access to research information, lab results, and schematics', 
                     type = 'ROLE', ),
                 requester_comment = None,
-                reviewer_comment = None,
+                reviewer_comment = sailpoint.access_request_approvals.models.comment_dto.Comment Dto(
+                    comment = 'This is a comment.', 
+                    created = '2017-07-11T18:45:37.098Z', 
+                    author = sailpoint.access_request_approvals.models.comment_dto_author.CommentDto_author(
+                        type = 'IDENTITY', 
+                        id = '2c9180847e25f377017e2ae8cae4650b', 
+                        name = 'john.doe', ), ),
                 previous_reviewers_comments = [
                     sailpoint.access_request_approvals.models.comment_dto.Comment Dto(
                         comment = 'This is a comment.', 
@@ -89,7 +95,7 @@ class TestCompletedApproval(unittest.TestCase):
                 remove_date_update_requested = True,
                 current_remove_date = '2020-07-11T00:00Z',
                 start_date = '2020-07-11T00:00Z',
-                start_update_requested = True,
+                start_date_update_requested = True,
                 current_start_date = '2020-07-11T00:00Z',
                 sod_violation_context = sailpoint.access_request_approvals.models.sod_violation_context_check_completed.Sod Violation Context Check Completed(
                     state = 'SUCCESS', 
@@ -143,7 +149,20 @@ class TestCompletedApproval(unittest.TestCase):
                 jit_details = [
                     { }
                     ],
-                form = None
+                form = None,
+                privileged = 'true',
+                assignment_context = sailpoint.access_request_approvals.models.pending_approval_assignment_context.PendingApproval_assignmentContext(
+                    requested = sailpoint.access_request_approvals.models.access_request_context.Access Request Context(
+                        context_attributes = [
+                            sailpoint.access_request_approvals.models.context_attribute_dto.Context Attribute Dto(
+                                attribute = 'location', 
+                                value = Austin, 
+                                derived = False, )
+                            ], ), 
+                    matched = [
+                        { }
+                        ], 
+                    computed_date = 'Wed Feb 14 10:58:42', )
             )
         else:
             return CompletedApproval(

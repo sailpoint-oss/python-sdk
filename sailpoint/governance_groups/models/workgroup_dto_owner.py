@@ -31,7 +31,7 @@ class WorkgroupDtoOwner(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="Owner's identity ID.")
     name: Optional[StrictStr] = Field(default=None, description="Owner's name.")
     display_name: Optional[StrictStr] = Field(default=None, description="The display name of the identity", alias="displayName")
-    email_address: Optional[StrictStr] = Field(default=None, description="The primary email address of the identity", alias="emailAddress")
+    email_address: Optional[StrictStr] = Field(default=None, description="The primary email address of the identity. `null` when the identity has no email address.", alias="emailAddress")
     __properties: ClassVar[List[str]] = ["type", "id", "name", "displayName", "emailAddress"]
 
     @field_validator('type')
@@ -87,6 +87,11 @@ class WorkgroupDtoOwner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if email_address (nullable) is None
+        # and model_fields_set contains the field
+        if self.email_address is None and "email_address" in self.model_fields_set:
+            _dict['emailAddress'] = None
+
         return _dict
 
     @classmethod

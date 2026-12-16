@@ -22,7 +22,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.segments.models.owner_reference_segments import OwnerReferenceSegments
-from sailpoint.segments.models.segment_visibility_criteria import SegmentVisibilityCriteria
+from sailpoint.segments.models.visibility_criteria import VisibilityCriteria
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -36,7 +36,7 @@ class Segment(BaseModel):
     modified: Optional[datetime] = Field(default=None, description="The time when the segment is modified.")
     description: Optional[StrictStr] = Field(default=None, description="The segment's optional description.")
     owner: Optional[OwnerReferenceSegments] = None
-    visibility_criteria: Optional[SegmentVisibilityCriteria] = Field(default=None, alias="visibilityCriteria")
+    visibility_criteria: Optional[VisibilityCriteria] = Field(default=None, alias="visibilityCriteria")
     active: Optional[StrictBool] = Field(default=False, description="This boolean indicates whether the segment is currently active. Inactive segments have no effect.")
     __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "owner", "visibilityCriteria", "active"]
 
@@ -90,6 +90,11 @@ class Segment(BaseModel):
         if self.owner is None and "owner" in self.model_fields_set:
             _dict['owner'] = None
 
+        # set to None if visibility_criteria (nullable) is None
+        # and model_fields_set contains the field
+        if self.visibility_criteria is None and "visibility_criteria" in self.model_fields_set:
+            _dict['visibilityCriteria'] = None
+
         return _dict
 
     @classmethod
@@ -108,7 +113,7 @@ class Segment(BaseModel):
             "modified": obj.get("modified"),
             "description": obj.get("description"),
             "owner": OwnerReferenceSegments.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
-            "visibilityCriteria": SegmentVisibilityCriteria.from_dict(obj["visibilityCriteria"]) if obj.get("visibilityCriteria") is not None else None,
+            "visibilityCriteria": VisibilityCriteria.from_dict(obj["visibilityCriteria"]) if obj.get("visibilityCriteria") is not None else None,
             "active": obj.get("active") if obj.get("active") is not None else False
         })
         return _obj

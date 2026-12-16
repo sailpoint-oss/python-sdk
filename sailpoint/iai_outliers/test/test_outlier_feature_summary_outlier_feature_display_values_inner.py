@@ -37,9 +37,7 @@ class TestOutlierFeatureSummaryOutlierFeatureDisplayValuesInner(unittest.TestCas
             return OutlierFeatureSummaryOutlierFeatureDisplayValuesInner(
                 display_name = 'Aliza Chris',
                 value = '55',
-                value_type = sailpoint.iai_outliers.models.outlier_value_type.OutlierValueType(
-                    name = 'INTEGER', 
-                    ordinal = 0, )
+                value_type = 'INTEGER'
             )
         else:
             return OutlierFeatureSummaryOutlierFeatureDisplayValuesInner(

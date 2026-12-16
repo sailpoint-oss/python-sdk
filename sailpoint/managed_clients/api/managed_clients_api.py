@@ -390,6 +390,7 @@ class ManagedClientsApi:
             '400': "ErrorResponseDto",
             '401': "GetManagedClientsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetManagedClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -462,6 +463,7 @@ class ManagedClientsApi:
             '400': "ErrorResponseDto",
             '401': "GetManagedClientsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetManagedClientsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -534,6 +536,7 @@ class ManagedClientsApi:
             '400': "ErrorResponseDto",
             '401': "GetManagedClientsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetManagedClientsV1429Response",
             '500': "ErrorResponseDto",
         }

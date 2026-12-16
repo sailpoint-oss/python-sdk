@@ -19,7 +19,8 @@ import json
 import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.sources.models.schedule3_config import Schedule3Config
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,13 +30,14 @@ class Schedule3(BaseModel):
     """ # noqa: E501
     type: StrictStr = Field(description="The type of the Schedule.")
     cron_expression: StrictStr = Field(description="The cron expression of the schedule.", alias="cronExpression")
-    __properties: ClassVar[List[str]] = ["type", "cronExpression"]
+    config: Optional[Schedule3Config] = None
+    __properties: ClassVar[List[str]] = ["type", "cronExpression", "config"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['ACCOUNT_AGGREGATION', 'GROUP_AGGREGATION']):
-            warnings.warn(f"must be one of enum values ('ACCOUNT_AGGREGATION', 'GROUP_AGGREGATION') unknown value: {value}")
+        if value not in set(['ACCOUNT_AGGREGATION', 'GROUP_AGGREGATION', 'APP_DISCOVERY', 'AI_AGENT_AGGREGATION', 'APPLICATION_DISCOVERY', 'MACHINE_IDENTITY_AGGREGATION']):
+            warnings.warn(f"must be one of enum values ('ACCOUNT_AGGREGATION', 'GROUP_AGGREGATION', 'APP_DISCOVERY', 'AI_AGENT_AGGREGATION', 'APPLICATION_DISCOVERY', 'MACHINE_IDENTITY_AGGREGATION') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -77,6 +79,14 @@ class Schedule3(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of config
+        if self.config:
+            _dict['config'] = self.config.to_dict()
+        # set to None if config (nullable) is None
+        # and model_fields_set contains the field
+        if self.config is None and "config" in self.model_fields_set:
+            _dict['config'] = None
+
         return _dict
 
     @classmethod
@@ -90,7 +100,8 @@ class Schedule3(BaseModel):
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
-            "cronExpression": obj.get("cronExpression")
+            "cronExpression": obj.get("cronExpression"),
+            "config": Schedule3Config.from_dict(obj["config"]) if obj.get("config") is not None else None
         })
         return _obj
 

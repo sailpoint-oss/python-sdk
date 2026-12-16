@@ -17,7 +17,9 @@
 from sailpoint.sod_policies.models.access_criteria import AccessCriteria
 from sailpoint.sod_policies.models.access_criteria_criteria_list_inner import AccessCriteriaCriteriaListInner
 from sailpoint.sod_policies.models.array_inner import ArrayInner
+from sailpoint.sod_policies.models.base_reference_dto import BaseReferenceDto
 from sailpoint.sod_policies.models.conflicting_access_criteria import ConflictingAccessCriteria
+from sailpoint.sod_policies.models.dto_type import DtoType
 from sailpoint.sod_policies.models.error_message_dto import ErrorMessageDto
 from sailpoint.sod_policies.models.error_response_dto import ErrorResponseDto
 from sailpoint.sod_policies.models.json_patch_operation import JsonPatchOperation
@@ -36,6 +38,7 @@ from sailpoint.sod_policies.models.selector import Selector
 from sailpoint.sod_policies.models.selector_type import SelectorType
 from sailpoint.sod_policies.models.sod_policy import SodPolicy
 from sailpoint.sod_policies.models.sod_policy_allowed_controls_inner import SodPolicyAllowedControlsInner
+from sailpoint.sod_policies.models.sod_policy_creator_ref import SodPolicyCreatorRef
 from sailpoint.sod_policies.models.sod_policy_owner_ref import SodPolicyOwnerRef
 from sailpoint.sod_policies.models.sod_policy_schedule import SodPolicySchedule
 from sailpoint.sod_policies.models.sod_policy_secondary_owner_refs_inner import SodPolicySecondaryOwnerRefsInner

@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **request_on_behalf_of_config** | [**RequestOnBehalfOfConfig**](request-on-behalf-of-config) |  | [optional] 
 **approval_reminder_and_escalation_config** | [**ApprovalReminderAndEscalationConfig**](approval-reminder-and-escalation-config) |  | [optional] 
 **entitlement_request_config** | [**EntitlementRequestConfig**](entitlement-request-config) |  | [optional] 
+**gov_group_visibility_enabled** | **bool** | If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed. | [optional] [default to False]
+**fallback_access_duration_in_days** | **int** | Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set. | [optional] 
 }
 
 ## Example
@@ -48,21 +50,13 @@ approval_reminder_and_escalation_config=sailpoint.access_requests.models.approva
                         name = 'Alison Ferguso', 
                         email = 'alison.ferguso@identitysoon.com', ), ),
 entitlement_request_config=sailpoint.access_requests.models.entitlement_request_config.Entitlement Request Config(
-                    access_request_config = sailpoint.access_requests.models.entitlement_access_request_config.Entitlement Access Request Config(
-                        approval_schemes = [
-                            sailpoint.access_requests.models.entitlement_approval_scheme.Entitlement Approval Scheme(
-                                approver_type = 'GOVERNANCE_GROUP', 
-                                approver_id = 'e3eab852-8315-467f-9de7-70eda97f63c8', )
-                            ], 
-                        request_comment_required = True, 
-                        denial_comment_required = False, 
-                        reauthorization_required = False, 
-                        require_end_date = True, 
-                        max_permitted_access_duration = sailpoint.access_requests.models.entitlement_access_request_config_max_permitted_access_duration.EntitlementAccessRequestConfig_maxPermittedAccessDuration(
-                            value = 5, 
-                            time_unit = 'DAYS', ), 
-                        form_definition_id = '78258e80-e9e2-4e1a-a11f-ce0b7c62f25d', ), 
-                    revocation_request_config = sailpoint.access_requests.models.entitlement_revocation_request_config.Entitlement Revocation Request Config(), )
+                    allow_entitlement_request = True, 
+                    request_comments_required = False, 
+                    denied_comments_required = False, 
+                    grant_request_approval_schemes = 'sourceOwner', 
+                    revoke_request_approval_schemes = 'sourceOwner', ),
+gov_group_visibility_enabled=True,
+fallback_access_duration_in_days=30
 )
 
 ```

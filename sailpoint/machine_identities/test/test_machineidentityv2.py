@@ -83,7 +83,17 @@ class TestMachineidentityv2(unittest.TestCase):
                 entro_id = '117923dfeaaf4a1ab09b6252ea369e44',
                 insights = ["Sanctioned Service Access"],
                 session_count = 152,
-                suspicious_session_count = 22
+                suspicious_session_count = 22,
+                pending_lifecycle_action = sailpoint.machine_identities.models.machine_identity_v2_pending_lifecycle_action.Machine_Identity_V2_pendingLifecycleAction(
+                    request_id = '8fc9a1e8-3f17-4a69-983f-bc9ca202f675', 
+                    status = 'PROVISIONING', 
+                    action = 'BLOCK', ),
+                is_plugin_installed = True,
+                kind = 'installation',
+                installed_at = '2026-05-01T10:15:30Z',
+                started_at = '2026-05-01T10:15:30Z',
+                last_seen = '2026-05-02T08:00Z',
+                privilege_level = 'HIGH'
             )
         else:
             return Machineidentityv2(

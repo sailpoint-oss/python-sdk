@@ -28,7 +28,7 @@ class AuthProfileSummary(BaseModel):
     AuthProfileSummary
     """ # noqa: E501
     tenant: Optional[StrictStr] = Field(default=None, description="Tenant name.")
-    id: Optional[StrictStr] = Field(default=None, description="Identity ID.")
+    id: Optional[StrictStr] = Field(default=None, description="ID of the Authentication Profile.")
     __properties: ClassVar[List[str]] = ["tenant", "id"]
 
     model_config = ConfigDict(

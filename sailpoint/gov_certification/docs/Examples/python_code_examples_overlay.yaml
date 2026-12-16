@@ -363,11 +363,9 @@
           try:
               # Delete Campaigns
               new_campaigns_delete_request = CampaignsDeleteRequest.from_json(campaigns_delete_request)
-              results = NextGenerationCertificationCampaignsApi(api_client).delete_gov_certification_campaigns_v1(campaigns_delete_request=new_campaigns_delete_request)
+              NextGenerationCertificationCampaignsApi(api_client).delete_gov_certification_campaigns_v1(campaigns_delete_request=new_campaigns_delete_request)
               # Below is a request that includes all optional parameters
-              # results = NextGenerationCertificationCampaignsApi(api_client).delete_gov_certification_campaigns_v1(new_campaigns_delete_request, x_sail_point_experimental)
-              print("The response of NextGenerationCertificationCampaignsApi->delete_gov_certification_campaigns_v1:\n")
-              print(results.model_dump_json(by_alias=True, indent=4))
+              # NextGenerationCertificationCampaignsApi(api_client).delete_gov_certification_campaigns_v1(new_campaigns_delete_request, x_sail_point_experimental)
           except Exception as e:
               print("Exception when calling NextGenerationCertificationCampaignsApi->delete_gov_certification_campaigns_v1: %s\n" % e)
 - path: /certification-campaigns/v1/certifications/{certificationId}/access-summaries/{type}

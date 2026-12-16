@@ -19,11 +19,12 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from sailpoint.machine_identities.models.business_application_ref import BusinessApplicationRef
 from sailpoint.machine_identities.models.machine_identity_owners_v2 import MachineIdentityOwnersV2
+from sailpoint.machine_identities.models.machine_identity_v2_pending_lifecycle_action import MachineIdentityV2PendingLifecycleAction
 from sailpoint.machine_identities.models.machine_identity_v2_risk import MachineIdentityV2Risk
 from sailpoint.machine_identities.models.machine_identity_v2_source import MachineIdentityV2Source
 from sailpoint.machine_identities.models.resource_v2 import ResourceV2
@@ -42,17 +43,17 @@ class Machineidentityv2(BaseModel):
     modified: Optional[datetime] = Field(default=None, description="Last modification date of the Object")
     description: Optional[StrictStr] = Field(default=None, description="Description of the machine identity.")
     attributes: Optional[Dict[str, Any]] = Field(default=None, description="A map of custom machine identity attributes.")
-    connector_attributes: Optional[Dict[str, Any]] = Field(default=None, description="A map of attributes sourced from the connector during aggregation.", alias="connectorAttributes")
+    connector_attributes: Optional[Dict[str, Any]] = Field(default=None, description="A map of attributes sourced from the connector during aggregation. Null when connector attributes are not returned separately from `attributes`, or when the machine identity was created manually.", alias="connectorAttributes")
     manually_edited: Optional[StrictBool] = Field(default=False, description="Indicates if the machine identity has been manually edited.", alias="manuallyEdited")
     manually_created: Optional[StrictBool] = Field(default=False, description="Indicates if the machine identity has been manually created.", alias="manuallyCreated")
     owners: Optional[MachineIdentityOwnersV2] = None
     subtype: Optional[StrictStr] = Field(default=None, description="The subtype value associated to the machine identity.")
     source_id: Optional[StrictStr] = Field(default=None, description="The source id associated to the machine identity.", alias="sourceId")
-    uuid: Optional[StrictStr] = Field(default=None, description="The UUID associated to the machine identity directly aggregated from a source.")
+    uuid: Optional[StrictStr] = Field(default=None, description="The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.")
     native_identity: Optional[StrictStr] = Field(default=None, description="The native identity associated to the machine identity directly aggregated from a source.", alias="nativeIdentity")
-    dataset_id: Optional[StrictStr] = Field(default=None, description="The dataset id associated to the source from which the identity was retrieved.", alias="datasetId")
-    environment: Optional[StrictStr] = Field(default=None, description="The environment the machine identity belongs to.")
-    exists_on_source: Optional[StrictStr] = Field(default=None, description="Indicates whether the machine identity still exists on the source.", alias="existsOnSource")
+    dataset_id: Optional[StrictStr] = Field(default=None, description="The dataset id associated to the source from which the identity was retrieved. Null for machine identities that were created manually.", alias="datasetId")
+    environment: Optional[StrictStr] = Field(default=None, description="The environment the machine identity belongs to. Null when the environment is not known.")
+    exists_on_source: Optional[StrictStr] = Field(default=None, description="Indicates whether the machine identity still exists on the source. Manually created machine identities return `FALSE`.", alias="existsOnSource")
     status: Optional[StrictStr] = Field(default=None, description="Operational status read from stored attributes.status; null when absent.")
     resource: Optional[ResourceV2] = None
     source: Optional[MachineIdentityV2Source] = None
@@ -64,7 +65,34 @@ class Machineidentityv2(BaseModel):
     insights: Optional[List[StrictStr]] = Field(default=None, description="Entro insights. Null means not Entro-correlated; an empty array means enriched with no insights. Read-only; written only by aggregation. Filter matches a whole element, not a substring.")
     session_count: Optional[StrictInt] = Field(default=None, description="Entro session count. Null means not Entro-correlated and is not the same as 0. Read-only; written only by aggregation.", alias="sessionCount")
     suspicious_session_count: Optional[StrictInt] = Field(default=None, description="Entro suspicious session count. Null means not Entro-correlated and is not the same as 0. Read-only; written only by aggregation.", alias="suspiciousSessionCount")
-    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "attributes", "connectorAttributes", "manuallyEdited", "manuallyCreated", "owners", "subtype", "sourceId", "uuid", "nativeIdentity", "datasetId", "environment", "existsOnSource", "status", "resource", "source", "userEntitlements", "businessApplicationRefs", "effectiveSanctionedStatus", "risk", "entroId", "insights", "sessionCount", "suspiciousSessionCount"]
+    pending_lifecycle_action: Optional[MachineIdentityV2PendingLifecycleAction] = Field(default=None, alias="pendingLifecycleAction")
+    is_plugin_installed: Optional[StrictBool] = Field(default=False, description="Indicates whether the agent plugin is installed. Null when the value is not known. Read-only; written only by aggregation.", alias="isPluginInstalled")
+    kind: Optional[StrictStr] = Field(default=None, description="The kind of endpoint agent. Set only for AI agents; null for other subtypes and when the source does not report a known kind.")
+    installed_at: Optional[StrictStr] = Field(default=None, description="Install time of an `installation` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes.", alias="installedAt")
+    started_at: Optional[StrictStr] = Field(default=None, description="Start time of a `process` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes.", alias="startedAt")
+    last_seen: Optional[datetime] = Field(default=None, description="Last time the AI agent was seen on the endpoint, in UTC. Set only for AI agents; null when the source does not report it.", alias="lastSeen")
+    privilege_level: Optional[StrictStr] = Field(default=None, description="Privilege level of the machine identity. Null when no privilege level is known.", alias="privilegeLevel")
+    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "attributes", "connectorAttributes", "manuallyEdited", "manuallyCreated", "owners", "subtype", "sourceId", "uuid", "nativeIdentity", "datasetId", "environment", "existsOnSource", "status", "resource", "source", "userEntitlements", "businessApplicationRefs", "effectiveSanctionedStatus", "risk", "entroId", "insights", "sessionCount", "suspiciousSessionCount", "pendingLifecycleAction", "isPluginInstalled", "kind", "installedAt", "startedAt", "lastSeen", "privilegeLevel"]
+
+    @field_validator('exists_on_source')
+    def exists_on_source_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['TRUE', 'FALSE', 'NOT_APPLICABLE']):
+            warnings.warn(f"must be one of enum values ('TRUE', 'FALSE', 'NOT_APPLICABLE') unknown value: {value}")
+        return value
+
+    @field_validator('kind')
+    def kind_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['installation', 'process']):
+            warnings.warn(f"must be one of enum values ('installation', 'process') unknown value: {value}")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -104,16 +132,30 @@ class Machineidentityv2(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "created",
             "modified",
+            "exists_on_source",
             "effective_sanctioned_status",
             "entro_id",
             "insights",
             "session_count",
             "suspicious_session_count",
+            "is_plugin_installed",
+            "kind",
+            "installed_at",
+            "started_at",
+            "last_seen",
+            "privilege_level",
         ])
 
         _dict = self.model_dump(
@@ -147,15 +189,53 @@ class Machineidentityv2(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of risk
         if self.risk:
             _dict['risk'] = self.risk.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pending_lifecycle_action
+        if self.pending_lifecycle_action:
+            _dict['pendingLifecycleAction'] = self.pending_lifecycle_action.to_dict()
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
 
+        # set to None if connector_attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.connector_attributes is None and "connector_attributes" in self.model_fields_set:
+            _dict['connectorAttributes'] = None
+
+        # set to None if owners (nullable) is None
+        # and model_fields_set contains the field
+        if self.owners is None and "owners" in self.model_fields_set:
+            _dict['owners'] = None
+
+        # set to None if uuid (nullable) is None
+        # and model_fields_set contains the field
+        if self.uuid is None and "uuid" in self.model_fields_set:
+            _dict['uuid'] = None
+
+        # set to None if dataset_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.dataset_id is None and "dataset_id" in self.model_fields_set:
+            _dict['datasetId'] = None
+
+        # set to None if environment (nullable) is None
+        # and model_fields_set contains the field
+        if self.environment is None and "environment" in self.model_fields_set:
+            _dict['environment'] = None
+
+        # set to None if exists_on_source (nullable) is None
+        # and model_fields_set contains the field
+        if self.exists_on_source is None and "exists_on_source" in self.model_fields_set:
+            _dict['existsOnSource'] = None
+
         # set to None if status (nullable) is None
         # and model_fields_set contains the field
         if self.status is None and "status" in self.model_fields_set:
             _dict['status'] = None
+
+        # set to None if resource (nullable) is None
+        # and model_fields_set contains the field
+        if self.resource is None and "resource" in self.model_fields_set:
+            _dict['resource'] = None
 
         # set to None if business_application_refs (nullable) is None
         # and model_fields_set contains the field
@@ -166,6 +246,11 @@ class Machineidentityv2(BaseModel):
         # and model_fields_set contains the field
         if self.effective_sanctioned_status is None and "effective_sanctioned_status" in self.model_fields_set:
             _dict['effectiveSanctionedStatus'] = None
+
+        # set to None if risk (nullable) is None
+        # and model_fields_set contains the field
+        if self.risk is None and "risk" in self.model_fields_set:
+            _dict['risk'] = None
 
         # set to None if entro_id (nullable) is None
         # and model_fields_set contains the field
@@ -186,6 +271,36 @@ class Machineidentityv2(BaseModel):
         # and model_fields_set contains the field
         if self.suspicious_session_count is None and "suspicious_session_count" in self.model_fields_set:
             _dict['suspiciousSessionCount'] = None
+
+        # set to None if is_plugin_installed (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_plugin_installed is None and "is_plugin_installed" in self.model_fields_set:
+            _dict['isPluginInstalled'] = None
+
+        # set to None if kind (nullable) is None
+        # and model_fields_set contains the field
+        if self.kind is None and "kind" in self.model_fields_set:
+            _dict['kind'] = None
+
+        # set to None if installed_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.installed_at is None and "installed_at" in self.model_fields_set:
+            _dict['installedAt'] = None
+
+        # set to None if started_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.started_at is None and "started_at" in self.model_fields_set:
+            _dict['startedAt'] = None
+
+        # set to None if last_seen (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_seen is None and "last_seen" in self.model_fields_set:
+            _dict['lastSeen'] = None
+
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
 
         return _dict
 
@@ -226,7 +341,14 @@ class Machineidentityv2(BaseModel):
             "entroId": obj.get("entroId"),
             "insights": obj.get("insights"),
             "sessionCount": obj.get("sessionCount"),
-            "suspiciousSessionCount": obj.get("suspiciousSessionCount")
+            "suspiciousSessionCount": obj.get("suspiciousSessionCount"),
+            "pendingLifecycleAction": MachineIdentityV2PendingLifecycleAction.from_dict(obj["pendingLifecycleAction"]) if obj.get("pendingLifecycleAction") is not None else None,
+            "isPluginInstalled": obj.get("isPluginInstalled") if obj.get("isPluginInstalled") is not None else False,
+            "kind": obj.get("kind"),
+            "installedAt": obj.get("installedAt"),
+            "startedAt": obj.get("startedAt"),
+            "lastSeen": obj.get("lastSeen"),
+            "privilegeLevel": obj.get("privilegeLevel")
         })
         return _obj
 

@@ -21,7 +21,6 @@ from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.tagged_objects.models.bulk_add_tagged_object import BulkAddTaggedObject
 from sailpoint.tagged_objects.models.bulk_remove_tagged_object import BulkRemoveTaggedObject
-from sailpoint.tagged_objects.models.bulk_tagged_object_response import BulkTaggedObjectResponse
 from sailpoint.tagged_objects.models.tagged_object import TaggedObject
 
 from sailpoint.tagged_objects.api_client import ApiClient, RequestSerialized
@@ -104,6 +103,7 @@ class TaggedObjectsApi:
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '429': "ListTaggedObjectsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -180,6 +180,7 @@ class TaggedObjectsApi:
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '429': "ListTaggedObjectsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -256,6 +257,7 @@ class TaggedObjectsApi:
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
+            '404': None,
             '429': "ListTaggedObjectsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1915,7 +1917,7 @@ class TaggedObjectsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> TaggedObject:
         """Add tag to object
 
         This adds a tag to an object.
@@ -1953,7 +1955,8 @@ class TaggedObjectsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': None,
+            '200': "TaggedObject",
+            '201': "TaggedObject",
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
@@ -1987,7 +1990,7 @@ class TaggedObjectsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[TaggedObject]:
         """Add tag to object
 
         This adds a tag to an object.
@@ -2025,7 +2028,8 @@ class TaggedObjectsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': None,
+            '200': "TaggedObject",
+            '201': "TaggedObject",
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
@@ -2097,7 +2101,8 @@ class TaggedObjectsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': None,
+            '200': "TaggedObject",
+            '201': "TaggedObject",
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
@@ -2203,7 +2208,7 @@ class TaggedObjectsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[BulkTaggedObjectResponse]:
+    ) -> List[TaggedObject]:
         """Tag multiple objects
 
         This API adds tags to multiple objects.
@@ -2241,7 +2246,7 @@ class TaggedObjectsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[BulkTaggedObjectResponse]",
+            '200': "List[TaggedObject]",
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
@@ -2275,7 +2280,7 @@ class TaggedObjectsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[BulkTaggedObjectResponse]]:
+    ) -> ApiResponse[List[TaggedObject]]:
         """Tag multiple objects
 
         This API adds tags to multiple objects.
@@ -2313,7 +2318,7 @@ class TaggedObjectsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[BulkTaggedObjectResponse]",
+            '200': "List[TaggedObject]",
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",
@@ -2385,7 +2390,7 @@ class TaggedObjectsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[BulkTaggedObjectResponse]",
+            '200': "List[TaggedObject]",
             '400': "ErrorResponseDto",
             '401': "ListTaggedObjectsV1401Response",
             '403': "ErrorResponseDto",

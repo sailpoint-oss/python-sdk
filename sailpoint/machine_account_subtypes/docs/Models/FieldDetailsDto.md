@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'FieldDetailsDto', 'FieldDetailsDto']
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | The name of the attribute. | [optional] [default to '']
-**transform** | **object** | The transform to apply to the field. | [optional] 
+**transform** | **object** | The transform to apply to the field. Null when the field has no transform. | [optional] 
 **attributes** | **object** | Attributes required for the transform. | [optional] 
 **is_required** | **bool** | Flag indicating whether or not the attribute is required. | [optional] [default to False]
 **type** | **str** | The type of the attribute. | [optional] [default to 'string']

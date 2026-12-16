@@ -36,7 +36,8 @@ class TestSearchScheduleRecipientsInner(unittest.TestCase):
         if include_optional:
             return SearchScheduleRecipientsInner(
                 type = 'IDENTITY',
-                id = '2c9180867624cbd7017642d8c8c81f67'
+                id = '2c9180867624cbd7017642d8c8c81f67',
+                name = 'john.doe'
             )
         else:
             return SearchScheduleRecipientsInner(

@@ -35,7 +35,8 @@ class TestListHumanAccountSubtypesV2401Response(unittest.TestCase):
         model = ListHumanAccountSubtypesV2401Response()
         if include_optional:
             return ListHumanAccountSubtypesV2401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListHumanAccountSubtypesV2401Response(

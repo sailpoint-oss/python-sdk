@@ -35,9 +35,20 @@ class TestWorkflowExecutionHistory(unittest.TestCase):
         model = WorkflowExecutionHistory()
         if include_optional:
             return WorkflowExecutionHistory(
-                definition = None,
-                history = None,
-                trigger = None
+                definition = sailpoint.workflows.models.workflow_definition.WorkflowDefinition(
+                    start = 'Send Email Test', 
+                    steps = {"Send Email":{"actionId":"sp:send-email","attributes":{"body":"This is a test","from":"sailpoint@sailpoint.com","recipientId.$":"$.identity.id","subject":"test"},"nextStep":"success","selectResult":null,"type":"ACTION"},"success":{"type":"success"}}, ),
+                history = [
+                    sailpoint.workflows.models.workflow_execution_event.WorkflowExecutionEvent(
+                        type = 'WorkflowTaskScheduled', 
+                        timestamp = '2022-02-07T20:13:31.640618296Z', 
+                        attributes = {}, )
+                    ],
+                trigger = sailpoint.workflows.models.workflow_trigger.WorkflowTrigger(
+                    type = 'EVENT', 
+                    display_name = '', 
+                    mode = 'advanced', 
+                    attributes = sailpoint.workflows.models.attributes.attributes(), )
             )
         else:
             return WorkflowExecutionHistory(

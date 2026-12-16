@@ -18,6 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -34,7 +35,9 @@ class ApprovalItemDetails(BaseModel):
     operation: Optional[StrictStr] = Field(default=None, description="The attribute's operation")
     value: Optional[StrictStr] = Field(default=None, description="The attribute's value")
     state: Optional[Any] = None
-    __properties: ClassVar[List[str]] = ["id", "account", "application", "name", "operation", "value", "state"]
+    reviewer_comment: Optional[StrictStr] = Field(default=None, description="Comment that the reviewer added when deciding this approval item. Null when there is no comment.", alias="reviewerComment")
+    reviewer_comment_date: Optional[datetime] = Field(default=None, description="When the reviewer added the comment. Null when there is no comment.", alias="reviewerCommentDate")
+    __properties: ClassVar[List[str]] = ["id", "account", "application", "name", "operation", "value", "state", "reviewerComment", "reviewerCommentDate"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +96,16 @@ class ApprovalItemDetails(BaseModel):
         if self.value is None and "value" in self.model_fields_set:
             _dict['value'] = None
 
+        # set to None if reviewer_comment (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewer_comment is None and "reviewer_comment" in self.model_fields_set:
+            _dict['reviewerComment'] = None
+
+        # set to None if reviewer_comment_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewer_comment_date is None and "reviewer_comment_date" in self.model_fields_set:
+            _dict['reviewerCommentDate'] = None
+
         return _dict
 
     @classmethod
@@ -111,7 +124,9 @@ class ApprovalItemDetails(BaseModel):
             "name": obj.get("name"),
             "operation": obj.get("operation"),
             "value": obj.get("value"),
-            "state": WorkItemState.from_dict(obj["state"]) if obj.get("state") is not None else None
+            "state": WorkItemState.from_dict(obj["state"]) if obj.get("state") is not None else None,
+            "reviewerComment": obj.get("reviewerComment"),
+            "reviewerCommentDate": obj.get("reviewerCommentDate")
         })
         return _obj
 

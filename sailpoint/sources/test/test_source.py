@@ -86,7 +86,10 @@ class TestSource(unittest.TestCase):
                 created = '2022-02-08T14:50:03.827Z',
                 modified = '2024-01-23T18:08:50.897Z',
                 credential_provider_enabled = False,
-                category = 'CredentialProvider'
+                category = 'CredentialProvider',
+                accounts_file = None,
+                entitlement_files = {"group":{"name":"demo_source_entitlements.csv","key":"gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv","uploadTime":"2026-08-14T15:21:23.966313491Z","expiry":"2026-08-22T00:00Z","expired":true,"bucket":null}},
+                meta = None
             )
         else:
             return Source(

@@ -37,7 +37,8 @@ class TestMultiHostIntegrationTemplateType(unittest.TestCase):
             return MultiHostIntegrationTemplateType(
                 name = 'aName',
                 type = 'aType',
-                script_name = 'aScriptName'
+                script_name = 'aScriptName',
+                generic = False
             )
         else:
             return MultiHostIntegrationTemplateType(

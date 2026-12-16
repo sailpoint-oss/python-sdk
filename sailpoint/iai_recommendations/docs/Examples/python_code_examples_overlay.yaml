@@ -86,6 +86,7 @@
 
         with ApiClient(configuration) as api_client:
           recommendation_config_dto = '''{
+          "revokeOverDaysNotUsed" : 90,
           "recommenderFeatures" : [ "jobTitle", "location", "peer_group", "department", "active" ],
           "peerGroupPercentageThreshold" : 0.5,
           "runAutoSelectOnce" : false,

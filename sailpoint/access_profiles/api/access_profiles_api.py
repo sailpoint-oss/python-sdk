@@ -705,6 +705,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -777,6 +778,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -849,6 +851,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1799,7 +1802,7 @@ class AccessProfilesApi:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/access-profiles/v2/bulk-delete',
+            resource_path='/access-profiles/v2/access-profile-bulk-delete',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2201,6 +2204,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2293,6 +2297,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2385,6 +2390,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2936,6 +2942,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3008,6 +3015,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -3080,6 +3088,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4335,6 +4344,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4411,6 +4421,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -4487,6 +4498,7 @@ class AccessProfilesApi:
             '400': "ErrorResponseDto",
             '401': "ListAccessProfilesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListAccessProfilesV1429Response",
             '500': "ErrorResponseDto",
         }

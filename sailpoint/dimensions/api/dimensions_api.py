@@ -106,6 +106,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -182,6 +183,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -258,6 +260,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -409,6 +412,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -485,6 +489,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -561,6 +566,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -712,6 +718,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -788,6 +795,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -864,6 +872,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1022,6 +1031,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1118,6 +1128,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1214,6 +1225,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1377,6 +1389,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1453,6 +1466,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1529,6 +1543,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2065,6 +2080,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2161,6 +2177,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2257,6 +2274,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2426,6 +2444,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2506,6 +2525,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -2586,6 +2606,7 @@ class DimensionsApi:
             '400': "ErrorResponseDto",
             '401': "ListDimensionsV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListDimensionsV1429Response",
             '500': "ErrorResponseDto",
         }

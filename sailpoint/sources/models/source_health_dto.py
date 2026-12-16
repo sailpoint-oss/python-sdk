@@ -18,6 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -28,6 +29,7 @@ class SourceHealthDto(BaseModel):
     Dto for source health data
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="the id of the Source")
+    external_id: Optional[StrictStr] = Field(default=None, description="External (legacy numeric) ID of the source. This is null for a source that has no external ID yet.", alias="externalId")
     type: Optional[StrictStr] = Field(default=None, description="Specifies the type of system being managed e.g. Active Directory, Workday, etc.. If you are creating a Delimited File source, you must set the `provisionasCsv` query parameter to `true`. ")
     name: Optional[StrictStr] = Field(default=None, description="the name of the source")
     org: Optional[StrictStr] = Field(default=None, description="source's org")
@@ -37,7 +39,8 @@ class SourceHealthDto(BaseModel):
     pod: Optional[StrictStr] = Field(default=None, description="source's pod")
     iq_service_version: Optional[StrictStr] = Field(default=None, description="The version of the iqService", alias="iqServiceVersion")
     status: Optional[StrictStr] = Field(default=None, description="connection test result")
-    __properties: ClassVar[List[str]] = ["id", "type", "name", "org", "isAuthoritative", "isCluster", "hostname", "pod", "iqServiceVersion", "status"]
+    since: Optional[datetime] = Field(default=None, description="Date-time when the source got its current health status.")
+    __properties: ClassVar[List[str]] = ["id", "externalId", "type", "name", "org", "isAuthoritative", "isCluster", "hostname", "pod", "iqServiceVersion", "status", "since"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -90,10 +93,20 @@ class SourceHealthDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if external_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.external_id is None and "external_id" in self.model_fields_set:
+            _dict['externalId'] = None
+
         # set to None if iq_service_version (nullable) is None
         # and model_fields_set contains the field
         if self.iq_service_version is None and "iq_service_version" in self.model_fields_set:
             _dict['iqServiceVersion'] = None
+
+        # set to None if since (nullable) is None
+        # and model_fields_set contains the field
+        if self.since is None and "since" in self.model_fields_set:
+            _dict['since'] = None
 
         return _dict
 
@@ -108,6 +121,7 @@ class SourceHealthDto(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
+            "externalId": obj.get("externalId"),
             "type": obj.get("type"),
             "name": obj.get("name"),
             "org": obj.get("org"),
@@ -116,7 +130,8 @@ class SourceHealthDto(BaseModel):
             "hostname": obj.get("hostname"),
             "pod": obj.get("pod"),
             "iqServiceVersion": obj.get("iqServiceVersion"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "since": obj.get("since")
         })
         return _obj
 

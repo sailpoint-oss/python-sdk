@@ -30,11 +30,11 @@ class ConnectorCustomizerUpdateResponse(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="the ID of connector customizer.")
     name: Optional[StrictStr] = Field(default=None, description="name of the connector customizer.")
-    tenant_id: Optional[StrictStr] = Field(default=None, description="Connector customizer tenant id.", alias="tenantID")
+    tenant_id: Optional[StrictStr] = Field(default=None, description="Connector customizer tenant id.", alias="tenantId")
     created: Optional[datetime] = Field(default=None, description="Date-time when the connector customizer was created.")
-    image_version: Optional[StrictInt] = Field(default=None, description="Connector customizer image version.", alias="imageVersion")
-    image_id: Optional[StrictStr] = Field(default=None, description="Connector customizer image id.", alias="imageID")
-    __properties: ClassVar[List[str]] = ["id", "name", "tenantID", "created", "imageVersion", "imageID"]
+    image_version: Optional[StrictInt] = Field(default=None, description="Connector customizer image version. Omitted when the customizer has no version yet.", alias="imageVersion")
+    image_id: Optional[StrictStr] = Field(default=None, description="Connector customizer image ID. Omitted when the customizer has no version yet.", alias="imageId")
+    __properties: ClassVar[List[str]] = ["id", "name", "tenantId", "created", "imageVersion", "imageId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,10 +89,10 @@ class ConnectorCustomizerUpdateResponse(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
-            "tenantID": obj.get("tenantID"),
+            "tenantId": obj.get("tenantId"),
             "created": obj.get("created"),
             "imageVersion": obj.get("imageVersion"),
-            "imageID": obj.get("imageID")
+            "imageId": obj.get("imageId")
         })
         return _obj
 

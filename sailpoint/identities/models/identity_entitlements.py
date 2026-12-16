@@ -18,19 +18,29 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.identities.models.tagged_object_dto import TaggedObjectDto
 from typing import Optional, Set
 from typing_extensions import Self
 
 class IdentityEntitlements(BaseModel):
     """
-    IdentityEntitlements
+    Reference to an entitlement that the identity has.
     """ # noqa: E501
-    object_ref: Optional[TaggedObjectDto] = Field(default=None, alias="objectRef")
-    tags: Optional[List[StrictStr]] = Field(default=None, description="Labels to be applied to object.")
-    __properties: ClassVar[List[str]] = ["objectRef", "tags"]
+    type: Optional[StrictStr] = Field(default=None, description="DTO type. Always ENTITLEMENT.")
+    id: Optional[StrictStr] = Field(default=None, description="ID of the entitlement.")
+    name: Optional[StrictStr] = Field(default=None, description="Name of the entitlement.")
+    __properties: ClassVar[List[str]] = ["type", "id", "name"]
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ENTITLEMENT']):
+            warnings.warn(f"must be one of enum values ('ENTITLEMENT') unknown value: {value}")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,9 +81,11 @@ class IdentityEntitlements(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of object_ref
-        if self.object_ref:
-            _dict['objectRef'] = self.object_ref.to_dict()
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod
@@ -86,8 +98,9 @@ class IdentityEntitlements(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "objectRef": TaggedObjectDto.from_dict(obj["objectRef"]) if obj.get("objectRef") is not None else None,
-            "tags": obj.get("tags")
+            "type": obj.get("type"),
+            "id": obj.get("id"),
+            "name": obj.get("name")
         })
         return _obj
 

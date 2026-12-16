@@ -87,8 +87,13 @@ Class | Method | HTTP request | Description
  - [ParameterStorageJsonPatch](sailpoint/parameter_storage/docs/ParameterStorageJsonPatch.md)
  - [ParameterStorageNewParameter](sailpoint/parameter_storage/docs/ParameterStorageNewParameter.md)
  - [ParameterStorageParameter](sailpoint/parameter_storage/docs/ParameterStorageParameter.md)
+ - [ParameterStorageParameterOwner](sailpoint/parameter_storage/docs/ParameterStorageParameterOwner.md)
  - [ParameterStorageReference](sailpoint/parameter_storage/docs/ParameterStorageReference.md)
  - [ParameterStorageUpdateParameter](sailpoint/parameter_storage/docs/ParameterStorageUpdateParameter.md)
+ - [Parameterstoragefieldspecification](sailpoint/parameter_storage/docs/Parameterstoragefieldspecification.md)
+ - [ParameterstoragefieldspecificationOptionsInner](sailpoint/parameter_storage/docs/ParameterstoragefieldspecificationOptionsInner.md)
+ - [Parameterstoragetypegroup](sailpoint/parameter_storage/docs/Parameterstoragetypegroup.md)
+ - [Parameterstoragetypespecification](sailpoint/parameter_storage/docs/Parameterstoragetypespecification.md)
 
 
 <a id="documentation-for-authorization"></a>

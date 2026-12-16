@@ -35,7 +35,8 @@ class TestGetTotalCountV1401Response(unittest.TestCase):
         model = GetTotalCountV1401Response()
         if include_optional:
             return GetTotalCountV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetTotalCountV1401Response(

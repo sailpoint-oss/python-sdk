@@ -47,13 +47,11 @@ configuration = sailpoint.access_requests.Configuration(
 with sailpoint.access_requests.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.access_requests.AccessRequestsApi(api_client)
-    bulk_approve_access_request = {"accessRequestIds":["2c91808568c529c60168cca6f90c1313","2c91808568c529c60168cca6f90c1314"],"comment":"I approve these request items"} # BulkApproveAccessRequest | 
+    bulk_approve_access_request = {"approvalIds":["2c91808568c529c60168cca6f90c1313","2c91808568c529c60168cca6f90c1314"],"comment":"I approve these request items"} # BulkApproveAccessRequest | 
 
     try:
         # Bulk approve access request
-        api_response = api_instance.approve_bulk_access_request_v1(bulk_approve_access_request)
-        print("The response of AccessRequestsApi->approve_bulk_access_request_v1:\n")
-        pprint(api_response)
+        api_instance.approve_bulk_access_request_v1(bulk_approve_access_request)
     except ApiException as e:
         print("Exception when calling AccessRequestsApi->approve_bulk_access_request_v1: %s\n" % e)
 
@@ -72,7 +70,7 @@ Class | Method | HTTP request | Description
 *AccessRequestsApi* | [**create_access_request_v1**](sailpoint/access_requests/docs/AccessRequestsApi.md#create_access_request_v1) | **POST** /access-requests/v1 | Submit access request
 *AccessRequestsApi* | [**get_access_request_config_v1**](sailpoint/access_requests/docs/AccessRequestsApi.md#get_access_request_config_v1) | **GET** /access-request-config/v1 | Get access request configuration
 *AccessRequestsApi* | [**get_access_request_config_v2**](sailpoint/access_requests/docs/AccessRequestsApi.md#get_access_request_config_v2) | **GET** /access-request-config/v2 | Get access request configuration
-*AccessRequestsApi* | [**get_entitlement_details_for_identity_v1**](sailpoint/access_requests/docs/AccessRequestsApi.md#get_entitlement_details_for_identity_v1) | **GET** /revocable-objects/v1 | Identity entitlement details
+*AccessRequestsApi* | [**get_entitlement_details_for_identity_v1**](sailpoint/access_requests/docs/AccessRequestsApi.md#get_entitlement_details_for_identity_v1) | **GET** /revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId} | Identity entitlement details
 *AccessRequestsApi* | [**list_access_request_status_v1**](sailpoint/access_requests/docs/AccessRequestsApi.md#list_access_request_status_v1) | **GET** /access-request-status/v1 | Access request status
 *AccessRequestsApi* | [**list_administrators_access_request_status_v1**](sailpoint/access_requests/docs/AccessRequestsApi.md#list_administrators_access_request_status_v1) | **GET** /access-request-administration/v1 | Access request status for administrators
 *AccessRequestsApi* | [**load_account_selections_v1**](sailpoint/access_requests/docs/AccessRequestsApi.md#load_account_selections_v1) | **POST** /access-requests/v1/accounts-selection | Get accounts selections for identity
@@ -83,11 +81,12 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [AccessItemRequester](sailpoint/access_requests/docs/AccessItemRequester.md)
- - [AccessItemReviewedBy](sailpoint/access_requests/docs/AccessItemReviewedBy.md)
  - [AccessRequest](sailpoint/access_requests/docs/AccessRequest.md)
  - [AccessRequestAdminItemStatus](sailpoint/access_requests/docs/AccessRequestAdminItemStatus.md)
  - [AccessRequestConfig](sailpoint/access_requests/docs/AccessRequestConfig.md)
  - [AccessRequestConfig2](sailpoint/access_requests/docs/AccessRequestConfig2.md)
+ - [AccessRequestConfig2SodConfig](sailpoint/access_requests/docs/AccessRequestConfig2SodConfig.md)
+ - [AccessRequestContext](sailpoint/access_requests/docs/AccessRequestContext.md)
  - [AccessRequestItem](sailpoint/access_requests/docs/AccessRequestItem.md)
  - [AccessRequestItemForm](sailpoint/access_requests/docs/AccessRequestItemForm.md)
  - [AccessRequestPhases](sailpoint/access_requests/docs/AccessRequestPhases.md)
@@ -98,12 +97,19 @@ Class | Method | HTTP request | Description
  - [AccountItemRef](sailpoint/access_requests/docs/AccountItemRef.md)
  - [AccountsSelectionRequest](sailpoint/access_requests/docs/AccountsSelectionRequest.md)
  - [AccountsSelectionResponse](sailpoint/access_requests/docs/AccountsSelectionResponse.md)
+ - [ApprovalDecisionReference](sailpoint/access_requests/docs/ApprovalDecisionReference.md)
+ - [ApprovalDecisionReferenceMembersInner](sailpoint/access_requests/docs/ApprovalDecisionReferenceMembersInner.md)
  - [ApprovalForwardHistory](sailpoint/access_requests/docs/ApprovalForwardHistory.md)
+ - [ApprovalOwnerGroupReference](sailpoint/access_requests/docs/ApprovalOwnerGroupReference.md)
  - [ApprovalReminderAndEscalationConfig](sailpoint/access_requests/docs/ApprovalReminderAndEscalationConfig.md)
  - [ApprovalScheme](sailpoint/access_requests/docs/ApprovalScheme.md)
  - [ApprovalStatusDto](sailpoint/access_requests/docs/ApprovalStatusDto.md)
- - [ApprovalStatusDtoCurrentOwner](sailpoint/access_requests/docs/ApprovalStatusDtoCurrentOwner.md)
- - [ApprovalStatusDtoOriginalOwner](sailpoint/access_requests/docs/ApprovalStatusDtoOriginalOwner.md)
+ - [ApprovalStatusDtoApprovalCriteria](sailpoint/access_requests/docs/ApprovalStatusDtoApprovalCriteria.md)
+ - [ApprovalStatusDtoApprovalCriteriaApproval](sailpoint/access_requests/docs/ApprovalStatusDtoApprovalCriteriaApproval.md)
+ - [ApprovalStatusDtoApprovalCriteriaRejection](sailpoint/access_requests/docs/ApprovalStatusDtoApprovalCriteriaRejection.md)
+ - [ApprovalStatusDtoApproverCommentsInner](sailpoint/access_requests/docs/ApprovalStatusDtoApproverCommentsInner.md)
+ - [ApprovalStatusDtoApproverCommentsInnerAuthor](sailpoint/access_requests/docs/ApprovalStatusDtoApproverCommentsInnerAuthor.md)
+ - [ApprovalStatusDtoTimeoutConfig](sailpoint/access_requests/docs/ApprovalStatusDtoTimeoutConfig.md)
  - [BulkApproveAccessRequest](sailpoint/access_requests/docs/BulkApproveAccessRequest.md)
  - [BulkCancelAccessRequest](sailpoint/access_requests/docs/BulkCancelAccessRequest.md)
  - [CancelAccessRequest](sailpoint/access_requests/docs/CancelAccessRequest.md)
@@ -111,13 +117,11 @@ Class | Method | HTTP request | Description
  - [CloseAccessRequest](sailpoint/access_requests/docs/CloseAccessRequest.md)
  - [CommentDto](sailpoint/access_requests/docs/CommentDto.md)
  - [CommentDtoAuthor](sailpoint/access_requests/docs/CommentDtoAuthor.md)
+ - [ContextAttributeDto](sailpoint/access_requests/docs/ContextAttributeDto.md)
+ - [ContextAttributeDtoValue](sailpoint/access_requests/docs/ContextAttributeDtoValue.md)
  - [DtoType](sailpoint/access_requests/docs/DtoType.md)
- - [EntitlementAccessRequestConfig](sailpoint/access_requests/docs/EntitlementAccessRequestConfig.md)
- - [EntitlementAccessRequestConfigMaxPermittedAccessDuration](sailpoint/access_requests/docs/EntitlementAccessRequestConfigMaxPermittedAccessDuration.md)
- - [EntitlementApprovalScheme](sailpoint/access_requests/docs/EntitlementApprovalScheme.md)
  - [EntitlementRequestConfig](sailpoint/access_requests/docs/EntitlementRequestConfig.md)
  - [EntitlementRequestConfig2](sailpoint/access_requests/docs/EntitlementRequestConfig2.md)
- - [EntitlementRevocationRequestConfig](sailpoint/access_requests/docs/EntitlementRevocationRequestConfig.md)
  - [EntitlementStateSnapshotJitDetail](sailpoint/access_requests/docs/EntitlementStateSnapshotJitDetail.md)
  - [ErrorMessageDto](sailpoint/access_requests/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/access_requests/docs/ErrorResponseDto.md)
@@ -127,11 +131,10 @@ Class | Method | HTTP request | Description
  - [IdentityEntitlementDetails](sailpoint/access_requests/docs/IdentityEntitlementDetails.md)
  - [IdentityEntitlementDetailsAccountTarget](sailpoint/access_requests/docs/IdentityEntitlementDetailsAccountTarget.md)
  - [IdentityEntitlementDetailsEntitlementDto](sailpoint/access_requests/docs/IdentityEntitlementDetailsEntitlementDto.md)
+ - [IdentityReferenceWithEmail](sailpoint/access_requests/docs/IdentityReferenceWithEmail.md)
  - [IdentityReferenceWithNameAndEmail](sailpoint/access_requests/docs/IdentityReferenceWithNameAndEmail.md)
  - [LocaleOrigin](sailpoint/access_requests/docs/LocaleOrigin.md)
  - [ManualWorkItemDetails](sailpoint/access_requests/docs/ManualWorkItemDetails.md)
- - [ManualWorkItemDetailsCurrentOwner](sailpoint/access_requests/docs/ManualWorkItemDetailsCurrentOwner.md)
- - [ManualWorkItemDetailsOriginalOwner](sailpoint/access_requests/docs/ManualWorkItemDetailsOriginalOwner.md)
  - [ManualWorkItemState](sailpoint/access_requests/docs/ManualWorkItemState.md)
  - [OwnerDto](sailpoint/access_requests/docs/OwnerDto.md)
  - [PreApprovalTriggerDetails](sailpoint/access_requests/docs/PreApprovalTriggerDetails.md)
@@ -145,14 +148,10 @@ Class | Method | HTTP request | Description
  - [RequestedItemDetails](sailpoint/access_requests/docs/RequestedItemDetails.md)
  - [RequestedItemDtoRef](sailpoint/access_requests/docs/RequestedItemDtoRef.md)
  - [RequestedItemStatus](sailpoint/access_requests/docs/RequestedItemStatus.md)
- - [RequestedItemStatusCancelledRequestDetails](sailpoint/access_requests/docs/RequestedItemStatusCancelledRequestDetails.md)
+ - [RequestedItemStatusAccessRequestPolicyCheckDetails](sailpoint/access_requests/docs/RequestedItemStatusAccessRequestPolicyCheckDetails.md)
  - [RequestedItemStatusForm](sailpoint/access_requests/docs/RequestedItemStatusForm.md)
- - [RequestedItemStatusPreApprovalTriggerDetails](sailpoint/access_requests/docs/RequestedItemStatusPreApprovalTriggerDetails.md)
- - [RequestedItemStatusProvisioningDetails](sailpoint/access_requests/docs/RequestedItemStatusProvisioningDetails.md)
  - [RequestedItemStatusRequestState](sailpoint/access_requests/docs/RequestedItemStatusRequestState.md)
  - [RequestedItemStatusRequestedFor](sailpoint/access_requests/docs/RequestedItemStatusRequestedFor.md)
- - [RequestedItemStatusRequesterComment](sailpoint/access_requests/docs/RequestedItemStatusRequesterComment.md)
- - [RequestedItemStatusSodViolationContext](sailpoint/access_requests/docs/RequestedItemStatusSodViolationContext.md)
  - [SodExemptCriteria](sailpoint/access_requests/docs/SodExemptCriteria.md)
  - [SodPolicyDto](sailpoint/access_requests/docs/SodPolicyDto.md)
  - [SodViolationCheckResult](sailpoint/access_requests/docs/SodViolationCheckResult.md)

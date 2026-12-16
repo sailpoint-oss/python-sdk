@@ -28,10 +28,10 @@ class FieldDetailsDto(BaseModel):
     FieldDetailsDto
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="The name of the attribute.")
-    transform: Optional[Dict[str, Any]] = Field(default=None, description="The transform to apply to the field")
+    transform: Optional[Dict[str, Any]] = Field(default=None, description="The transform to apply to the field. This is null when the field has no transform.")
     attributes: Optional[Dict[str, Any]] = Field(default=None, description="Attributes required for the transform")
     is_required: Optional[StrictBool] = Field(default=False, description="Flag indicating whether or not the attribute is required.", alias="isRequired")
-    type: Optional[StrictStr] = Field(default=None, description="The type of the attribute.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted. ")
+    type: Optional[StrictStr] = Field(default=None, description="The type of the attribute. This is null when no type is set.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted. ")
     is_multi_valued: Optional[StrictBool] = Field(default=False, description="Flag indicating whether or not the attribute is multi-valued.", alias="isMultiValued")
     __properties: ClassVar[List[str]] = ["name", "transform", "attributes", "isRequired", "type", "isMultiValued"]
 
@@ -86,6 +86,16 @@ class FieldDetailsDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if transform (nullable) is None
+        # and model_fields_set contains the field
+        if self.transform is None and "transform" in self.model_fields_set:
+            _dict['transform'] = None
+
+        # set to None if type (nullable) is None
+        # and model_fields_set contains the field
+        if self.type is None and "type" in self.model_fields_set:
+            _dict['type'] = None
+
         return _dict
 
     @classmethod

@@ -48,7 +48,7 @@ with sailpoint.api_usage.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.api_usage.ApiUsageApi(api_client)
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true')
-    filters = 'method eq \"GET\", startDate gt \"2025-08-01\"' # str | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq* (optional)
+    filters = 'method eq \"GET\", startDate gt \"2025-08-01\"' # str | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example `startDate gt \"2025-08-01\" and endDate lt \"2025-08-15\"`. An **endDate** filter without a **startDate** filter returns 400. (optional)
 
     try:
         # Total number of API requests

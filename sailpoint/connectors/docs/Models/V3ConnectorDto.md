@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **direct_connect** | **bool** | true if the source is a direct connect source | [optional] [default to False]
 **connector_metadata** | **map[string]object** | A map containing metadata pertinent to the connector | [optional] 
 **status** |  **Enum** [  'DEPRECATED',    'DEVELOPMENT',    'DEMO',    'RELEASED' ] | The connector status | [optional] 
+**licenses** | **[]Dict[str, str]** | License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`). | [optional] 
 }
 
 ## Example
@@ -39,7 +40,8 @@ class_name='sailpoint.connector.OpenConnectorAdapter',
 features=["PROVISIONING","SYNC_PROVISIONING","SEARCH","UNSTRUCTURED_TARGETS"],
 direct_connect=True,
 connector_metadata={"supportedUI":"ANGULAR","platform":"ccg","shortDesc":"connector description"},
-status='RELEASED'
+status='RELEASED',
+licenses=[{"integrations":"SAAM_QC"}]
 )
 
 ```

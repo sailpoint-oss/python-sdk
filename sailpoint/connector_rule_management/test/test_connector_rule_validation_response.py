@@ -40,7 +40,7 @@ class TestConnectorRuleValidationResponse(unittest.TestCase):
                     sailpoint.connector_rule_management.models.connector_rule_validation_response_details_inner.ConnectorRuleValidationResponse_details_inner(
                         line = 2, 
                         column = 5, 
-                        messsage = 'Remove reference to .decrypt(', )
+                        message = 'Remove reference to .decrypt(', )
                     ]
             )
         else:
@@ -50,7 +50,7 @@ class TestConnectorRuleValidationResponse(unittest.TestCase):
                     sailpoint.connector_rule_management.models.connector_rule_validation_response_details_inner.ConnectorRuleValidationResponse_details_inner(
                         line = 2, 
                         column = 5, 
-                        messsage = 'Remove reference to .decrypt(', )
+                        message = 'Remove reference to .decrypt(', )
                     ],
         )
         """

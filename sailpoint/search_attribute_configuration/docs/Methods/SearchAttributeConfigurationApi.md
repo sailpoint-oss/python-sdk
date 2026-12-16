@@ -54,12 +54,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | search_attribute_config | [**SearchAttributeConfig**](../models/search-attribute-config) | True  | 
 
 ### Return type
-**object**
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-202 | Accepted - Returned if the request was successfully accepted into the system. | object |  -  |
+202 | Accepted - The request to create the search attribute was accepted. The response has no body. |  |  -  |
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetSearchAttributeConfigV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
@@ -94,11 +94,9 @@ with ApiClient(configuration) as api_client:
     try:
         # Create extended search attributes
         new_search_attribute_config = SearchAttributeConfig.from_json(search_attribute_config)
-        results = SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(search_attribute_config=new_search_attribute_config)
+        SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(search_attribute_config=new_search_attribute_config)
         # Below is a request that includes all optional parameters
-        # results = SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(new_search_attribute_config)
-        print("The response of SearchAttributeConfigurationApi->create_search_attribute_config_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
+        # SearchAttributeConfigurationApi(api_client).create_search_attribute_config_v1(new_search_attribute_config)
     except Exception as e:
         print("Exception when calling SearchAttributeConfigurationApi->create_search_attribute_config_v1: %s\n" % e)
 ```
@@ -304,10 +302,10 @@ Path   | name | **str** | True  | Name of the search attribute configuration to 
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
 200 | Responds with the search attribute configuration as updated. | SearchAttributeConfig |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
+400 | Client Error - The patch request is not valid, for example because it tries to change the &#x60;name&#x60; or &#x60;displayName&#x60; fields. The body is a plain JSON string with the error message, not an error object. | str |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetSearchAttributeConfigV1401Response |  -  |
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
+404 | Not Found - No search attribute with the given name exists. The body is a plain JSON string with the error message, not an error object. | str |  -  |
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetSearchAttributeConfigV1429Response |  -  |
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
 

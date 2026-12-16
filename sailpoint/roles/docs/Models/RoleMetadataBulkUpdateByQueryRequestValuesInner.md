@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'RoleMetadataBulkUpdateByQueryRequestV
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attribute_key** | **str** | the key of metadata attribute | [optional] 
-**attribute_value** | **[]str** | the values of attribute to be updated | [optional] 
+**attribute** | **str** | the key of metadata attribute | [required]
+**values** | **[]str** | the values of attribute to be updated | [required]
 }
 
 ## Example
@@ -26,8 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.roles.models.role_metadata_bulk_update_by_query_request_values_inner import RoleMetadataBulkUpdateByQueryRequestValuesInner
 
 role_metadata_bulk_update_by_query_request_values_inner = RoleMetadataBulkUpdateByQueryRequestValuesInner(
-attribute_key='iscFederalClassifications',
-attribute_value=["topSecret"]
+attribute='iscFederalClassifications',
+values=["topSecret"]
 )
 
 ```

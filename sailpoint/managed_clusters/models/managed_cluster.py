@@ -47,16 +47,16 @@ class ManagedCluster(BaseModel):
     description: Optional[StrictStr] = Field(default='q', description="ManagedCluster description")
     redis: Optional[ManagedClusterRedis] = None
     client_type: Optional[Union[ManagedClientType, str]] = Field(alias="clientType")
-    ccg_version: StrictStr = Field(description="CCG version used by the ManagedCluster", alias="ccgVersion")
+    ccg_version: Optional[StrictStr] = Field(description="CCG version used by the ManagedCluster. Null for a new cluster that has no clients yet.", alias="ccgVersion")
     pinned_config: Optional[StrictBool] = Field(default=False, description="boolean flag indicating whether or not the cluster configuration is pinned", alias="pinnedConfig")
     log_configuration: Optional[ClientLogConfiguration] = Field(default=None, alias="logConfiguration")
     operational: Optional[StrictBool] = Field(default=False, description="Whether or not the cluster is operational or not")
-    status: Optional[StrictStr] = Field(default=None, description="Cluster status")
+    status: Optional[StrictStr] = Field(default=None, description="Cluster status. Null for a new cluster that has no clients yet.")
     public_key_certificate: Optional[StrictStr] = Field(default=None, description="Public key certificate", alias="publicKeyCertificate")
     public_key_thumbprint: Optional[StrictStr] = Field(default=None, description="Public key thumbprint", alias="publicKeyThumbprint")
     public_key: Optional[StrictStr] = Field(default=None, description="Public key", alias="publicKey")
     encryption_configuration: Optional[ManagedClusterEncryptionConfig] = Field(default=None, alias="encryptionConfiguration")
-    alert_key: Optional[StrictStr] = Field(default=None, description="Key describing any immediate cluster alerts", alias="alertKey")
+    alert_key: Optional[StrictStr] = Field(default=None, description="Key describing any immediate cluster alerts. Null for a new cluster that has no clients yet.", alias="alertKey")
     client_ids: Optional[List[StrictStr]] = Field(default=None, description="List of clients in a cluster", alias="clientIds")
     service_count: Optional[StrictInt] = Field(default=0, description="Number of services bound to a cluster", alias="serviceCount")
     cc_id: Optional[StrictStr] = Field(default='0', description="CC ID only used in calling CC, will be removed without notice when Migration to CEGS is finished", alias="ccId")
@@ -152,10 +152,20 @@ class ManagedCluster(BaseModel):
         if self.client_type is None and "client_type" in self.model_fields_set:
             _dict['clientType'] = None
 
+        # set to None if ccg_version (nullable) is None
+        # and model_fields_set contains the field
+        if self.ccg_version is None and "ccg_version" in self.model_fields_set:
+            _dict['ccgVersion'] = None
+
         # set to None if log_configuration (nullable) is None
         # and model_fields_set contains the field
         if self.log_configuration is None and "log_configuration" in self.model_fields_set:
             _dict['logConfiguration'] = None
+
+        # set to None if status (nullable) is None
+        # and model_fields_set contains the field
+        if self.status is None and "status" in self.model_fields_set:
+            _dict['status'] = None
 
         # set to None if public_key_certificate (nullable) is None
         # and model_fields_set contains the field
@@ -171,6 +181,11 @@ class ManagedCluster(BaseModel):
         # and model_fields_set contains the field
         if self.public_key is None and "public_key" in self.model_fields_set:
             _dict['publicKey'] = None
+
+        # set to None if alert_key (nullable) is None
+        # and model_fields_set contains the field
+        if self.alert_key is None and "alert_key" in self.model_fields_set:
+            _dict['alertKey'] = None
 
         # set to None if created_at (nullable) is None
         # and model_fields_set contains the field

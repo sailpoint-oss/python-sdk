@@ -37,6 +37,7 @@ class TestRecommendationConfigDto(unittest.TestCase):
             return RecommendationConfigDto(
                 recommender_features = ["jobTitle","location","peer_group","department","active"],
                 peer_group_percentage_threshold = 0.5,
+                revoke_over_days_not_used = 90,
                 run_auto_select_once = False,
                 only_tune_threshold = False
             )

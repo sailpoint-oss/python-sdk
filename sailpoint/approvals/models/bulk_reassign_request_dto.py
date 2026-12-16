@@ -27,8 +27,8 @@ class BulkReassignRequestDTO(BaseModel):
     """
     BulkReassignRequestDTO is the input struct that represents the request body required to facilitate a bulk reassignment action for a set of generic approval requests.
     """ # noqa: E501
-    approval_ids: Optional[List[StrictStr]] = Field(default=None, description="Array of Approval IDs to be bulk reassigned", alias="approvalIds")
-    comment: Optional[StrictStr] = Field(default=None, description="Optional comment to include with the bulk reassignment request")
+    approval_ids: List[StrictStr] = Field(description="Array of Approval IDs (UUIDs) to be bulk reassigned. At least one ID is required (400 otherwise).", alias="approvalIds")
+    comment: StrictStr = Field(description="Comment to include with the bulk reassignment request. Required; an empty or blank comment is rejected with 400.")
     reassign_from: Optional[StrictStr] = Field(default=None, description="Identity ID from which the approval requests are being reassigned", alias="reassignFrom")
     reassign_to: Optional[StrictStr] = Field(default=None, description="ReassignTo signifies the Identity ID that the approval request is being reassigned to", alias="reassignTo")
     __properties: ClassVar[List[str]] = ["approvalIds", "comment", "reassignFrom", "reassignTo"]

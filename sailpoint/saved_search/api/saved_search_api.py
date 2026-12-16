@@ -1581,6 +1581,7 @@ class SavedSearchApi:
             '400': "ErrorResponseDto",
             '401': "ListSavedSearchesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListSavedSearchesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1657,6 +1658,7 @@ class SavedSearchApi:
             '400': "ErrorResponseDto",
             '401': "ListSavedSearchesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListSavedSearchesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1733,6 +1735,7 @@ class SavedSearchApi:
             '400': "ErrorResponseDto",
             '401': "ListSavedSearchesV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListSavedSearchesV1429Response",
             '500': "ErrorResponseDto",
         }

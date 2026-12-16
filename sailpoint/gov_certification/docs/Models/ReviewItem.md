@@ -26,9 +26,10 @@ Name | Type | Description | Notes
 **review_data** | [**ReviewData**](review-data) |  | [optional] 
 **certification_subject_summary** | [**CertificationSubjectSummary**](certification-subject-summary) |  | [optional] 
 **actor** | [**IdentityReference**](identity-reference) |  | [optional] 
-**account_name** | **str** | The name of the account to which this access profile belongs | [optional] 
-**source_name** | **str** | The name of the source for which this access profile belongs | [optional] 
+**account_name** | **str** | The name of the account to which this access profile belongs. It can be null. | [optional] 
+**source_name** | **str** | The name of the source for which this access profile belongs. It can be null. | [optional] 
 **reauth_required** | **bool** | Indicates whether the review item requires a reauthentication for the approver | [optional] [default to False]
+**effective_privilege** | **str** | The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known. | [optional] 
 }
 
 ## Example
@@ -141,7 +142,8 @@ actor=sailpoint.gov_certification.models.identity_reference.IdentityReference(
                     email = 'alison.ferguso@identitysoon.com', ),
 account_name='Alison Ferguson',
 source_name='ODS-AD-Source',
-reauth_required=False
+reauth_required=False,
+effective_privilege='HIGH'
 )
 
 ```

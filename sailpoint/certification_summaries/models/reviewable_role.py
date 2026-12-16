@@ -37,10 +37,11 @@ class ReviewableRole(BaseModel):
     privileged: Optional[StrictBool] = Field(default=None, description="Indicates if the entitlement is a privileged entitlement")
     owner: Optional[IdentityReferenceWithNameAndEmail] = None
     revocable: Optional[StrictBool] = Field(default=None, description="Indicates whether the Role can be revoked or requested")
+    requestable: Optional[StrictBool] = Field(default=False, description="Indicates whether the Role is requestable. Only returned when the role has attributes.")
     end_date: Optional[datetime] = Field(default=None, description="The date when a user's access expires.", alias="endDate")
-    access_profiles: Optional[List[ReviewableAccessProfile]] = Field(default=None, description="The list of Access Profiles associated with this Role", alias="accessProfiles")
+    access_profiles: Optional[List[Optional[ReviewableAccessProfile]]] = Field(default=None, description="The list of Access Profiles associated with this Role", alias="accessProfiles")
     entitlements: Optional[List[Optional[ReviewableEntitlement]]] = Field(default=None, description="The list of entitlements associated with this Role")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "privileged", "owner", "revocable", "endDate", "accessProfiles", "entitlements"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "privileged", "owner", "revocable", "requestable", "endDate", "accessProfiles", "entitlements"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,10 +99,25 @@ class ReviewableRole(BaseModel):
                 if _item_entitlements:
                     _items.append(_item_entitlements.to_dict())
             _dict['entitlements'] = _items
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
         # set to None if owner (nullable) is None
         # and model_fields_set contains the field
         if self.owner is None and "owner" in self.model_fields_set:
             _dict['owner'] = None
+
+        # set to None if end_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.end_date is None and "end_date" in self.model_fields_set:
+            _dict['endDate'] = None
+
+        # set to None if access_profiles (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_profiles is None and "access_profiles" in self.model_fields_set:
+            _dict['accessProfiles'] = None
 
         return _dict
 
@@ -121,6 +137,7 @@ class ReviewableRole(BaseModel):
             "privileged": obj.get("privileged"),
             "owner": IdentityReferenceWithNameAndEmail.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "revocable": obj.get("revocable"),
+            "requestable": obj.get("requestable") if obj.get("requestable") is not None else False,
             "endDate": obj.get("endDate"),
             "accessProfiles": [ReviewableAccessProfile.from_dict(_item) for _item in obj["accessProfiles"]] if obj.get("accessProfiles") is not None else None,
             "entitlements": [ReviewableEntitlement.from_dict(_item) for _item in obj["entitlements"]] if obj.get("entitlements") is not None else None

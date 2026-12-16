@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.multi_host_integration.models.multi_host_integrations_connector_attributes_connector_file_upload_history import MultiHostIntegrationsConnectorAttributesConnectorFileUploadHistory
 from sailpoint.multi_host_integration.models.multi_host_integrations_connector_attributes_multi_host_attributes import MultiHostIntegrationsConnectorAttributesMultiHostAttributes
@@ -27,17 +27,21 @@ from typing_extensions import Self
 
 class MultiHostIntegrationsConnectorAttributes(BaseModel):
     """
-    Connector specific configuration. This configuration will differ for Multi-Host Integration type.
+    Connector specific configuration. This configuration will differ for Multi-Host Integration type. On create, the service copies the attributes of the connector template into this map, so values can be strings, numbers, booleans, arrays, objects or null (for example `maxAllowedSources` is the string \"250\").
     """ # noqa: E501
-    max_allowed_sources: Optional[StrictInt] = Field(default=None, description="Maximum sources allowed count of a Multi-Host Integration", alias="maxAllowedSources")
+    max_allowed_sources: Optional[StrictStr] = Field(default=None, description="Maximum sources allowed count of a Multi-Host Integration, as a string from the connector template.", alias="maxAllowedSources")
     last_source_upload_count: Optional[StrictInt] = Field(default=None, description="Last upload sources count of a Multi-Host Integration", alias="lastSourceUploadCount")
     connector_file_upload_history: Optional[MultiHostIntegrationsConnectorAttributesConnectorFileUploadHistory] = Field(default=None, alias="connectorFileUploadHistory")
     multihost_status: Optional[StrictStr] = Field(default=None, description="Multi-Host integration status.")
-    show_account_schema: Optional[StrictBool] = Field(default=True, description="Show account schema", alias="showAccountSchema")
-    show_entitlement_schema: Optional[StrictBool] = Field(default=True, description="Show entitlement schema", alias="showEntitlementSchema")
+    show_account_schema: Optional[StrictStr] = Field(default='true', description="Show account schema. The connector template sets this as the string \"true\" or \"false\".", alias="showAccountSchema")
+    show_entitlement_schema: Optional[StrictStr] = Field(default='true', description="Show entitlement schema. The connector template sets this as the string \"true\" or \"false\".", alias="showEntitlementSchema")
     multi_host_attributes: Optional[MultiHostIntegrationsConnectorAttributesMultiHostAttributes] = Field(default=None, alias="multiHostAttributes")
+    multi_valued_attributes: Optional[List[StrictStr]] = Field(default=None, description="Names of the connector attributes that are multi-valued.", alias="multiValuedAttributes")
+    source_list_attributes: Optional[List[StrictStr]] = Field(default=None, description="Names of the connector attributes that each source in the Multi-Host Integration can set.", alias="sourceListAttributes")
+    delete_threshold_percentage: Optional[StrictInt] = Field(default=None, description="Percentage threshold from the connector template that specifies when to skip the delete phase.", alias="deleteThresholdPercentage")
+    before_provisioning_rule: Optional[StrictStr] = Field(default=None, description="Name of the before provisioning rule from the connector template. Null when there is none.", alias="beforeProvisioningRule")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["maxAllowedSources", "lastSourceUploadCount", "connectorFileUploadHistory", "multihost_status", "showAccountSchema", "showEntitlementSchema", "multiHostAttributes"]
+    __properties: ClassVar[List[str]] = ["maxAllowedSources", "lastSourceUploadCount", "connectorFileUploadHistory", "multihost_status", "showAccountSchema", "showEntitlementSchema", "multiHostAttributes", "multiValuedAttributes", "sourceListAttributes", "deleteThresholdPercentage", "beforeProvisioningRule"]
 
     @field_validator('multihost_status')
     def multihost_status_validate_enum(cls, value):
@@ -47,6 +51,26 @@ class MultiHostIntegrationsConnectorAttributes(BaseModel):
 
         if value not in set(['ready', 'processing', 'fileUploadInProgress', 'sourceCreationInProgress', 'aggregationGroupingInProgress', 'aggregationScheduleInProgress', 'deleteInProgress', 'deleteFailed']):
             warnings.warn(f"must be one of enum values ('ready', 'processing', 'fileUploadInProgress', 'sourceCreationInProgress', 'aggregationGroupingInProgress', 'aggregationScheduleInProgress', 'deleteInProgress', 'deleteFailed') unknown value: {value}")
+        return value
+
+    @field_validator('show_account_schema')
+    def show_account_schema_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['true', 'false']):
+            warnings.warn(f"must be one of enum values ('true', 'false') unknown value: {value}")
+        return value
+
+    @field_validator('show_entitlement_schema')
+    def show_entitlement_schema_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['true', 'false']):
+            warnings.warn(f"must be one of enum values ('true', 'false') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -101,6 +125,26 @@ class MultiHostIntegrationsConnectorAttributes(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if multi_valued_attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.multi_valued_attributes is None and "multi_valued_attributes" in self.model_fields_set:
+            _dict['multiValuedAttributes'] = None
+
+        # set to None if source_list_attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_list_attributes is None and "source_list_attributes" in self.model_fields_set:
+            _dict['sourceListAttributes'] = None
+
+        # set to None if delete_threshold_percentage (nullable) is None
+        # and model_fields_set contains the field
+        if self.delete_threshold_percentage is None and "delete_threshold_percentage" in self.model_fields_set:
+            _dict['deleteThresholdPercentage'] = None
+
+        # set to None if before_provisioning_rule (nullable) is None
+        # and model_fields_set contains the field
+        if self.before_provisioning_rule is None and "before_provisioning_rule" in self.model_fields_set:
+            _dict['beforeProvisioningRule'] = None
+
         return _dict
 
     @classmethod
@@ -117,9 +161,13 @@ class MultiHostIntegrationsConnectorAttributes(BaseModel):
             "lastSourceUploadCount": obj.get("lastSourceUploadCount"),
             "connectorFileUploadHistory": MultiHostIntegrationsConnectorAttributesConnectorFileUploadHistory.from_dict(obj["connectorFileUploadHistory"]) if obj.get("connectorFileUploadHistory") is not None else None,
             "multihost_status": obj.get("multihost_status"),
-            "showAccountSchema": obj.get("showAccountSchema") if obj.get("showAccountSchema") is not None else True,
-            "showEntitlementSchema": obj.get("showEntitlementSchema") if obj.get("showEntitlementSchema") is not None else True,
-            "multiHostAttributes": MultiHostIntegrationsConnectorAttributesMultiHostAttributes.from_dict(obj["multiHostAttributes"]) if obj.get("multiHostAttributes") is not None else None
+            "showAccountSchema": obj.get("showAccountSchema") if obj.get("showAccountSchema") is not None else 'true',
+            "showEntitlementSchema": obj.get("showEntitlementSchema") if obj.get("showEntitlementSchema") is not None else 'true',
+            "multiHostAttributes": MultiHostIntegrationsConnectorAttributesMultiHostAttributes.from_dict(obj["multiHostAttributes"]) if obj.get("multiHostAttributes") is not None else None,
+            "multiValuedAttributes": obj.get("multiValuedAttributes"),
+            "sourceListAttributes": obj.get("sourceListAttributes"),
+            "deleteThresholdPercentage": obj.get("deleteThresholdPercentage"),
+            "beforeProvisioningRule": obj.get("beforeProvisioningRule")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

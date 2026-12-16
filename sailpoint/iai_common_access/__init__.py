@@ -42,4 +42,5 @@ from sailpoint.iai_common_access.models.create_common_access_v1429_response impo
 from sailpoint.iai_common_access.models.error_message_dto import ErrorMessageDto
 from sailpoint.iai_common_access.models.error_response_dto import ErrorResponseDto
 from sailpoint.iai_common_access.models.get_common_access_v1401_response import GetCommonAccessV1401Response
+from sailpoint.iai_common_access.models.iai_error_response_dto import IAIErrorResponseDto
 from sailpoint.iai_common_access.models.locale_origin import LocaleOrigin

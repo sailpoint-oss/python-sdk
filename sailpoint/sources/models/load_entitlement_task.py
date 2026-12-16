@@ -31,12 +31,19 @@ class LoadEntitlementTask(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="System-generated unique ID of the task this taskStatus represents")
     type: Optional[StrictStr] = Field(default=None, description="Type of task this task represents")
-    unique_name: Optional[StrictStr] = Field(default=None, description="The name of the task", alias="uniqueName")
+    name: Optional[StrictStr] = Field(default=None, description="The name of the task")
     description: Optional[StrictStr] = Field(default=None, description="The description of the task")
     launcher: Optional[StrictStr] = Field(default=None, description="The user who initiated the task")
     created: Optional[datetime] = Field(default=None, description="The creation date of the task")
+    launched: Optional[datetime] = Field(default=None, description="The date when the task was started. This is null when the task has not started.")
+    completed: Optional[datetime] = Field(default=None, description="The date when the task completed. This is null when the task has not completed.")
+    parent_name: Optional[StrictStr] = Field(default=None, description="Name of the parent task. This is null when the task has no parent.", alias="parentName")
+    progress: Optional[StrictStr] = Field(default=None, description="Current state of the task. This is null when no progress is reported.")
+    completion_status: Optional[StrictStr] = Field(default=None, description="Completion status of the task (for example SUCCESS or ERROR). This is null when the task has not completed.", alias="completionStatus")
+    messages: Optional[List[Dict[str, Any]]] = Field(default=None, description="Messages of the task, usually warnings or errors.")
+    attributes: Optional[Dict[str, Any]] = Field(default=None, description="Extra attributes of the task.")
     returns: Optional[List[LoadEntitlementTaskReturnsInner]] = Field(default=None, description="Return values from the task")
-    __properties: ClassVar[List[str]] = ["id", "type", "uniqueName", "description", "launcher", "created", "returns"]
+    __properties: ClassVar[List[str]] = ["id", "type", "name", "description", "launcher", "created", "launched", "completed", "parentName", "progress", "completionStatus", "messages", "attributes", "returns"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +91,41 @@ class LoadEntitlementTask(BaseModel):
                 if _item_returns:
                     _items.append(_item_returns.to_dict())
             _dict['returns'] = _items
+        # set to None if launched (nullable) is None
+        # and model_fields_set contains the field
+        if self.launched is None and "launched" in self.model_fields_set:
+            _dict['launched'] = None
+
+        # set to None if completed (nullable) is None
+        # and model_fields_set contains the field
+        if self.completed is None and "completed" in self.model_fields_set:
+            _dict['completed'] = None
+
+        # set to None if parent_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.parent_name is None and "parent_name" in self.model_fields_set:
+            _dict['parentName'] = None
+
+        # set to None if progress (nullable) is None
+        # and model_fields_set contains the field
+        if self.progress is None and "progress" in self.model_fields_set:
+            _dict['progress'] = None
+
+        # set to None if completion_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.completion_status is None and "completion_status" in self.model_fields_set:
+            _dict['completionStatus'] = None
+
+        # set to None if messages (nullable) is None
+        # and model_fields_set contains the field
+        if self.messages is None and "messages" in self.model_fields_set:
+            _dict['messages'] = None
+
+        # set to None if attributes (nullable) is None
+        # and model_fields_set contains the field
+        if self.attributes is None and "attributes" in self.model_fields_set:
+            _dict['attributes'] = None
+
         return _dict
 
     @classmethod
@@ -98,10 +140,17 @@ class LoadEntitlementTask(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "type": obj.get("type"),
-            "uniqueName": obj.get("uniqueName"),
+            "name": obj.get("name"),
             "description": obj.get("description"),
             "launcher": obj.get("launcher"),
             "created": obj.get("created"),
+            "launched": obj.get("launched"),
+            "completed": obj.get("completed"),
+            "parentName": obj.get("parentName"),
+            "progress": obj.get("progress"),
+            "completionStatus": obj.get("completionStatus"),
+            "messages": obj.get("messages"),
+            "attributes": obj.get("attributes"),
             "returns": [LoadEntitlementTaskReturnsInner.from_dict(_item) for _item in obj["returns"]] if obj.get("returns") is not None else None
         })
         return _obj

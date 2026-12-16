@@ -30,7 +30,7 @@ class RevocabilityForRole(BaseModel):
     """ # noqa: E501
     comments_required: Optional[StrictBool] = Field(default=False, description="Whether the requester of the containing object must provide comments justifying the request", alias="commentsRequired")
     denial_comments_required: Optional[StrictBool] = Field(default=False, description="Whether an approver must provide comments when denying the request", alias="denialCommentsRequired")
-    approval_schemes: Optional[List[ApprovalSchemeForRole]] = Field(default=None, description="List describing the steps in approving the revocation request", alias="approvalSchemes")
+    approval_schemes: Optional[List[ApprovalSchemeForRole]] = Field(default=None, description="List describing the steps in approving the revocation request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.", alias="approvalSchemes")
     __properties: ClassVar[List[str]] = ["commentsRequired", "denialCommentsRequired", "approvalSchemes"]
 
     model_config = ConfigDict(
@@ -88,6 +88,11 @@ class RevocabilityForRole(BaseModel):
         # and model_fields_set contains the field
         if self.denial_comments_required is None and "denial_comments_required" in self.model_fields_set:
             _dict['denialCommentsRequired'] = None
+
+        # set to None if approval_schemes (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval_schemes is None and "approval_schemes" in self.model_fields_set:
+            _dict['approvalSchemes'] = None
 
         return _dict
 

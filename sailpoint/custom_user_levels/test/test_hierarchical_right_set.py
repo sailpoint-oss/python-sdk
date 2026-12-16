@@ -44,6 +44,7 @@ class TestHierarchicalRightSet(unittest.TestCase):
                     depth = 2, 
                     parent_id = 'idn:ui-parent-example', 
                     children_ids = ["idn:ui-child-one-example","idn:ui-child-two-example"], ),
+                total_children_count = 2,
                 children = {"id":"idn:ui-identity-details-example","name":"Identity Details","description":"Read only access for identity details.","category":"identity","nestedConfig":{"ancestorId":"idn:ui-identity-management-example","depth":1,"parentId":"idn:ui-identity-management-example","childrenIds":[]},"children":[]}
             )
         else:

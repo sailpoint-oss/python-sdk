@@ -45,7 +45,14 @@ class TestParameterStorageParameter(unittest.TestCase):
                 last_modified_at = '2025-09-16T12:47:08Z',
                 last_modified_by = 'c0b4568a4fe7458c434ee77d1fbt156b',
                 private_fields_last_modified_at = '2025-09-16T12:47:08Z',
-                private_fields_last_modified_by = 'c0b4568a4fe7458c434ee77d1fbt156b'
+                private_fields_last_modified_by = 'c0b4568a4fe7458c434ee77d1fbt156b',
+                enabled = True,
+                has_references = False,
+                owner = sailpoint.parameter_storage.models.parameter_storage_parameter_owner.ParameterStorageParameter_owner(
+                    id = 'c0b4568a4fe7458c434ee77d1fbt156b', 
+                    type = 'IDENTITY', 
+                    name = 'john.doe', 
+                    deleted = False, )
             )
         else:
             return ParameterStorageParameter(

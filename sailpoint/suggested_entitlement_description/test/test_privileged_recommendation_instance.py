@@ -36,6 +36,8 @@ class TestPrivilegedRecommendationInstance(unittest.TestCase):
         if include_optional:
             return PrivilegedRecommendationInstance(
                 id = 'd6127d2c-bd62-4217-b187-e4b28f328080',
+                entitlement_id = '22700ab6-4f7c-356c-a107-8c21a3134ccc',
+                entitlement_name = 'Domain Admins',
                 attribute = 'memberOf',
                 source_id = '2c9180877a7c8e88017a7d1234567890',
                 source_name = 'AD Corp',
@@ -44,7 +46,9 @@ class TestPrivilegedRecommendationInstance(unittest.TestCase):
                 status = 'suggested',
                 privilege_level = 'high',
                 description = 'Grants full administrative access to the domain.',
-                recommended_at = '2026-03-01T00:00Z'
+                recommended_at = '2026-03-01T00:00Z',
+                source_owner_id = '58879a6e685b447b9470ba0b56e7a08f',
+                entitlement_owner_name = 'Adam Kennedy'
             )
         else:
             return PrivilegedRecommendationInstance(

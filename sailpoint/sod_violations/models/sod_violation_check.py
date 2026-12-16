@@ -29,8 +29,8 @@ class SodViolationCheck(BaseModel):
     An object referencing an SOD violation check
     """ # noqa: E501
     request_id: StrictStr = Field(description="The id of the original request", alias="requestId")
-    created: Optional[datetime] = Field(default=None, description="The date-time when this request was created.")
-    __properties: ClassVar[List[str]] = ["requestId", "created"]
+    timestamp: Optional[datetime] = Field(default=None, description="The date-time when the service received this violation check request.")
+    __properties: ClassVar[List[str]] = ["requestId", "timestamp"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -65,7 +65,7 @@ class SodViolationCheck(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
-            "created",
+            "timestamp",
         ])
 
         _dict = self.model_dump(
@@ -86,7 +86,7 @@ class SodViolationCheck(BaseModel):
 
         _obj = cls.model_validate({
             "requestId": obj.get("requestId"),
-            "created": obj.get("created")
+            "timestamp": obj.get("timestamp")
         })
         return _obj
 

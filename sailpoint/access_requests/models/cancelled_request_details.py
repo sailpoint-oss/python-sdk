@@ -21,7 +21,7 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.access_requests.models.owner_dto import OwnerDto
+from sailpoint.access_requests.models.identity_reference_with_email import IdentityReferenceWithEmail
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,7 +30,7 @@ class CancelledRequestDetails(BaseModel):
     Provides additional details for a request that has been cancelled.
     """ # noqa: E501
     comment: Optional[StrictStr] = Field(default=None, description="Comment made by the owner when cancelling the associated request.")
-    owner: Optional[OwnerDto] = None
+    owner: Optional[IdentityReferenceWithEmail] = None
     modified: Optional[datetime] = Field(default=None, description="Date comment was added by the owner when cancelling the associated request.")
     __properties: ClassVar[List[str]] = ["comment", "owner", "modified"]
 
@@ -89,7 +89,7 @@ class CancelledRequestDetails(BaseModel):
 
         _obj = cls.model_validate({
             "comment": obj.get("comment"),
-            "owner": OwnerDto.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
+            "owner": IdentityReferenceWithEmail.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "modified": obj.get("modified")
         })
         return _obj

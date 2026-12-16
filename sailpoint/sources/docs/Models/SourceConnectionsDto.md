@@ -22,7 +22,11 @@ Name | Type | Description | Notes
 **mapping_profiles** | **[]str** | The profiles attached to this source | [optional] 
 **dependent_custom_transforms** | [**[]TransformRead**](transform-read) | A list of custom transforms associated with this source. A transform will be considered associated with a source if any attributes of the transform specify the source as the sourceName. | [optional] 
 **dependent_apps** | [**[]DependantAppConnections**](dependant-app-connections) |  | [optional] 
-**missing_dependents** | [**[]DependantConnectionsMissingDto**](dependant-connections-missing-dto) |  | [optional] 
+**missing_dependents** | [**[]DependantConnectionsMissingDto**](dependant-connections-missing-dto) | Dependencies that could not be checked, with the reason. This is null when every dependency was checked. | [optional] 
+**access_profiles** | **[]SourceConnectionsDtoAccessProfilesInner** | Access profiles that use entitlements of this source. | [optional] 
+**pending_cis_tasks** | **[]str** | Pending tasks in the identity cube store (CIS) that use this source. This is null when the pending tasks were not checked. | [optional] 
+**provisioning_policies** | [**[]SourceConnectionsDtoProvisioningPoliciesInner**](source-connections-dto-provisioning-policies-inner) | Provisioning policies of other sources that refer to this source. | [optional] 
+**active_certifications** | **[]str** | IDs of active certifications that contain items of this source. This is null when the active certifications were not checked; missingDependents then tells why. | [optional] 
 }
 
 ## Example
@@ -73,7 +77,19 @@ missing_dependents=[
                     sailpoint.sources.models.dependant_connections_missing_dto.Dependant Connections Missing Dto(
                         dependency_type = 'dependantApps', 
                         reason = 'If there was an error retrieving any dependencies, it would lbe listed here', )
-                    ]
+                    ],
+access_profiles=[
+                    { }
+                    ],
+pending_cis_tasks=[],
+provisioning_policies=[
+                    sailpoint.sources.models.source_connections_dto_provisioning_policies_inner.SourceConnectionsDto_provisioningPolicies_inner(
+                        source_id = '2c9180835d191a86015d28455b4a2329', 
+                        source_name = 'Corporate Active Directory', 
+                        provisioning_policy_name = 'Account Create Policy', 
+                        provisioning_policy_usage_type = 'CREATE', )
+                    ],
+active_certifications=["2c9180835d191a86015d28455b4a2329"]
 )
 
 ```

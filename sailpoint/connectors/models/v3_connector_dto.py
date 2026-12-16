@@ -35,7 +35,8 @@ class V3ConnectorDto(BaseModel):
     direct_connect: Optional[StrictBool] = Field(default=False, description="true if the source is a direct connect source", alias="directConnect")
     connector_metadata: Optional[Dict[str, Any]] = Field(default=None, description="A map containing metadata pertinent to the connector", alias="connectorMetadata")
     status: Optional[StrictStr] = Field(default=None, description="The connector status")
-    __properties: ClassVar[List[str]] = ["name", "type", "scriptName", "className", "features", "directConnect", "connectorMetadata", "status"]
+    licenses: Optional[List[Dict[str, StrictStr]]] = Field(default=None, description="License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).")
+    __properties: ClassVar[List[str]] = ["name", "type", "scriptName", "className", "features", "directConnect", "connectorMetadata", "status", "licenses"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -96,6 +97,11 @@ class V3ConnectorDto(BaseModel):
         if self.features is None and "features" in self.model_fields_set:
             _dict['features'] = None
 
+        # set to None if licenses (nullable) is None
+        # and model_fields_set contains the field
+        if self.licenses is None and "licenses" in self.model_fields_set:
+            _dict['licenses'] = None
+
         return _dict
 
     @classmethod
@@ -115,7 +121,8 @@ class V3ConnectorDto(BaseModel):
             "features": obj.get("features"),
             "directConnect": obj.get("directConnect") if obj.get("directConnect") is not None else False,
             "connectorMetadata": obj.get("connectorMetadata"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "licenses": obj.get("licenses")
         })
         return _obj
 

@@ -21,9 +21,9 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from sailpoint.entitlements.models.entitlement_privilege_level import EntitlementPrivilegeLevel
 from sailpoint.entitlements.models.entitlement_v2_access_model_metadata import EntitlementV2AccessModelMetadata
 from sailpoint.entitlements.models.entitlement_v2_owner import EntitlementV2Owner
-from sailpoint.entitlements.models.entitlement_v2_privilege_level import EntitlementV2PrivilegeLevel
 from sailpoint.entitlements.models.entitlement_v2_source import EntitlementV2Source
 from sailpoint.entitlements.models.permission_dto import PermissionDTO
 from typing import Optional, Set
@@ -35,11 +35,11 @@ class EntitlementV2(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The entitlement id")
     name: Optional[StrictStr] = Field(default=None, description="The entitlement name")
-    attribute: Optional[StrictStr] = Field(default=None, description="The entitlement attribute name")
+    attribute: Optional[StrictStr] = Field(default=None, description="The entitlement attribute name. It can be null for entitlements that have no attribute name.")
     value: Optional[StrictStr] = Field(default=None, description="The value of the entitlement")
     source_schema_object_type: Optional[StrictStr] = Field(default=None, description="The object type of the entitlement from the source schema", alias="sourceSchemaObjectType")
     description: Optional[StrictStr] = Field(default=None, description="The description of the entitlement")
-    privilege_level: Optional[EntitlementV2PrivilegeLevel] = Field(default=None, alias="privilegeLevel")
+    privilege_level: Optional[EntitlementPrivilegeLevel] = Field(default=None, description="Privilege level of the entitlement. It is null when no privilege level is set.", alias="privilegeLevel")
     tags: Optional[List[StrictStr]] = Field(default=None, description="List of tags assigned to the entitlement")
     cloud_governed: Optional[StrictBool] = Field(default=False, description="True if the entitlement is cloud governed", alias="cloudGoverned")
     requestable: Optional[StrictBool] = Field(default=False, description="True if the entitlement is able to be directly requested")
@@ -112,10 +112,20 @@ class EntitlementV2(BaseModel):
                 if _item_direct_permissions:
                     _items.append(_item_direct_permissions.to_dict())
             _dict['directPermissions'] = _items
+        # set to None if attribute (nullable) is None
+        # and model_fields_set contains the field
+        if self.attribute is None and "attribute" in self.model_fields_set:
+            _dict['attribute'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
+
+        # set to None if privilege_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.privilege_level is None and "privilege_level" in self.model_fields_set:
+            _dict['privilegeLevel'] = None
 
         # set to None if tags (nullable) is None
         # and model_fields_set contains the field
@@ -155,7 +165,7 @@ class EntitlementV2(BaseModel):
             "value": obj.get("value"),
             "sourceSchemaObjectType": obj.get("sourceSchemaObjectType"),
             "description": obj.get("description"),
-            "privilegeLevel": EntitlementV2PrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None,
+            "privilegeLevel": EntitlementPrivilegeLevel.from_dict(obj["privilegeLevel"]) if obj.get("privilegeLevel") is not None else None,
             "tags": obj.get("tags"),
             "cloudGoverned": obj.get("cloudGoverned") if obj.get("cloudGoverned") is not None else False,
             "requestable": obj.get("requestable") if obj.get("requestable") is not None else False,

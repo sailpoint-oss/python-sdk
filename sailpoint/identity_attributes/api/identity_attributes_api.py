@@ -389,7 +389,7 @@ class IdentityAttributesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentityAttributesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "GetIdentityAttributeV1404Response",
             '429': "ListIdentityAttributesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -462,7 +462,7 @@ class IdentityAttributesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentityAttributesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "GetIdentityAttributeV1404Response",
             '429': "ListIdentityAttributesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -535,7 +535,7 @@ class IdentityAttributesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentityAttributesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "GetIdentityAttributeV1404Response",
             '429': "ListIdentityAttributesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -883,7 +883,7 @@ class IdentityAttributesApi:
         ]
 
         return self.api_client.param_serialize(
-            method='DELETE',
+            method='POST',
             resource_path='/identity-attributes/v1/bulk-delete',
             path_params=_path_params,
             query_params=_query_params,
@@ -958,7 +958,7 @@ class IdentityAttributesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentityAttributesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "GetIdentityAttributeV1404Response",
             '429': "ListIdentityAttributesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1031,7 +1031,7 @@ class IdentityAttributesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentityAttributesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "GetIdentityAttributeV1404Response",
             '429': "ListIdentityAttributesV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -1104,7 +1104,7 @@ class IdentityAttributesApi:
             '400': "ErrorResponseDto",
             '401': "ListIdentityAttributesV1401Response",
             '403': "ErrorResponseDto",
-            '404': "ErrorResponseDto",
+            '404': "GetIdentityAttributeV1404Response",
             '429': "ListIdentityAttributesV1429Response",
             '500': "ErrorResponseDto",
         }

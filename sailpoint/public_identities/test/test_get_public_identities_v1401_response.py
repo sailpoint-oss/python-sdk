@@ -35,7 +35,8 @@ class TestGetPublicIdentitiesV1401Response(unittest.TestCase):
         model = GetPublicIdentitiesV1401Response()
         if include_optional:
             return GetPublicIdentitiesV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetPublicIdentitiesV1401Response(

@@ -35,7 +35,7 @@ class TestRecommendationResponseDto(unittest.TestCase):
         model = RecommendationResponseDto()
         if include_optional:
             return RecommendationResponseDto(
-                response = [
+                responses = [
                     sailpoint.iai_recommendations.models.recommendation_response.Recommendation Response(
                         request = sailpoint.iai_recommendations.models.recommendation_request.Recommendation Request(
                             identity_id = '2c938083633d259901633d25c68c00fa', 

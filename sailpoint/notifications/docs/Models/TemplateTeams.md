@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **key** | **str** | The template key | [optional] 
 **title** | **str** | The title of the Teams message | [optional] 
 **text** | **str** | The main text content of the Teams message | [optional] 
-**message_json** | **str** | JSON string of the Teams adaptive card | [optional] 
+**message_json** | **str** | JSON string (a Velocity template) of the Teams adaptive card | [optional] 
 **is_subscription** | **bool** | Whether this is a subscription notification | [optional] [default to False]
 **approval_id** | **str** | The approval request ID | [optional] 
 **request_id** | **str** | The request ID | [optional] 
@@ -38,7 +38,7 @@ template_teams = TemplateTeams(
 key='',
 title='',
 text='You have a new approval request',
-message_json='',
+message_json='{"type": "AdaptiveCard", "body": [{"type": "TextBlock", "text": "**Request submitted**"}]}',
 is_subscription=True,
 approval_id='',
 request_id='',

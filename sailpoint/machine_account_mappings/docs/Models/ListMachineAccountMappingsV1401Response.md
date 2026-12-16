@@ -17,6 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ListMachineAccountMappingsV1401Respon
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **object** | A message describing the error | [optional] 
+**error_description** | **str** | A longer description of the error, returned by some services. | [optional] 
 }
 
 ## Example
@@ -25,7 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.machine_account_mappings.models.list_machine_account_mappings_v1401_response import ListMachineAccountMappingsV1401Response
 
 list_machine_account_mappings_v1401_response = ListMachineAccountMappingsV1401Response(
-error=JWT validation failed: JWT is expired
+error=JWT validation failed: JWT is expired,
+error_description='Full authentication is required to access this resource'
 )
 
 ```

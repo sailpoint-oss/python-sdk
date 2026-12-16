@@ -48,7 +48,7 @@ with sailpoint.machine_account_mappings.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.machine_account_mappings.MachineAccountMappingsApi(api_client)
     source_id = 'ef38f94347e94562b5bb8424a56397d8' # str | Source ID.
-    attribute_mappings = sailpoint.machine_account_mappings.AttributeMappings() # AttributeMappings | 
+    attribute_mappings = [sailpoint.machine_account_mappings.AttributeMappings()] # List[AttributeMappings] | The list of machine account attribute mappings for the source.
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:

@@ -29,8 +29,9 @@ class WorkflowOAuthClient(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="OAuth client ID for the trigger. This is a UUID generated upon creation.")
     secret: Optional[StrictStr] = Field(default=None, description="OAuthClient secret.")
+    integration_id: Optional[StrictStr] = Field(default=None, description="Vendor integration ID of the OAuth client, or null for a personal client.", alias="integrationId")
     url: Optional[StrictStr] = Field(default=None, description="URL for the external trigger to invoke")
-    __properties: ClassVar[List[str]] = ["id", "secret", "url"]
+    __properties: ClassVar[List[str]] = ["id", "secret", "integrationId", "url"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,6 +72,11 @@ class WorkflowOAuthClient(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if integration_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.integration_id is None and "integration_id" in self.model_fields_set:
+            _dict['integrationId'] = None
+
         return _dict
 
     @classmethod
@@ -85,6 +91,7 @@ class WorkflowOAuthClient(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "secret": obj.get("secret"),
+            "integrationId": obj.get("integrationId"),
             "url": obj.get("url")
         })
         return _obj

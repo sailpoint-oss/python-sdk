@@ -43,7 +43,8 @@ class DataSegment(BaseModel):
     membership: Optional[Union[MembershipType, str]] = None
     enabled: Optional[StrictBool] = Field(default=False, description="This boolean indicates whether the segment is currently active. Inactive segments have no effect.")
     published: Optional[StrictBool] = Field(default=False, description="This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified to until published")
-    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "scopes", "memberSelection", "memberFilter", "membership", "enabled", "published"]
+    has_counterpart: Optional[StrictBool] = Field(default=False, description="Indicates whether the segment also exists in the other state: for a published segment, whether an unpublished draft exists, and for an unpublished segment, whether a published copy exists. Can be `null`, for example in the response of a create request.", alias="hasCounterpart")
+    __properties: ClassVar[List[str]] = ["id", "name", "created", "modified", "description", "scopes", "memberSelection", "memberFilter", "membership", "enabled", "published", "hasCounterpart"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +102,11 @@ class DataSegment(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of member_filter
         if self.member_filter:
             _dict['memberFilter'] = self.member_filter.to_dict()
+        # set to None if has_counterpart (nullable) is None
+        # and model_fields_set contains the field
+        if self.has_counterpart is None and "has_counterpart" in self.model_fields_set:
+            _dict['hasCounterpart'] = None
+
         return _dict
 
     @classmethod
@@ -123,7 +129,8 @@ class DataSegment(BaseModel):
             "memberFilter": VisibilityCriteria.from_dict(obj["memberFilter"]) if obj.get("memberFilter") is not None else None,
             "membership": obj.get("membership"),
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
-            "published": obj.get("published") if obj.get("published") is not None else False
+            "published": obj.get("published") if obj.get("published") is not None else False,
+            "hasCounterpart": obj.get("hasCounterpart") if obj.get("hasCounterpart") is not None else False
         })
         return _obj
 

@@ -29,7 +29,7 @@ class DeleteSourceV1202Response(BaseModel):
     """ # noqa: E501
     type: Optional[StrictStr] = Field(default=None, description="Type of object being referenced.")
     id: Optional[StrictStr] = Field(default=None, description="Task result ID.")
-    name: Optional[StrictStr] = Field(default=None, description="Task result's human-readable display name (this should be null/empty).")
+    name: Optional[StrictStr] = Field(default=None, description="Task result's human-readable display name. This is null for a source delete task.")
     __properties: ClassVar[List[str]] = ["type", "id", "name"]
 
     @field_validator('type')
@@ -81,6 +81,11 @@ class DeleteSourceV1202Response(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod

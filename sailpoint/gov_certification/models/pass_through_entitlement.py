@@ -112,6 +112,21 @@ class PassThroughEntitlement(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of data_access
         if self.data_access:
             _dict['dataAccess'] = self.data_access.to_dict()
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
+        # set to None if owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.owner is None and "owner" in self.model_fields_set:
+            _dict['owner'] = None
+
+        # set to None if manually_updated_fields (nullable) is None
+        # and model_fields_set contains the field
+        if self.manually_updated_fields is None and "manually_updated_fields" in self.model_fields_set:
+            _dict['manuallyUpdatedFields'] = None
+
         return _dict
 
     @classmethod

@@ -17,6 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'GetPasswordSyncGroupsV1401Response', 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **object** | A message describing the error | [optional] 
+**error_description** | **str** | A longer description of the error, returned by some services. | [optional] 
 }
 
 ## Example
@@ -25,7 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.password_sync_groups.models.get_password_sync_groups_v1401_response import GetPasswordSyncGroupsV1401Response
 
 get_password_sync_groups_v1401_response = GetPasswordSyncGroupsV1401Response(
-error=JWT validation failed: JWT is expired
+error=JWT validation failed: JWT is expired,
+error_description='Full authentication is required to access this resource'
 )
 
 ```

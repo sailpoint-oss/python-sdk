@@ -39,7 +39,6 @@ from sailpoint.sim_integrations.models.error_message_dto import ErrorMessageDto
 from sailpoint.sim_integrations.models.error_response_dto import ErrorResponseDto
 from sailpoint.sim_integrations.models.get_sim_integration_v1401_response import GetSIMIntegrationV1401Response
 from sailpoint.sim_integrations.models.get_sim_integration_v1429_response import GetSIMIntegrationV1429Response
-from sailpoint.sim_integrations.models.json_patch import JsonPatch
 from sailpoint.sim_integrations.models.json_patch_operation import JsonPatchOperation
 from sailpoint.sim_integrations.models.json_patch_operation_value import JsonPatchOperationValue
 from sailpoint.sim_integrations.models.locale_origin import LocaleOrigin

@@ -17,9 +17,9 @@ tags: ['SDK', 'Software Development Kit', 'IdentityAttributePreview', 'IdentityA
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Name of the attribute that is being previewed. | [optional] 
-**value** | **str** | Value that was derived during the preview. | [optional] 
-**previous_value** | **str** | The value of the attribute before the preview. | [optional] 
-**error_messages** | [**[]ErrorMessageDto**](error-message-dto) | List of error messages | [optional] 
+**value** | [**IdentityAttributePreviewValue**](identity-attribute-preview-value) |  | [optional] 
+**previous_value** | [**IdentityAttributePreviewPreviousValue**](identity-attribute-preview-previous-value) |  | [optional] 
+**error_messages** | [**[]ErrorMessageDto**](error-message-dto) | A list of errors that may have been encountered. Null when there were no errors. | [optional] 
 }
 
 ## Example
@@ -29,8 +29,8 @@ from sailpoint.identity_profiles.models.identity_attribute_preview import Identi
 
 identity_attribute_preview = IdentityAttributePreview(
 name='email',
-value='email@mail.com',
-previous_value='oldEmail@mail.com',
+value=email@mail.com,
+previous_value=oldEmail@mail.com,
 error_messages={"locale":"en-US","localeOrigin":"DEFAULT","text":"Error Message"}
 )
 

@@ -37,7 +37,7 @@ class TestTransformRead(unittest.TestCase):
             return TransformRead(
                 name = 'Timestamp To Date',
                 type = 'dateFormat',
-                attributes = sailpoint.transforms.models.attributes.attributes(),
+                attributes = { },
                 id = '2cd78adghjkja34jh2b1hkjhasuecd',
                 internal = False
             )
@@ -45,7 +45,7 @@ class TestTransformRead(unittest.TestCase):
             return TransformRead(
                 name = 'Timestamp To Date',
                 type = 'dateFormat',
-                attributes = sailpoint.transforms.models.attributes.attributes(),
+                attributes = { },
                 id = '2cd78adghjkja34jh2b1hkjhasuecd',
                 internal = False,
         )

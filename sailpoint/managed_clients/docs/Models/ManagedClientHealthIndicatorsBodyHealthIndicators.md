@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'ManagedClientHealthIndicatorsBodyHeal
 
 # ManagedClientHealthIndicatorsBodyHealthIndicators
 
-Health indicators grouped by category
+Health indicators grouped by category. The categories are keys reported by the client (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators.
 
 ## Properties
 

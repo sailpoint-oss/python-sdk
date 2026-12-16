@@ -29,7 +29,7 @@ class SodRecipient(BaseModel):
     """ # noqa: E501
     type: Optional[StrictStr] = Field(default=None, description="SOD policy recipient DTO type.")
     id: Optional[StrictStr] = Field(default=None, description="SOD policy recipient's identity ID.")
-    name: Optional[StrictStr] = Field(default=None, description="SOD policy recipient's display name.")
+    name: Optional[StrictStr] = Field(default=None, description="SOD policy recipient's display name. Can be `null` in schedule responses, because the schedule endpoints do not always resolve the display name.")
     __properties: ClassVar[List[str]] = ["type", "id", "name"]
 
     @field_validator('type')
@@ -81,6 +81,11 @@ class SodRecipient(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod

@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class NonEmployeeSchemaAttributeType(str, Enum):
     """
-    Enum representing the type of data a schema attribute accepts.
+    Enum representing the type of data a schema attribute accepts. Custom attributes can only be TEXT; the system attributes email and phone use EMAIL and PHONE.
     """
 
     """
@@ -29,6 +29,8 @@ class NonEmployeeSchemaAttributeType(str, Enum):
     TEXT = 'TEXT'
     DATE = 'DATE'
     IDENTITY = 'IDENTITY'
+    EMAIL = 'EMAIL'
+    PHONE = 'PHONE'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -33,9 +33,9 @@ identity=sailpoint.identity_profiles.models.identity_preview_response_identity.I
 preview_attributes=[
                     sailpoint.identity_profiles.models.identity_attribute_preview.Identity Attribute Preview(
                         name = 'email', 
-                        value = 'email@mail.com', 
-                        previous_value = 'oldEmail@mail.com', 
-                        error_messages = {"locale":"en-US","localeOrigin":"DEFAULT","text":"Error Message"}, )
+                        value = email@mail.com, 
+                        previous_value = oldEmail@mail.com, 
+                        error_messages = null, )
                     ]
 )
 

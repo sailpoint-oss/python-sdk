@@ -73,6 +73,7 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](sailpoint/auth_profile/docs/ArrayInner.md)
  - [AuthProfile](sailpoint/auth_profile/docs/AuthProfile.md)
+ - [AuthProfileAuthConfigsInner](sailpoint/auth_profile/docs/AuthProfileAuthConfigsInner.md)
  - [AuthProfileSummary](sailpoint/auth_profile/docs/AuthProfileSummary.md)
  - [ErrorMessageDto](sailpoint/auth_profile/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/auth_profile/docs/ErrorResponseDto.md)

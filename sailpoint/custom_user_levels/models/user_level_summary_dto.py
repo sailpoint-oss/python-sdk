@@ -21,7 +21,7 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.custom_user_levels.models.public_identity import PublicIdentity
+from sailpoint.custom_user_levels.models.owner_reference import OwnerReference
 from sailpoint.custom_user_levels.models.right_set_dto import RightSetDTO
 from typing import Optional, Set
 from typing_extensions import Self
@@ -40,12 +40,13 @@ class UserLevelSummaryDTO(BaseModel):
     translated_name: Optional[StrictStr] = Field(default=None, description="The translated name of the UserLevel.", alias="translatedName")
     translated_grant: Optional[StrictStr] = Field(default=None, description="The translated grant message for the UserLevel.", alias="translatedGrant")
     translated_remove: Optional[StrictStr] = Field(default=None, description="The translated remove message for the UserLevel.", alias="translatedRemove")
-    owner: Optional[PublicIdentity] = None
+    owner: Optional[OwnerReference] = None
     status: Optional[StrictStr] = Field(default=None, description="The status of the UserLevel.")
     created: Optional[datetime] = Field(default=None, description="The creation timestamp of the UserLevel.")
     modified: Optional[datetime] = Field(default=None, description="The last modification timestamp of the UserLevel.")
-    associated_identities_count: Optional[StrictInt] = Field(default=None, description="The count of associated identities for the UserLevel.", alias="associatedIdentitiesCount")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "legacyGroup", "rightSets", "custom", "adminAssignable", "translatedName", "translatedGrant", "translatedRemove", "owner", "status", "created", "modified", "associatedIdentitiesCount"]
+    identity_count: Optional[StrictInt] = Field(default=None, description="The number of identities that have the UserLevel.", alias="identityCount")
+    translated_description: Optional[StrictStr] = Field(default=None, description="The translated description of the UserLevel.", alias="translatedDescription")
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "legacyGroup", "rightSets", "custom", "adminAssignable", "translatedName", "translatedGrant", "translatedRemove", "owner", "status", "created", "modified", "identityCount", "translatedDescription"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -131,10 +132,20 @@ class UserLevelSummaryDTO(BaseModel):
         if self.translated_remove is None and "translated_remove" in self.model_fields_set:
             _dict['translatedRemove'] = None
 
-        # set to None if associated_identities_count (nullable) is None
+        # set to None if owner (nullable) is None
         # and model_fields_set contains the field
-        if self.associated_identities_count is None and "associated_identities_count" in self.model_fields_set:
-            _dict['associatedIdentitiesCount'] = None
+        if self.owner is None and "owner" in self.model_fields_set:
+            _dict['owner'] = None
+
+        # set to None if identity_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_count is None and "identity_count" in self.model_fields_set:
+            _dict['identityCount'] = None
+
+        # set to None if translated_description (nullable) is None
+        # and model_fields_set contains the field
+        if self.translated_description is None and "translated_description" in self.model_fields_set:
+            _dict['translatedDescription'] = None
 
         return _dict
 
@@ -158,11 +169,12 @@ class UserLevelSummaryDTO(BaseModel):
             "translatedName": obj.get("translatedName"),
             "translatedGrant": obj.get("translatedGrant"),
             "translatedRemove": obj.get("translatedRemove"),
-            "owner": PublicIdentity.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
+            "owner": OwnerReference.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "status": obj.get("status"),
             "created": obj.get("created"),
             "modified": obj.get("modified"),
-            "associatedIdentitiesCount": obj.get("associatedIdentitiesCount")
+            "identityCount": obj.get("identityCount"),
+            "translatedDescription": obj.get("translatedDescription")
         })
         return _obj
 

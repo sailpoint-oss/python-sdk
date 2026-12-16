@@ -101,7 +101,6 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](sailpoint/configuration_hub/docs/ErrorResponseDto.md)
  - [GetObjectMappingsV1401Response](sailpoint/configuration_hub/docs/GetObjectMappingsV1401Response.md)
  - [GetObjectMappingsV1429Response](sailpoint/configuration_hub/docs/GetObjectMappingsV1429Response.md)
- - [JsonPatch](sailpoint/configuration_hub/docs/JsonPatch.md)
  - [JsonPatchOperation](sailpoint/configuration_hub/docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](sailpoint/configuration_hub/docs/JsonPatchOperationValue.md)
  - [ListDeploysV1200Response](sailpoint/configuration_hub/docs/ListDeploysV1200Response.md)

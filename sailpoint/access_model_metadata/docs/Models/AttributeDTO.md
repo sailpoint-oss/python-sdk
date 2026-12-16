@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **is_adhoc** | **bool** | Indicates whether this Attribute supports ad-hoc (dynamically created) values, in addition to pre-defined static values. Ad-hoc values are created dynamically through an internal service-to-service flow rather than through the public create-value API. This field can be set when creating an Attribute; if omitted, it defaults to false. | [optional] [default to False]
 **status** | **str** | The status of the Attribute. | [optional] 
 **type** | **str** | The type of the Attribute. This can be either \"custom\" or \"governance\". | [optional] 
-**object_types** | **[]str** | An array of object types this attributes values can be applied to. Possible values are \"all\" or \"entitlement\". Value \"all\" means this attribute can be used with all object types that are supported. | [optional] 
+**object_types** | **[]str** | An array of object types this attributes values can be applied to. Possible values are \"general\" or \"entitlement\". Value \"general\" means this attribute can be used with all object types that are supported. The values \"role\" and \"accessProfile\" are also accepted when they are enabled for the tenant. Create accepts exactly one object type. | [optional] 
 **description** | **str** | The description of the Attribute. Allowed characters are letters, numbers, whitespace, and the following special characters: . / | , ( ) & _ : - | [optional] 
 **values** | [**[]AttributeValueDTO**](attribute-value-dto) |  | [optional] 
 }

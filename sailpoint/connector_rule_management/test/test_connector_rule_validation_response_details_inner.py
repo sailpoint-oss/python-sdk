@@ -37,12 +37,13 @@ class TestConnectorRuleValidationResponseDetailsInner(unittest.TestCase):
             return ConnectorRuleValidationResponseDetailsInner(
                 line = 2,
                 column = 5,
-                messsage = 'Remove reference to .decrypt('
+                message = 'Remove reference to .decrypt('
             )
         else:
             return ConnectorRuleValidationResponseDetailsInner(
                 line = 2,
                 column = 5,
+                message = 'Remove reference to .decrypt(',
         )
         """
 

@@ -35,7 +35,8 @@ class TestListAccountActivitiesV1401Response(unittest.TestCase):
         model = ListAccountActivitiesV1401Response()
         if include_optional:
             return ListAccountActivitiesV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListAccountActivitiesV1401Response(

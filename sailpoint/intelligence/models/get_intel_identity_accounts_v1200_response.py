@@ -13,34 +13,39 @@
 
 
 from __future__ import annotations
+from inspect import getfullargspec
 import json
 import pprint
+import re  # noqa: F401
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
-from typing import Any, List, Optional
-from sailpoint.intelligence.models.intel_accounts_slice import IntelAccountsSlice
+from typing import List, Optional
+from sailpoint.intelligence.models.intel_access_account_wire import IntelAccessAccountWire
 from sailpoint.intelligence.models.intelmachineaccountwire import Intelmachineaccountwire
-from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
+from pydantic import Field
 
-GETINTELIDENTITYACCOUNTSV1200RESPONSE_ONE_OF_SCHEMAS = ["IntelAccountsSlice", "List[Intelmachineaccountwire]"]
+GETINTELIDENTITYACCOUNTSV1200RESPONSE_ANY_OF_SCHEMAS = ["List[IntelAccessAccountWire]", "List[Intelmachineaccountwire]"]
 
 class GetIntelIdentityAccountsV1200Response(BaseModel):
     """
     GetIntelIdentityAccountsV1200Response
     """
-    # data type: IntelAccountsSlice
-    oneof_schema_1_validator: Optional[IntelAccountsSlice] = None
+
+    # data type: List[IntelAccessAccountWire]
+    anyof_schema_1_validator: Optional[List[IntelAccessAccountWire]] = Field(default=None, description="Human account page (default path).")
     # data type: List[Intelmachineaccountwire]
-    oneof_schema_2_validator: Optional[List[Intelmachineaccountwire]] = Field(default=None, description="NHI machine account page when `isNHI=true`.")
-    actual_instance: Optional[Union[IntelAccountsSlice, List[Intelmachineaccountwire]]] = None
-    one_of_schemas: Set[str] = { "IntelAccountsSlice", "List[Intelmachineaccountwire]" }
+    anyof_schema_2_validator: Optional[List[Intelmachineaccountwire]] = Field(default=None, description="NHI machine account page when `isNHI=true`.")
+    if TYPE_CHECKING:
+        actual_instance: Optional[Union[List[IntelAccessAccountWire], List[Intelmachineaccountwire]]] = None
+    else:
+        actual_instance: Any = None
+    any_of_schemas: Set[str] = { "List[IntelAccessAccountWire]", "List[Intelmachineaccountwire]" }
 
-    model_config = ConfigDict(
-        validate_assignment=True,
-        protected_namespaces=(),
-    )
-
+    model_config = {
+        "validate_assignment": True,
+        "protected_namespaces": (),
+    }
 
     def __init__(self, *args, **kwargs) -> None:
         if args:
@@ -53,32 +58,29 @@ class GetIntelIdentityAccountsV1200Response(BaseModel):
             super().__init__(**kwargs)
 
     @field_validator('actual_instance')
-    def actual_instance_must_validate_oneof(cls, v):
+    def actual_instance_must_validate_anyof(cls, v):
         instance = GetIntelIdentityAccountsV1200Response.model_construct()
         error_messages = []
-        match = 0
-        # validate data type: IntelAccountsSlice
-        if not isinstance(v, IntelAccountsSlice):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `IntelAccountsSlice`")
-        else:
-            match += 1
-        # validate data type: List[Intelmachineaccountwire]
+        # validate data type: List[IntelAccessAccountWire]
         try:
-            instance.oneof_schema_2_validator = v
-            match += 1
+            instance.anyof_schema_1_validator = v
+            return v
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        if match > 1:
-            # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in GetIntelIdentityAccountsV1200Response with oneOf schemas: IntelAccountsSlice, List[Intelmachineaccountwire]. Details: " + ", ".join(error_messages))
-        elif match == 0:
+        # validate data type: List[Intelmachineaccountwire]
+        try:
+            instance.anyof_schema_2_validator = v
+            return v
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        if error_messages:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in GetIntelIdentityAccountsV1200Response with oneOf schemas: IntelAccountsSlice, List[Intelmachineaccountwire]. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting the actual_instance in GetIntelIdentityAccountsV1200Response with anyOf schemas: List[IntelAccessAccountWire], List[Intelmachineaccountwire]. Details: " + ", ".join(error_messages))
         else:
             return v
 
     @classmethod
-    def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+    def from_dict(cls, obj: Dict[str, Any]) -> Self:
         return cls.from_json(json.dumps(obj))
 
     @classmethod
@@ -86,30 +88,28 @@ class GetIntelIdentityAccountsV1200Response(BaseModel):
         """Returns the object represented by the json string"""
         instance = cls.model_construct()
         error_messages = []
-        match = 0
-
-        # deserialize data into IntelAccountsSlice
+        # deserialize data into List[IntelAccessAccountWire]
         try:
-            instance.actual_instance = IntelAccountsSlice.from_json(json_str)
-            match += 1
+            # validation
+            instance.anyof_schema_1_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.anyof_schema_1_validator
+            return instance
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into List[Intelmachineaccountwire]
         try:
             # validation
-            instance.oneof_schema_2_validator = json.loads(json_str)
+            instance.anyof_schema_2_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_2_validator
-            match += 1
+            instance.actual_instance = instance.anyof_schema_2_validator
+            return instance
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
-        if match > 1:
-            # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into GetIntelIdentityAccountsV1200Response with oneOf schemas: IntelAccountsSlice, List[Intelmachineaccountwire]. Details: " + ", ".join(error_messages))
-        elif match == 0:
+        if error_messages:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into GetIntelIdentityAccountsV1200Response with oneOf schemas: IntelAccountsSlice, List[Intelmachineaccountwire]. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into GetIntelIdentityAccountsV1200Response with anyOf schemas: List[IntelAccessAccountWire], List[Intelmachineaccountwire]. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -123,7 +123,7 @@ class GetIntelIdentityAccountsV1200Response(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], IntelAccountsSlice, List[Intelmachineaccountwire]]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], List[IntelAccessAccountWire], List[Intelmachineaccountwire]]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None
@@ -131,7 +131,6 @@ class GetIntelIdentityAccountsV1200Response(BaseModel):
         if hasattr(self.actual_instance, "to_dict") and callable(self.actual_instance.to_dict):
             return self.actual_instance.to_dict()
         else:
-            # primitive type
             return self.actual_instance
 
     def to_str(self) -> str:

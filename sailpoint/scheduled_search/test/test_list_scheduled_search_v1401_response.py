@@ -35,7 +35,8 @@ class TestListScheduledSearchV1401Response(unittest.TestCase):
         model = ListScheduledSearchV1401Response()
         if include_optional:
             return ListScheduledSearchV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return ListScheduledSearchV1401Response(

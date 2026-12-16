@@ -394,6 +394,7 @@ class ManagedClustersApi:
             '400': "ErrorResponseDto",
             '401': "GetManagedClustersV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetManagedClustersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -470,6 +471,7 @@ class ManagedClustersApi:
             '400': "ErrorResponseDto",
             '401': "GetManagedClustersV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetManagedClustersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -546,6 +548,7 @@ class ManagedClustersApi:
             '400': "ErrorResponseDto",
             '401': "GetManagedClustersV1401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "GetManagedClustersV1429Response",
             '500': "ErrorResponseDto",
         }
@@ -643,7 +646,7 @@ class ManagedClustersApi:
     ) -> ClientLogConfiguration:
         """Get managed cluster log configuration
 
-        Get a managed cluster's log configuration.
+        Get a managed cluster's log configuration. The API returns 204 when the cluster has no log configuration. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
         :param id: ID of managed cluster to get log configuration for. (required)
         :type id: str
@@ -717,7 +720,7 @@ class ManagedClustersApi:
     ) -> ApiResponse[ClientLogConfiguration]:
         """Get managed cluster log configuration
 
-        Get a managed cluster's log configuration.
+        Get a managed cluster's log configuration. The API returns 204 when the cluster has no log configuration. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
         :param id: ID of managed cluster to get log configuration for. (required)
         :type id: str
@@ -791,7 +794,7 @@ class ManagedClustersApi:
     ) -> RESTResponseType:
         """Get managed cluster log configuration
 
-        Get a managed cluster's log configuration.
+        Get a managed cluster's log configuration. The API returns 204 when the cluster has no log configuration. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
         :param id: ID of managed cluster to get log configuration for. (required)
         :type id: str
@@ -1531,7 +1534,7 @@ class ManagedClustersApi:
     ) -> ClientLogConfiguration:
         """Update managed cluster log configuration
 
-        Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240.
+        Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
         :param id: ID of the managed cluster to update the log configuration for. (required)
         :type id: str
@@ -1608,7 +1611,7 @@ class ManagedClustersApi:
     ) -> ApiResponse[ClientLogConfiguration]:
         """Update managed cluster log configuration
 
-        Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240.
+        Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
         :param id: ID of the managed cluster to update the log configuration for. (required)
         :type id: str
@@ -1685,7 +1688,7 @@ class ManagedClustersApi:
     ) -> RESTResponseType:
         """Update managed cluster log configuration
 
-        Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240.
+        Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
         :param id: ID of the managed cluster to update the log configuration for. (required)
         :type id: str

@@ -41,7 +41,12 @@ class TestEntitlementV2(unittest.TestCase):
                 value = 'CN=Account Payable,OU=Finance,DC=xyz company',
                 source_schema_object_type = 'group',
                 description = 'This entitlement allows users to access the accounts payable module of the organization's financial management system. Users can view, process, and approve invoices, manage vendor relationships, and perform other accounts payable-related tasks.',
-                privilege_level = None,
+                privilege_level = sailpoint.entitlements.models.requested_account_ref.Requested Account Ref(
+                    direct = 'HIGH', 
+                    set_by = 'SAILPOINT_MIGRATION', 
+                    set_by_type = 'OVERRIDE', 
+                    inherited = 'HIGH', 
+                    effective = 'HIGH', ),
                 tags = ["tag1","tag2"],
                 cloud_governed = True,
                 requestable = True,

@@ -17,7 +17,7 @@ Client Runtime Logging Configuration
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**client_id** | **str** | Log configuration's client ID | [optional] 
+**client_id** | **str** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **duration_minutes** | **int** | Duration in minutes for log configuration to remain in effect before resetting to defaults. | [optional] [default to 240]
 **root_level** | **StandardLevel** |  | [required]
 **log_levels** | **map[string]StandardLevel** | Mapping of identifiers to Standard Log Level values | [optional] 

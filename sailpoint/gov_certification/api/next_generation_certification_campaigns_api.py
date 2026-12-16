@@ -2821,7 +2821,7 @@ class NextGenerationCertificationCampaignsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Delete Campaigns
 
         Use this API to delete certification campaigns whose IDs are specified in the provided list of campaign IDs. Required roles are ORG_ADMIN or CERT_ADMIN.
@@ -2862,7 +2862,7 @@ class NextGenerationCertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "ListGovCertificationCampaignFiltersV1401Response",
             '403': "ErrorResponseDto",
@@ -2898,7 +2898,7 @@ class NextGenerationCertificationCampaignsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Delete Campaigns
 
         Use this API to delete certification campaigns whose IDs are specified in the provided list of campaign IDs. Required roles are ORG_ADMIN or CERT_ADMIN.
@@ -2939,7 +2939,7 @@ class NextGenerationCertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "ListGovCertificationCampaignFiltersV1401Response",
             '403': "ErrorResponseDto",
@@ -3016,7 +3016,7 @@ class NextGenerationCertificationCampaignsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "ListGovCertificationCampaignFiltersV1401Response",
             '403': "ErrorResponseDto",

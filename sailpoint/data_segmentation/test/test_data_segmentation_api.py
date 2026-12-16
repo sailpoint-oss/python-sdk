@@ -78,7 +78,7 @@ class TestDataSegmentationApi(unittest.TestCase):
     def test_publish_data_segment_v1(self) -> None:
         """Test case for publish_data_segment_v1
 
-        Publish segment by id
+        Publish segments
         """
         pass
 

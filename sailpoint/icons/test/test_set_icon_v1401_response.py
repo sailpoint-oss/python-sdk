@@ -35,7 +35,8 @@ class TestSetIconV1401Response(unittest.TestCase):
         model = SetIconV1401Response()
         if include_optional:
             return SetIconV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return SetIconV1401Response(

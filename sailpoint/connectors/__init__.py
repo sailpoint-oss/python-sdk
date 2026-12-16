@@ -33,6 +33,8 @@ from sailpoint.connectors.exceptions import ApiException
 # import models into sdk package
 from sailpoint.connectors.models.array_inner import ArrayInner
 from sailpoint.connectors.models.connector_detail import ConnectorDetail
+from sailpoint.connectors.models.connector_detail_datasets_inner import ConnectorDetailDatasetsInner
+from sailpoint.connectors.models.connector_detail_privilege_criteria_inner import ConnectorDetailPrivilegeCriteriaInner
 from sailpoint.connectors.models.error_message_dto import ErrorMessageDto
 from sailpoint.connectors.models.error_response_dto import ErrorResponseDto
 from sailpoint.connectors.models.field_details_dto import FieldDetailsDto

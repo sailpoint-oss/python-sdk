@@ -38,6 +38,7 @@ Name | Type | Description | Notes
 **capabilities** | [**Intelnhicapabilities**](intelnhicapabilities) |  | [required]
 **risk** | [**Intelnhirisk**](intelnhirisk) |  | [optional] 
 **risk_signals** | [**Intelnhirisksignals**](intelnhirisksignals) |  | [required]
+**change_history** | [**Intelnhichangehistory**](intelnhichangehistory) |  | [required]
 **native_identity** | **str** | Native identifier on the source system. | [required]
 **dataset_id** | **str** | Dataset identifier from upstream machine-identity services when present. | [optional] 
 **source** | [**Intelmachinesourcewire**](intelmachinesourcewire) | Source metadata for the machine identity when present upstream. | [optional] 
@@ -71,7 +72,11 @@ identity_graph=sailpoint.intelligence.models.intelidentitygraphlink.Intelidentit
                     href = 'https://tenant.identitynow.com/ui/identity-graph?entity=human_identity&id=ef38f94347e94562b5bb8424a56397d8', ),
 non_human_identity_ownership=sailpoint.intelligence.models.intelnonhumanidentityownership.Intelnonhumanidentityownership(
                     agents = null, 
-                    applications = null, ),
+                    applications = null, 
+                    mcp_servers = null, 
+                    credentials = null, 
+                    machine_accounts = null, 
+                    endpoints = null, ),
 accounts=sailpoint.intelligence.models.intelmachineaccountsslice.Intelmachineaccountsslice(
                     items = [
                         sailpoint.intelligence.models.intelmachineaccountwire.Intelmachineaccountwire(
@@ -141,6 +146,29 @@ risk_signals=sailpoint.intelligence.models.intelnhirisksignals.Intelnhirisksigna
                         ], 
                     total_count = 3, 
                     next = 'https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/risk-signals?limit=10&offset=10&count=true', 
+                    message = 'Data temporarily unavailable. Please try again later.', 
+                    reason = 'UPSTREAM_UNAVAILABLE', ),
+change_history=sailpoint.intelligence.models.intelnhichangehistory.Intelnhichangehistory(
+                    items = [
+                        sailpoint.intelligence.models.intelnhichangehistoryeventwire.Intelnhichangehistoryeventwire(
+                            id = '647081bc-53e3-4150-9a29-69d223ed579e', 
+                            created = '2026-12-03T20:18:32.106Z', 
+                            action = 'INTEL_NHI_RESPONSE_ACTION_REQUESTED', 
+                            name = 'Request Response Action Submitted', 
+                            operation = 'REQUEST', 
+                            status = 'SUBMITTED', 
+                            actor = sailpoint.intelligence.models.intelnhichangehistoryeventwire_actor.Intelnhichangehistoryeventwire_actor(
+                                name = 'soc@example.com', ), 
+                            attributes = sailpoint.intelligence.models.intelnhichangehistoryeventwire_attributes.Intelnhichangehistoryeventwire_attributes(
+                                owner_update_reason = 'MANUAL_OWNER_UPDATE', 
+                                source_name = 'CROWDSTRIKE', 
+                                action_type = 'DEACTIVATE_AGENT', 
+                                reason = 'Confirmed compromise, deactivate the agent.', 
+                                external_alert_id = 'CS-ALERT-12345', 
+                                request_id = '8fce8b75-115d-48b7-bca6-e1f6f3d87d44', ), )
+                        ], 
+                    total_count = 25, 
+                    next = 'https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/change-history?limit=10&offset=10&count=true', 
                     message = 'Data temporarily unavailable. Please try again later.', 
                     reason = 'UPSTREAM_UNAVAILABLE', ),
 native_identity='arn:aws:bedrock:us-east-1:336721:agent/ABCDEFGHI',

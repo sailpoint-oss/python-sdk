@@ -83,7 +83,6 @@ Class | Method | HTTP request | Description
  - [LocaleOrigin](sailpoint/segments/docs/LocaleOrigin.md)
  - [OwnerReferenceSegments](sailpoint/segments/docs/OwnerReferenceSegments.md)
  - [Segment](sailpoint/segments/docs/Segment.md)
- - [SegmentVisibilityCriteria](sailpoint/segments/docs/SegmentVisibilityCriteria.md)
  - [Value](sailpoint/segments/docs/Value.md)
  - [VisibilityCriteria](sailpoint/segments/docs/VisibilityCriteria.md)
 

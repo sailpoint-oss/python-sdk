@@ -77,7 +77,19 @@ class TestSourceConnectionsDto(unittest.TestCase):
                     sailpoint.sources.models.dependant_connections_missing_dto.Dependant Connections Missing Dto(
                         dependency_type = 'dependantApps', 
                         reason = 'If there was an error retrieving any dependencies, it would lbe listed here', )
-                    ]
+                    ],
+                access_profiles = [
+                    { }
+                    ],
+                pending_cis_tasks = [],
+                provisioning_policies = [
+                    sailpoint.sources.models.source_connections_dto_provisioning_policies_inner.SourceConnectionsDto_provisioningPolicies_inner(
+                        source_id = '2c9180835d191a86015d28455b4a2329', 
+                        source_name = 'Corporate Active Directory', 
+                        provisioning_policy_name = 'Account Create Policy', 
+                        provisioning_policy_usage_type = 'CREATE', )
+                    ],
+                active_certifications = ["2c9180835d191a86015d28455b4a2329"]
             )
         else:
             return SourceConnectionsDto(

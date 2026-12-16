@@ -67,7 +67,7 @@ class AccessRequestsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Bulk approve access request
 
         This API endpoint allows approving pending access requests in bulk. Maximum of 50 approval ids can be  provided in the request for one single invocation.  ORG_ADMIN or users with rights \"idn:access-request-administration:write\" can approve the access requests in bulk.
@@ -105,7 +105,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -140,7 +140,7 @@ class AccessRequestsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Bulk approve access request
 
         This API endpoint allows approving pending access requests in bulk. Maximum of 50 approval ids can be  provided in the request for one single invocation.  ORG_ADMIN or users with rights \"idn:access-request-administration:write\" can approve the access requests in bulk.
@@ -178,7 +178,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -251,7 +251,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -358,7 +358,7 @@ class AccessRequestsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Bulk cancel access request
 
         This API endpoint allows cancelling pending access requests in bulk. Maximum of 50 access request ids can be  provided in the request for one single invocation.  Only ORG_ADMIN or users with rights \"idn:access-request-administration:write\" can cancel the access requests in  bulk.
@@ -396,7 +396,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -431,7 +431,7 @@ class AccessRequestsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Bulk cancel access request
 
         This API endpoint allows cancelling pending access requests in bulk. Maximum of 50 access request ids can be  provided in the request for one single invocation.  Only ORG_ADMIN or users with rights \"idn:access-request-administration:write\" can cancel the access requests in  bulk.
@@ -469,7 +469,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -542,7 +542,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -649,7 +649,7 @@ class AccessRequestsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Cancel access request
 
         This API endpoint cancels a pending access request. An access request can be cancelled only if it has not passed the approval step. In addition to users with ORG_ADMIN, any user who originally submitted the access request may cancel it.
@@ -687,7 +687,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -722,7 +722,7 @@ class AccessRequestsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Cancel access request
 
         This API endpoint cancels a pending access request. An access request can be cancelled only if it has not passed the approval step. In addition to users with ORG_ADMIN, any user who originally submitted the access request may cancel it.
@@ -760,7 +760,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -833,7 +833,7 @@ class AccessRequestsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "object",
+            '202': None,
             '400': "ErrorResponseDto",
             '401': "GetAccessRequestConfigV1401Response",
             '403': "ErrorResponseDto",
@@ -2300,7 +2300,7 @@ class AccessRequestsApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/revocable-objects/v1',
+            resource_path='/revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3211,7 +3211,7 @@ class AccessRequestsApi:
     ) -> AccountsSelectionResponse:
         """Get accounts selections for identity
 
-        Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
+        Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
 
         :param accounts_selection_request: (required)
         :type accounts_selection_request: AccountsSelectionRequest
@@ -3287,7 +3287,7 @@ class AccessRequestsApi:
     ) -> ApiResponse[AccountsSelectionResponse]:
         """Get accounts selections for identity
 
-        Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
+        Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
 
         :param accounts_selection_request: (required)
         :type accounts_selection_request: AccountsSelectionRequest
@@ -3363,7 +3363,7 @@ class AccessRequestsApi:
     ) -> RESTResponseType:
         """Get accounts selections for identity
 
-        Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
+        Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
 
         :param accounts_selection_request: (required)
         :type accounts_selection_request: AccountsSelectionRequest

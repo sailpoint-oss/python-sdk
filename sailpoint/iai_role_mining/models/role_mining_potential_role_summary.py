@@ -100,6 +100,11 @@ class RoleMiningPotentialRoleSummary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of session
         if self.session:
             _dict['session'] = self.session.to_dict()
+        # set to None if provision_state (nullable) is None
+        # and model_fields_set contains the field
+        if self.provision_state is None and "provision_state" in self.model_fields_set:
+            _dict['provisionState'] = None
+
         # set to None if role_id (nullable) is None
         # and model_fields_set contains the field
         if self.role_id is None and "role_id" in self.model_fields_set:

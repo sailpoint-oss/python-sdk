@@ -32,7 +32,7 @@ class CampaignReport(BaseModel):
     type: Optional[StrictStr] = Field(default=None, description="SOD policy violation report result DTO type.")
     id: Optional[StrictStr] = Field(default=None, description="SOD policy violation report result ID.")
     name: Optional[StrictStr] = Field(default=None, description="Human-readable name of the SOD policy violation report result.")
-    status: Optional[StrictStr] = Field(default=None, description="Status of a SOD policy violation report.")
+    status: Optional[StrictStr] = Field(default=None, description="Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign.")
     report_type: Union[ReportType, str] = Field(alias="reportType")
     last_run_at: Optional[datetime] = Field(default=None, description="The most recent date and time this report was run", alias="lastRunAt")
     __properties: ClassVar[List[str]] = ["type", "id", "name", "status", "reportType", "lastRunAt"]
@@ -53,8 +53,8 @@ class CampaignReport(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['SUCCESS', 'WARNING', 'ERROR', 'TERMINATED', 'TEMP_ERROR', 'PENDING']):
-            warnings.warn(f"must be one of enum values ('SUCCESS', 'WARNING', 'ERROR', 'TERMINATED', 'TEMP_ERROR', 'PENDING') unknown value: {value}")
+        if value not in set(['SUCCESS', 'WARNING', 'ERROR', 'TERMINATED', 'TEMP_ERROR', 'PENDING', 'NOT_GENERATED']):
+            warnings.warn(f"must be one of enum values ('SUCCESS', 'WARNING', 'ERROR', 'TERMINATED', 'TEMP_ERROR', 'PENDING', 'NOT_GENERATED') unknown value: {value}")
         return value
 
     model_config = ConfigDict(

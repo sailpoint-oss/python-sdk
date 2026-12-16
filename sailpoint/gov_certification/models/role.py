@@ -33,12 +33,12 @@ class Role(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The id for the Role")
     name: Optional[StrictStr] = Field(default=None, description="The name of the Role")
-    description: Optional[StrictStr] = Field(default=None, description="Information about the Role")
+    description: Optional[StrictStr] = Field(default=None, description="Information about the Role. It is null when the Role has no description.")
     privileged: Optional[StrictBool] = Field(default=False, description="Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the role contains any access profiles that are privileged. Retained for backward compatibility.")
     owner: Optional[IdentityReference] = None
     revocable: Optional[StrictBool] = Field(default=False, description="Indicates whether the Role can be revoked or requested")
     assignment_id: Optional[StrictStr] = Field(default=None, description="the ID of the role assignment", alias="assignmentId")
-    end_date: Optional[datetime] = Field(default=None, description="The date when a user's access expires.", alias="endDate")
+    end_date: Optional[datetime] = Field(default=None, description="The date when a user's access expires. It is null when the access has no end date.", alias="endDate")
     entitlements: Optional[List[EntitlementReference]] = Field(default=None, description="A list of entitlement references associated to this Role.")
     access_profiles: Optional[List[AccessProfileReference]] = Field(default=None, description="A list of access profile references associated to this Role.", alias="accessProfiles")
     __properties: ClassVar[List[str]] = ["id", "name", "description", "privileged", "owner", "revocable", "assignmentId", "endDate", "entitlements", "accessProfiles"]
@@ -99,6 +99,16 @@ class Role(BaseModel):
                 if _item_access_profiles:
                     _items.append(_item_access_profiles.to_dict())
             _dict['accessProfiles'] = _items
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
+        # set to None if end_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.end_date is None and "end_date" in self.model_fields_set:
+            _dict['endDate'] = None
+
         return _dict
 
     @classmethod

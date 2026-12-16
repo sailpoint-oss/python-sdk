@@ -37,12 +37,12 @@ class TestMfaClear1Config(unittest.TestCase):
             return MfaClear1Config(
                 mfa_method = 'clear1',
                 enabled = True,
-                api_key = 'sk123Y3QlA5UqocYpdU3rEkzrK2D497O',
+                api_key = 's******O',
                 known_user_key_flow_config = sailpoint.mfa_configuration.models.mfaclear1knownuserkeyflowconfig.Mfaclear1knownuserkeyflowconfig(
                     enabled = True, 
                     project_id = '', 
                     identity_attribute = '', ),
-                established_identity_flow_config = sailpoint.mfa_configuration.models.mfaclear1establishedidentityflowconfig.Mfaclear1establishedidentityflowconfig(
+                establish_identity_flow_config = sailpoint.mfa_configuration.models.mfaclear1establishedidentityflowconfig.Mfaclear1establishedidentityflowconfig(
                     enabled = True, 
                     project_id = '', 
                     user_profile_matching_attributes = sailpoint.mfa_configuration.models.mfaclear1userprofilematchingattributes.Mfaclear1userprofilematchingattributes(
@@ -61,7 +61,7 @@ class TestMfaClear1Config(unittest.TestCase):
         else:
             return MfaClear1Config(
                 mfa_method = 'clear1',
-                api_key = 'sk123Y3QlA5UqocYpdU3rEkzrK2D497O',
+                api_key = 's******O',
         )
         """
 

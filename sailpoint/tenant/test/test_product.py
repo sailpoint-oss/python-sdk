@@ -44,7 +44,8 @@ class TestProduct(unittest.TestCase):
                 licenses = [
                     sailpoint.tenant.models.license.License(
                         license_id = 'idn:access-request', 
-                        legacy_feature_name = 'ACCESS_REQUEST', )
+                        legacy_feature_name = 'ACCESS_REQUEST', 
+                        tier_id = 'idn:saas-workflows-atlasent', )
                     ],
                 attributes = {"domain":"https://tenant-name.identitynow.com","maxRegisteredUsers":250},
                 zone = 'Deployment zone for the Product',

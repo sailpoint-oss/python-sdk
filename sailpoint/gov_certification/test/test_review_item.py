@@ -139,7 +139,8 @@ class TestReviewItem(unittest.TestCase):
                     email = 'alison.ferguso@identitysoon.com', ),
                 account_name = 'Alison Ferguson',
                 source_name = 'ODS-AD-Source',
-                reauth_required = False
+                reauth_required = False,
+                effective_privilege = 'HIGH'
             )
         else:
             return ReviewItem(

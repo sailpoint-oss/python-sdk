@@ -90,6 +90,7 @@ Class | Method | HTTP request | Description
  - [AccessModelMetadataValuesInner](sailpoint/accounts/docs/AccessModelMetadataValuesInner.md)
  - [Account](sailpoint/accounts/docs/Account.md)
  - [AccountAllOfIdentity](sailpoint/accounts/docs/AccountAllOfIdentity.md)
+ - [AccountAllOfOwnerGroup](sailpoint/accounts/docs/AccountAllOfOwnerGroup.md)
  - [AccountAllOfOwnerIdentity](sailpoint/accounts/docs/AccountAllOfOwnerIdentity.md)
  - [AccountAllOfRecommendation](sailpoint/accounts/docs/AccountAllOfRecommendation.md)
  - [AccountAllOfSourceOwner](sailpoint/accounts/docs/AccountAllOfSourceOwner.md)

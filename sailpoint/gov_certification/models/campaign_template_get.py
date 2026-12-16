@@ -134,6 +134,31 @@ class CampaignTemplateGet(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of schedule
         if self.schedule:
             _dict['schedule'] = self.schedule.to_dict()
+        # set to None if remediator_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.remediator_ref is None and "remediator_ref" in self.model_fields_set:
+            _dict['remediatorRef'] = None
+
+        # set to None if deadline_duration (nullable) is None
+        # and model_fields_set contains the field
+        if self.deadline_duration is None and "deadline_duration" in self.model_fields_set:
+            _dict['deadlineDuration'] = None
+
+        # set to None if filter_ref (nullable) is None
+        # and model_fields_set contains the field
+        if self.filter_ref is None and "filter_ref" in self.model_fields_set:
+            _dict['filterRef'] = None
+
+        # set to None if schedule (nullable) is None
+        # and model_fields_set contains the field
+        if self.schedule is None and "schedule" in self.model_fields_set:
+            _dict['schedule'] = None
+
+        # set to None if schedule_error (nullable) is None
+        # and model_fields_set contains the field
+        if self.schedule_error is None and "schedule_error" in self.model_fields_set:
+            _dict['scheduleError'] = None
+
         return _dict
 
     @classmethod

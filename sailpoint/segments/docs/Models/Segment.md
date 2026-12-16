@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **modified** | **datetime** | The time when the segment is modified. | [optional] 
 **description** | **str** | The segment's optional description. | [optional] 
 **owner** | [**OwnerReferenceSegments**](owner-reference-segments) |  | [optional] 
-**visibility_criteria** | [**SegmentVisibilityCriteria**](segment-visibility-criteria) |  | [optional] 
+**visibility_criteria** | [**VisibilityCriteria**](visibility-criteria) |  | [optional] 
 **active** | **bool** | This boolean indicates whether the segment is currently active. Inactive segments have no effect. | [optional] [default to False]
 }
 
@@ -41,7 +41,13 @@ owner=sailpoint.segments.models.owner_reference_segments.OwnerReferenceSegments(
                     type = 'IDENTITY', 
                     id = '2c9180a46faadee4016fb4e018c20639', 
                     name = 'support', ),
-visibility_criteria=,
+visibility_criteria=sailpoint.segments.models.visibility_criteria.Visibility Criteria(
+                    expression = sailpoint.segments.models.expression.Expression(
+                        operator = 'EQUALS', 
+                        attribute = 'location', 
+                        value = sailpoint.segments.models.value.Value(
+                            type = 'STRING', ), 
+                        children = [], ), ),
 active=True
 )
 

@@ -19,7 +19,7 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from sailpoint.certification_campaigns.models.campaign2 import Campaign2
 from sailpoint.certification_campaigns.models.campaign_template_owner_ref import CampaignTemplateOwnerRef
@@ -39,7 +39,18 @@ class CampaignTemplate(BaseModel):
     owner_ref: Optional[CampaignTemplateOwnerRef] = Field(default=None, alias="ownerRef")
     deadline_duration: Optional[StrictStr] = Field(default=None, description="The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days).", alias="deadlineDuration")
     campaign: Campaign2
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "created", "modified", "scheduled", "ownerRef", "deadlineDuration", "campaign"]
+    migration_status: Optional[StrictStr] = Field(default=None, description="Migration status of a legacy campaign template. Only returned for legacy templates that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.", alias="migrationStatus")
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "created", "modified", "scheduled", "ownerRef", "deadlineDuration", "campaign", "migrationStatus"]
+
+    @field_validator('migration_status')
+    def migration_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['MIGRATION_FAILED', 'MIGRATED', 'TO_BE_MIGRATED']):
+            warnings.warn(f"must be one of enum values ('MIGRATION_FAILED', 'MIGRATED', 'TO_BE_MIGRATED') unknown value: {value}")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,11 +85,13 @@ class CampaignTemplate(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "created",
             "modified",
             "scheduled",
+            "migration_status",
         ])
 
         _dict = self.model_dump(
@@ -122,7 +135,8 @@ class CampaignTemplate(BaseModel):
             "scheduled": obj.get("scheduled") if obj.get("scheduled") is not None else False,
             "ownerRef": CampaignTemplateOwnerRef.from_dict(obj["ownerRef"]) if obj.get("ownerRef") is not None else None,
             "deadlineDuration": obj.get("deadlineDuration"),
-            "campaign": Campaign2.from_dict(obj["campaign"]) if obj.get("campaign") is not None else None
+            "campaign": Campaign2.from_dict(obj["campaign"]) if obj.get("campaign") is not None else None,
+            "migrationStatus": obj.get("migrationStatus")
         })
         return _obj
 

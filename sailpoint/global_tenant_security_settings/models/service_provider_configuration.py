@@ -29,10 +29,10 @@ class ServiceProviderConfiguration(BaseModel):
     Represents the IdentityNow as Service Provider Configuration allowing customers to log into IDN via an Identity Provider
     """ # noqa: E501
     enabled: Optional[StrictBool] = Field(default=False, description="This determines whether or not the SAML authentication flow is enabled for an org")
-    bypass_idp: Optional[StrictBool] = Field(default=False, description="This allows basic login with the parameter prompt=true. This is often toggled on when debugging SAML authentication setup. When false, only org admins with MFA-enabled can bypass the IDP.", alias="bypassIdp")
+    bypass_idp: Optional[StrictBool] = Field(default=False, description="This allows basic login with the parameter prompt=true. This is often toggled on when debugging SAML authentication setup. When false, only org admins with MFA-enabled can bypass the IDP.", alias="bypassIDP")
     saml_configuration_valid: Optional[StrictBool] = Field(default=False, description="This indicates whether or not the SAML configuration is valid.", alias="samlConfigurationValid")
     federation_protocol_details: Optional[List[ServiceProviderConfigurationFederationProtocolDetailsInner]] = Field(default=None, description="A list of the abstract implementations of the Federation Protocol details. Typically, this will include on SpDetails object and one IdpDetails object used in tandem to define a SAML integration between a customer's identity provider and a customer's SailPoint instance (i.e., the service provider).", alias="federationProtocolDetails")
-    __properties: ClassVar[List[str]] = ["enabled", "bypassIdp", "samlConfigurationValid", "federationProtocolDetails"]
+    __properties: ClassVar[List[str]] = ["enabled", "bypassIDP", "samlConfigurationValid", "federationProtocolDetails"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,7 +93,7 @@ class ServiceProviderConfiguration(BaseModel):
 
         _obj = cls.model_validate({
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else False,
-            "bypassIdp": obj.get("bypassIdp") if obj.get("bypassIdp") is not None else False,
+            "bypassIDP": obj.get("bypassIDP") if obj.get("bypassIDP") is not None else False,
             "samlConfigurationValid": obj.get("samlConfigurationValid") if obj.get("samlConfigurationValid") is not None else False,
             "federationProtocolDetails": [ServiceProviderConfigurationFederationProtocolDetailsInner.from_dict(_item) for _item in obj["federationProtocolDetails"]] if obj.get("federationProtocolDetails") is not None else None
         })

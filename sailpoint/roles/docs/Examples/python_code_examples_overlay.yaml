@@ -58,6 +58,8 @@
                 "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
                 "children" : [ {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -66,6 +68,8 @@
                   }
                 }, {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -73,6 +77,7 @@
                     "type" : "ACCOUNT"
                   }
                 } ],
+                "values" : [ "Engineering", "Product" ],
                 "operation" : "EQUALS",
                 "key" : {
                   "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -83,6 +88,8 @@
                 "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
                 "children" : [ {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -91,6 +98,8 @@
                   }
                 }, {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -98,6 +107,7 @@
                     "type" : "ACCOUNT"
                   }
                 } ],
+                "values" : [ "Engineering", "Product" ],
                 "operation" : "EQUALS",
                 "key" : {
                   "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -105,6 +115,7 @@
                   "type" : "ACCOUNT"
                 }
               } ],
+              "values" : [ "Engineering", "Product" ],
               "operation" : "EQUALS",
               "key" : {
                 "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -112,7 +123,7 @@
                 "type" : "ACCOUNT"
               }
             },
-            "type" : "IDENTITY_LIST"
+            "type" : ""
           },
           "additionalOwners" : [ {
             "name" : "support",
@@ -282,7 +293,7 @@
               # RolesApi(api_client).delete_role_v1(id)
           except Exception as e:
               print("Exception when calling RolesApi->delete_role_v1: %s\n" % e)
-- path: /roles/v1/access-model-metadata/bulk-update/id
+- path: /roles/v1/access-model-metadata/bulk-update/{id}
   method: GET
   xCodeSample:
     - lang: Python
@@ -296,7 +307,7 @@
 
 
         with ApiClient(configuration) as api_client:
-          id = 'c24359c389374d0fb8585698a2189e3d' # str | The Id of the bulk update task. # str | The Id of the bulk update task.
+          id = '2d82ac17-eb0d-4ba6-9918-dcad6ee0294d' # str | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. # str | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.
           try:
               # Get bulk-update status by id
               
@@ -774,24 +785,22 @@
         with ApiClient(configuration) as api_client:
           role_metadata_bulk_update_by_query_request = '''{
           "query" : {
-            "query\"" : {
-              "indices" : [ "roles" ],
-              "queryType" : "TEXT",
-              "textQuery" : {
-                "terms" : [ "test123" ],
-                "fields" : [ "id" ],
-                "matchAny" : false,
-                "contains" : true
-              },
-              "includeNested" : false
-            }
+            "indices" : [ "roles" ],
+            "queryType" : "TEXT",
+            "textQuery" : {
+              "terms" : [ "test123" ],
+              "fields" : [ "id" ],
+              "matchAny" : false,
+              "contains" : true
+            },
+            "includeNested" : false
           },
           "values" : [ {
-            "attributeValue" : [ "topSecret" ],
-            "attributeKey" : "iscFederalClassifications"
+            "values" : [ "topSecret" ],
+            "attribute" : "iscFederalClassifications"
           }, {
-            "attributeValue" : [ "topSecret" ],
-            "attributeKey" : "iscFederalClassifications"
+            "values" : [ "topSecret" ],
+            "attribute" : "iscFederalClassifications"
           } ],
           "replaceScope" : "ALL",
           "operation" : "REPLACE"

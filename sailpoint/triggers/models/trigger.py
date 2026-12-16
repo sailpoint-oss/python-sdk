@@ -20,8 +20,6 @@ import warnings
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.triggers.models.trigger_example_input import TriggerExampleInput
-from sailpoint.triggers.models.trigger_example_output import TriggerExampleOutput
 from sailpoint.triggers.models.trigger_type import TriggerType
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,9 +33,9 @@ class Trigger(BaseModel):
     type: TriggerType
     description: Optional[StrictStr] = Field(default=None, description="Trigger Description.")
     input_schema: StrictStr = Field(description="The JSON schema of the payload that will be sent by the trigger to the subscribed service.", alias="inputSchema")
-    example_input: TriggerExampleInput = Field(alias="exampleInput")
+    example_input: Dict[str, Any] = Field(description="An example of the JSON payload that will be sent by the trigger to the subscribed service. The shape of the payload depends on the trigger; it matches the trigger's `inputSchema`. The per-trigger payloads are documented in the webhooks section of this API (for example, `accessrequestdynamicapprover.yaml`, `identitycreated.yaml`).", alias="exampleInput")
     output_schema: Optional[StrictStr] = Field(default=None, description="The JSON schema of the response that will be sent by the subscribed service to the trigger in response to an event.  This only applies to a trigger type of `REQUEST_RESPONSE`.", alias="outputSchema")
-    example_output: Optional[TriggerExampleOutput] = Field(default=None, alias="exampleOutput")
+    example_output: Optional[Dict[str, Any]] = Field(default=None, description="An example of the JSON payload that will be sent by the subscribed service to the trigger in response to an event. This only applies to a trigger type of `REQUEST_RESPONSE`; it is null for `FIRE_AND_FORGET` triggers.", alias="exampleOutput")
     __properties: ClassVar[List[str]] = ["id", "name", "type", "description", "inputSchema", "exampleInput", "outputSchema", "exampleOutput"]
 
     model_config = ConfigDict(
@@ -79,12 +77,6 @@ class Trigger(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of example_input
-        if self.example_input:
-            _dict['exampleInput'] = self.example_input.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of example_output
-        if self.example_output:
-            _dict['exampleOutput'] = self.example_output.to_dict()
         # set to None if output_schema (nullable) is None
         # and model_fields_set contains the field
         if self.output_schema is None and "output_schema" in self.model_fields_set:
@@ -112,9 +104,9 @@ class Trigger(BaseModel):
             "type": obj.get("type"),
             "description": obj.get("description"),
             "inputSchema": obj.get("inputSchema"),
-            "exampleInput": TriggerExampleInput.from_dict(obj["exampleInput"]) if obj.get("exampleInput") is not None else None,
+            "exampleInput": obj.get("exampleInput"),
             "outputSchema": obj.get("outputSchema"),
-            "exampleOutput": TriggerExampleOutput.from_dict(obj["exampleOutput"]) if obj.get("exampleOutput") is not None else None
+            "exampleOutput": obj.get("exampleOutput")
         })
         return _obj
 

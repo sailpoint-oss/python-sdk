@@ -3455,7 +3455,7 @@ class MultiHostIntegrationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '204': None,
             '400': "ErrorResponseDto",
             '401': "GetMultiHostIntegrationsListV1401Response",
             '403': "ErrorResponseDto",
@@ -3528,7 +3528,7 @@ class MultiHostIntegrationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '204': None,
             '400': "ErrorResponseDto",
             '401': "GetMultiHostIntegrationsListV1401Response",
             '403': "ErrorResponseDto",
@@ -3601,7 +3601,7 @@ class MultiHostIntegrationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '204': None,
             '400': "ErrorResponseDto",
             '401': "GetMultiHostIntegrationsListV1401Response",
             '403': "ErrorResponseDto",
@@ -3989,7 +3989,7 @@ class MultiHostIntegrationApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> MultiHostIntegrations:
         """Update multi-host integration
 
         Update existing sources within Multi-Host Integration.  A token with Org Admin or Multi-Host Admin authority is required to access this endpoint.
@@ -4030,7 +4030,7 @@ class MultiHostIntegrationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "MultiHostIntegrations",
             '400': "ErrorResponseDto",
             '401': "GetMultiHostIntegrationsListV1401Response",
             '403': "ErrorResponseDto",
@@ -4066,7 +4066,7 @@ class MultiHostIntegrationApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[MultiHostIntegrations]:
         """Update multi-host integration
 
         Update existing sources within Multi-Host Integration.  A token with Org Admin or Multi-Host Admin authority is required to access this endpoint.
@@ -4107,7 +4107,7 @@ class MultiHostIntegrationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "MultiHostIntegrations",
             '400': "ErrorResponseDto",
             '401': "GetMultiHostIntegrationsListV1401Response",
             '403': "ErrorResponseDto",
@@ -4184,7 +4184,7 @@ class MultiHostIntegrationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "MultiHostIntegrations",
             '400': "ErrorResponseDto",
             '401': "GetMultiHostIntegrationsListV1401Response",
             '403': "ErrorResponseDto",

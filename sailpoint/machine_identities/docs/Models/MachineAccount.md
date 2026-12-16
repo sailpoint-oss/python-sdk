@@ -26,8 +26,9 @@ Name | Type | Description | Notes
 **classification_method** |  **Enum** [  'SOURCE',    'CRITERIA',    'DISCOVERY',    'MANUAL' ] | Classification Method | [required]
 **machine_identity** | **object** | The machine identity this account is associated with | [optional] 
 **owner_identity** | **object** | The identity who owns this account. | [optional] 
-**access_type** | **str** | The connection type of the source this account is from | [optional] 
-**subtype** | **str** | The sub-type | [optional] 
+**access_type** | **str** | The connection type of the source this account is from. | [optional] 
+**owners** | [**MachineAccountAllOfOwners**](machine-account-all-of-owners) |  | [optional] 
+**subtype** | [**MachineAccountAllOfSubtype**](machine-account-all-of-subtype) |  | [optional] 
 **environment** | **str** | Environment | [optional] 
 **attributes** | **map[string]object** | Custom attributes specific to the machine account | [optional] 
 **connector_attributes** | **map[string]object** | The connector attributes for the account | [required]
@@ -41,6 +42,10 @@ Name | Type | Description | Notes
 **permission_level** |  **Enum** [  'PRIVILEGED',    'ELEVATED',    'BASIC',    'UNKNOWN' ] | Entro permission level. Null when not enriched. Read-only; written only by aggregation. | [optional] [readonly] 
 **compliance** | [**[]MachineAccountAllOfCompliance**](machine-account-all-of-compliance) | Entro compliance control ids. Null when absent; empty when Entro recorded no violations. A violations count is the length of this array. There is no `complianceViolationsCount` field, and `compliance` is not a list filter or sort field. Read-only; written only by aggregation. | [optional] [readonly] 
 **last_used_at** | **datetime** | When the machine account was last used, from Entro. Null when not enriched. Read-only; written only by aggregation. | [optional] [readonly] 
+**resource** | [**MachineAccountAllOfResource**](machine-account-all-of-resource) |  | [optional] 
+**dataset_id** | **str** | ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset. | [optional] 
+**type** |  **Enum** [  'MACHINE',    'MACHINE_DATASET',    'CANDIDATE',    'CANDIDATE_BY_SOURCE',    'DISCOVERED',    'AGENT' ] | The classification of the machine account. | [optional] 
+**account_type** |  **Enum** [  'MACHINE',    'MACHINE_DATASET',    'CANDIDATE',    'CANDIDATE_BY_SOURCE',    'DISCOVERED',    'AGENT' ] | Deprecated. Use `type`, which always has the same value. | [optional] 
 }
 
 ## Example
@@ -60,7 +65,13 @@ classification_method='SOURCE',
 machine_identity={"id":"1540e5a4-6c2e-4bf1-b88e-c08cae0696e9","type":"MACHINE_IDENTITY","name":"SVC_ADService"},
 owner_identity={"id":"2c918084660f45d6016617daa9210584","type":"IDENTITY","name":"Adam Kennedy"},
 access_type='direct',
-subtype='',
+owners=sailpoint.machine_identities.models.machine_account_all_of_owners.MachineAccount_allOf_owners(
+                    primary = {"id":"2c918084660f45d6016617daa9210584","type":"IDENTITY","name":"Adam Kennedy"}, 
+                    secondary = [{"id":"2c9180858082150f0180893dbaf44202","type":"IDENTITY","name":"Jane Doe"}], ),
+subtype=sailpoint.machine_identities.models.machine_account_all_of_subtype.MachineAccount_allOf_subtype(
+                    id = '43bdd144-4b17-4fce-a744-17c7fd3e717b', 
+                    technical_name = 'serviceAccount', 
+                    display_name = 'Service Account', ),
 environment='TEST',
 attributes={"firstName":"SailPoint","lastName":"Support","displayName":"SailPoint Support"},
 connector_attributes={"mail":"machine-178@sailpoint.com","givenName":"Support","displayName":"SailPoint Support"},
@@ -78,7 +89,15 @@ compliance=[
                     sailpoint.machine_identities.models.machine_account_all_of_compliance.MachineAccount_allOf_compliance(
                         id = 'SOC2-CC6.1', )
                     ],
-last_used_at='2026-03-10T21:38:25Z'
+last_used_at='2026-03-10T21:38:25Z',
+resource=sailpoint.machine_identities.models.machine_account_all_of_resource.MachineAccount_allOf_resource(
+                    id = '8886e5e3-63d0-462f-a195-d98da885b8dc', 
+                    type = 'aws:iam-role', 
+                    name = 'nightly-batch-role', 
+                    features = ["PROVISIONING","AUTHENTICATION"], ),
+dataset_id='aws-iam-roles',
+type='MACHINE',
+account_type='MACHINE'
 )
 
 ```

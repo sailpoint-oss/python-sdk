@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'ConfigTypeEnumCamel', 'ConfigTypeEnum
 
 # ConfigTypeEnumCamel
 
-Enum list of valid work types that can be selected for a Reassignment Configuration
+Enum list of valid work types that can be selected for a Reassignment Configuration. `genericApprovals` is returned only when generic approvals reassignment is enabled for the tenant.
 
 ## Enum
 
@@ -20,6 +20,8 @@ Enum list of valid work types that can be selected for a Reassignment Configurat
 * `CERTIFICATIONS` (value: `'certifications'`)
 
 * `MANUALTASKS` (value: `'manualTasks'`)
+
+* `GENERICAPPROVALS` (value: `'genericApprovals'`)
 
 [[Back to top]](#) 
 

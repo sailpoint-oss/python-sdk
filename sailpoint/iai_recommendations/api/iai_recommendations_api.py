@@ -375,7 +375,7 @@ class IAIRecommendationsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RecommendationResponseDto",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRecommendationsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRecommendationsV1429Response",
@@ -451,7 +451,7 @@ class IAIRecommendationsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RecommendationResponseDto",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRecommendationsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRecommendationsV1429Response",
@@ -527,7 +527,7 @@ class IAIRecommendationsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RecommendationResponseDto",
-            '400': "ErrorResponseDto",
+            '400': "IAIErrorResponseDto",
             '401': "GetRecommendationsV1401Response",
             '403': "ErrorResponseDto",
             '429': "GetRecommendationsV1429Response",

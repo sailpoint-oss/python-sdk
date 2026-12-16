@@ -21,10 +21,15 @@ import warnings
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from sailpoint.access_requests.models.approval_decision_reference import ApprovalDecisionReference
+from sailpoint.access_requests.models.approval_forward_history import ApprovalForwardHistory
+from sailpoint.access_requests.models.approval_owner_group_reference import ApprovalOwnerGroupReference
 from sailpoint.access_requests.models.approval_scheme import ApprovalScheme
-from sailpoint.access_requests.models.approval_status_dto_current_owner import ApprovalStatusDtoCurrentOwner
-from sailpoint.access_requests.models.approval_status_dto_original_owner import ApprovalStatusDtoOriginalOwner
+from sailpoint.access_requests.models.approval_status_dto_approval_criteria import ApprovalStatusDtoApprovalCriteria
+from sailpoint.access_requests.models.approval_status_dto_approver_comments_inner import ApprovalStatusDtoApproverCommentsInner
+from sailpoint.access_requests.models.approval_status_dto_timeout_config import ApprovalStatusDtoTimeoutConfig
 from sailpoint.access_requests.models.error_message_dto import ErrorMessageDto
+from sailpoint.access_requests.models.identity_reference_with_email import IdentityReferenceWithEmail
 from sailpoint.access_requests.models.manual_work_item_state import ManualWorkItemState
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,15 +40,23 @@ class ApprovalStatusDto(BaseModel):
     """ # noqa: E501
     approval_id: Optional[StrictStr] = Field(default=None, description="Unique identifier for the approval. May be null; use the `approvalIds` list on the item status to get the populated approval IDs.", alias="approvalId")
     forwarded: Optional[StrictBool] = Field(default=False, description="True if the request for this item was forwarded from one owner to another.")
-    original_owner: Optional[ApprovalStatusDtoOriginalOwner] = Field(default=None, alias="originalOwner")
-    current_owner: Optional[ApprovalStatusDtoCurrentOwner] = Field(default=None, alias="currentOwner")
+    forward_history: Optional[List[ApprovalForwardHistory]] = Field(default=None, description="The history of approval forward action.", alias="forwardHistory")
+    original_owner: Optional[IdentityReferenceWithEmail] = Field(default=None, alias="originalOwner")
+    current_owner: Optional[IdentityReferenceWithEmail] = Field(default=None, alias="currentOwner")
+    current_owners: Optional[List[ApprovalOwnerGroupReference]] = Field(default=None, description="Current owners of the work item, when it is assigned to several owners or owner groups.", alias="currentOwners")
+    reviewed_by: Optional[IdentityReferenceWithEmail] = Field(default=None, alias="reviewedBy")
+    reviewed_by_identities: Optional[List[ApprovalDecisionReference]] = Field(default=None, description="Identities or groups that reviewed the item, with their decisions.", alias="reviewedByIdentities")
     modified: Optional[datetime] = Field(default=None, description="Time at which item was modified.")
     status: Optional[Union[ManualWorkItemState, str]] = None
     scheme: Optional[Union[ApprovalScheme, str]] = None
     error_messages: Optional[List[ErrorMessageDto]] = Field(default=None, description="If the request failed, includes any error messages that were generated.", alias="errorMessages")
     comment: Optional[StrictStr] = Field(default=None, description="Comment, if any, provided by the approver.")
+    approver_comments: Optional[List[ApprovalStatusDtoApproverCommentsInner]] = Field(default=None, description="Comments added by approvers on this approval step.", alias="approverComments")
+    start_date: Optional[datetime] = Field(default=None, description="The date the access is scheduled to be provisioned (sunrise date), if one was requested.", alias="startDate")
     remove_date: Optional[datetime] = Field(default=None, description="The date the role or access profile or entitlement is no longer assigned to the specified identity.", alias="removeDate")
-    __properties: ClassVar[List[str]] = ["approvalId", "forwarded", "originalOwner", "currentOwner", "modified", "status", "scheme", "errorMessages", "comment", "removeDate"]
+    timeout_config: Optional[ApprovalStatusDtoTimeoutConfig] = Field(default=None, alias="timeoutConfig")
+    approval_criteria: Optional[ApprovalStatusDtoApprovalCriteria] = Field(default=None, alias="approvalCriteria")
+    __properties: ClassVar[List[str]] = ["approvalId", "forwarded", "forwardHistory", "originalOwner", "currentOwner", "currentOwners", "reviewedBy", "reviewedByIdentities", "modified", "status", "scheme", "errorMessages", "comment", "approverComments", "startDate", "removeDate", "timeoutConfig", "approvalCriteria"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,12 +97,36 @@ class ApprovalStatusDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in forward_history (list)
+        _items = []
+        if self.forward_history:
+            for _item_forward_history in self.forward_history:
+                if _item_forward_history:
+                    _items.append(_item_forward_history.to_dict())
+            _dict['forwardHistory'] = _items
         # override the default output from pydantic by calling `to_dict()` of original_owner
         if self.original_owner:
             _dict['originalOwner'] = self.original_owner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of current_owner
         if self.current_owner:
             _dict['currentOwner'] = self.current_owner.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in current_owners (list)
+        _items = []
+        if self.current_owners:
+            for _item_current_owners in self.current_owners:
+                if _item_current_owners:
+                    _items.append(_item_current_owners.to_dict())
+            _dict['currentOwners'] = _items
+        # override the default output from pydantic by calling `to_dict()` of reviewed_by
+        if self.reviewed_by:
+            _dict['reviewedBy'] = self.reviewed_by.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in reviewed_by_identities (list)
+        _items = []
+        if self.reviewed_by_identities:
+            for _item_reviewed_by_identities in self.reviewed_by_identities:
+                if _item_reviewed_by_identities:
+                    _items.append(_item_reviewed_by_identities.to_dict())
+            _dict['reviewedByIdentities'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in error_messages (list)
         _items = []
         if self.error_messages:
@@ -97,10 +134,53 @@ class ApprovalStatusDto(BaseModel):
                 if _item_error_messages:
                     _items.append(_item_error_messages.to_dict())
             _dict['errorMessages'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in approver_comments (list)
+        _items = []
+        if self.approver_comments:
+            for _item_approver_comments in self.approver_comments:
+                if _item_approver_comments:
+                    _items.append(_item_approver_comments.to_dict())
+            _dict['approverComments'] = _items
+        # override the default output from pydantic by calling `to_dict()` of timeout_config
+        if self.timeout_config:
+            _dict['timeoutConfig'] = self.timeout_config.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of approval_criteria
+        if self.approval_criteria:
+            _dict['approvalCriteria'] = self.approval_criteria.to_dict()
         # set to None if approval_id (nullable) is None
         # and model_fields_set contains the field
         if self.approval_id is None and "approval_id" in self.model_fields_set:
             _dict['approvalId'] = None
+
+        # set to None if forward_history (nullable) is None
+        # and model_fields_set contains the field
+        if self.forward_history is None and "forward_history" in self.model_fields_set:
+            _dict['forwardHistory'] = None
+
+        # set to None if original_owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_owner is None and "original_owner" in self.model_fields_set:
+            _dict['originalOwner'] = None
+
+        # set to None if current_owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.current_owner is None and "current_owner" in self.model_fields_set:
+            _dict['currentOwner'] = None
+
+        # set to None if current_owners (nullable) is None
+        # and model_fields_set contains the field
+        if self.current_owners is None and "current_owners" in self.model_fields_set:
+            _dict['currentOwners'] = None
+
+        # set to None if reviewed_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewed_by is None and "reviewed_by" in self.model_fields_set:
+            _dict['reviewedBy'] = None
+
+        # set to None if reviewed_by_identities (nullable) is None
+        # and model_fields_set contains the field
+        if self.reviewed_by_identities is None and "reviewed_by_identities" in self.model_fields_set:
+            _dict['reviewedByIdentities'] = None
 
         # set to None if modified (nullable) is None
         # and model_fields_set contains the field
@@ -117,10 +197,30 @@ class ApprovalStatusDto(BaseModel):
         if self.comment is None and "comment" in self.model_fields_set:
             _dict['comment'] = None
 
+        # set to None if approver_comments (nullable) is None
+        # and model_fields_set contains the field
+        if self.approver_comments is None and "approver_comments" in self.model_fields_set:
+            _dict['approverComments'] = None
+
+        # set to None if start_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.start_date is None and "start_date" in self.model_fields_set:
+            _dict['startDate'] = None
+
         # set to None if remove_date (nullable) is None
         # and model_fields_set contains the field
         if self.remove_date is None and "remove_date" in self.model_fields_set:
             _dict['removeDate'] = None
+
+        # set to None if timeout_config (nullable) is None
+        # and model_fields_set contains the field
+        if self.timeout_config is None and "timeout_config" in self.model_fields_set:
+            _dict['timeoutConfig'] = None
+
+        # set to None if approval_criteria (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval_criteria is None and "approval_criteria" in self.model_fields_set:
+            _dict['approvalCriteria'] = None
 
         return _dict
 
@@ -136,14 +236,22 @@ class ApprovalStatusDto(BaseModel):
         _obj = cls.model_validate({
             "approvalId": obj.get("approvalId"),
             "forwarded": obj.get("forwarded") if obj.get("forwarded") is not None else False,
-            "originalOwner": ApprovalStatusDtoOriginalOwner.from_dict(obj["originalOwner"]) if obj.get("originalOwner") is not None else None,
-            "currentOwner": ApprovalStatusDtoCurrentOwner.from_dict(obj["currentOwner"]) if obj.get("currentOwner") is not None else None,
+            "forwardHistory": [ApprovalForwardHistory.from_dict(_item) for _item in obj["forwardHistory"]] if obj.get("forwardHistory") is not None else None,
+            "originalOwner": IdentityReferenceWithEmail.from_dict(obj["originalOwner"]) if obj.get("originalOwner") is not None else None,
+            "currentOwner": IdentityReferenceWithEmail.from_dict(obj["currentOwner"]) if obj.get("currentOwner") is not None else None,
+            "currentOwners": [ApprovalOwnerGroupReference.from_dict(_item) for _item in obj["currentOwners"]] if obj.get("currentOwners") is not None else None,
+            "reviewedBy": IdentityReferenceWithEmail.from_dict(obj["reviewedBy"]) if obj.get("reviewedBy") is not None else None,
+            "reviewedByIdentities": [ApprovalDecisionReference.from_dict(_item) for _item in obj["reviewedByIdentities"]] if obj.get("reviewedByIdentities") is not None else None,
             "modified": obj.get("modified"),
             "status": obj.get("status"),
             "scheme": obj.get("scheme"),
             "errorMessages": [ErrorMessageDto.from_dict(_item) for _item in obj["errorMessages"]] if obj.get("errorMessages") is not None else None,
             "comment": obj.get("comment"),
-            "removeDate": obj.get("removeDate")
+            "approverComments": [ApprovalStatusDtoApproverCommentsInner.from_dict(_item) for _item in obj["approverComments"]] if obj.get("approverComments") is not None else None,
+            "startDate": obj.get("startDate"),
+            "removeDate": obj.get("removeDate"),
+            "timeoutConfig": ApprovalStatusDtoTimeoutConfig.from_dict(obj["timeoutConfig"]) if obj.get("timeoutConfig") is not None else None,
+            "approvalCriteria": ApprovalStatusDtoApprovalCriteria.from_dict(obj["approvalCriteria"]) if obj.get("approvalCriteria") is not None else None
         })
         return _obj
 

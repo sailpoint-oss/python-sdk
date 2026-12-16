@@ -33,6 +33,7 @@ from sailpoint.identity_attributes.exceptions import ApiException
 # import models into sdk package
 from sailpoint.identity_attributes.models.error_message_dto import ErrorMessageDto
 from sailpoint.identity_attributes.models.error_response_dto import ErrorResponseDto
+from sailpoint.identity_attributes.models.get_identity_attribute_v1404_response import GetIdentityAttributeV1404Response
 from sailpoint.identity_attributes.models.identity_attribute2 import IdentityAttribute2
 from sailpoint.identity_attributes.models.identity_attribute_names import IdentityAttributeNames
 from sailpoint.identity_attributes.models.list_identity_attributes_v1401_response import ListIdentityAttributesV1401Response

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **technical_name** | **str** | Technical name of the subtype. Unique within the target tier scope. | [required]
 **display_name** | **str** | Display name of the subtype. | [required]
 **description** | **str** | Description of the subtype. | [required]
-**type** | **str** | Entity type of the subtype. Defaults to `MACHINE` when omitted. | [optional] [default to 'MACHINE']
+**type** | **str** | Entity type of the subtype. Defaults to `MACHINE` when omitted on create. Responses can return null for subtypes that have no entity type. | [optional] [default to 'MACHINE']
 **target_type** | **SubtypeTargetType** |  | [optional] 
 **target_id** | **str** | Scope key for the subtype. Source id when `targetType` is `SOURCE`. Connector type or connector specification id when `targetType` is `CONNECTOR`. | [required]
 **target_name** | **str** | Human-readable target label. May be omitted on create; the service persists a display name. | [optional] [default to '']

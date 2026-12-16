@@ -39,7 +39,9 @@ class TestEvaluateResponse(unittest.TestCase):
                 lookup_trail = [
                     sailpoint.work_reassignment.models.lookup_step.LookupStep(
                         reassigned_to_id = '869320b6b6f34a169b6178b1a865e66f', 
+                        reassigned_to_name = 'Jane Doe', 
                         reassigned_from_id = '51948a8f306a4e7a9a6f8f5d032fa59e', 
+                        reassigned_from_name = 'John Smith', 
                         reassignment_type = 'AUTOMATIC_REASSIGNMENT', )
                     ]
             )

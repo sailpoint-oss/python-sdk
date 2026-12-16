@@ -22,13 +22,14 @@ Name | Type | Description | Notes
 **modified** | **datetime** | The date and time the Service Desk integration was last modified | [optional] 
 **description** | **str** | Service Desk integration's description. | [required]
 **type** | **str** | Service Desk integration types:  - ServiceNowSDIM - ServiceNow  | [required][default to 'ServiceNowSDIM']
-**owner_ref** | [**OwnerDto**](owner-dto) |  | [optional] 
+**owner_ref** | [**OwnerDto**](owner-dto) | Owner of the Service Desk integration. This is null when the integration has no owner. | [optional] 
 **cluster_ref** | [**SourceClusterDto**](source-cluster-dto) |  | [optional] 
 **cluster** | **str** | Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration. | [optional] 
 **managed_sources** | **[]str** | Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration. | [optional] 
 **provisioning_config** | [**ProvisioningConfig**](provisioning-config) |  | [optional] 
 **attributes** | **map[string]object** | Service Desk integration's attributes. Validation constraints enforced by the implementation. | [required]
 **before_provisioning_rule** | [**BeforeProvisioningRuleDto**](before-provisioning-rule-dto) |  | [optional] 
+**credential_provider_enabled** | **bool** | Indicates whether a credential provider is used for this Service Desk integration. | [optional] [default to False]
 }
 
 ## Example
@@ -65,7 +66,8 @@ attributes={"property":"value","key":"value"},
 before_provisioning_rule=sailpoint.service_desk_integration.models.before_provisioning_rule_dto.Before Provisioning Rule Dto(
                     type = 'RULE', 
                     id = '048eb3d55c5a4758bd07dccb87741c78', 
-                    name = 'Before Provisioning Airtable Rule', )
+                    name = 'Before Provisioning Airtable Rule', ),
+credential_provider_enabled=False
 )
 
 ```

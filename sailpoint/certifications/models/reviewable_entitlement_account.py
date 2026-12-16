@@ -110,6 +110,11 @@ class ReviewableEntitlementAccount(BaseModel):
         if self.modified is None and "modified" in self.model_fields_set:
             _dict['modified'] = None
 
+        # set to None if activity_insights (nullable) is None
+        # and model_fields_set contains the field
+        if self.activity_insights is None and "activity_insights" in self.model_fields_set:
+            _dict['activityInsights'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:

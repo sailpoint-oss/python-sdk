@@ -40,9 +40,9 @@ class TestUIPlugin(unittest.TestCase):
                 name = {"en":"Example text","fr":"Texte d'exemple"},
                 description = {"en":"Example text","fr":"Texte d'exemple"},
                 api_scopes = ["idn:account:read"],
-                content_security_policies = {"default-src":["'self'"]},
-                permission_policy = {"default-src":["'self'"]},
-                iframe_allow = {"default-src":["'self'"]},
+                content_security_policies = {"style-src":["'unsafe-inline'"]},
+                permission_policy = {"style-src":["'unsafe-inline'"]},
+                iframe_allow = {"style-src":["'unsafe-inline'"]},
                 iframe_sandbox = ["allow-modals","allow-popups"],
                 active_asset_bundle_id = '',
                 slots = [
@@ -62,9 +62,9 @@ class TestUIPlugin(unittest.TestCase):
                 name = {"en":"Example text","fr":"Texte d'exemple"},
                 description = {"en":"Example text","fr":"Texte d'exemple"},
                 api_scopes = ["idn:account:read"],
-                content_security_policies = {"default-src":["'self'"]},
-                permission_policy = {"default-src":["'self'"]},
-                iframe_allow = {"default-src":["'self'"]},
+                content_security_policies = {"style-src":["'unsafe-inline'"]},
+                permission_policy = {"style-src":["'unsafe-inline'"]},
+                iframe_allow = {"style-src":["'unsafe-inline'"]},
                 iframe_sandbox = ["allow-modals","allow-popups"],
                 slots = [
                     sailpoint.ui_plugins.models.plugin_slot.Plugin Slot(

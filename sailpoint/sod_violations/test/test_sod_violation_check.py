@@ -36,7 +36,7 @@ class TestSodViolationCheck(unittest.TestCase):
         if include_optional:
             return SodViolationCheck(
                 request_id = '089899f13a8f4da7824996191587bab9',
-                created = '2020-01-01T00:00Z'
+                timestamp = '2020-01-01T00:00Z'
             )
         else:
             return SodViolationCheck(

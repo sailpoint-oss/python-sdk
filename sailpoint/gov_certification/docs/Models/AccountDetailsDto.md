@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 **has_entitlements** | **bool** | Indicates if the account has entitlements | [optional] [default to False]
 **identity** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 **source_owner** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
-**features** | **str** | A string list containing the owning source's features | [optional] 
+**features** | **str** | A comma-separated list of the features of the owning source. It is null when the source has no features. | [optional] 
 **created** | **datetime** | Creation date of the Object | [optional] 
 **modified** | **datetime** | Last modification date of the Object | [optional] 
 }

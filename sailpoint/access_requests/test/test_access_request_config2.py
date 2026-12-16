@@ -43,23 +43,18 @@ class TestAccessRequestConfig2(unittest.TestCase):
                     allow_request_on_behalf_of_for_machine_identity = True, 
                     allow_request_for_machine_by_owner = False, ),
                 entitlement_request_config = sailpoint.access_requests.models.entitlement_request_config.Entitlement Request Config(
-                    access_request_config = sailpoint.access_requests.models.entitlement_access_request_config.Entitlement Access Request Config(
-                        approval_schemes = [
-                            sailpoint.access_requests.models.entitlement_approval_scheme.Entitlement Approval Scheme(
-                                approver_type = 'GOVERNANCE_GROUP', 
-                                approver_id = 'e3eab852-8315-467f-9de7-70eda97f63c8', )
-                            ], 
-                        request_comment_required = True, 
-                        denial_comment_required = False, 
-                        reauthorization_required = False, 
-                        require_end_date = True, 
-                        max_permitted_access_duration = sailpoint.access_requests.models.entitlement_access_request_config_max_permitted_access_duration.EntitlementAccessRequestConfig_maxPermittedAccessDuration(
-                            value = 5, 
-                            time_unit = 'DAYS', ), 
-                        form_definition_id = '78258e80-e9e2-4e1a-a11f-ce0b7c62f25d', ), 
-                    revocation_request_config = sailpoint.access_requests.models.entitlement_revocation_request_config.Entitlement Revocation Request Config(), ),
+                    allow_entitlement_request = True, 
+                    request_comments_required = False, 
+                    denied_comments_required = False, 
+                    grant_request_approval_schemes = 'sourceOwner', 
+                    revoke_request_approval_schemes = 'sourceOwner', ),
                 gov_group_visibility_enabled = True,
-                machine_identity_access_request_enabled = True
+                machine_identity_access_request_enabled = True,
+                fallback_access_duration_in_days = 30,
+                sod_config = sailpoint.access_requests.models.access_request_config_2_sod_config.AccessRequestConfig_2_sodConfig(
+                    block_request_on_isc_violations = False, 
+                    block_request_on_arm_violations = False, 
+                    block_request_on_sapgrc_violations = False, )
             )
         else:
             return AccessRequestConfig2(

@@ -35,6 +35,7 @@ from sailpoint.role_insights.models.create_role_insight_requests_v1401_response 
 from sailpoint.role_insights.models.create_role_insight_requests_v1429_response import CreateRoleInsightRequestsV1429Response
 from sailpoint.role_insights.models.error_message_dto import ErrorMessageDto
 from sailpoint.role_insights.models.error_response_dto import ErrorResponseDto
+from sailpoint.role_insights.models.iai_error_response_dto import IAIErrorResponseDto
 from sailpoint.role_insights.models.locale_origin import LocaleOrigin
 from sailpoint.role_insights.models.role_insight import RoleInsight
 from sailpoint.role_insights.models.role_insights_entitlement import RoleInsightsEntitlement

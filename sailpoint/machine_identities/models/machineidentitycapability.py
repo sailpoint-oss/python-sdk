@@ -123,6 +123,16 @@ class Machineidentitycapability(BaseModel):
         if self.status is None and "status" in self.model_fields_set:
             _dict['status'] = None
 
+        # set to None if resource (nullable) is None
+        # and model_fields_set contains the field
+        if self.resource is None and "resource" in self.model_fields_set:
+            _dict['resource'] = None
+
+        # set to None if owners (nullable) is None
+        # and model_fields_set contains the field
+        if self.owners is None and "owners" in self.model_fields_set:
+            _dict['owners'] = None
+
         return _dict
 
     @classmethod

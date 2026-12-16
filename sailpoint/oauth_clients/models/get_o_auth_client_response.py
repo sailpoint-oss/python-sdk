@@ -19,9 +19,8 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from sailpoint.oauth_clients.models.access_type import AccessType
 from sailpoint.oauth_clients.models.client_type import ClientType
 from sailpoint.oauth_clients.models.grant_type import GrantType
 from typing import Optional, Set
@@ -34,13 +33,13 @@ class GetOAuthClientResponse(BaseModel):
     id: StrictStr = Field(description="ID of the OAuth client")
     business_name: Optional[StrictStr] = Field(description="The name of the business the API Client should belong to", alias="businessName")
     homepage_url: Optional[StrictStr] = Field(description="The homepage URL associated with the owner of the API Client", alias="homepageUrl")
-    name: StrictStr = Field(description="A human-readable name for the API Client")
+    name: Optional[StrictStr] = Field(description="A human-readable name for the API Client. Null for API Clients that were created without a name.")
     description: Optional[StrictStr] = Field(description="A description of the API Client")
     access_token_validity_seconds: StrictInt = Field(description="The number of seconds an access token generated for this API Client is valid for", alias="accessTokenValiditySeconds")
     refresh_token_validity_seconds: StrictInt = Field(description="The number of seconds a refresh token generated for this API Client is valid for", alias="refreshTokenValiditySeconds")
     redirect_uris: Optional[List[StrictStr]] = Field(description="A list of the approved redirect URIs used with the authorization_code flow", alias="redirectUris")
-    grant_types: List[Union[GrantType, str]] = Field(description="A list of OAuth 2.0 grant types this API Client can be used with", alias="grantTypes")
-    access_type: Union[AccessType, str] = Field(alias="accessType")
+    grant_types: Optional[List[Union[GrantType, str]]] = Field(description="A list of OAuth 2.0 grant types this API Client can be used with", alias="grantTypes")
+    access_type: Optional[StrictStr] = Field(description="The access type (online or offline) of this API Client. Null for API Clients that were created without an access type.", alias="accessType")
     type: ClientType
     internal: StrictBool = Field(description="An indicator of whether the API Client can be used for requests internal to IDN")
     enabled: StrictBool = Field(description="An indicator of whether the API Client is enabled for use")
@@ -49,10 +48,23 @@ class GetOAuthClientResponse(BaseModel):
     created: datetime = Field(description="The date and time, down to the millisecond, when the API Client was created")
     modified: datetime = Field(description="The date and time, down to the millisecond, when the API Client was last updated")
     secret: Optional[StrictStr] = None
-    metadata: Optional[StrictStr] = None
+    metadata: Optional[Dict[str, Any]] = Field(default=None, description="Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.")
     last_used: Optional[datetime] = Field(default=None, description="The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed.", alias="lastUsed")
+    consent_required: Optional[StrictBool] = Field(default=False, description="An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow", alias="consentRequired")
+    consent_notification: Optional[Any] = Field(default=None, description="Consent notification settings of the API Client. The API returns null when no consent notification is configured.", alias="consentNotification")
+    integration_id: Optional[StrictStr] = Field(default=None, description="ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.", alias="integrationId")
     scope: Optional[List[StrictStr]] = Field(description="Scopes of the API Client.")
-    __properties: ClassVar[List[str]] = ["id", "businessName", "homepageUrl", "name", "description", "accessTokenValiditySeconds", "refreshTokenValiditySeconds", "redirectUris", "grantTypes", "accessType", "type", "internal", "enabled", "strongAuthSupported", "claimsSupported", "created", "modified", "secret", "metadata", "lastUsed", "scope"]
+    __properties: ClassVar[List[str]] = ["id", "businessName", "homepageUrl", "name", "description", "accessTokenValiditySeconds", "refreshTokenValiditySeconds", "redirectUris", "grantTypes", "accessType", "type", "internal", "enabled", "strongAuthSupported", "claimsSupported", "created", "modified", "secret", "metadata", "lastUsed", "consentRequired", "consentNotification", "integrationId", "scope"]
+
+    @field_validator('access_type')
+    def access_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ONLINE', 'OFFLINE']):
+            warnings.warn(f"must be one of enum values ('ONLINE', 'OFFLINE') unknown value: {value}")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,6 +115,11 @@ class GetOAuthClientResponse(BaseModel):
         if self.homepage_url is None and "homepage_url" in self.model_fields_set:
             _dict['homepageUrl'] = None
 
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -112,6 +129,16 @@ class GetOAuthClientResponse(BaseModel):
         # and model_fields_set contains the field
         if self.redirect_uris is None and "redirect_uris" in self.model_fields_set:
             _dict['redirectUris'] = None
+
+        # set to None if grant_types (nullable) is None
+        # and model_fields_set contains the field
+        if self.grant_types is None and "grant_types" in self.model_fields_set:
+            _dict['grantTypes'] = None
+
+        # set to None if access_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.access_type is None and "access_type" in self.model_fields_set:
+            _dict['accessType'] = None
 
         # set to None if secret (nullable) is None
         # and model_fields_set contains the field
@@ -127,6 +154,16 @@ class GetOAuthClientResponse(BaseModel):
         # and model_fields_set contains the field
         if self.last_used is None and "last_used" in self.model_fields_set:
             _dict['lastUsed'] = None
+
+        # set to None if consent_notification (nullable) is None
+        # and model_fields_set contains the field
+        if self.consent_notification is None and "consent_notification" in self.model_fields_set:
+            _dict['consentNotification'] = None
+
+        # set to None if integration_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.integration_id is None and "integration_id" in self.model_fields_set:
+            _dict['integrationId'] = None
 
         # set to None if scope (nullable) is None
         # and model_fields_set contains the field
@@ -165,6 +202,9 @@ class GetOAuthClientResponse(BaseModel):
             "secret": obj.get("secret"),
             "metadata": obj.get("metadata"),
             "lastUsed": obj.get("lastUsed"),
+            "consentRequired": obj.get("consentRequired") if obj.get("consentRequired") is not None else False,
+            "consentNotification": obj.get("consentNotification"),
+            "integrationId": obj.get("integrationId"),
             "scope": obj.get("scope")
         })
         return _obj

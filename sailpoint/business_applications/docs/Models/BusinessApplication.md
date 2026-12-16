@@ -22,11 +22,11 @@ Name | Type | Description | Notes
 **description** | **str** | Free-text description of the Business Application. | [optional] 
 **vendor** | **str** | Vendor or publisher of the Business Application. | [optional] 
 **signatures** | [**[]BusinessApplicationSignature**](business-application-signature) | Signatures used to automatically correlate machine identities to this Business Application. Modifying this field requires the custom Business Application feature to be enabled. | [optional] 
-**owner** | [**BusinessApplicationOwner**](business-application-owner) |  | [optional] 
+**owner** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 **additional_owners** | [**[]BusinessApplicationAdditionalOwnersInner**](business-application-additional-owners-inner) | Additional (secondary) owners of the Business Application. | [optional] 
 **sanctioned_status** | **SanctionedStatus** | Sanctioned status of the Business Application. Defaults to `UNKNOWN`. | [optional] 
 **origin** | **BusinessApplicationOrigin** |  | [optional] [readonly] 
-**source** | [**BusinessApplicationSource**](business-application-source) |  | [optional] 
+**source** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 **created** | **datetime** | Time the Business Application was created. | [optional] [readonly] 
 **modified** | **datetime** | Time the Business Application was last modified. | [optional] [readonly] 
 }
@@ -46,13 +46,19 @@ signatures=[
                         type = 'AI Agent', 
                         name = 'cursor', )
                     ],
-owner=sailpoint.business_applications.models.business_application_owner.BusinessApplication_owner(),
+owner=sailpoint.business_applications.models.base_reference_dto.Base Reference Dto(
+                    type = 'IDENTITY', 
+                    id = '2c91808568c529c60168cca6f90c1313', 
+                    name = 'William Wilson', ),
 additional_owners=[
                     null
                     ],
 sanctioned_status='SANCTIONED',
 origin='CUSTOM',
-source=sailpoint.business_applications.models.business_application_source.BusinessApplication_source(),
+source=sailpoint.business_applications.models.base_reference_dto.Base Reference Dto(
+                    type = 'IDENTITY', 
+                    id = '2c91808568c529c60168cca6f90c1313', 
+                    name = 'William Wilson', ),
 created='2026-01-15T13:45:12.312Z',
 modified='2026-02-20T09:31:47.882Z'
 )

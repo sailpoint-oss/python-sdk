@@ -30,16 +30,16 @@ from sailpoint.identities.models.identity_association_details_association_detail
 from sailpoint.identities.models.identity_entities import IdentityEntities
 from sailpoint.identities.models.identity_entities_identity_entity import IdentityEntitiesIdentityEntity
 from sailpoint.identities.models.identity_entitlements import IdentityEntitlements
-from sailpoint.identities.models.identity_lifecycle_state import IdentityLifecycleState
 from sailpoint.identities.models.identity_manager_ref import IdentityManagerRef
 from sailpoint.identities.models.identity_ownership_association_details import IdentityOwnershipAssociationDetails
 from sailpoint.identities.models.identity_ownership_association_details_association_details_inner import IdentityOwnershipAssociationDetailsAssociationDetailsInner
 from sailpoint.identities.models.identity_sync_job import IdentitySyncJob
 from sailpoint.identities.models.identity_sync_payload import IdentitySyncPayload
 from sailpoint.identities.models.identity_v2 import IdentityV2
-from sailpoint.identities.models.identity_v2_lifecycle_state import IdentityV2LifecycleState
+from sailpoint.identities.models.identity_v2_identity_profile import IdentityV2IdentityProfile
 from sailpoint.identities.models.identity_v2_manager import IdentityV2Manager
 from sailpoint.identities.models.identity_v2_privilege_level import IdentityV2PrivilegeLevel
+from sailpoint.identities.models.identity_v2_source import IdentityV2Source
 from sailpoint.identities.models.invite_identities_request import InviteIdentitiesRequest
 from sailpoint.identities.models.lifecycle_state_dto import LifecycleStateDto
 from sailpoint.identities.models.list_identities_v1401_response import ListIdentitiesV1401Response
@@ -47,6 +47,7 @@ from sailpoint.identities.models.list_identities_v1429_response import ListIdent
 from sailpoint.identities.models.locale_origin import LocaleOrigin
 from sailpoint.identities.models.localized_message import LocalizedMessage
 from sailpoint.identities.models.process_identities_request import ProcessIdentitiesRequest
+from sailpoint.identities.models.processing_details import ProcessingDetails
 from sailpoint.identities.models.role_assignment_dto import RoleAssignmentDto
 from sailpoint.identities.models.role_assignment_dto_assigner import RoleAssignmentDtoAssigner
 from sailpoint.identities.models.role_assignment_dto_assignment_context import RoleAssignmentDtoAssignmentContext
@@ -54,7 +55,6 @@ from sailpoint.identities.models.role_assignment_ref import RoleAssignmentRef
 from sailpoint.identities.models.role_match_dto import RoleMatchDto
 from sailpoint.identities.models.role_target_dto import RoleTargetDto
 from sailpoint.identities.models.send_account_verification_request import SendAccountVerificationRequest
-from sailpoint.identities.models.tagged_object_dto import TaggedObjectDto
 from sailpoint.identities.models.target import Target
 from sailpoint.identities.models.task_definition_summary import TaskDefinitionSummary
 from sailpoint.identities.models.task_result_response import TaskResultResponse

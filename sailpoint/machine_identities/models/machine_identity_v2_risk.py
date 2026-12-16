@@ -25,10 +25,10 @@ from typing_extensions import Self
 
 class MachineIdentityV2Risk(BaseModel):
     """
-    Risk data for the machine identity; null when no risk data has landed yet.
+    Risk data for the machine identity; null when no risk data has landed yet. A machine identity that is not classified yet returns `severity` `UNKNOWN` with a null `score`.
     """ # noqa: E501
-    score: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Normalised risk score 0.0-100.0.")
-    severity: Optional[StrictStr] = Field(default=None, description="Risk severity bucket.")
+    score: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet.")
+    severity: Optional[StrictStr] = Field(default=None, description="Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet.")
     __properties: ClassVar[List[str]] = ["score", "severity"]
 
     @field_validator('severity')
@@ -37,8 +37,8 @@ class MachineIdentityV2Risk(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']):
-            warnings.warn(f"must be one of enum values ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW') unknown value: {value}")
+        if value not in set(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN']):
+            warnings.warn(f"must be one of enum values ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN') unknown value: {value}")
         return value
 
     model_config = ConfigDict(
@@ -80,6 +80,16 @@ class MachineIdentityV2Risk(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if score (nullable) is None
+        # and model_fields_set contains the field
+        if self.score is None and "score" in self.model_fields_set:
+            _dict['score'] = None
+
+        # set to None if severity (nullable) is None
+        # and model_fields_set contains the field
+        if self.severity is None and "severity" in self.model_fields_set:
+            _dict['severity'] = None
+
         return _dict
 
     @classmethod

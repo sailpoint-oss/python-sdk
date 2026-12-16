@@ -18,20 +18,21 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from sailpoint.access_requests.models.entitlement_access_request_config import EntitlementAccessRequestConfig
-from sailpoint.access_requests.models.entitlement_revocation_request_config import EntitlementRevocationRequestConfig
 from typing import Optional, Set
 from typing_extensions import Self
 
 class EntitlementRequestConfig(BaseModel):
     """
-    EntitlementRequestConfig
+    Tenant-wide defaults for entitlement access requests and revocation requests.
     """ # noqa: E501
-    access_request_config: Optional[EntitlementAccessRequestConfig] = Field(default=None, alias="accessRequestConfig")
-    revocation_request_config: Optional[EntitlementRevocationRequestConfig] = Field(default=None, alias="revocationRequestConfig")
-    __properties: ClassVar[List[str]] = ["accessRequestConfig", "revocationRequestConfig"]
+    allow_entitlement_request: Optional[StrictBool] = Field(default=False, description="If this is true, users can request entitlements.", alias="allowEntitlementRequest")
+    request_comments_required: Optional[StrictBool] = Field(default=False, description="If this is true, the requester must add a comment when requesting an entitlement.", alias="requestCommentsRequired")
+    denied_comments_required: Optional[StrictBool] = Field(default=False, description="If this is true, the reviewer must add a comment when denying an entitlement request.", alias="deniedCommentsRequired")
+    grant_request_approval_schemes: Optional[StrictStr] = Field(default=None, description="Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.", alias="grantRequestApprovalSchemes")
+    revoke_request_approval_schemes: Optional[StrictStr] = Field(default=None, description="Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.", alias="revokeRequestApprovalSchemes")
+    __properties: ClassVar[List[str]] = ["allowEntitlementRequest", "requestCommentsRequired", "deniedCommentsRequired", "grantRequestApprovalSchemes", "revokeRequestApprovalSchemes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -72,12 +73,16 @@ class EntitlementRequestConfig(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of access_request_config
-        if self.access_request_config:
-            _dict['accessRequestConfig'] = self.access_request_config.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of revocation_request_config
-        if self.revocation_request_config:
-            _dict['revocationRequestConfig'] = self.revocation_request_config.to_dict()
+        # set to None if grant_request_approval_schemes (nullable) is None
+        # and model_fields_set contains the field
+        if self.grant_request_approval_schemes is None and "grant_request_approval_schemes" in self.model_fields_set:
+            _dict['grantRequestApprovalSchemes'] = None
+
+        # set to None if revoke_request_approval_schemes (nullable) is None
+        # and model_fields_set contains the field
+        if self.revoke_request_approval_schemes is None and "revoke_request_approval_schemes" in self.model_fields_set:
+            _dict['revokeRequestApprovalSchemes'] = None
+
         return _dict
 
     @classmethod
@@ -90,8 +95,11 @@ class EntitlementRequestConfig(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "accessRequestConfig": EntitlementAccessRequestConfig.from_dict(obj["accessRequestConfig"]) if obj.get("accessRequestConfig") is not None else None,
-            "revocationRequestConfig": EntitlementRevocationRequestConfig.from_dict(obj["revocationRequestConfig"]) if obj.get("revocationRequestConfig") is not None else None
+            "allowEntitlementRequest": obj.get("allowEntitlementRequest") if obj.get("allowEntitlementRequest") is not None else False,
+            "requestCommentsRequired": obj.get("requestCommentsRequired") if obj.get("requestCommentsRequired") is not None else False,
+            "deniedCommentsRequired": obj.get("deniedCommentsRequired") if obj.get("deniedCommentsRequired") is not None else False,
+            "grantRequestApprovalSchemes": obj.get("grantRequestApprovalSchemes"),
+            "revokeRequestApprovalSchemes": obj.get("revokeRequestApprovalSchemes")
         })
         return _obj
 

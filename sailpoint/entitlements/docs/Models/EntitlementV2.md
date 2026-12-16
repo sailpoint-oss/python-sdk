@@ -18,11 +18,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | The entitlement id | [optional] 
 **name** | **str** | The entitlement name | [optional] 
-**attribute** | **str** | The entitlement attribute name | [optional] 
+**attribute** | **str** | The entitlement attribute name. It can be null for entitlements that have no attribute name. | [optional] 
 **value** | **str** | The value of the entitlement | [optional] 
 **source_schema_object_type** | **str** | The object type of the entitlement from the source schema | [optional] 
 **description** | **str** | The description of the entitlement | [optional] 
-**privilege_level** | [**EntitlementV2PrivilegeLevel**](entitlement-v2-privilege-level) |  | [optional] 
+**privilege_level** | [**EntitlementPrivilegeLevel**](entitlement-privilege-level) | Privilege level of the entitlement. It is null when no privilege level is set. | [optional] 
 **tags** | **[]str** | List of tags assigned to the entitlement | [optional] 
 **cloud_governed** | **bool** | True if the entitlement is cloud governed | [optional] [default to False]
 **requestable** | **bool** | True if the entitlement is able to be directly requested | [optional] [default to False]
@@ -49,7 +49,12 @@ attribute='memberOf',
 value='CN=Account Payable,OU=Finance,DC=xyz company',
 source_schema_object_type='group',
 description='This entitlement allows users to access the accounts payable module of the organization's financial management system. Users can view, process, and approve invoices, manage vendor relationships, and perform other accounts payable-related tasks.',
-privilege_level=,
+privilege_level=sailpoint.entitlements.models.requested_account_ref.Requested Account Ref(
+                    direct = 'HIGH', 
+                    set_by = 'SAILPOINT_MIGRATION', 
+                    set_by_type = 'OVERRIDE', 
+                    inherited = 'HIGH', 
+                    effective = 'HIGH', ),
 tags=["tag1","tag2"],
 cloud_governed=True,
 requestable=True,

@@ -16,10 +16,10 @@ tags: ['SDK', 'Software Development Kit', 'ServiceDeskIntegrationTemplateDto', '
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | System-generated unique ID of the Object | [optional] [readonly] 
+**id** | **str** | System-generated unique ID of the Object. Templates have no ID, so this is null for a template. | [optional] [readonly] 
 **name** | **str** | Name of the Object | [required]
-**created** | **datetime** | Creation date of the Object | [optional] [readonly] 
-**modified** | **datetime** | Last modification date of the Object | [optional] [readonly] 
+**created** | **datetime** | Creation date of the Object. This is null for a template. | [optional] [readonly] 
+**modified** | **datetime** | Last modification date of the Object. This is null for a template. | [optional] [readonly] 
 **type** | **str** | The 'type' property specifies the type of the Service Desk integration template. | [required][default to 'Web Service SDIM']
 **attributes** | **map[string]object** | The 'attributes' property value is a map of attributes available for integrations using this Service Desk integration template. | [required]
 **provisioning_config** | [**ProvisioningConfig**](provisioning-config) |  | [required]
@@ -31,10 +31,10 @@ Name | Type | Description | Notes
 from sailpoint.service_desk_integration.models.service_desk_integration_template_dto import ServiceDeskIntegrationTemplateDto
 
 service_desk_integration_template_dto = ServiceDeskIntegrationTemplateDto(
-id='id12345',
+id='',
 name='aName',
-created='2015-05-28T14:07:17Z',
-modified='2015-05-28T14:07:17Z',
+created=datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+modified=datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
 type='Web Service SDIM',
 attributes={"property":"value","key":"value"},
 provisioning_config=sailpoint.service_desk_integration.models.provisioning_config.Provisioning Config(

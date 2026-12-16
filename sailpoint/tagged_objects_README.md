@@ -78,7 +78,6 @@ Class | Method | HTTP request | Description
 
  - [BulkAddTaggedObject](sailpoint/tagged_objects/docs/BulkAddTaggedObject.md)
  - [BulkRemoveTaggedObject](sailpoint/tagged_objects/docs/BulkRemoveTaggedObject.md)
- - [BulkTaggedObjectResponse](sailpoint/tagged_objects/docs/BulkTaggedObjectResponse.md)
  - [ErrorMessageDto](sailpoint/tagged_objects/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/tagged_objects/docs/ErrorResponseDto.md)
  - [ListTaggedObjectsV1401Response](sailpoint/tagged_objects/docs/ListTaggedObjectsV1401Response.md)

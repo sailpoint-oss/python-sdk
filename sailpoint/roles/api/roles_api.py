@@ -1212,7 +1212,7 @@ class RolesApi:
     @validate_call
     def get_bulk_update_status_by_id_v1(
         self,
-        id: Annotated[StrictStr, Field(description="The Id of the bulk update task.")],
+        id: Annotated[StrictStr, Field(description="The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1230,7 +1230,7 @@ class RolesApi:
 
          This API initial a request for one bulk update's status by bulk update Id returns the status of the bulk update process. A token with ORG_ADMIN, ROLE_ADMIN ROLE_SUBADMIN authority is required to call this API. 
 
-        :param id: The Id of the bulk update task. (required)
+        :param id: The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1284,7 +1284,7 @@ class RolesApi:
     @validate_call
     def get_bulk_update_status_by_id_v1_with_http_info(
         self,
-        id: Annotated[StrictStr, Field(description="The Id of the bulk update task.")],
+        id: Annotated[StrictStr, Field(description="The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1302,7 +1302,7 @@ class RolesApi:
 
          This API initial a request for one bulk update's status by bulk update Id returns the status of the bulk update process. A token with ORG_ADMIN, ROLE_ADMIN ROLE_SUBADMIN authority is required to call this API. 
 
-        :param id: The Id of the bulk update task. (required)
+        :param id: The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1356,7 +1356,7 @@ class RolesApi:
     @validate_call
     def get_bulk_update_status_by_id_v1_without_preload_content(
         self,
-        id: Annotated[StrictStr, Field(description="The Id of the bulk update task.")],
+        id: Annotated[StrictStr, Field(description="The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1374,7 +1374,7 @@ class RolesApi:
 
          This API initial a request for one bulk update's status by bulk update Id returns the status of the bulk update process. A token with ORG_ADMIN, ROLE_ADMIN ROLE_SUBADMIN authority is required to call this API. 
 
-        :param id: The Id of the bulk update task. (required)
+        :param id: The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1468,7 +1468,7 @@ class RolesApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/roles/v1/access-model-metadata/bulk-update/id',
+            resource_path='/roles/v1/access-model-metadata/bulk-update/{id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1821,6 +1821,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -1912,6 +1913,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -2003,6 +2005,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -2179,6 +2182,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -2271,6 +2275,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -2363,6 +2368,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -2965,6 +2971,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -3037,6 +3044,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -3109,6 +3117,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -4361,6 +4370,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -4437,6 +4447,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }
@@ -4513,6 +4524,7 @@ class RolesApi:
             '400': "ErrorResponseDto",
             '401': "ListRolesV2401Response",
             '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
             '429': "ListRolesV2429Response",
             '500': "ErrorResponseDto",
         }

@@ -35,7 +35,8 @@ class TestGetMultiHostIntegrationsListV1401Response(unittest.TestCase):
         model = GetMultiHostIntegrationsListV1401Response()
         if include_optional:
             return GetMultiHostIntegrationsListV1401Response(
-                error = JWT validation failed: JWT is expired
+                error = JWT validation failed: JWT is expired,
+                error_description = 'Full authentication is required to access this resource'
             )
         else:
             return GetMultiHostIntegrationsListV1401Response(

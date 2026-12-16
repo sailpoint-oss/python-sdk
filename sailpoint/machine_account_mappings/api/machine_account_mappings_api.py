@@ -43,7 +43,7 @@ class MachineAccountMappingsApi:
     def create_machine_account_mappings_v1(
         self,
         source_id: Annotated[StrictStr, Field(description="Source ID.")],
-        attribute_mappings: AttributeMappings,
+        attribute_mappings: Annotated[List[AttributeMappings], Field(description="The list of machine account attribute mappings for the source.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -64,8 +64,8 @@ class MachineAccountMappingsApi:
 
         :param source_id: Source ID. (required)
         :type source_id: str
-        :param attribute_mappings: (required)
-        :type attribute_mappings: AttributeMappings
+        :param attribute_mappings: The list of machine account attribute mappings for the source. (required)
+        :type attribute_mappings: List[AttributeMappings]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -123,7 +123,7 @@ class MachineAccountMappingsApi:
     def create_machine_account_mappings_v1_with_http_info(
         self,
         source_id: Annotated[StrictStr, Field(description="Source ID.")],
-        attribute_mappings: AttributeMappings,
+        attribute_mappings: Annotated[List[AttributeMappings], Field(description="The list of machine account attribute mappings for the source.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -144,8 +144,8 @@ class MachineAccountMappingsApi:
 
         :param source_id: Source ID. (required)
         :type source_id: str
-        :param attribute_mappings: (required)
-        :type attribute_mappings: AttributeMappings
+        :param attribute_mappings: The list of machine account attribute mappings for the source. (required)
+        :type attribute_mappings: List[AttributeMappings]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -203,7 +203,7 @@ class MachineAccountMappingsApi:
     def create_machine_account_mappings_v1_without_preload_content(
         self,
         source_id: Annotated[StrictStr, Field(description="Source ID.")],
-        attribute_mappings: AttributeMappings,
+        attribute_mappings: Annotated[List[AttributeMappings], Field(description="The list of machine account attribute mappings for the source.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -224,8 +224,8 @@ class MachineAccountMappingsApi:
 
         :param source_id: Source ID. (required)
         :type source_id: str
-        :param attribute_mappings: (required)
-        :type attribute_mappings: AttributeMappings
+        :param attribute_mappings: The list of machine account attribute mappings for the source. (required)
+        :type attribute_mappings: List[AttributeMappings]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -289,6 +289,7 @@ class MachineAccountMappingsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'AttributeMappings': '',
         }
 
         _path_params: Dict[str, str] = {}
@@ -415,7 +416,7 @@ class MachineAccountMappingsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '204': None,
             '400': "ErrorResponseDto",
             '401': "ListMachineAccountMappingsV1401Response",
             '403': "ErrorResponseDto",
@@ -492,7 +493,7 @@ class MachineAccountMappingsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '204': None,
             '400': "ErrorResponseDto",
             '401': "ListMachineAccountMappingsV1401Response",
             '403': "ErrorResponseDto",
@@ -569,7 +570,7 @@ class MachineAccountMappingsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '204': None,
             '400': "ErrorResponseDto",
             '401': "ListMachineAccountMappingsV1401Response",
             '403': "ErrorResponseDto",
@@ -981,7 +982,7 @@ class MachineAccountMappingsApi:
     def set_machine_account_mappings_v1(
         self,
         source_id: Annotated[StrictStr, Field(description="Source ID.")],
-        attribute_mappings: AttributeMappings,
+        attribute_mappings: Annotated[List[AttributeMappings], Field(description="The list of machine account attribute mappings for the source.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1002,8 +1003,8 @@ class MachineAccountMappingsApi:
 
         :param source_id: Source ID. (required)
         :type source_id: str
-        :param attribute_mappings: (required)
-        :type attribute_mappings: AttributeMappings
+        :param attribute_mappings: The list of machine account attribute mappings for the source. (required)
+        :type attribute_mappings: List[AttributeMappings]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1062,7 +1063,7 @@ class MachineAccountMappingsApi:
     def set_machine_account_mappings_v1_with_http_info(
         self,
         source_id: Annotated[StrictStr, Field(description="Source ID.")],
-        attribute_mappings: AttributeMappings,
+        attribute_mappings: Annotated[List[AttributeMappings], Field(description="The list of machine account attribute mappings for the source.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1083,8 +1084,8 @@ class MachineAccountMappingsApi:
 
         :param source_id: Source ID. (required)
         :type source_id: str
-        :param attribute_mappings: (required)
-        :type attribute_mappings: AttributeMappings
+        :param attribute_mappings: The list of machine account attribute mappings for the source. (required)
+        :type attribute_mappings: List[AttributeMappings]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1143,7 +1144,7 @@ class MachineAccountMappingsApi:
     def set_machine_account_mappings_v1_without_preload_content(
         self,
         source_id: Annotated[StrictStr, Field(description="Source ID.")],
-        attribute_mappings: AttributeMappings,
+        attribute_mappings: Annotated[List[AttributeMappings], Field(description="The list of machine account attribute mappings for the source.")],
         x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
         _request_timeout: Union[
             None,
@@ -1164,8 +1165,8 @@ class MachineAccountMappingsApi:
 
         :param source_id: Source ID. (required)
         :type source_id: str
-        :param attribute_mappings: (required)
-        :type attribute_mappings: AttributeMappings
+        :param attribute_mappings: The list of machine account attribute mappings for the source. (required)
+        :type attribute_mappings: List[AttributeMappings]
         :param x_sail_point_experimental: Use this header to enable this experimental API.
         :type x_sail_point_experimental: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1230,6 +1231,7 @@ class MachineAccountMappingsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'AttributeMappings': '',
         }
 
         _path_params: Dict[str, str] = {}

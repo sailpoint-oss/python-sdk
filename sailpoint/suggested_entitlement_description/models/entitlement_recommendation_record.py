@@ -19,8 +19,8 @@ import json
 import warnings
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -42,11 +42,14 @@ class EntitlementRecommendationRecord(BaseModel):
     suggested_description: Optional[StrictStr] = Field(default=None, description="The AI-generated suggested description for the entitlement (SED records only).", alias="suggestedDescription")
     privilege: Optional[StrictStr] = Field(default=None, description="The current privilege level assigned to the entitlement.")
     suggested_privilege: Optional[StrictStr] = Field(default=None, description="The AI-suggested privilege level for the entitlement (privilege records only).", alias="suggestedPrivilege")
-    approved_by: Optional[StrictStr] = Field(default=None, description="The ID of the identity who approved this recommendation.", alias="approvedBy")
-    approved_type: Optional[StrictStr] = Field(default=None, description="How the recommendation was approved (e.g. \"direct\").", alias="approvedType")
-    approved_when: Optional[datetime] = Field(default=None, description="The timestamp when the recommendation was approved.", alias="approvedWhen")
-    llm_batch_created_at: Optional[datetime] = Field(default=None, description="The timestamp when the LLM batch that generated this recommendation was created.", alias="llmBatchCreatedAt")
-    __properties: ClassVar[List[str]] = ["recordType", "id", "attribute", "displayName", "name", "sourceId", "sourceName", "status", "type", "value", "description", "suggestedDescription", "privilege", "suggestedPrivilege", "approvedBy", "approvedType", "approvedWhen", "llmBatchCreatedAt"]
+    approved_by: Optional[StrictStr] = Field(default=None, description="The ID of the identity who approved this recommendation.")
+    approved_type: Optional[StrictStr] = Field(default=None, description="How the recommendation was approved (e.g. \"direct\").")
+    approved_when: Optional[datetime] = Field(default=None, description="The timestamp when the recommendation was approved.")
+    llm_batch_created_at: Optional[datetime] = Field(default=None, description="The timestamp when the LLM batch that generated this recommendation was created.")
+    org_count: Optional[StrictInt] = Field(default=None, description="The number of organizations in which this entitlement was found to be privileged (privilege records only). It is null for SED records.", alias="orgCount")
+    recommendation_score: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED records.", alias="recommendationScore")
+    is_privilege_level_edited: Optional[StrictBool] = Field(default=False, description="Indicates whether the privilege level was changed from the suggested value when the recommendation was approved. It is null when the recommendation has not been approved or for SED records.", alias="isPrivilegeLevelEdited")
+    __properties: ClassVar[List[str]] = ["recordType", "id", "attribute", "displayName", "name", "sourceId", "sourceName", "status", "type", "value", "description", "suggestedDescription", "privilege", "suggestedPrivilege", "approved_by", "approved_type", "approved_when", "llm_batch_created_at", "orgCount", "recommendationScore", "isPrivilegeLevelEdited"]
 
     @field_validator('record_type')
     def record_type_validate_enum(cls, value):
@@ -140,22 +143,37 @@ class EntitlementRecommendationRecord(BaseModel):
         # set to None if approved_by (nullable) is None
         # and model_fields_set contains the field
         if self.approved_by is None and "approved_by" in self.model_fields_set:
-            _dict['approvedBy'] = None
+            _dict['approved_by'] = None
 
         # set to None if approved_type (nullable) is None
         # and model_fields_set contains the field
         if self.approved_type is None and "approved_type" in self.model_fields_set:
-            _dict['approvedType'] = None
+            _dict['approved_type'] = None
 
         # set to None if approved_when (nullable) is None
         # and model_fields_set contains the field
         if self.approved_when is None and "approved_when" in self.model_fields_set:
-            _dict['approvedWhen'] = None
+            _dict['approved_when'] = None
 
         # set to None if llm_batch_created_at (nullable) is None
         # and model_fields_set contains the field
         if self.llm_batch_created_at is None and "llm_batch_created_at" in self.model_fields_set:
-            _dict['llmBatchCreatedAt'] = None
+            _dict['llm_batch_created_at'] = None
+
+        # set to None if org_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.org_count is None and "org_count" in self.model_fields_set:
+            _dict['orgCount'] = None
+
+        # set to None if recommendation_score (nullable) is None
+        # and model_fields_set contains the field
+        if self.recommendation_score is None and "recommendation_score" in self.model_fields_set:
+            _dict['recommendationScore'] = None
+
+        # set to None if is_privilege_level_edited (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_privilege_level_edited is None and "is_privilege_level_edited" in self.model_fields_set:
+            _dict['isPrivilegeLevelEdited'] = None
 
         return _dict
 
@@ -183,10 +201,13 @@ class EntitlementRecommendationRecord(BaseModel):
             "suggestedDescription": obj.get("suggestedDescription"),
             "privilege": obj.get("privilege"),
             "suggestedPrivilege": obj.get("suggestedPrivilege"),
-            "approvedBy": obj.get("approvedBy"),
-            "approvedType": obj.get("approvedType"),
-            "approvedWhen": obj.get("approvedWhen"),
-            "llmBatchCreatedAt": obj.get("llmBatchCreatedAt")
+            "approved_by": obj.get("approved_by"),
+            "approved_type": obj.get("approved_type"),
+            "approved_when": obj.get("approved_when"),
+            "llm_batch_created_at": obj.get("llm_batch_created_at"),
+            "orgCount": obj.get("orgCount"),
+            "recommendationScore": obj.get("recommendationScore"),
+            "isPrivilegeLevelEdited": obj.get("isPrivilegeLevelEdited") if obj.get("isPrivilegeLevelEdited") is not None else False
         })
         return _obj
 

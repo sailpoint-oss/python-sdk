@@ -17,6 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'SetLifecycleStateV1401Response', 'Set
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **object** | A message describing the error | [optional] 
+**error_description** | **str** | A longer description of the error, returned by some services. | [optional] 
 }
 
 ## Example
@@ -25,7 +26,8 @@ Name | Type | Description | Notes
 from sailpoint.lifecycle_states.models.set_lifecycle_state_v1401_response import SetLifecycleStateV1401Response
 
 set_lifecycle_state_v1401_response = SetLifecycleStateV1401Response(
-error=JWT validation failed: JWT is expired
+error=JWT validation failed: JWT is expired,
+error_description='Full authentication is required to access this resource'
 )
 
 ```

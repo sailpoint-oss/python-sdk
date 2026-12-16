@@ -36,7 +36,8 @@ class TestSchedule3(unittest.TestCase):
         if include_optional:
             return Schedule3(
                 type = 'ACCOUNT_AGGREGATION',
-                cron_expression = '0 0 5,13,21 * * ?'
+                cron_expression = '0 0 5,13,21 * * ?',
+                config = {"datasetIds":[]}
             )
         else:
             return Schedule3(
