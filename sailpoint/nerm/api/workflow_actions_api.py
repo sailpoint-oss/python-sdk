@@ -5145,7 +5145,7 @@ class WorkflowActionsApi:
     ) -> CreateApprovalAction200Response:
         """Create a REST API action
 
-        Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI).
+        Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI). Please note, using the DELETE /profiles API will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param create_rest_api_action_request: (required)
         :type create_rest_api_action_request: CreateRestApiActionRequest
@@ -5214,7 +5214,7 @@ class WorkflowActionsApi:
     ) -> ApiResponse[CreateApprovalAction200Response]:
         """Create a REST API action
 
-        Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI).
+        Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI). Please note, using the DELETE /profiles API will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param create_rest_api_action_request: (required)
         :type create_rest_api_action_request: CreateRestApiActionRequest
@@ -5283,7 +5283,7 @@ class WorkflowActionsApi:
     ) -> RESTResponseType:
         """Create a REST API action
 
-        Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI).
+        Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI). Please note, using the DELETE /profiles API will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param create_rest_api_action_request: (required)
         :type create_rest_api_action_request: CreateRestApiActionRequest

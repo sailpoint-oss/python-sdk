@@ -346,7 +346,7 @@ class ProfilesApi:
     ) -> None:
         """Delete a single profile
 
-        Delete a single profile
+        Delete a single profile. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param id: ID of the object to retrieve, update, or delete (required)
         :type id: str
@@ -415,7 +415,7 @@ class ProfilesApi:
     ) -> ApiResponse[None]:
         """Delete a single profile
 
-        Delete a single profile
+        Delete a single profile. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param id: ID of the object to retrieve, update, or delete (required)
         :type id: str
@@ -484,7 +484,7 @@ class ProfilesApi:
     ) -> RESTResponseType:
         """Delete a single profile
 
-        Delete a single profile
+        Delete a single profile. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param id: ID of the object to retrieve, update, or delete (required)
         :type id: str
@@ -614,7 +614,7 @@ class ProfilesApi:
     ) -> DeleteProfiles200Response:
         """Delete multiple profiles
 
-        Delete multiple profiles
+        Delete multiple profiles. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param create_profiles_request: (required)
         :type create_profiles_request: CreateProfilesRequest
@@ -683,7 +683,7 @@ class ProfilesApi:
     ) -> ApiResponse[DeleteProfiles200Response]:
         """Delete multiple profiles
 
-        Delete multiple profiles
+        Delete multiple profiles. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param create_profiles_request: (required)
         :type create_profiles_request: CreateProfilesRequest
@@ -752,7 +752,7 @@ class ProfilesApi:
     ) -> RESTResponseType:
         """Delete multiple profiles
 
-        Delete multiple profiles
+        Delete multiple profiles. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
         :param create_profiles_request: (required)
         :type create_profiles_request: CreateProfilesRequest
