@@ -1,6 +1,6 @@
 templateDir: ./sdk-resources/resources
 packageName: sailpoint.nerm
-packageVersion: 2.1.108
+packageVersion: 2.1.109
 apiVersion:
 generateSourceCodeOnly: true
 functionPrefix:
