@@ -47,17 +47,17 @@ configuration = sailpoint.human_account_subtypes.Configuration(
 with sailpoint.human_account_subtypes.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sailpoint.human_account_subtypes.HumanAccountSubtypesApi(api_client)
-    source_id = '6d0458373bec4b4b80460992b76016da' # str | ID of the source.
-    human_account_subtype_create_request = {"technicalName":"contractor","displayName":"Contractor","description":"Contractors with a limited account lifecycle","default":false} # HumanAccountSubtypeCreateRequest | 
+    subtype_id = '38453251-6be2-5f8f-df93-5ce19e295838' # str | ID of the human account subtype.
+    human_account_subtype_provisioning_policy = {"name":"Create Contractor Account","description":"Fields used when creating an account for this human account subtype","usageType":"CREATE","fields":[{"name":"mail","transform":{"type":"identityAttribute","attributes":{"name":"email"}},"attributes":{},"isRequired":false,"type":"string","isMultiValued":false}]} # HumanAccountSubtypeProvisioningPolicy | 
     x_sail_point_experimental = 'true' # str | Use this header to enable this experimental API. (optional) (default to 'true')
 
     try:
-        # Create a human account subtype
-        api_response = api_instance.create_human_account_subtype_v2(source_id, human_account_subtype_create_request, x_sail_point_experimental=x_sail_point_experimental)
-        print("The response of HumanAccountSubtypesApi->create_human_account_subtype_v2:\n")
+        # Create human subtype provisioning policy
+        api_response = api_instance.create_human_account_subtype_provisioning_policy_v2(subtype_id, human_account_subtype_provisioning_policy, x_sail_point_experimental=x_sail_point_experimental)
+        print("The response of HumanAccountSubtypesApi->create_human_account_subtype_provisioning_policy_v2:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling HumanAccountSubtypesApi->create_human_account_subtype_v2: %s\n" % e)
+        print("Exception when calling HumanAccountSubtypesApi->create_human_account_subtype_provisioning_policy_v2: %s\n" % e)
 
 ```
 
@@ -67,12 +67,16 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*HumanAccountSubtypesApi* | [**create_human_account_subtype_provisioning_policy_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#create_human_account_subtype_provisioning_policy_v2) | **POST** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Create human subtype provisioning policy
 *HumanAccountSubtypesApi* | [**create_human_account_subtype_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#create_human_account_subtype_v2) | **POST** /accounts/v2/sources/{sourceId}/subtypes | Create a human account subtype
+*HumanAccountSubtypesApi* | [**delete_human_account_subtype_provisioning_policy_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#delete_human_account_subtype_provisioning_policy_v2) | **DELETE** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Delete human subtype provisioning policy
 *HumanAccountSubtypesApi* | [**delete_human_account_subtype_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#delete_human_account_subtype_v2) | **DELETE** /accounts/v2/sources/{sourceId}/subtypes/{subtypeId} | Delete a human account subtype
 *HumanAccountSubtypesApi* | [**get_human_account_subtype_config_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#get_human_account_subtype_config_v2) | **GET** /accounts/v2/source-subtypes/{subtypeId}/human-config | Get human subtype config
+*HumanAccountSubtypesApi* | [**get_human_account_subtype_provisioning_policy_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#get_human_account_subtype_provisioning_policy_v2) | **GET** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Get human subtype provisioning policy
 *HumanAccountSubtypesApi* | [**get_human_account_subtype_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#get_human_account_subtype_v2) | **GET** /accounts/v2/sources/{sourceId}/subtypes/{subtypeId} | Get a human account subtype
 *HumanAccountSubtypesApi* | [**list_human_account_subtypes_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#list_human_account_subtypes_v2) | **GET** /accounts/v2/sources/{sourceId}/subtypes | List human account subtypes
 *HumanAccountSubtypesApi* | [**update_human_account_subtype_config_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#update_human_account_subtype_config_v2) | **PATCH** /accounts/v2/source-subtypes/{subtypeId}/human-config | Update human subtype config
+*HumanAccountSubtypesApi* | [**update_human_account_subtype_provisioning_policy_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#update_human_account_subtype_provisioning_policy_v2) | **PATCH** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Update human subtype provisioning policy
 *HumanAccountSubtypesApi* | [**update_human_account_subtype_v2**](sailpoint/human_account_subtypes/docs/HumanAccountSubtypesApi.md#update_human_account_subtype_v2) | **PATCH** /accounts/v2/sources/{sourceId}/subtypes/{subtypeId} | Update a human account subtype
 
 
@@ -81,11 +85,13 @@ Class | Method | HTTP request | Description
  - [ArrayInner](sailpoint/human_account_subtypes/docs/ArrayInner.md)
  - [ErrorMessageDto](sailpoint/human_account_subtypes/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/human_account_subtypes/docs/ErrorResponseDto.md)
+ - [FieldDetailsDto](sailpoint/human_account_subtypes/docs/FieldDetailsDto.md)
  - [HumanAccountSubtype](sailpoint/human_account_subtypes/docs/HumanAccountSubtype.md)
  - [HumanAccountSubtypeConfig](sailpoint/human_account_subtypes/docs/HumanAccountSubtypeConfig.md)
  - [HumanAccountSubtypeConfigHumanAccountCreate](sailpoint/human_account_subtypes/docs/HumanAccountSubtypeConfigHumanAccountCreate.md)
  - [HumanAccountSubtypeConfigHumanAccountCreateApprovalConfig](sailpoint/human_account_subtypes/docs/HumanAccountSubtypeConfigHumanAccountCreateApprovalConfig.md)
  - [HumanAccountSubtypeCreateRequest](sailpoint/human_account_subtypes/docs/HumanAccountSubtypeCreateRequest.md)
+ - [HumanAccountSubtypeProvisioningPolicy](sailpoint/human_account_subtypes/docs/HumanAccountSubtypeProvisioningPolicy.md)
  - [JsonPatchOperation](sailpoint/human_account_subtypes/docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](sailpoint/human_account_subtypes/docs/JsonPatchOperationValue.md)
  - [ListHumanAccountSubtypesV2401Response](sailpoint/human_account_subtypes/docs/ListHumanAccountSubtypesV2401Response.md)

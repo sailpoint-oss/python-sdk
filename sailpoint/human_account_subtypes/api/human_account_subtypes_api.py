@@ -22,6 +22,7 @@ from typing_extensions import Annotated
 from sailpoint.human_account_subtypes.models.human_account_subtype import HumanAccountSubtype
 from sailpoint.human_account_subtypes.models.human_account_subtype_config import HumanAccountSubtypeConfig
 from sailpoint.human_account_subtypes.models.human_account_subtype_create_request import HumanAccountSubtypeCreateRequest
+from sailpoint.human_account_subtypes.models.human_account_subtype_provisioning_policy import HumanAccountSubtypeProvisioningPolicy
 from sailpoint.human_account_subtypes.models.json_patch_operation import JsonPatchOperation
 
 from sailpoint.human_account_subtypes.api_client import ApiClient, RequestSerialized
@@ -40,6 +41,330 @@ class HumanAccountSubtypesApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @validate_call
+    def create_human_account_subtype_provisioning_policy_v2(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        human_account_subtype_provisioning_policy: HumanAccountSubtypeProvisioningPolicy,
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> HumanAccountSubtypeProvisioningPolicy:
+        """Create human subtype provisioning policy
+
+        Create the CREATE provisioning policy of a human account subtype. A subtype has at most one policy.  The body must not contain `id` or `subtypeId`, and `usageType` must be `CREATE` (**400** otherwise). A blank `name` defaults to the subtype's display name.  Returns **409** when the subtype already has a policy, or when creating human accounts by subtype is not enabled for the tenant. Returns **404** when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param human_account_subtype_provisioning_policy: (required)
+        :type human_account_subtype_provisioning_policy: HumanAccountSubtypeProvisioningPolicy
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            human_account_subtype_provisioning_policy=human_account_subtype_provisioning_policy,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '409': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def create_human_account_subtype_provisioning_policy_v2_with_http_info(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        human_account_subtype_provisioning_policy: HumanAccountSubtypeProvisioningPolicy,
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[HumanAccountSubtypeProvisioningPolicy]:
+        """Create human subtype provisioning policy
+
+        Create the CREATE provisioning policy of a human account subtype. A subtype has at most one policy.  The body must not contain `id` or `subtypeId`, and `usageType` must be `CREATE` (**400** otherwise). A blank `name` defaults to the subtype's display name.  Returns **409** when the subtype already has a policy, or when creating human accounts by subtype is not enabled for the tenant. Returns **404** when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param human_account_subtype_provisioning_policy: (required)
+        :type human_account_subtype_provisioning_policy: HumanAccountSubtypeProvisioningPolicy
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            human_account_subtype_provisioning_policy=human_account_subtype_provisioning_policy,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '409': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def create_human_account_subtype_provisioning_policy_v2_without_preload_content(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        human_account_subtype_provisioning_policy: HumanAccountSubtypeProvisioningPolicy,
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create human subtype provisioning policy
+
+        Create the CREATE provisioning policy of a human account subtype. A subtype has at most one policy.  The body must not contain `id` or `subtypeId`, and `usageType` must be `CREATE` (**400** otherwise). A blank `name` defaults to the subtype's display name.  Returns **409** when the subtype already has a policy, or when creating human accounts by subtype is not enabled for the tenant. Returns **404** when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param human_account_subtype_provisioning_policy: (required)
+        :type human_account_subtype_provisioning_policy: HumanAccountSubtypeProvisioningPolicy
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            human_account_subtype_provisioning_policy=human_account_subtype_provisioning_policy,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '409': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_human_account_subtype_provisioning_policy_v2_serialize(
+        self,
+        subtype_id,
+        human_account_subtype_provisioning_policy,
+        x_sail_point_experimental,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if subtype_id is not None:
+            _path_params['subtypeId'] = subtype_id
+        # process the query parameters
+        # process the header parameters
+        if x_sail_point_experimental is not None:
+            _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
+        # process the form parameters
+        # process the body parameter
+        if human_account_subtype_provisioning_policy is not None:
+            _body_params = human_account_subtype_provisioning_policy
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept( _query_params,
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -351,6 +676,299 @@ class HumanAccountSubtypesApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/accounts/v2/sources/{sourceId}/subtypes',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def delete_human_account_subtype_provisioning_policy_v2(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Delete human subtype provisioning policy
+
+        Delete the CREATE provisioning policy of a human account subtype. New accounts of the subtype no longer get its attributes. This works whether or not creating human accounts by subtype is enabled for the tenant.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:delete`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def delete_human_account_subtype_provisioning_policy_v2_with_http_info(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Delete human subtype provisioning policy
+
+        Delete the CREATE provisioning policy of a human account subtype. New accounts of the subtype no longer get its attributes. This works whether or not creating human accounts by subtype is enabled for the tenant.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:delete`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def delete_human_account_subtype_provisioning_policy_v2_without_preload_content(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Delete human subtype provisioning policy
+
+        Delete the CREATE provisioning policy of a human account subtype. New accounts of the subtype no longer get its attributes. This works whether or not creating human accounts by subtype is enabled for the tenant.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:delete`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _delete_human_account_subtype_provisioning_policy_v2_serialize(
+        self,
+        subtype_id,
+        x_sail_point_experimental,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if subtype_id is not None:
+            _path_params['subtypeId'] = subtype_id
+        # process the query parameters
+        # process the header parameters
+        if x_sail_point_experimental is not None:
+            _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept( _query_params,
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -955,6 +1573,299 @@ class HumanAccountSubtypesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/accounts/v2/source-subtypes/{subtypeId}/human-config',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_human_account_subtype_provisioning_policy_v2(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> HumanAccountSubtypeProvisioningPolicy:
+        """Get human subtype provisioning policy
+
+        Get the CREATE provisioning policy of a human account subtype. The policy lists the attributes a new account of the subtype gets.  Returns **404** when the subtype is unknown or is not a human account subtype, when it has no policy, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:read`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_human_account_subtype_provisioning_policy_v2_with_http_info(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[HumanAccountSubtypeProvisioningPolicy]:
+        """Get human subtype provisioning policy
+
+        Get the CREATE provisioning policy of a human account subtype. The policy lists the attributes a new account of the subtype gets.  Returns **404** when the subtype is unknown or is not a human account subtype, when it has no policy, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:read`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_human_account_subtype_provisioning_policy_v2_without_preload_content(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get human subtype provisioning policy
+
+        Get the CREATE provisioning policy of a human account subtype. The policy lists the attributes a new account of the subtype gets.  Returns **404** when the subtype is unknown or is not a human account subtype, when it has no policy, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:read`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_human_account_subtype_provisioning_policy_v2_serialize(
+        self,
+        subtype_id,
+        x_sail_point_experimental,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if subtype_id is not None:
+            _path_params['subtypeId'] = subtype_id
+        # process the query parameters
+        # process the header parameters
+        if x_sail_point_experimental is not None:
+            _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept( _query_params,
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1946,6 +2857,332 @@ class HumanAccountSubtypesApi:
         return self.api_client.param_serialize(
             method='PATCH',
             resource_path='/accounts/v2/source-subtypes/{subtypeId}/human-config',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_human_account_subtype_provisioning_policy_v2(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> HumanAccountSubtypeProvisioningPolicy:
+        """Update human subtype provisioning policy
+
+        Update the CREATE provisioning policy of a human account subtype with [JSON Patch](https://tools.ietf.org/html/rfc6902) operations. Only `/name`, `/description` and `/fields` (and paths under them) can be patched (**400** otherwise). The operations can be sent as `application/json-patch+json` or `application/json`.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant. Returns **409** when creating human accounts by subtype is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param json_patch_operation: JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902). (required)
+        :type json_patch_operation: List[JsonPatchOperation]
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            json_patch_operation=json_patch_operation,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '409': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_human_account_subtype_provisioning_policy_v2_with_http_info(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[HumanAccountSubtypeProvisioningPolicy]:
+        """Update human subtype provisioning policy
+
+        Update the CREATE provisioning policy of a human account subtype with [JSON Patch](https://tools.ietf.org/html/rfc6902) operations. Only `/name`, `/description` and `/fields` (and paths under them) can be patched (**400** otherwise). The operations can be sent as `application/json-patch+json` or `application/json`.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant. Returns **409** when creating human accounts by subtype is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param json_patch_operation: JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902). (required)
+        :type json_patch_operation: List[JsonPatchOperation]
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            json_patch_operation=json_patch_operation,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '409': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_human_account_subtype_provisioning_policy_v2_without_preload_content(
+        self,
+        subtype_id: Annotated[StrictStr, Field(description="ID of the human account subtype.")],
+        json_patch_operation: Annotated[List[JsonPatchOperation], Field(description="JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).")],
+        x_sail_point_experimental: Annotated[Optional[StrictStr], Field(description="Use this header to enable this experimental API.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update human subtype provisioning policy
+
+        Update the CREATE provisioning policy of a human account subtype with [JSON Patch](https://tools.ietf.org/html/rfc6902) operations. Only `/name`, `/description` and `/fields` (and paths under them) can be patched (**400** otherwise). The operations can be sent as `application/json-patch+json` or `application/json`.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant. Returns **409** when creating human accounts by subtype is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+        :param subtype_id: ID of the human account subtype. (required)
+        :type subtype_id: str
+        :param json_patch_operation: JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902). (required)
+        :type json_patch_operation: List[JsonPatchOperation]
+        :param x_sail_point_experimental: Use this header to enable this experimental API.
+        :type x_sail_point_experimental: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_human_account_subtype_provisioning_policy_v2_serialize(
+            subtype_id=subtype_id,
+            json_patch_operation=json_patch_operation,
+            x_sail_point_experimental=x_sail_point_experimental,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HumanAccountSubtypeProvisioningPolicy",
+            '400': "ErrorResponseDto",
+            '401': "ListHumanAccountSubtypesV2401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '409': "ErrorResponseDto",
+            '429': "ListHumanAccountSubtypesV2429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_human_account_subtype_provisioning_policy_v2_serialize(
+        self,
+        subtype_id,
+        json_patch_operation,
+        x_sail_point_experimental,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'JsonPatchOperation': '',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if subtype_id is not None:
+            _path_params['subtypeId'] = subtype_id
+        # process the query parameters
+        # process the header parameters
+        if x_sail_point_experimental is not None:
+            _header_params['X-SailPoint-Experimental'] = x_sail_point_experimental
+        # process the form parameters
+        # process the body parameter
+        if json_patch_operation is not None:
+            _body_params = json_patch_operation
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept( _query_params,
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json-patch+json', 
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "python",
-  "sdkVersion": "2.1.109",
+  "sdkVersion": "2.1.110",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
@@ -1020,6 +1020,24 @@
         "ORG_ADMIN",
         "SOURCE_ADMIN",
         "HELPDESK"
+      ]
+    },
+    "createHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "create_human_account_subtype_provisioning_policy_v2",
+      "httpMethod": "POST",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
+      "userAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
       ]
     },
     "createHumanAccountSubtypeV2": {
@@ -2702,6 +2720,24 @@
       "userLevels": [
         "ORG_ADMIN",
         "CERT_ADMIN"
+      ]
+    },
+    "deleteHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "delete_human_account_subtype_provisioning_policy_v2",
+      "httpMethod": "DELETE",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
+      "userAuth": [
+        "idn:source-subtypes:delete"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:delete"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
       ]
     },
     "deleteHumanAccountSubtypeV2": {
@@ -6295,6 +6331,24 @@
       "sdkName": "get_human_account_subtype_config_v2",
       "httpMethod": "GET",
       "path": "/accounts/v2/source-subtypes/{subtypeId}/human-config",
+      "userAuth": [
+        "idn:source-subtypes:read"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:read"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
+      ]
+    },
+    "getHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "get_human_account_subtype_provisioning_policy_v2",
+      "httpMethod": "GET",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
       "userAuth": [
         "idn:source-subtypes:read"
       ],
@@ -16515,6 +16569,24 @@
       "sdkName": "update_human_account_subtype_config_v2",
       "httpMethod": "PATCH",
       "path": "/accounts/v2/source-subtypes/{subtypeId}/human-config",
+      "userAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
+      ]
+    },
+    "updateHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "update_human_account_subtype_provisioning_policy_v2",
+      "httpMethod": "PATCH",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
       "userAuth": [
         "idn:source-subtypes:update"
       ],

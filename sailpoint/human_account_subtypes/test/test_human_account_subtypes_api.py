@@ -26,10 +26,24 @@ class TestHumanAccountSubtypesApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_create_human_account_subtype_provisioning_policy_v2(self) -> None:
+        """Test case for create_human_account_subtype_provisioning_policy_v2
+
+        Create human subtype provisioning policy
+        """
+        pass
+
     def test_create_human_account_subtype_v2(self) -> None:
         """Test case for create_human_account_subtype_v2
 
         Create a human account subtype
+        """
+        pass
+
+    def test_delete_human_account_subtype_provisioning_policy_v2(self) -> None:
+        """Test case for delete_human_account_subtype_provisioning_policy_v2
+
+        Delete human subtype provisioning policy
         """
         pass
 
@@ -44,6 +58,13 @@ class TestHumanAccountSubtypesApi(unittest.TestCase):
         """Test case for get_human_account_subtype_config_v2
 
         Get human subtype config
+        """
+        pass
+
+    def test_get_human_account_subtype_provisioning_policy_v2(self) -> None:
+        """Test case for get_human_account_subtype_provisioning_policy_v2
+
+        Get human subtype provisioning policy
         """
         pass
 
@@ -65,6 +86,13 @@ class TestHumanAccountSubtypesApi(unittest.TestCase):
         """Test case for update_human_account_subtype_config_v2
 
         Update human subtype config
+        """
+        pass
+
+    def test_update_human_account_subtype_provisioning_policy_v2(self) -> None:
+        """Test case for update_human_account_subtype_provisioning_policy_v2
+
+        Update human subtype provisioning policy
         """
         pass
 
