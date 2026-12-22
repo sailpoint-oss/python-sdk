@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **line** | **int** | The line number where the issue occurred | [required]
 **column** | **int** | the column number where the issue occurred | [required]
-**message** | **str** | a description of the issue in the code | [required]
+**message** | **str** | a description of the issue in the code. Some uses of APIs that are not permitted in connector rules are reported as a single generic message at line 1, column 1. | [required]
 }
 
 ## Example

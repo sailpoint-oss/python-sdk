@@ -40,6 +40,13 @@ class TestConnectorRuleManagementApi(unittest.TestCase):
         """
         pass
 
+    def test_get_connector_rule_draft_v1(self) -> None:
+        """Test case for get_connector_rule_draft_v1
+
+        Get pending connector rule change
+        """
+        pass
+
     def test_get_connector_rule_list_v1(self) -> None:
         """Test case for get_connector_rule_list_v1
 

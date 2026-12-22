@@ -29,7 +29,7 @@ class ConnectorRuleValidationResponseDetailsInner(BaseModel):
     """ # noqa: E501
     line: StrictInt = Field(description="The line number where the issue occurred")
     column: StrictInt = Field(description="the column number where the issue occurred")
-    message: StrictStr = Field(description="a description of the issue in the code")
+    message: StrictStr = Field(description="a description of the issue in the code. Some uses of APIs that are not permitted in connector rules are reported as a single generic message at line 1, column 1.")
     __properties: ClassVar[List[str]] = ["line", "column", "message"]
 
     model_config = ConfigDict(

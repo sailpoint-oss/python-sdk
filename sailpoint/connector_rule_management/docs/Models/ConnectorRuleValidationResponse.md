@@ -17,7 +17,7 @@ ConnectorRuleValidationResponse
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**state** |  **Enum** [  'OK',    'ERROR' ] |  | [required]
+**state** |  **Enum** [  'OK',    'ERROR' ] | `OK` when the code has no issues, `ERROR` when `details` lists issues to fix. | [required]
 **details** | [**[]ConnectorRuleValidationResponseDetailsInner**](connector-rule-validation-response-details-inner) |  | [required]
 }
 

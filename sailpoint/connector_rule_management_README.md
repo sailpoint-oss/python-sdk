@@ -67,6 +67,7 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *ConnectorRuleManagementApi* | [**create_connector_rule_v1**](sailpoint/connector_rule_management/docs/ConnectorRuleManagementApi.md#create_connector_rule_v1) | **POST** /connector-rules/v1 | Create connector rule
 *ConnectorRuleManagementApi* | [**delete_connector_rule_v1**](sailpoint/connector_rule_management/docs/ConnectorRuleManagementApi.md#delete_connector_rule_v1) | **DELETE** /connector-rules/v1/{id} | Delete connector rule
+*ConnectorRuleManagementApi* | [**get_connector_rule_draft_v1**](sailpoint/connector_rule_management/docs/ConnectorRuleManagementApi.md#get_connector_rule_draft_v1) | **GET** /connector-rules/v1/{id}/draft | Get pending connector rule change
 *ConnectorRuleManagementApi* | [**get_connector_rule_list_v1**](sailpoint/connector_rule_management/docs/ConnectorRuleManagementApi.md#get_connector_rule_list_v1) | **GET** /connector-rules/v1 | List connector rules
 *ConnectorRuleManagementApi* | [**get_connector_rule_v1**](sailpoint/connector_rule_management/docs/ConnectorRuleManagementApi.md#get_connector_rule_v1) | **GET** /connector-rules/v1/{id} | Get connector rule
 *ConnectorRuleManagementApi* | [**put_connector_rule_v1**](sailpoint/connector_rule_management/docs/ConnectorRuleManagementApi.md#put_connector_rule_v1) | **PUT** /connector-rules/v1/{id} | Update connector rule
@@ -78,6 +79,12 @@ Class | Method | HTTP request | Description
  - [Argument](sailpoint/connector_rule_management/docs/Argument.md)
  - [ConnectorRuleCreateRequest](sailpoint/connector_rule_management/docs/ConnectorRuleCreateRequest.md)
  - [ConnectorRuleCreateRequestSignature](sailpoint/connector_rule_management/docs/ConnectorRuleCreateRequestSignature.md)
+ - [ConnectorRuleDraftApproval](sailpoint/connector_rule_management/docs/ConnectorRuleDraftApproval.md)
+ - [ConnectorRuleDraftComment](sailpoint/connector_rule_management/docs/ConnectorRuleDraftComment.md)
+ - [ConnectorRuleDraftMetadata](sailpoint/connector_rule_management/docs/ConnectorRuleDraftMetadata.md)
+ - [ConnectorRuleDraftMetadataApproval](sailpoint/connector_rule_management/docs/ConnectorRuleDraftMetadataApproval.md)
+ - [ConnectorRuleDraftResponse](sailpoint/connector_rule_management/docs/ConnectorRuleDraftResponse.md)
+ - [ConnectorRuleDraftSubmission](sailpoint/connector_rule_management/docs/ConnectorRuleDraftSubmission.md)
  - [ConnectorRuleResponse](sailpoint/connector_rule_management/docs/ConnectorRuleResponse.md)
  - [ConnectorRuleUpdateRequest](sailpoint/connector_rule_management/docs/ConnectorRuleUpdateRequest.md)
  - [ConnectorRuleValidationResponse](sailpoint/connector_rule_management/docs/ConnectorRuleValidationResponse.md)

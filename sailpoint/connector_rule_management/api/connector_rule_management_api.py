@@ -20,6 +20,7 @@ from pydantic import Field, StrictBool, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
 from sailpoint.connector_rule_management.models.connector_rule_create_request import ConnectorRuleCreateRequest
+from sailpoint.connector_rule_management.models.connector_rule_draft_response import ConnectorRuleDraftResponse
 from sailpoint.connector_rule_management.models.connector_rule_response import ConnectorRuleResponse
 from sailpoint.connector_rule_management.models.connector_rule_update_request import ConnectorRuleUpdateRequest
 from sailpoint.connector_rule_management.models.connector_rule_validation_response import ConnectorRuleValidationResponse
@@ -62,7 +63,7 @@ class ConnectorRuleManagementApi:
     ) -> ConnectorRuleResponse:
         """Create connector rule
 
-        Create a connector rule from the available types.
+        Create a connector rule from the available types.  When connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`. Use the returned `id` to get the pending change.  Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
 
         :param connector_rule_create_request: Connector rule to create. (required)
         :type connector_rule_create_request: ConnectorRuleCreateRequest
@@ -98,6 +99,7 @@ class ConnectorRuleManagementApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "ConnectorRuleResponse",
+            '202': "ConnectorRuleDraftSubmission",
             '400': "ErrorResponseDto",
             '401': "GetConnectorRuleListV1401Response",
             '403': "ErrorResponseDto",
@@ -134,7 +136,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[ConnectorRuleResponse]:
         """Create connector rule
 
-        Create a connector rule from the available types.
+        Create a connector rule from the available types.  When connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`. Use the returned `id` to get the pending change.  Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
 
         :param connector_rule_create_request: Connector rule to create. (required)
         :type connector_rule_create_request: ConnectorRuleCreateRequest
@@ -170,6 +172,7 @@ class ConnectorRuleManagementApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "ConnectorRuleResponse",
+            '202': "ConnectorRuleDraftSubmission",
             '400': "ErrorResponseDto",
             '401': "GetConnectorRuleListV1401Response",
             '403': "ErrorResponseDto",
@@ -206,7 +209,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """Create connector rule
 
-        Create a connector rule from the available types.
+        Create a connector rule from the available types.  When connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`. Use the returned `id` to get the pending change.  Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
 
         :param connector_rule_create_request: Connector rule to create. (required)
         :type connector_rule_create_request: ConnectorRuleCreateRequest
@@ -242,6 +245,7 @@ class ConnectorRuleManagementApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "ConnectorRuleResponse",
+            '202': "ConnectorRuleDraftSubmission",
             '400': "ErrorResponseDto",
             '401': "GetConnectorRuleListV1401Response",
             '403': "ErrorResponseDto",
@@ -350,7 +354,7 @@ class ConnectorRuleManagementApi:
     ) -> None:
         """Delete connector rule
 
-        Delete the connector rule for the given ID.
+        Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.
 
         :param id: ID of the connector rule to delete. (required)
         :type id: str
@@ -423,7 +427,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[None]:
         """Delete connector rule
 
-        Delete the connector rule for the given ID.
+        Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.
 
         :param id: ID of the connector rule to delete. (required)
         :type id: str
@@ -496,7 +500,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """Delete connector rule
 
-        Delete the connector rule for the given ID.
+        Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.
 
         :param id: ID of the connector rule to delete. (required)
         :type id: str
@@ -610,6 +614,284 @@ class ConnectorRuleManagementApi:
 
 
     @validate_call
+    def get_connector_rule_draft_v1(
+        self,
+        id: Annotated[StrictStr, Field(description="ID of the connector rule, as returned when the change was submitted.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ConnectorRuleDraftResponse:
+        """Get pending connector rule change
+
+        Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the response includes how it ended and the approval's comments. This works for a new rule as well as for an update to an existing rule. Returns `404` when the rule has no pending change.
+
+        :param id: ID of the connector rule, as returned when the change was submitted. (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_connector_rule_draft_v1_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ConnectorRuleDraftResponse",
+            '400': "ErrorResponseDto",
+            '401': "GetConnectorRuleListV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "GetConnectorRuleListV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_connector_rule_draft_v1_with_http_info(
+        self,
+        id: Annotated[StrictStr, Field(description="ID of the connector rule, as returned when the change was submitted.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ConnectorRuleDraftResponse]:
+        """Get pending connector rule change
+
+        Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the response includes how it ended and the approval's comments. This works for a new rule as well as for an update to an existing rule. Returns `404` when the rule has no pending change.
+
+        :param id: ID of the connector rule, as returned when the change was submitted. (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_connector_rule_draft_v1_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ConnectorRuleDraftResponse",
+            '400': "ErrorResponseDto",
+            '401': "GetConnectorRuleListV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "GetConnectorRuleListV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_connector_rule_draft_v1_without_preload_content(
+        self,
+        id: Annotated[StrictStr, Field(description="ID of the connector rule, as returned when the change was submitted.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get pending connector rule change
+
+        Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the response includes how it ended and the approval's comments. This works for a new rule as well as for an update to an existing rule. Returns `404` when the rule has no pending change.
+
+        :param id: ID of the connector rule, as returned when the change was submitted. (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_connector_rule_draft_v1_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ConnectorRuleDraftResponse",
+            '400': "ErrorResponseDto",
+            '401': "GetConnectorRuleListV1401Response",
+            '403': "ErrorResponseDto",
+            '404': "ErrorResponseDto",
+            '429': "GetConnectorRuleListV1429Response",
+            '500': "ErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_connector_rule_draft_v1_serialize(
+        self,
+        id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept( _query_params,
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/connector-rules/v1/{id}/draft',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_connector_rule_list_v1(
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=0)]], Field(description="Note that for this API the maximum value for limit is 50. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.")] = None,
@@ -630,7 +912,7 @@ class ConnectorRuleManagementApi:
     ) -> List[ConnectorRuleResponse]:
         """List connector rules
 
-        List existing connector rules.
+        List existing connector rules. New rules that are waiting for approval are not included.
 
         :param limit: Note that for this API the maximum value for limit is 50. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -710,7 +992,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[List[ConnectorRuleResponse]]:
         """List connector rules
 
-        List existing connector rules.
+        List existing connector rules. New rules that are waiting for approval are not included.
 
         :param limit: Note that for this API the maximum value for limit is 50. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -790,7 +1072,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """List connector rules
 
-        List existing connector rules.
+        List existing connector rules. New rules that are waiting for approval are not included.
 
         :param limit: Note that for this API the maximum value for limit is 50. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
         :type limit: int
@@ -939,7 +1221,7 @@ class ConnectorRuleManagementApi:
     ) -> ConnectorRuleResponse:
         """Get connector rule
 
-        Get a connector rule by ID.
+        Get a connector rule by ID. Returns `404` for a new rule that is waiting for approval. While an update is waiting for approval, this returns the active version of the rule.
 
         :param id: ID of the connector rule to get. (required)
         :type id: str
@@ -1012,7 +1294,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[ConnectorRuleResponse]:
         """Get connector rule
 
-        Get a connector rule by ID.
+        Get a connector rule by ID. Returns `404` for a new rule that is waiting for approval. While an update is waiting for approval, this returns the active version of the rule.
 
         :param id: ID of the connector rule to get. (required)
         :type id: str
@@ -1085,7 +1367,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """Get connector rule
 
-        Get a connector rule by ID.
+        Get a connector rule by ID. Returns `404` for a new rule that is waiting for approval. While an update is waiting for approval, this returns the active version of the rule.
 
         :param id: ID of the connector rule to get. (required)
         :type id: str
@@ -1218,7 +1500,7 @@ class ConnectorRuleManagementApi:
     ) -> ConnectorRuleResponse:
         """Update connector rule
 
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.  When connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.  Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
 
         :param id: ID of the connector rule to update. (required)
         :type id: str
@@ -1257,6 +1539,7 @@ class ConnectorRuleManagementApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectorRuleResponse",
+            '202': "ConnectorRuleDraftSubmission",
             '400': "ErrorResponseDto",
             '401': "GetConnectorRuleListV1401Response",
             '403': "ErrorResponseDto",
@@ -1295,7 +1578,7 @@ class ConnectorRuleManagementApi:
     ) -> ApiResponse[ConnectorRuleResponse]:
         """Update connector rule
 
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.  When connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.  Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
 
         :param id: ID of the connector rule to update. (required)
         :type id: str
@@ -1334,6 +1617,7 @@ class ConnectorRuleManagementApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectorRuleResponse",
+            '202': "ConnectorRuleDraftSubmission",
             '400': "ErrorResponseDto",
             '401': "GetConnectorRuleListV1401Response",
             '403': "ErrorResponseDto",
@@ -1372,7 +1656,7 @@ class ConnectorRuleManagementApi:
     ) -> RESTResponseType:
         """Update connector rule
 
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.  When connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.  Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
 
         :param id: ID of the connector rule to update. (required)
         :type id: str
@@ -1411,6 +1695,7 @@ class ConnectorRuleManagementApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectorRuleResponse",
+            '202': "ConnectorRuleDraftSubmission",
             '400': "ErrorResponseDto",
             '401': "GetConnectorRuleListV1401Response",
             '403': "ErrorResponseDto",

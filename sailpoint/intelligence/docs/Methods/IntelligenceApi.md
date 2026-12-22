@@ -30,7 +30,7 @@ calls to MICE, Shelby List Accounts, SDS Search, IDA-outliers, and identity-hist
 ## Pagination
 
 The aggregated Human GET embeds the first page of each paged slice. Each upstream paged call
-sends &#x60;count&#x3D;true&#x60; and reads &#x60;X-Total-Count&#x60;. Parent slices expose &#x60;totalCount&#x60; when &#x60;items&#x60; is
+sends &#x60;count&#x3D;true&#x60; and reads &#x60;x-total-count&#x60;. Parent slices expose &#x60;totalCount&#x60; when &#x60;items&#x60; is
 non-empty and set &#x60;next&#x60; when &#x60;totalCount &gt; offset + len(items)&#x60; (aggregate offset is always 0).
 Empty slices render as &#x60;items: []&#x60; with no &#x60;totalCount&#x60;. &#x60;privilegedAccess&#x60; is never paged and
 carries no &#x60;totalCount&#x60;. When licensed, &#x60;nonHumanIdentityOwnership&#x60; pages each
@@ -40,7 +40,7 @@ Non-human identity aggregate &#x60;accounts&#x60; includes &#x60;totalCount&#x60
 
 Human child routes (&#x60;/accounts&#x60;, &#x60;/outliers/rare-access&#x60;, &#x60;/access-history/*&#x60;,
 &#x60;/non-human-identity-ownership/{category}&#x60;) follow the SailPoint V3 pattern: pass &#x60;count&#x3D;true&#x60;
-to receive &#x60;X-Total-Count&#x60; (including &#x60;0&#x60; on empty pages). When &#x60;count&#x60; is omitted, upstream
+to receive &#x60;x-total-count&#x60; (including &#x60;0&#x60; on empty pages). When &#x60;count&#x60; is omitted, upstream
 count work is skipped and the header is omitted.
  
 All URIs are relative to *https://sailpoint.api.identitynow.com*
@@ -214,7 +214,7 @@ with ApiClient(configuration) as api_client:
 List identity access item history
 Continuation endpoint for the parent response's `accessHistory.accessItems.next` link.
 Returns one page of access-item history events for the supplied limit and offset values.
-Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
 Unsupported event types and per-record decode failures are dropped server-side.
 Requires tenant license idn:response-and-remediation.
 
@@ -238,7 +238,7 @@ Path   | id | **str** | True  | Non-empty identity id path segment for Intellige
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | One page of access-item history events. | List[IntelAccessItemHistoryEvent] |  * X-Total-Count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
+200 | One page of access-item history events. | List[IntelAccessItemHistoryEvent] |  * x-total-count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
 400 | Invalid path or query parameters. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Unauthorized access | ErrorResponseDto |  -  |
@@ -284,7 +284,7 @@ with ApiClient(configuration) as api_client:
 
 ## get-intel-identity-accounts-v1
 List identity accounts
-Continuation endpoint for `accounts.next`. Pass `count=true` for `X-Total-Count`.
+Continuation endpoint for `accounts.next`. Pass `count=true` for `x-total-count`.
 
 - Human (default): omit `isNHI` or set it to `false`. Slice object (`items`).
 - Non-human identity (NHI): set `isNHI=true` (required for NHI aggregate `accounts.next` links). Bare JSON array.
@@ -308,7 +308,7 @@ Path   | id | **str** | True  | Non-empty identity id path segment for Intellige
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path (&#x60;isNHI&#x3D;true&#x60;) returns machine account wire objects. | GetIntelIdentityAccountsV1200Response |  * X-Total-Count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
+200 | Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path (&#x60;isNHI&#x3D;true&#x60;) returns machine account wire objects. | GetIntelIdentityAccountsV1200Response |  * x-total-count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
 400 | Invalid path or query parameters. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Unauthorized access | ErrorResponseDto |  -  |
@@ -435,7 +435,7 @@ with ApiClient(configuration) as api_client:
 List identity certification history
 Continuation endpoint for the parent response's `accessHistory.certifications.next` link.
 Returns one page of certification history events for the supplied limit and offset values.
-Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
 Per-record decode failures are dropped server-side.
 Requires tenant license idn:response-and-remediation.
 
@@ -459,7 +459,7 @@ Path   | id | **str** | True  | Non-empty identity id path segment for Intellige
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | One page of certification history events. | List[IntelCertificationHistoryEvent] |  * X-Total-Count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
+200 | One page of certification history events. | List[IntelCertificationHistoryEvent] |  * x-total-count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
 400 | Invalid path or query parameters. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Unauthorized access | ErrorResponseDto |  -  |
@@ -593,7 +593,7 @@ owned non-human identity summary rows for the given `category`, optional `owners
 (`{ id, displayName, source? }`).
 
 When `ownershipRole` is omitted, the request defaults to `primary`. Pass `count=true` to
-receive `X-Total-Count` (including `0` on empty pages). The `filters` query parameter is not
+receive `x-total-count` (including `0` on empty pages). The `filters` query parameter is not
 supported on this route (HTTP 400).
 
 Requires tenant licenses `idn:response-and-remediation` and `idn:machine-identity-security`.
@@ -621,7 +621,7 @@ Path   | category | **str** | True  | Non-human identity ownership category. Use
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | One page of owned non-human identities for the requested category and role. | List[Intelnonhumanidentityownershipitem] |  * X-Total-Count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
+200 | One page of owned non-human identities for the requested category and role. | List[Intelnonhumanidentityownershipitem] |  * x-total-count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
 400 | Invalid path or query parameters, including invalid &#x60;category&#x60;, invalid &#x60;ownershipRole&#x60;, unsupported &#x60;filters&#x60;, or invalid &#x60;limit&#x60;/&#x60;offset&#x60;/&#x60;count&#x60;.  | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Unauthorized access, or tenant lacks the &#x60;idn:machine-identity-security&#x60; license required for this route.  | ErrorResponseDto |  -  |
@@ -672,8 +672,8 @@ List identity rare access
 Continuation endpoint for the parent response's `outliers.rareAccess.next` link.
 Resolves the identity's first outlier, then returns one page of rare access
 items for the supplied limit and offset values. Pass `count=true` to receive
-`X-Total-Count` (including `0` on empty pages). An identity with no outlier
-returns an empty array with `X-Total-Count: 0` when `count=true`. Requires
+`x-total-count` (including `0` on empty pages). An identity with no outlier
+returns an empty array with `x-total-count: 0` when `count=true`. Requires
 tenant license idn:response-and-remediation and the IDA-outliers license.
 
 Not applicable to non-human identities (no outliers slice on the NHI envelope).
@@ -696,7 +696,7 @@ Path   | id | **str** | True  | Non-empty identity id path segment for Intellige
 ### Responses
 Code | Description  | Data Type | Response headers |
 ------------- | ------------- | ------------- |------------------|
-200 | One page of rare access items. | List[IntelOutlierAccessItem] |  * X-Total-Count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
+200 | One page of rare access items. | List[IntelOutlierAccessItem] |  * x-total-count - Total number of owned non-human identities for the requested ownership role; present only when `count=true` was sent (including `0` on empty pages).  |
 400 | Invalid path or query parameters. | ErrorResponseDto |  -  |
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response |  -  |
 403 | Unauthorized access | ErrorResponseDto |  -  |

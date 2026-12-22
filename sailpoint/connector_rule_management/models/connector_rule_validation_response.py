@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 import warnings
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from sailpoint.connector_rule_management.models.connector_rule_validation_response_details_inner import ConnectorRuleValidationResponseDetailsInner
 from typing import Optional, Set
@@ -28,7 +28,7 @@ class ConnectorRuleValidationResponse(BaseModel):
     """
     ConnectorRuleValidationResponse
     """ # noqa: E501
-    state: StrictStr
+    state: StrictStr = Field(description="`OK` when the code has no issues, `ERROR` when `details` lists issues to fix.")
     details: List[ConnectorRuleValidationResponseDetailsInner]
     __properties: ClassVar[List[str]] = ["state", "details"]
 
