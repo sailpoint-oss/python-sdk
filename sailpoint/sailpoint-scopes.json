@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "python",
-  "sdkVersion": "2.1.111",
+  "sdkVersion": "2.1.112",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
@@ -12967,20 +12967,6 @@
         "ORG_ADMIN",
         "ROLE_ADMIN",
         "ROLE_SUBADMIN"
-      ]
-    },
-    "patchEntitlementConnectionByIdV1": {
-      "resource": "entitlement-connections",
-      "tag": "Entitlement Connections",
-      "sdkName": "patch_entitlement_connection_by_id_v1",
-      "httpMethod": "PATCH",
-      "path": "/entitlement-connections/v1/{connectionId}",
-      "userAuth": [
-        "idn:entitlement-connections:manage"
-      ],
-      "applicationAuth": null,
-      "userLevels": [
-        "ORG_ADMIN"
       ]
     },
     "patchEntitlementRecommendationV1": {

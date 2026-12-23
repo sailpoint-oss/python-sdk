@@ -52,8 +52,9 @@ class LifecycleActionRequestDetails(BaseModel):
     requester: Optional[LifecycleRequesterReference] = None
     approval_request_id: Optional[StrictStr] = Field(default=None, description="ID of the approval request created for this lifecycle request.", alias="approvalRequestId")
     approval_settings_id: Optional[StrictStr] = Field(default=None, description="ID of the approval settings used for the request.", alias="approvalSettingsId")
+    workflow_id: Optional[StrictStr] = Field(default=None, description="ID of the workflow definition used when the request uses the WORKFLOW approval scheme.", alias="workflowId")
     provisioning: Optional[LifecycleProvisioning] = None
-    __properties: ClassVar[List[str]] = ["status", "action", "approver", "approvedAt", "canceller", "canceledAt", "cancelComment", "comments", "failurePhase", "failureReason", "resource", "resourceOwners", "sourceOwner", "requester", "approvalRequestId", "approvalSettingsId", "provisioning"]
+    __properties: ClassVar[List[str]] = ["status", "action", "approver", "approvedAt", "canceller", "canceledAt", "cancelComment", "comments", "failurePhase", "failureReason", "resource", "resourceOwners", "sourceOwner", "requester", "approvalRequestId", "approvalSettingsId", "workflowId", "provisioning"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -154,6 +155,7 @@ class LifecycleActionRequestDetails(BaseModel):
             "requester": LifecycleRequesterReference.from_dict(obj["requester"]) if obj.get("requester") is not None else None,
             "approvalRequestId": obj.get("approvalRequestId"),
             "approvalSettingsId": obj.get("approvalSettingsId"),
+            "workflowId": obj.get("workflowId"),
             "provisioning": LifecycleProvisioning.from_dict(obj["provisioning"]) if obj.get("provisioning") is not None else None
         })
         return _obj

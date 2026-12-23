@@ -60,31 +60,4 @@
                   print(item.model_dump_json(by_alias=True, indent=4))
           except Exception as e:
               print("Exception when calling EntitlementConnectionsApi->list_entitlement_connections_v1: %s\n" % e)
-- path: /entitlement-connections/v1/{connectionId}
-  method: PATCH
-  xCodeSample:
-    - lang: Python
-      label: SDK_tools/sdk/python/entitlement-connections/methods/entitlement-connections#patch-entitlement-connection-by-id-v1
-      source: |
-        from sailpoint.entitlement_connections.api.entitlement_connections_api import EntitlementConnectionsApi
-        from sailpoint.entitlement_connections.api_client import ApiClient
-        from sailpoint.entitlement_connections.models.entitlement_connection import EntitlementConnection
-        from sailpoint.entitlement_connections.models.json_patch_operation import JsonPatchOperation
-        from sailpoint.configuration import Configuration
-        configuration = Configuration()
-
-
-        with ApiClient(configuration) as api_client:
-          connection_id = '6c692d9972f8400ca4560a68f62c4c5f' # str | Connection ID (UUID with or without hyphens). # str | Connection ID (UUID with or without hyphens).
-          json_patch_operation = '''[sailpoint.entitlement_connections.JsonPatchOperation()]''' # List[JsonPatchOperation] | 
-          try:
-              # Update entitlement connection
-              new_json_patch_operation = JsonPatchOperation.from_json(json_patch_operation)
-              results = EntitlementConnectionsApi(api_client).patch_entitlement_connection_by_id_v1(connection_id=connection_id, json_patch_operation=new_json_patch_operation)
-              # Below is a request that includes all optional parameters
-              # results = EntitlementConnectionsApi(api_client).patch_entitlement_connection_by_id_v1(connection_id, new_json_patch_operation)
-              print("The response of EntitlementConnectionsApi->patch_entitlement_connection_by_id_v1:\n")
-              print(results.model_dump_json(by_alias=True, indent=4))
-          except Exception as e:
-              print("Exception when calling EntitlementConnectionsApi->patch_entitlement_connection_by_id_v1: %s\n" % e)
 

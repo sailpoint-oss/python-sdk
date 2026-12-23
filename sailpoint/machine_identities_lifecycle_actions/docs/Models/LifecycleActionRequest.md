@@ -94,6 +94,7 @@ details=sailpoint.machine_identities_lifecycle_actions.models.lifecycle_action_r
                         name = 'Pat Manager', ), 
                     approval_request_id = 'a0220198-4b01-444b-8ac3-7a8a147a3791', 
                     approval_settings_id = '6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa_aws:bedrock:agent-42', 
+                    workflow_id = '5a7c9e1b-2d4f-4a6c-8e0b-1d3f5a7c9e2b', 
                     provisioning = sailpoint.machine_identities_lifecycle_actions.models.lifecycle_provisioning.Lifecycle Provisioning(
                         started = '2026-05-26T19:05Z', 
                         ended = '2026-05-26T19:10Z', ), ),

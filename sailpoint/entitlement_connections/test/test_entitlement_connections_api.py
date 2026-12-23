@@ -40,13 +40,6 @@ class TestEntitlementConnectionsApi(unittest.TestCase):
         """
         pass
 
-    def test_patch_entitlement_connection_by_id_v1(self) -> None:
-        """Test case for patch_entitlement_connection_by_id_v1
-
-        Update entitlement connection
-        """
-        pass
-
 
 if __name__ == '__main__':
     unittest.main()

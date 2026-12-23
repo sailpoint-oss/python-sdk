@@ -72,20 +72,15 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *EntitlementConnectionsApi* | [**list_entitlement_connections_for_current_identity_v1**](sailpoint/entitlement_connections/docs/EntitlementConnectionsApi.md#list_entitlement_connections_for_current_identity_v1) | **GET** /entitlement-connections/v1/current-identity | List my entitlement connections
 *EntitlementConnectionsApi* | [**list_entitlement_connections_v1**](sailpoint/entitlement_connections/docs/EntitlementConnectionsApi.md#list_entitlement_connections_v1) | **GET** /entitlement-connections/v1 | List entitlement connections
-*EntitlementConnectionsApi* | [**patch_entitlement_connection_by_id_v1**](sailpoint/entitlement_connections/docs/EntitlementConnectionsApi.md#patch_entitlement_connection_by_id_v1) | **PATCH** /entitlement-connections/v1/{connectionId} | Update entitlement connection
 
 
 ## Documentation For Models
 
- - [ArrayInner](sailpoint/entitlement_connections/docs/ArrayInner.md)
- - [EntitlementConnection](sailpoint/entitlement_connections/docs/EntitlementConnection.md)
  - [EntitlementConnectionSearchHit](sailpoint/entitlement_connections/docs/EntitlementConnectionSearchHit.md)
  - [EntitlementConnectionSearchHitEntitlement](sailpoint/entitlement_connections/docs/EntitlementConnectionSearchHitEntitlement.md)
  - [EntitlementConnectionSearchHitEntitlementPrivilegeLevel](sailpoint/entitlement_connections/docs/EntitlementConnectionSearchHitEntitlementPrivilegeLevel.md)
  - [ErrorMessageDto](sailpoint/entitlement_connections/docs/ErrorMessageDto.md)
  - [ErrorResponseDto](sailpoint/entitlement_connections/docs/ErrorResponseDto.md)
- - [JsonPatchOperation](sailpoint/entitlement_connections/docs/JsonPatchOperation.md)
- - [JsonPatchOperationValue](sailpoint/entitlement_connections/docs/JsonPatchOperationValue.md)
  - [ListEntitlementConnectionsV1401Response](sailpoint/entitlement_connections/docs/ListEntitlementConnectionsV1401Response.md)
  - [ListEntitlementConnectionsV1412Response](sailpoint/entitlement_connections/docs/ListEntitlementConnectionsV1412Response.md)
  - [ListEntitlementConnectionsV1429Response](sailpoint/entitlement_connections/docs/ListEntitlementConnectionsV1429Response.md)

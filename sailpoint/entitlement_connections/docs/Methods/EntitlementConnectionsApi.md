@@ -19,7 +19,6 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**list-entitlement-connections-for-current-identity-v1**](#list-entitlement-connections-for-current-identity-v1) | **GET** `/entitlement-connections/v1/current-identity` | List my entitlement connections
 [**list-entitlement-connections-v1**](#list-entitlement-connections-v1) | **GET** `/entitlement-connections/v1` | List entitlement connections
-[**patch-entitlement-connection-by-id-v1**](#patch-entitlement-connection-by-id-v1) | **PATCH** `/entitlement-connections/v1/{connectionId}` | Update entitlement connection
 
 
 ## list-entitlement-connections-for-current-identity-v1
@@ -164,70 +163,6 @@ with ApiClient(configuration) as api_client:
             print(item.model_dump_json(by_alias=True, indent=4))
     except Exception as e:
         print("Exception when calling EntitlementConnectionsApi->list_entitlement_connections_v1: %s\n" % e)
-```
-
-
-
-[[Back to top]](#) 
-
-## patch-entitlement-connection-by-id-v1
-Update entitlement connection
-Applies JSON Patch operations to an entitlement connection selected by `connectionId`.
-
-
-[API Spec](https://developer.sailpoint.com/docs/api/patch-entitlement-connection-by-id-v-1)
-
-### Parameters 
-
-Param Type | Name | Data Type | Required  | Description
-------------- | ------------- | ------------- | ------------- | ------------- 
-Path   | connection_id | **str** | True  | Connection ID (UUID with or without hyphens).
- Body  | json_patch_operation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | 
-
-### Return type
-[**EntitlementConnection**](../models/entitlement-connection)
-
-### Responses
-Code | Description  | Data Type | Response headers |
-------------- | ------------- | ------------- |------------------|
-200 | Updated entitlement connection. | EntitlementConnection |  -  |
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto |  -  |
-401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListEntitlementConnectionsV1401Response |  -  |
-403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto |  -  |
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto |  -  |
-412 | Precondition Failed - Returned in response if API/Feature not enabled for an organization. | ListEntitlementConnectionsV1412Response |  -  |
-429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListEntitlementConnectionsV1429Response |  -  |
-500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto |  -  |
-
-### HTTP request headers
- - **Content-Type**: application/json-patch+json
- - **Accept**: application/json
-
-### Example
-
-```python
-from sailpoint.entitlement_connections.api.entitlement_connections_api import EntitlementConnectionsApi
-from sailpoint.entitlement_connections.api_client import ApiClient
-from sailpoint.entitlement_connections.models.entitlement_connection import EntitlementConnection
-from sailpoint.entitlement_connections.models.json_patch_operation import JsonPatchOperation
-from sailpoint.configuration import Configuration
-configuration = Configuration()
-
-
-with ApiClient(configuration) as api_client:
-    connection_id = '6c692d9972f8400ca4560a68f62c4c5f' # str | Connection ID (UUID with or without hyphens). # str | Connection ID (UUID with or without hyphens).
-    json_patch_operation = '''[sailpoint.entitlement_connections.JsonPatchOperation()]''' # List[JsonPatchOperation] | 
-
-    try:
-        # Update entitlement connection
-        new_json_patch_operation = JsonPatchOperation.from_json(json_patch_operation)
-        results = EntitlementConnectionsApi(api_client).patch_entitlement_connection_by_id_v1(connection_id=connection_id, json_patch_operation=new_json_patch_operation)
-        # Below is a request that includes all optional parameters
-        # results = EntitlementConnectionsApi(api_client).patch_entitlement_connection_by_id_v1(connection_id, new_json_patch_operation)
-        print("The response of EntitlementConnectionsApi->patch_entitlement_connection_by_id_v1:\n")
-        print(results.model_dump_json(by_alias=True, indent=4))
-    except Exception as e:
-        print("Exception when calling EntitlementConnectionsApi->patch_entitlement_connection_by_id_v1: %s\n" % e)
 ```
 
 
